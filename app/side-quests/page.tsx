@@ -47,7 +47,7 @@ export default function SideQuestsPage() {
           <OrbitStudyIllustration variant="side-quests" />
         </div>
         <div className="order-1 lg:order-2">
-          <p className="editorial-eyebrow text-accent">Side Quests / Independent builds</p>
+          <p className="editorial-eyebrow text-accent">Side Quests / Builds</p>
           <h1 className="font-display mt-3 text-4xl leading-[1.16] tracking-normal sm:text-5xl">
             Curiosity, put to work.
           </h1>
