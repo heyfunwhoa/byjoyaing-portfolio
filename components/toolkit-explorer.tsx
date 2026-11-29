@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useState } from "react";
 import { Collapsible } from "radix-ui";
-import { ChevronDown, ArrowUpRight } from "lucide-react";
+import { ChevronDown, ArrowRight } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { ToolMark } from "@/components/tool-mark";
@@ -103,7 +103,7 @@ export function ToolkitExplorer({
                   className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-sm text-base font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-sm"
                 >
                   {section.evidence.label}
-                  <ArrowUpRight
+                  <ArrowRight
                     aria-hidden="true"
                     className="size-4 shrink-0"
                   />

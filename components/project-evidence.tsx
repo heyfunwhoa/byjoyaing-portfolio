@@ -14,6 +14,10 @@ const evidence: Record<DirectoryPreview, { label: string; caption: string }> = {
     label: "Published account research",
     caption: "A dated LimaCharlie product brief with a saved source and a labeled interpretation.",
   },
+  "keys-day": {
+    label: "From the A Key’s Day case study",
+    caption: "Two steps from the fictional key’s journey through code.",
+  },
   note: {
     label: "Case study · Preview unavailable",
     caption: "No application screenshot is available here. Open the linked case study for the project’s current stage, contribution and available evidence.",

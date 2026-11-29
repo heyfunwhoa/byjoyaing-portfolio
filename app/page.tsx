@@ -7,6 +7,7 @@ import { EditorialBento } from "@/components/editorial-bento";
 import { Marginalia } from "@/components/marginalia";
 import { PageMain } from "@/components/page-main";
 import { ProjectTechnologyStack } from "@/components/portfolio/technology-stack";
+import { salesMotionPhases } from "@/lib/field-notes/sales-motion";
 import { homePage } from "@/lib/home/editorial";
 import { directoryProjects } from "@/lib/project-directory";
 import { getProject, roles, statusCopy, statusHelp } from "@/lib/portfolio";
@@ -162,10 +163,23 @@ export default function Home() {
         <aside aria-label="Sales leadership approach" className="mt-6 rounded-xl border border-border bg-card p-5 sm:p-6">
           <p className="editorial-eyebrow text-muted">Field Notes · Illustrative model</p>
           <h3 className="mt-2 font-display text-xl">How I’d build a motion at your stage</h3>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-            My approach to winning the first customers, developing the sales motion
-            and deciding when to grow the team, while continuing to sell.
-          </p>
+          <ol className="mt-5 grid gap-4 sm:grid-cols-3 sm:gap-0" aria-label="Sales motion stages">
+            {salesMotionPhases.map((phase) => (
+              <li key={phase.id} className="relative border-l border-accent/40 pl-4 sm:border-t sm:border-l-0 sm:pt-4 sm:pr-5 sm:pl-0">
+                <span aria-hidden="true" className="absolute top-1.5 -left-1 size-2 rounded-full bg-accent sm:-top-1 sm:left-0" />
+                <h4 className="font-display text-base font-semibold">{phase.title}</h4>
+                <p className="mt-1 text-sm leading-6 text-muted">{phase.gate}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-5 rounded-lg border-l-4 border-accent bg-background px-4 py-3">
+            <h4 className="font-display text-lg font-semibold">Who I’d hire first</h4>
+            <p className="mt-1 max-w-3xl text-sm leading-6">
+              I’d hire an AE when qualified deals outgrow my capacity, an SE when
+              technical evaluations back up, or outbound support when we need more
+              meetings with buyers who already convert.
+            </p>
+          </div>
           <Link href="/field-notes/build-the-motion" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">
             Read the sales-motion plan →
           </Link>
