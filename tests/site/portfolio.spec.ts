@@ -292,7 +292,7 @@ test("professional requests retain context without granting private access", asy
   ).toBeVisible();
   await expect(
     story.getByText(
-      "Peer coaching, onboarding and resource creation alongside enterprise selling.",
+      "Peer coaching, onboarding and resource creation alongside my own enterprise selling, across my security roles.",
       { exact: true },
     ),
   ).toBeVisible();
