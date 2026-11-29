@@ -38,7 +38,7 @@ test("Side Quest slides stay on /side-quests and are not mixed into Work", () =>
   for (const slide of quests) assert.equal(workIds.has(slide.id), false);
 });
 
-test("Work page demonstrations are the account sample and coverage prototype", () => {
+test("independent builds stay side quests", () => {
   assert.equal(kindBySlug["account-intelligence"], "side-quest");
   assert.equal(kindBySlug["detector-coverage-atlas"], "side-quest");
 });
@@ -48,9 +48,8 @@ test("source guard: Work uses the bento explorer, homepage omits it, and lab car
   assert.match(work, /<WorkExplorer/);
   const explorer = readFileSync(new URL("../components/work-explorer.tsx", import.meta.url), "utf8");
   assert.match(work, /href="\/side-quests"/);
-  assert.match(work, /account-intelligence/);
-  assert.match(work, /detector-coverage-atlas/);
-  assert.match(work, /Side Quest/);
+  // Work stays professional: independent builds are one link to Side Quests.
+  assert.doesNotMatch(work, /account-intelligence|detector-coverage-atlas/);
   assert.doesNotMatch(work, /Account Workshop|publisher documentation|corrected source/);
   assert.match(explorer, /id: "enterprise-sales"/);
   assert.match(explorer, /id: "people-leadership"/);
@@ -70,7 +69,6 @@ test("source guard: Side Quests mounts a snap strip, not Embla", () => {
   const quests = readFileSync(new URL("../app/side-quests/page.tsx", import.meta.url), "utf8");
   assert.match(quests, /<FeaturedSideQuestStrip/);
   assert.match(quests, /featuredSideQuestSlides\(\)/);
-  assert.match(quests, /featuredSideQuestSlugs/);
   assert.match(quests, /<OrbitStudyIllustration variant="side-quests" \/>/);
   assert.doesNotMatch(quests, /FeaturedWorkCarousel|@\/components\/ui\/carousel|embla-carousel-react/);
   const strip = readFileSync(new URL("../components/featured-side-quest-strip.tsx", import.meta.url), "utf8");
@@ -86,4 +84,12 @@ test("source guard: Side Quests mounts a snap strip, not Embla", () => {
   assert.match(strip, /Intended value:/);
   assert.match(strip, /prefers-reduced-motion/);
   assert.doesNotMatch(strip, /@\/components\/ui\/carousel|embla-carousel-react|data-slot="carousel-previous"|ProjectStatusPill/);
+});
+
+test("featured Side Quests are live independent builds, not paused ones", () => {
+  const slides = featuredSideQuestSlides();
+  assert.deepEqual(
+    slides.map((slide) => slide.id),
+    ["account-intelligence", "detector-coverage-atlas", "a-keys-day"],
+  );
 });

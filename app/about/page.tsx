@@ -261,7 +261,7 @@ export default function AboutPage() {
             See the tools and systems I use
           </summary>
           <div className="mt-4">
-            <ToolsMap />
+            <ToolsMap withBuildNotes={false} />
           </div>
         </details>
       </section>
