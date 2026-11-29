@@ -1,11 +1,9 @@
-import { ArrowUpRight } from "@/components/icons/arrow-up-right";
 import { completePageMetadata } from "@/lib/page-metadata";
 import { resolvePlaybookRequest } from "@/lib/playbook-request";
 import { InquiryForm } from "@/app/inquiry-form";
 import { EmailLink } from "@/components/email-link";
 import { PageMain } from "@/components/page-main";
 import { SocialLinks } from "@/components/social-links";
-import { PUBLIC_BOOKING_URL } from "@/lib/portfolio/public-contact";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = completePageMetadata({
@@ -30,7 +28,7 @@ export default async function ContactPage({
           <h1 className="max-w-xl font-display text-4xl leading-[1.08] tracking-tight sm:text-5xl">
             Let&apos;s talk about the work.
           </h1>
-          <p className="max-w-xl text-base leading-7 text-muted">Looking for someone to own complex enterprise deals and help build the sales motion? Send a message or book a time to discuss the role, the team or a closer look at my work.</p>
+          <p className="max-w-xl text-base leading-7 text-muted">Looking for someone to own complex enterprise deals and help build the sales motion? Send me a message about the role or the team, or ask for a closer look at my work.</p>
           <p className="text-sm font-medium text-muted">US-based, open to remote</p>
 
           <div
@@ -38,16 +36,6 @@ export default async function ContactPage({
             aria-label="Contact links"
             className="flex flex-wrap items-center gap-3"
           >
-            <a
-              href={PUBLIC_BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Book a time with Kristen Aing (opens Cal.com in a new tab)"
-              className="inline-flex min-h-11 items-center rounded-full bg-accent px-5 text-sm font-medium text-accent-foreground transition-transform duration-200 hover:-translate-y-0.5"
-            >
-              Book a time
-              <ArrowUpRight size={16} className="ml-1.5 inline-block size-4 shrink-0" />
-            </a>
             <EmailLink placement="contact" />
             <SocialLinks placement="contact" />
           </div>

@@ -15,7 +15,6 @@ import { Headphones, Palette, Plane, Wrench } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OnThisPage } from "@/components/on-this-page";
-import { PUBLIC_BOOKING_URL } from "@/lib/portfolio/public-contact";
 
 const interestIcons = new Map([
   ["travel", Plane],
@@ -287,16 +286,6 @@ export default function AboutPage() {
           <Link href="/contact" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
             Start a conversation
           </Link>
-          <a
-            href={PUBLIC_BOOKING_URL}
-            className="inline-flex min-h-11 items-center text-accent underline underline-offset-4"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Book a time with Kristen Aing (opens Cal.com in a new tab)"
-          >
-            Book a time
-            <ArrowUpRight size={16} className="ml-1 inline-block size-4 shrink-0" />
-          </a>
           <a
             href="https://www.linkedin.com/in/kristenaing"
             className="inline-flex min-h-11 items-center text-accent underline underline-offset-4"

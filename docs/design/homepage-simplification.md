@@ -20,7 +20,7 @@ Positioning stays **Revenue & GTM Leader · Curious Builder**. The philosophy is
 | Side Quests | Introduce independent projects and learning experiences | What has she built or studied on her own? | One project, or Builder Academy for the deeper lesson. |
 | Project pages | Explain a problem, show the contribution, and offer one useful example | What was hard, what did she do, and what can I try? | The example, then a related note or Contact. |
 | Builder Academy | Hold the deeper learning experience, reached through Side Quests | Where do I practice the idea? | A lesson or lab, then back to Side Quests. |
-| Contact | Make a conversation easy | How do I write or book time? | Send a message or book a time. |
+| Contact | Make a conversation easy | How do I reach Kristen? | Send a message through the form or by email. |
 
 Home and About still differ. Repeat the name, enterprise cybersecurity context, positioning, and philosophy where needed for direct visitors. Home states the philosophy; About explains how it shows up in practice. Keep the expanded education, toolkit, writing excerpts, and personal interests on About. Keep the three selected role cards and large destination bento on Home.
 
@@ -32,7 +32,7 @@ Visuals support these roles: Home uses the dark editorial hero and approved port
 2. **Professional credibility:** three responsive role cards for Truffle Security, Rapid7, and Forcepoint, each with a short supported contribution and an evidence or timeline link. The proposed refinement adds adopted playbook/setup-guide detail, a compact reference to Quantcast and Das Keyboard early GTM work, and a clearly labeled link to the existing illustrative sales-motion plan.
 3. **Destination bento:** Work, Field Notes, and Side Quests, in that reading order. Work is visually dominant.
 4. **One Side Quest:** Secret Scanning Atlas, its observed status, a concise summary, scope information and a link to the sample. Independent ownership stays explicit.
-5. **Contact close:** a specific invitation to discuss owning complex enterprise deals and helping build the sales motion, with Get in touch, booking and About Me.
+5. **Contact close:** a specific invitation to discuss owning complex enterprise deals and helping build the sales motion, with Get in touch and About Me.
 
 There is no separate competitive field-practice section on Home. That professional evidence belongs in Work. The full career history belongs on Experience, and practical guide detail belongs in Field Notes.
 
