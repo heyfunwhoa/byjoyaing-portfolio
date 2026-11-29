@@ -80,9 +80,14 @@ export default function FieldNotesPage() {
         </nav>
         <MovedPlaybookLinks />
       </section>
-      <p id="private" className="scroll-mt-24 py-6 text-sm text-muted">
-        For a closer look at a deal or operating example, <Link className={textLink} href="/contact">request a walkthrough</Link>.
-      </p>
+      <section id="private" aria-labelledby="work-heading" className="scroll-mt-24 py-6">
+        <h2 id="work-heading" className="font-display text-2xl tracking-tight">See the work behind the ideas</h2>
+        <ul className="mt-2 flex flex-wrap gap-x-6">
+          <li><Link className={textLink} href="/work">Professional work</Link></li>
+          <li><Link className={textLink} href="/side-quests">Explore Side Quests</Link></li>
+          <li><Link className={textLink} href="/contact">Request a walkthrough</Link></li>
+        </ul>
+      </section>
     </PageMain>
   );
 }

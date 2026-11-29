@@ -179,7 +179,7 @@ test("the three selected guides lead to sales leadership, execution and coaching
   await expect(page.getByRole("heading", { name: "More published reading" })).toBeVisible();
   await expect(page.locator("#more-reading").locator("..").getByRole("link")).toHaveCount(2);
   await expect(page.locator("main details")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "request a walkthrough" })).toHaveAttribute("href", "/contact");
+  await expect(page.getByRole("link", { name: "Request a walkthrough" })).toHaveAttribute("href", "/contact");
   for (const category of ["sales", "marketing"]) {
     await page.getByRole("link", { name: `Browse ${category} playbooks` }).click();
     await expect(page).toHaveURL(new RegExp("/field-notes/playbooks#" + category + "-playbooks$"));
@@ -210,6 +210,9 @@ test("shared and legacy links open the exact outline, while index fragments stay
   await page.goto("/field-notes#marketing-playbooks");
   await expect(page).toHaveURL(/\/field-notes\/playbooks#marketing-playbooks$/);
   await page.goto("/field-notes#private");
-  await expect(page.locator("#private").getByRole("link")).toBeInViewport();
+  const next = page.getByRole("region", { name: "See the work behind the ideas" });
+  await expect(next.getByRole("link", { name: "Professional work" })).toHaveAttribute("href", "/work");
+  await expect(next.getByRole("link", { name: "Explore Side Quests" })).toHaveAttribute("href", "/side-quests");
+  await expect(next.getByRole("link", { name: "Request a walkthrough" })).toBeInViewport();
   await expect(page).toHaveURL(/\/field-notes#private$/);
 });
