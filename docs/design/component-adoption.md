@@ -1,5 +1,13 @@
 # Component adoption
 
+## Portfolio usability and keyboard access (November 29, 2026, proposed)
+
+- Work keeps the Radix disclosure and its full-card click area. A heading now introduces each story, and a single named button announces its action. Featured Field Notes cards use a heading link with a stretched click area.
+- Field Notes and About reuse `OnThisPage`. Below 640px a native disclosure lists the section links. Enter activates the anchor and moves focus to the destination. Escape returns focus to the disclosure. Wider layouts keep the sticky link row. Case studies keep their existing navigation.
+- Builder Academy places the tab-panel role on a wrapper around the named lesson article. Contact shows its existing limits and keeps validation feedback next to the field, using the same validation rules as the endpoint.
+- The changes use existing portfolio tokens, interactions and dependencies. Browser checks cover responsive layouts, keyboard focus and reduced motion. Native screen-reader speech remains a separate manual check.
+
+
 ## Sales and marketing outlines in Field Notes (November 2026, proposed)
 
 - Owner: portfolio maintainer. Destinations: `/field-notes#sales-playbooks` and `/field-notes#marketing-playbooks`.

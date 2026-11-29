@@ -253,266 +253,268 @@ export function Academy({ resources }: { resources?: ReactNode }) {
               />
             )}
           </aside>
-          <article
+          <div
             id="academy-panel"
             role="tabpanel"
             aria-labelledby="academy-tab-learn academy-lesson-heading"
             tabIndex={0}
             className="min-w-0 rounded-xl border border-border bg-card p-5 sm:p-9"
           >
-            <p className="text-xs font-semibold tracking-widest text-accent uppercase">
-              {lesson.level} · {lesson.track} · {lesson.minutes} minutes
-            </p>
-            <p className="mt-2 text-xs text-muted">
-              {guidance
-                ? availabilityLabels[guidance.availability]
-                : "Available"}{" "}
-              · Short lesson
-            </p>
-            <h2
-              id="academy-lesson-heading"
-              ref={headingRef}
-              tabIndex={-1}
-              className="mt-2 scroll-mt-28 font-display text-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-4xl"
-            >
-              {lesson.title}
-            </h2>
-            <p className="mt-4 leading-7 text-muted">{lesson.summary}</p>
-            <LessonOutline />
-            <section
-              aria-label="Lesson prerequisites"
-              className="mt-5 rounded-lg border border-border p-4"
-            >
-              <h3 className="text-sm font-semibold">Before you start</h3>
-              <p className="mt-2 text-sm text-muted">
-                {guidance?.prerequisites.length
-                  ? "Suggested preparation. You can still read this lesson now."
-                  : "No earlier Academy lesson required."}
+            <article aria-labelledby="academy-lesson-heading">
+              <p className="text-xs font-semibold tracking-widest text-accent uppercase">
+                {lesson.level} · {lesson.track} · {lesson.minutes} minutes
               </p>
-              {guidance?.prerequisites.length ? (
-                <ul className="mt-2">
-                  {guidance.prerequisites.map((slug) => {
-                    const prerequisite = lessons.find(
-                      (item) => item.slug === slug,
-                    );
-                    return prerequisite ? (
-                      <li key={slug}>
-                        <button
-                          type="button"
-                          className="min-h-11 text-left text-sm text-accent underline underline-offset-4"
-                          onClick={() => {
-                            setTrack("All");
-                            selectLesson(slug);
-                          }}
-                        >
-                          {prerequisite.title}
-                        </button>
-                      </li>
-                    ) : null;
-                  })}
-                </ul>
-              ) : null}
-              {guidance?.preparation ? (
-                <a
-                  href={guidance.preparation.href}
-                  className="mt-1 inline-flex min-h-11 items-center text-sm text-accent underline underline-offset-4"
-                >
-                  {guidance.preparation.label}
-                </a>
-              ) : null}
-            </section>
-            <div className="my-7 rounded-lg bg-background p-5">
-              <h3
-                id="lesson-read"
-                tabIndex={-1}
-                className="scroll-mt-28 font-semibold"
-              >
-                Think of it like this
-              </h3>
-              <p className="mt-2 leading-7">{lesson.analogy}</p>
-            </div>
-            <h3 className="font-semibold">What you should remember</h3>
-            <ul className="mt-3 list-disc space-y-2 pl-5">
-              {lesson.takeaways.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-            <div className="mt-7 border-t border-border pt-6">
-              <h3
-                id="lesson-practice"
-                tabIndex={-1}
-                className="scroll-mt-28 font-semibold"
-              >
-                Try it yourself
-              </h3>
-              <p className="mt-2 leading-7">{lesson.exercise}</p>
-              {guidance?.practice ? (
-                <a
-                  href={guidance.practice.href}
-                  className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
-                >
-                  {guidance.practice.label}
-                </a>
-              ) : null}
-            </div>
-            {lesson.slug === "idea-to-verified-release" && (
-              <DeliveryLifecycleLab />
-            )}
-            {lesson.slug === "idea-to-verified-release" && (
-              <PortfolioOsCaseStudy />
-            )}
-            {lesson.slug === "evidence-based-product-request" && (
-              <ProductRequestLab />
-            )}
-            {lesson.slug === "security-assessments-buyer-size" && (
-              <SecurityReviewLab />
-            )}
-            {lesson.slug === "cms-fundamentals" && <CmsLab />}
-            {lesson.slug === "package-registries" && <InstallMethodLab />}
-            {lesson.slug === "frontend-building-blocks" && (
-              <FrontendLesson
-                onSelectLesson={(slug, keepPath) =>
-                  selectLesson(slug, keepPath)
-                }
-              />
-            )}
-            <fieldset
-              id="lesson-check"
-              tabIndex={-1}
-              className="mt-7 scroll-mt-28 rounded-xl border border-border bg-background p-4 sm:p-5"
-            >
-              <legend className="px-2 font-semibold">Knowledge check</legend>
-              <p className="mb-4 leading-7 font-medium">
-                {lesson.check.question}
+              <p className="mt-2 text-xs text-muted">
+                {guidance
+                  ? availabilityLabels[guidance.availability]
+                  : "Available"}{" "}
+                · Short lesson
               </p>
-              {lesson.check.choices.map((c, i) => (
-                <label
-                  key={c}
-                  className={`mb-2 flex min-h-12 cursor-pointer items-start gap-3 rounded-lg border p-3 text-sm leading-6 ${answer === i ? "border-accent bg-card" : "border-border hover:bg-card"}`}
-                >
-                  <input
-                    className="mt-1.5 shrink-0 accent-accent"
-                    type="radio"
-                    name={lesson.slug}
-                    checked={answer === i}
-                    onChange={() => setAnswer(i)}
-                  />
-                  {c}
-                </label>
-              ))}
-              {answer !== null && (
-                <p
-                  role="status"
-                  className="mt-3 rounded bg-background p-3 text-sm"
-                >
-                  <strong>
-                    {answer === lesson.check.answer ? "Correct." : "Try again."}
-                  </strong>{" "}
-                  {lesson.check.feedbackByChoice?.[answer] ??
-                    lesson.check.explanation}
+              <h2
+                id="academy-lesson-heading"
+                ref={headingRef}
+                tabIndex={-1}
+                className="mt-2 scroll-mt-28 font-display text-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-4xl"
+              >
+                {lesson.title}
+              </h2>
+              <p className="mt-4 leading-7 text-muted">{lesson.summary}</p>
+              <LessonOutline />
+              <section
+                aria-label="Lesson prerequisites"
+                className="mt-5 rounded-lg border border-border p-4"
+              >
+                <h3 className="text-sm font-semibold">Before you start</h3>
+                <p className="mt-2 text-sm text-muted">
+                  {guidance?.prerequisites.length
+                    ? "Suggested preparation. You can still read this lesson now."
+                    : "No earlier Academy lesson required."}
                 </p>
-              )}
-            </fieldset>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button
-                className="min-h-11 rounded-lg border border-border px-4 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                aria-pressed={reviewed.includes(lesson.slug)}
-                onClick={markReviewed}
-              >
-                {reviewed.includes(lesson.slug)
-                  ? "Reviewed this session"
-                  : "Mark as reviewed"}
-              </button>
-              <span className="text-xs leading-5 text-muted">
-                Your reading review is self-reported. Quiz answers and practice
-                are separate; neither is marked passed by this button.
-              </span>
-            </div>
-            {!lesson.companion && guidance?.guide ? (
-              <a
-                href={guidance.guide.href}
-                className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
-              >
-                {guidance.guide.label}
-              </a>
-            ) : null}
-            {lesson.companion && (
-              <a
-                href={lesson.companion.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-block text-sm font-semibold text-accent underline underline-offset-2"
-              >
-                {lesson.companion.label} ↗
-              </a>
-            )}
-            <div className="mt-7 border-t border-border pt-5">
-              <p className="text-sm font-semibold">Learn more</p>
-              {lesson.sources.map((s) => (
-                <a
-                  key={s.url}
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 block text-sm text-accent underline"
-                >
-                  {s.label} ↗
-                </a>
-              ))}
-            </div>
-            <nav
-              aria-label="Lesson sequence"
-              className="mt-7 border-t border-border pt-5"
-            >
-              <p className="text-sm text-muted">
-                {selectedPath
-                  ? selectedPath.title
-                  : `${track === "All" ? "All lessons" : track} catalog`}{" "}
-                · Lesson {position + 1} of {sequence.length}
-              </p>
-              <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:justify-between">
-                {position > 0 ? (
-                  <button
-                    type="button"
-                    className={`${button} min-h-11 text-left`}
-                    onClick={() =>
-                      selectLesson(
-                        sequence[position - 1].slug,
-                        Boolean(selectedPath),
-                      )
-                    }
-                  >
-                    ← Previous: {sequence[position - 1].title}
-                  </button>
+                {guidance?.prerequisites.length ? (
+                  <ul className="mt-2">
+                    {guidance.prerequisites.map((slug) => {
+                      const prerequisite = lessons.find(
+                        (item) => item.slug === slug,
+                      );
+                      return prerequisite ? (
+                        <li key={slug}>
+                          <button
+                            type="button"
+                            className="min-h-11 text-left text-sm text-accent underline underline-offset-4"
+                            onClick={() => {
+                              setTrack("All");
+                              selectLesson(slug);
+                            }}
+                          >
+                            {prerequisite.title}
+                          </button>
+                        </li>
+                      ) : null;
+                    })}
+                  </ul>
                 ) : null}
-                {position >= 0 && position < sequence.length - 1 ? (
-                  <button
-                    type="button"
-                    className={`${button} min-h-11 bg-accent text-left text-accent-foreground`}
-                    onClick={() =>
-                      selectLesson(
-                        sequence[position + 1].slug,
-                        Boolean(selectedPath),
-                      )
-                    }
+                {guidance?.preparation ? (
+                  <a
+                    href={guidance.preparation.href}
+                    className="mt-1 inline-flex min-h-11 items-center text-sm text-accent underline underline-offset-4"
                   >
-                    Next: {sequence[position + 1].title} →
-                  </button>
-                ) : (
-                  <p className="text-sm leading-6">
-                    End of this sequence. Try the linked practice or choose
-                    another path.
+                    {guidance.preparation.label}
+                  </a>
+                ) : null}
+              </section>
+              <div className="my-7 rounded-lg bg-background p-5">
+                <h3
+                  id="lesson-read"
+                  tabIndex={-1}
+                  className="scroll-mt-28 font-semibold"
+                >
+                  Think of it like this
+                </h3>
+                <p className="mt-2 leading-7">{lesson.analogy}</p>
+              </div>
+              <h3 className="font-semibold">What you should remember</h3>
+              <ul className="mt-3 list-disc space-y-2 pl-5">
+                {lesson.takeaways.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              <div className="mt-7 border-t border-border pt-6">
+                <h3
+                  id="lesson-practice"
+                  tabIndex={-1}
+                  className="scroll-mt-28 font-semibold"
+                >
+                  Try it yourself
+                </h3>
+                <p className="mt-2 leading-7">{lesson.exercise}</p>
+                {guidance?.practice ? (
+                  <a
+                    href={guidance.practice.href}
+                    className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
+                  >
+                    {guidance.practice.label}
+                  </a>
+                ) : null}
+              </div>
+              {lesson.slug === "idea-to-verified-release" && (
+                <DeliveryLifecycleLab />
+              )}
+              {lesson.slug === "idea-to-verified-release" && (
+                <PortfolioOsCaseStudy />
+              )}
+              {lesson.slug === "evidence-based-product-request" && (
+                <ProductRequestLab />
+              )}
+              {lesson.slug === "security-assessments-buyer-size" && (
+                <SecurityReviewLab />
+              )}
+              {lesson.slug === "cms-fundamentals" && <CmsLab />}
+              {lesson.slug === "package-registries" && <InstallMethodLab />}
+              {lesson.slug === "frontend-building-blocks" && (
+                <FrontendLesson
+                  onSelectLesson={(slug, keepPath) =>
+                    selectLesson(slug, keepPath)
+                  }
+                />
+              )}
+              <fieldset
+                id="lesson-check"
+                tabIndex={-1}
+                className="mt-7 scroll-mt-28 rounded-xl border border-border bg-background p-4 sm:p-5"
+              >
+                <legend className="px-2 font-semibold">Knowledge check</legend>
+                <p className="mb-4 leading-7 font-medium">
+                  {lesson.check.question}
+                </p>
+                {lesson.check.choices.map((c, i) => (
+                  <label
+                    key={c}
+                    className={`mb-2 flex min-h-12 cursor-pointer items-start gap-3 rounded-lg border p-3 text-sm leading-6 ${answer === i ? "border-accent bg-card" : "border-border hover:bg-card"}`}
+                  >
+                    <input
+                      className="mt-1.5 shrink-0 accent-accent"
+                      type="radio"
+                      name={lesson.slug}
+                      checked={answer === i}
+                      onChange={() => setAnswer(i)}
+                    />
+                    {c}
+                  </label>
+                ))}
+                {answer !== null && (
+                  <p
+                    role="status"
+                    className="mt-3 rounded bg-background p-3 text-sm"
+                  >
+                    <strong>
+                      {answer === lesson.check.answer ? "Correct." : "Try again."}
+                    </strong>{" "}
+                    {lesson.check.feedbackByChoice?.[answer] ??
+                      lesson.check.explanation}
                   </p>
                 )}
+              </fieldset>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <button
+                  className="min-h-11 rounded-lg border border-border px-4 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  aria-pressed={reviewed.includes(lesson.slug)}
+                  onClick={markReviewed}
+                >
+                  {reviewed.includes(lesson.slug)
+                    ? "Reviewed this session"
+                    : "Mark as reviewed"}
+                </button>
+                <span className="text-xs leading-5 text-muted">
+                  Your reading review is self-reported. Quiz answers and practice
+                  are separate; neither is marked passed by this button.
+                </span>
               </div>
-              <Link
-                href="/builder-academy/playground"
-                className="mt-3 inline-flex min-h-11 items-center text-sm text-accent underline"
+              {!lesson.companion && guidance?.guide ? (
+                <a
+                  href={guidance.guide.href}
+                  className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
+                >
+                  {guidance.guide.label}
+                </a>
+              ) : null}
+              {lesson.companion && (
+                <a
+                  href={lesson.companion.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-block text-sm font-semibold text-accent underline underline-offset-2"
+                >
+                  {lesson.companion.label} ↗
+                </a>
+              )}
+              <div className="mt-7 border-t border-border pt-5">
+                <p className="text-sm font-semibold">Learn more</p>
+                {lesson.sources.map((s) => (
+                  <a
+                    key={s.url}
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 block text-sm text-accent underline"
+                  >
+                    {s.label} ↗
+                  </a>
+                ))}
+              </div>
+              <nav
+                aria-label="Lesson sequence"
+                className="mt-7 border-t border-border pt-5"
               >
-                Explore practice labs
-              </Link>
-            </nav>
-          </article>
+                <p className="text-sm text-muted">
+                  {selectedPath
+                    ? selectedPath.title
+                    : `${track === "All" ? "All lessons" : track} catalog`}{" "}
+                  · Lesson {position + 1} of {sequence.length}
+                </p>
+                <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:justify-between">
+                  {position > 0 ? (
+                    <button
+                      type="button"
+                      className={`${button} min-h-11 text-left`}
+                      onClick={() =>
+                        selectLesson(
+                          sequence[position - 1].slug,
+                          Boolean(selectedPath),
+                        )
+                      }
+                    >
+                      ← Previous: {sequence[position - 1].title}
+                    </button>
+                  ) : null}
+                  {position >= 0 && position < sequence.length - 1 ? (
+                    <button
+                      type="button"
+                      className={`${button} min-h-11 bg-accent text-left text-accent-foreground`}
+                      onClick={() =>
+                        selectLesson(
+                          sequence[position + 1].slug,
+                          Boolean(selectedPath),
+                        )
+                      }
+                    >
+                      Next: {sequence[position + 1].title} →
+                    </button>
+                  ) : (
+                    <p className="text-sm leading-6">
+                      End of this sequence. Try the linked practice or choose
+                      another path.
+                    </p>
+                  )}
+                </div>
+                <Link
+                  href="/builder-academy/playground"
+                  className="mt-3 inline-flex min-h-11 items-center text-sm text-accent underline"
+                >
+                  Explore practice labs
+                </Link>
+              </nav>
+            </article>
+          </div>
         </div>
       )}
       {tab === "apply" && (

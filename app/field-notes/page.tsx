@@ -1,6 +1,7 @@
 import { completePageMetadata } from "@/lib/page-metadata";
 import { riseIndex } from "@/lib/motion";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
+import { OnThisPage } from "@/components/on-this-page";
 import { PageMain } from "@/components/page-main";
 import { marketingPlaybooks } from "@/lib/field-notes/marketing-playbooks";
 import { salesPlaybooks } from "@/lib/field-notes/sales-playbooks";
@@ -41,15 +42,20 @@ export default function FieldNotesPage() {
           go-to-market work. Start with the sales motion, enterprise deal or
           coaching question you want to explore.
         </p>
-        <nav aria-label="Field Notes sections" className="mt-7 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
-          <a className="inline-flex min-h-11 items-center text-accent underline underline-offset-4" href="#featured">Published guides</a>
-          <a className="inline-flex min-h-11 items-center text-accent underline underline-offset-4" href="#sales-playbooks">Sales playbooks</a>
-          <a className="inline-flex min-h-11 items-center text-accent underline underline-offset-4" href="#marketing-playbooks">Marketing playbooks</a>
-          <a className="inline-flex min-h-11 items-center text-accent underline underline-offset-4" href="#private">Private work</a>
-        </nav>
         </div>
         <div className="mx-auto w-full max-w-[12rem]"><OrbitStudyIllustration variant="field-notes" /></div>
       </header>
+      <OnThisPage
+        compact
+        label="Field Notes sections"
+        heading="Jump to section"
+        items={[
+          { id: "featured", label: "Published guides" },
+          { id: "sales-playbooks", label: "Sales playbooks" },
+          { id: "marketing-playbooks", label: "Marketing playbooks" },
+          { id: "private", label: "Private work" },
+        ]}
+      />
       <section id="featured" className="section-enter scroll-mt-24 border-b border-border py-12">
         <div className="flex flex-wrap items-end justify-between gap-4"><h2 className="font-display text-3xl tracking-tight">Start with these three</h2><span className="text-xs text-muted">Published guides · Illustrative frameworks</span></div>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -92,13 +98,15 @@ export default function FieldNotesPage() {
           ].map((note, index) => (
             <Fragment key={note.href}>
               {index === 3 ? <h3 className="mt-6 border-t border-border pt-6 font-display text-xl md:col-span-2">More published reading</h3> : null}
-            <Link href={note.href} style={riseIndex(index)} className={`card-lift rise-in group block rounded-2xl border border-border p-6 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring ${index === 0 ? "md:col-span-2" : ""} ${index < 3 ? "bg-surface-clay" : "bg-card"}`}>
+            <article style={riseIndex(index)} className={`card-lift rise-in relative block rounded-2xl border border-border p-6 transition-colors hover:border-accent has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-ring ${index === 0 ? "md:col-span-2" : ""} ${index < 3 ? "bg-surface-clay" : "bg-card"}`}>
               <p className="text-xs font-medium text-muted">{note.label}</p>
-              <h3 className="mt-3 font-display text-2xl tracking-tight">{note.title}</h3>
+              <h3 className="mt-3 font-display text-2xl tracking-tight">
+                <Link href={note.href} className="after:absolute after:inset-0 after:rounded-2xl">{note.title}</Link>
+              </h3>
               <p className="mt-3 text-sm leading-6 text-muted"><strong>When to use it:</strong> {note.when}</p>
               <p className="mt-3 text-sm leading-6 text-muted">{note.description}</p>
               <span className="mt-4 inline-block text-sm font-medium text-accent">Explore the guide →</span>
-            </Link>
+            </article>
             </Fragment>
           ))}
         </div>

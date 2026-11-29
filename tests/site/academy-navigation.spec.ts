@@ -4,6 +4,8 @@ test("lesson search preserves the open lesson and supports empty-result recovery
   page,
 }) => {
   await page.goto("/builder-academy");
+  const panel = page.getByRole("tabpanel");
+  await expect(panel.getByRole("article", { name: /From idea to verified release/i })).toBeVisible();
   const heading = page.locator("#academy-lesson-heading");
   const initialTitle = await heading.innerText();
   const library = page.getByRole("region", { name: "Lesson library" });

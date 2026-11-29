@@ -3,7 +3,8 @@ import { expect, test } from "@playwright/test";
 test("Work cards open, switch and close evidence with focus return", async ({ page }) => {
   await page.goto("/work");
   const sales = page.locator("#enterprise-sales button");
-  const people = page.locator("#people-leadership button");
+  const people = page.getByRole("button", { name: "Read story for People & Leadership", exact: true });
+  await expect(page.getByRole("heading", { name: "People & Leadership", level: 3 })).toBeVisible();
   await expect(sales).toHaveAttribute("aria-expanded", "false");
   await sales.focus();
   await page.keyboard.press("Enter");

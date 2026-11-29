@@ -31,15 +31,22 @@ for (const width of [375, 768, 1280]) {
     await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true);
     const nav = page.getByRole("navigation", { name: "Field Notes sections", exact: true });
+    const guide = page.getByRole("link", { name: "Strategic Enterprise Deal Anatomy", exact: true });
+    await expect(guide).toHaveAttribute("href", "/field-notes/enterprise-deal");
     const names: string[] = [];
 
     for (const [id, linkName, count] of [
       ["sales-playbooks", "Sales playbooks", 5],
       ["marketing-playbooks", "Marketing playbooks", 3],
     ] as const) {
-      await nav.getByRole("link", { name: linkName, exact: true }).click();
+      if (width < 640) await nav.locator("summary").press("Enter");
+      await nav.getByRole("link", { name: linkName, exact: true }).press("Enter");
       await expect(page).toHaveURL(new RegExp("#" + id + "$"));
       const section = page.locator("#" + id);
+      if (width < 640) {
+        await expect(section).toBeFocused();
+        await expect(nav.locator("details")).not.toHaveAttribute("open", "");
+      }
       const cards = section.getByRole("article");
       await expect(cards).toHaveCount(count);
       await expect(section.getByRole("heading", { level: 2 })).toBeInViewport();

@@ -72,51 +72,52 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
               id={id}
               className={`min-w-0 scroll-mt-24 self-stretch ${index === 0 ? "md:col-span-2 lg:col-span-1" : ""}`}
             >
-              <Collapsible.Trigger asChild>
-                <button
-                  ref={(node) => {
-                    triggers.current[id] = node;
-                  }}
-                  type="button"
-                  aria-controls={`${id}-evidence`}
-                  className={`${styles.card} group flex h-full min-h-60 w-full flex-col rounded-2xl border p-5 text-left sm:min-h-72 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-7 ${index === 0 ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
+              <div
+                data-state={active === id ? "open" : "closed"}
+                className={`${styles.card} relative flex h-full min-h-60 w-full flex-col rounded-2xl border p-5 text-left sm:min-h-72 sm:p-7 ${index === 0 ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
+              >
+                <span className="flex w-full items-center justify-between gap-3 text-xs font-semibold tracking-wide">
+                  <span>{eyebrow}</span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`${styles.symbol} my-4 flex size-12 items-center justify-center sm:my-6 sm:size-14 rounded-2xl border border-current/25`}
                 >
-                  <span className="flex w-full items-center justify-between gap-3 text-xs font-semibold tracking-wide">
-                    <span>{eyebrow}</span>
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className={`${styles.symbol} my-4 flex size-12 items-center justify-center sm:my-6 sm:size-14 rounded-2xl border border-current/25`}
+                  <Icon className="size-6 sm:size-7" />
+                </span>
+                <h3
+                  className={`font-display leading-tight ${index === 0 ? "text-3xl sm:text-4xl" : "text-2xl"}`}
+                >
+                  {title}
+                </h3>
+                <span className="mt-3 max-w-md text-sm leading-6">
+                  {description}
+                </span>
+                <span className="mt-5 flex flex-wrap gap-2">
+                  {tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-current/25 px-3 py-1 text-xs"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </span>
+                <Collapsible.Trigger asChild>
+                  <button
+                    ref={(node) => { triggers.current[id] = node; }}
+                    type="button"
+                    aria-controls={`${id}-evidence`}
+                    className="mt-auto flex min-h-11 w-full items-center justify-between gap-3 pt-6 text-left text-sm font-semibold after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
-                    <Icon className="size-6 sm:size-7" />
-                  </span>
-                  <span
-                    className={`font-display leading-tight ${index === 0 ? "text-3xl sm:text-4xl" : "text-2xl"}`}
-                  >
-                    {title}
-                  </span>
-                  <span className="mt-3 max-w-md text-sm leading-6">
-                    {description}
-                  </span>
-                  <span className="mt-5 flex flex-wrap gap-2">
-                    {tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-current/25 px-3 py-1 text-xs"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </span>
-                  <span className="mt-auto flex min-h-11 w-full items-center justify-between gap-3 pt-6 text-sm font-semibold">
-                    {active === id ? "Close story" : "Read story"}
+                    <span>{active === id ? "Close story" : "Read story"}<span className="sr-only"> for {title}</span></span>
                     <ChevronDown
                       aria-hidden="true"
                       className={`${styles.chevron} size-5 ${active === id ? "rotate-180" : ""}`}
                     />
-                  </span>
-                </button>
-              </Collapsible.Trigger>
+                  </button>
+                </Collapsible.Trigger>
+              </div>
             </div>
             <Collapsible.Content
               id={`${id}-evidence`}

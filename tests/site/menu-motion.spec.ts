@@ -65,6 +65,8 @@ test("About section menu stays in view and marks the section being read", async 
   const nav = page.getByRole("navigation", { name: "On this page", exact: true });
   await page.evaluate(() => document.getElementById("career-progression")?.scrollIntoView({ block: "start" }));
   await expect(nav).toBeInViewport();
+  const menu = nav.locator("summary");
+  if (await menu.isVisible()) await menu.press("Enter");
   await expect(nav.getByRole("link", { name: "Career & education", exact: true })).toHaveAttribute("aria-current", "location");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
