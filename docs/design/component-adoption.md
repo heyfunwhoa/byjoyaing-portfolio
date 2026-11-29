@@ -1,5 +1,9 @@
 # Component adoption
 
+## Work story cues (proposed)
+
+Work reuses its three Radix disclosure cards and existing Lucide symbols. Each card uses one evidence label. The expanded story uses the existing responsibility text under My role and the existing evidence under What changed. The section remains in the same reading order and uses the existing evidence panel. Card labels wrap on phones, and the keyboard disclosure and return focus use the existing controls. Verification and preview are recorded in the adopting PR.
+
 ## Field Notes and the Playbook Library (November 29, 2026, proposed)
 
 The Field Notes hub keeps three guide cards, two reading links and the walkthrough request. Its two collection links lead to one library. The library reuses the shared breadcrumb, sticky section navigation and native outline disclosure. Each of the 15 original records supplies its own title, purpose, steps and public work references. Its fragment link opens the outline directly. Old hub bookmarks forward to the library and expose an ordinary link when scripting is disabled. These changes supersede the earlier compact/full split and the sticky menu on the Field Notes hub.

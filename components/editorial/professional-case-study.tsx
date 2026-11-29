@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { CaseBandSteps } from "./case-band-steps";
 
-type CaseSection = { heading: string; content: ReactNode };
+type CaseSection = { heading: string; content: ReactNode; emphasis?: boolean };
 
 type CaseConnection = { href: string; label: string; category: string };
 
@@ -37,7 +37,7 @@ export function ProfessionalCaseStudy({
     { heading: "Context", content: context },
     { heading: "My contribution", content: role },
     { heading: "Execution and decisions", content: execution },
-    { heading: "Evidence and limitations", content: evidence },
+    { heading: "What changed", content: evidence, emphasis: true },
     { heading: "What I learned", content: reflection },
   ];
   return (
@@ -45,8 +45,8 @@ export function ProfessionalCaseStudy({
       <h3 className="font-display text-2xl leading-tight sm:text-3xl">
         {title}
       </h3>
-      {scope || collaboration ? <dl className="mt-4 grid gap-3 border-b border-border pb-4 text-sm sm:grid-cols-2">
-        {scope ? <div><dt className="font-semibold">Scope of responsibility</dt><dd className="mt-1 leading-6 text-muted">{scope}</dd></div> : null}
+      {scope || collaboration ? <dl className="mt-4 grid gap-3 border-y border-border py-4 text-sm sm:grid-cols-2">
+        {scope ? <div><dt className="font-semibold">My role</dt><dd className="mt-1 leading-6 text-muted">{scope}</dd></div> : null}
         {collaboration ? <div><dt className="font-semibold">Who the work involved</dt><dd className="mt-1 leading-6 text-muted">{collaboration}</dd></div> : null}
       </dl> : null}
       <CaseBandSteps

@@ -288,7 +288,7 @@ test("professional requests retain context without granting private access", asy
     exact: true,
   });
   await expect(
-    story.getByText("Scope of responsibility", { exact: true }),
+    story.getByText("My role", { exact: true }),
   ).toBeVisible();
   await expect(
     story.getByText(
