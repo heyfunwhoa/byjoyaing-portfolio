@@ -117,7 +117,7 @@ export default function WorkPage() {
       </section>
       <section className="section-enter py-12 sm:py-16" aria-labelledby="independent-builds-heading">
         <h2 id="independent-builds-heading" className="font-display text-2xl">
-          Independent builds
+          Builds
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
           Projects I built on my own time, separate from my employer work, live
