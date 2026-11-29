@@ -3,6 +3,7 @@ import { test, expect, type Page } from "@playwright/test";
 async function openFrontend(page: Page) {
   await page.goto("/builder-academy");
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
+  await page.getByText(/^More paths \(\d+\)$/).click();
   await page
     .getByRole("button", {
       name: "Start this path: Understand the frontend",

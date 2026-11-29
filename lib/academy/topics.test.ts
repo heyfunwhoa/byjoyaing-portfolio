@@ -50,3 +50,11 @@ test("every non-planned academy resource is listed under exactly one topic", asy
     .map((resource) => resource.id);
   assert.deepEqual([...listed].sort(), [...ids].sort());
 });
+
+test("featured paths exist and the recommended path is featured", async () => {
+  const { featuredPathIds } = await import("./learning-paths.ts");
+  const ids: string[] = learningPaths.map((path) => path.id);
+  for (const id of featuredPathIds) assert.ok(ids.includes(id), id);
+  assert.equal(featuredPathIds.length, 4);
+  assert.ok(featuredPathIds.includes(learningPaths[0].id));
+});
