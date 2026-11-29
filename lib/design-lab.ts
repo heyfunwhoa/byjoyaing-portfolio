@@ -1,7 +1,9 @@
 import type { ProjectStatus } from "./portfolio.ts";
 import type { PortfolioKind } from "./portfolio-registry.ts";
 
-export type LabFigureKind = "atlas" | "competitive" | "account" | "note";
+import type { DirectoryPreview } from "./project-directory.ts";
+
+export type LabFigureKind = DirectoryPreview;
 
 /**
  * The design lab is a local workshop. Production builds call notFound()
@@ -43,6 +45,7 @@ export type LabFilter = (typeof labFilters)[number]["id"];
 
 const figureCopy: Record<LabFigureKind, string | undefined> = {
   atlas: "Coverage sample",
+  "keys-day": "Detect and verify a fictional key",
   competitive: "Sample brief, not a monitor",
   account: "Illustrative demo data",
   note: undefined,

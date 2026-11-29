@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Search, ArrowUpRight, Check } from "lucide-react";
+import { Search, ArrowDown, Check } from "lucide-react";
 import type { Lesson, Track } from "@/lib/ai-academy";
 
 const tracks = [
@@ -54,7 +54,7 @@ export function LessonLibrary({
           href="#academy-lesson-heading"
           className="inline-flex min-h-11 items-center gap-1 text-sm text-accent underline underline-offset-4"
         >
-          Current lesson <ArrowUpRight size={14} aria-hidden="true" />
+          Current lesson <ArrowDown size={14} aria-hidden="true" />
         </a>
       </div>
       <label htmlFor="lesson-search" className="mb-2 block text-sm font-medium">
