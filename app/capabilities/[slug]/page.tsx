@@ -7,6 +7,7 @@ import { capabilityBySlug, capabilityViews, projectsForCapability,
 import type { Metadata } from "next";
 import Link from "next/link";
 import { riseIndex } from "@/lib/motion";
+import { Item, ItemContent, ItemDescription, ItemFooter, ItemGroup, ItemHeader } from "@/components/ui/item";
 import { notFound } from "next/navigation";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -48,24 +49,33 @@ export default async function CapabilityPage({ params }: PageProps) {
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">{view.boundary}</p>
       </section>
       <section className="section-enter py-8" aria-labelledby="related-examples"><h2 id="related-examples" className="text-xl font-semibold">Related projects and field artifacts</h2>
-      <ul className="mt-5 flex flex-col gap-4">
+      <ItemGroup className="mt-5 grid gap-4 md:grid-cols-2">
         {projects.map((project, index) => (
-          <li key={project.slug} style={riseIndex(index)} className="rise-in">
-            <article className="card-lift rounded-2xl border border-border p-5">
-              <div className="flex flex-wrap items-center gap-2">
-                <ProjectStatusPill status={project.status} />
-                <span className="text-xs text-muted">{project.categories[0]}</span>
-              </div>
-              <h2 className="mt-3 text-xl font-semibold tracking-tight">{project.title}</h2>
-              <p className="mt-2 text-sm leading-6 text-muted">{project.summary}</p>
-              <p className="mt-2 text-sm leading-6">{project.role}</p>
-              <Link href={project.caseStudyUrl} className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-accent">
-                View case study
+          <Item
+            key={project.slug}
+            role="listitem"
+            variant="outline"
+            style={riseIndex(index)}
+            className="card-lift rise-in group min-w-0 content-start items-start gap-3 rounded-2xl bg-card p-5"
+          >
+            <ItemHeader className="flex-wrap justify-start gap-2">
+              <ProjectStatusPill status={project.status} />
+              <span className="text-xs text-muted">{project.categories[0]}</span>
+            </ItemHeader>
+            <ItemContent className="basis-full gap-2">
+              <h3 className="text-xl font-semibold tracking-tight">{project.title}</h3>
+              <ItemDescription className="line-clamp-none text-pretty text-muted">{project.summary}</ItemDescription>
+              <p className="text-sm leading-6">{project.role}</p>
+            </ItemContent>
+            <ItemFooter>
+              <Link href={project.caseStudyUrl} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline-offset-4 hover:underline">
+                View case study<span className="sr-only">: {project.title}</span>
+                <span aria-hidden="true" className="nudge-link ml-1.5">→</span>
               </Link>
-            </article>
-          </li>
+            </ItemFooter>
+          </Item>
         ))}
-      </ul></section>
+      </ItemGroup></section>
       <p className="pb-12 text-sm">
         <Link href="/projects" className="inline-flex min-h-11 items-center font-medium text-accent">Back to all projects</Link>
       </p>

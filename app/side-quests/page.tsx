@@ -117,7 +117,7 @@ export default function SideQuestsPage() {
                 <Link
                   href={item.href}
                   key={item.slug}
-                  className="rounded-lg border border-border p-4 hover:border-accent"
+                  className="card-lift rounded-lg border border-border p-4 hover:border-accent"
                 >
                   <span className="block font-semibold">{item.title}</span>
                   <span className="mt-2 block text-sm leading-6 text-muted">{item.summary}</span>
