@@ -17,7 +17,7 @@ const categories = [
     title: "Enterprise Sales",
     eyebrow: "01 / Revenue execution",
     description:
-      "Full-cycle enterprise selling at Truffle Security, Darktrace, Rapid7 and Forcepoint: new logos, expansion, greenfield territory and strategic threat-intelligence deals.",
+      "Full-cycle enterprise selling at Truffle Security, Darktrace, Rapid7 and Forcepoint: new logos, expansion, greenfield territory and strategic threat-intelligence opportunities.",
     tags: ["Discovery", "Alignment", "Execution"],
     Icon: Crosshair,
   },
