@@ -52,6 +52,24 @@ export function ProjectPreview({ kind, compact = false }: { kind: DirectoryPrevi
     );
   }
 
+  if (kind === "keys-day") {
+    return (
+      <div className="rounded-xl border border-border bg-card p-4">
+        <p className="text-sm font-semibold">A key turns up in a repository</p>
+        <dl className="mt-3 space-y-3 border-l-2 border-accent/40 pl-3 text-sm leading-6">
+          <div>
+            <dt className="font-semibold text-accent">Detect</dt>
+            <dd>We found a copy of the key in code.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-accent">Verify</dt>
+            <dd>Does that key still work? Check whether the service accepts it.</dd>
+          </div>
+        </dl>
+      </div>
+    );
+  }
+
   if (kind === "account") {
     return (
       <div className="rounded-xl border border-border bg-card p-4">
