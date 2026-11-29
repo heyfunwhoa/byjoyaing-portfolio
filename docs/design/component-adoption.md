@@ -287,6 +287,7 @@ Owner: portfolio maintainer. Extend PR #224 rather than create a competing About
 - Delivery tier 1: isolated refinement of existing UI states and styling, no new integration or product journey; no new Linear issue.
 - Verification: source reviewed; synthetic browser tests added for pending focus, duplicate-submit suppression, HTTP failure, retry success and network failure. Every mail request is intercepted and tests skip remote production runs. Full CI and actual viewport/zoom/screen-reader checks are pending. Local dependencies/installed Next docs unavailable; official current Next server/client documentation reviewed instead. No merge or production verification.
 - Rollback: revert the scoped ToolsMap/InquiryForm changes and contact-feedback test. Preserve append-only adoption notes from other open drafts when merging.
+- Contact update (2026-11-29). InquiryForm now offers a labeled LinkedIn link before submission and after a delivery error. The footer uses the existing social links.
 
 ## Systems Engineering illustrations · 2026-10-30
 
