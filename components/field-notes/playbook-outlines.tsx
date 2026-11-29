@@ -14,7 +14,7 @@ export function PlaybookOutlines({ playbooks }: { playbooks: readonly PlaybookOu
               <span className="sr-only"> for {playbook.title}</span>
             </summary>
             {/* Nest the fragment inside details to open it natively, but scroll to the card title. */}
-            <span id={`playbook-${playbook.id}`} data-playbook-bookmark tabIndex={-1} className="pointer-events-none absolute inset-x-0 top-0 h-px outline-none">
+            <span id={`playbook-${playbook.id}`} data-playbook-bookmark tabIndex={-1} className="pointer-events-none absolute inset-x-0 top-0 h-px outline-none!">
               <span className="sr-only">{playbook.title} outline</span>
             </span>
             <div role="group" aria-labelledby={`title-${playbook.id}`}>
