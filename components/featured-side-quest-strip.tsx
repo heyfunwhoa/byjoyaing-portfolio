@@ -9,6 +9,7 @@ import {
   directoryProjects,
   directoryStatus,
   type DirectoryCategory,
+  type DirectoryPreview,
 } from "@/lib/project-directory";
 import { projectAction } from "@/lib/project-presentation";
 import { salesFor } from "@/lib/sales";
@@ -24,7 +25,7 @@ type QuestCard = {
   phase: string;
   statusLabel: string;
   technologies: string;
-  preview: "atlas" | "competitive" | "account" | "note";
+  preview: DirectoryPreview;
 };
 
 function cardsFor(slides: readonly FeaturedSlide[]): QuestCard[] {

@@ -597,3 +597,9 @@ Follow-up: theme bars now act as 44px review buttons opening the existing decisi
 - Behavior: fullscreen story wrappers exercise actual phone/desktop media queries. Phone menu checks keyboard opening, Escape and focus return; each Work disclosure checks expansion and focus return. Form error feedback is simulated with a local intercepted response.
 - State: proposed, not shipped. No new production route, telemetry, email delivery or claim of WCAG conformance. Actual commands/results and unresolved manual review belong in the PR.
 - Rollback: revert the scoped addon configuration, development dependencies, story/test and guide changes. Existing application interactions and the prior visual suite remain independently owned.
+
+## Homepage hiring decision and featured lesson preview
+
+The homepage adapts the Build the Motion guide’s ordered phases into a static sequence and highlights the first hiring decision. Both pages use `lib/field-notes/sales-motion.ts`. The homepage link continues to the full Field Note. The stages stack on phones and sit side by side from the small breakpoint.
+
+A Key’s Day uses the existing `ProjectEvidence` and `ProjectPreview` slots. The preview paraphrases the public case study’s fictional Detect and Verify steps in selectable text. It needs no image download, external lesson access or interaction. Builder Academy uses the existing lesson anchor with a decorative down arrow. The source material, verification results and release state are recorded in the implementation PR.

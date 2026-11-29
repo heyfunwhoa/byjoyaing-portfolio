@@ -43,7 +43,7 @@ export const lifecycleStages = [
   "Measure",
 ] as const satisfies readonly LifecyclePhase[];
 
-export type DirectoryPreview = "atlas" | "competitive" | "account" | "note";
+export type DirectoryPreview = "atlas" | "competitive" | "account" | "keys-day" | "note";
 
 type DirectorySource = {
   slug: CaseStudySlug;
@@ -145,7 +145,7 @@ const sources: DirectorySource[] = [
     sampleNote: null,
     technologies: "A static site: HTML, CSS, and JavaScript.",
     featuredOrder: null,
-    preview: "note",
+    preview: "keys-day",
     demoUrl: null,
     githubUrl: null,
   },
