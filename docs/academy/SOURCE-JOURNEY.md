@@ -1,6 +1,6 @@
 # Guided journey: Source verification
 
-Route: `/ai-academy/journeys/source-verification` (feature branch only, not released).
+Route: `/builder-academy/journeys/source-verification` (feature branch only, not released).
 
 ## Learning objective
 The learner can distinguish a claim from a supporting source, avoid overclaiming from limited evidence, and explain one verification question for a GTM or cybersecurity scenario.

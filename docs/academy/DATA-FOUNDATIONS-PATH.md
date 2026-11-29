@@ -1,6 +1,6 @@
 # Builder Academy: Data Foundations pathway
 
-**Status:** proposed curriculum pathway / curriculum mapping only. **Audience:** complete beginners learning what data is before JSON, contracts, APIs or databases. **Owning learning platform:** existing Builder Academy, currently served under `/ai-academy`. **No new app, lesson registration, runtime, new package, progress tracking or publication is included in this curriculum-only update.**
+**Status:** proposed curriculum pathway / curriculum mapping only. **Audience:** complete beginners learning what data is before JSON, contracts, APIs or databases. **Owning learning platform:** existing Builder Academy, currently served under `/builder-academy`. **No new app, lesson registration, runtime, new package, progress tracking or publication is included in this curriculum-only update.**
 
 ## Why add this path
 

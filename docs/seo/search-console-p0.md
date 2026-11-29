@@ -6,7 +6,7 @@ Status: **manual verification pending**. Domain ownership in third-party webmast
 
 1. Open https://search.google.com/search-console and add a **Domain** property: `kristenaing.com` (without `https://` or `www`).
 2. Add the verification record provided by Search Console at the DNS provider. Use the TXT or CNAME type and values it provides; do not generate your own value. Do not commit the verification token into the repository.
-3. After verification, inspect the exact deployed URLs `https://www.kristenaing.com/`, `https://www.kristenaing.com/work`, and `https://www.kristenaing.com/ai-academy`.
+3. After verification, inspect the exact deployed URLs `https://www.kristenaing.com/`, `https://www.kristenaing.com/work`, and `https://www.kristenaing.com/builder-academy`.
 4. Once redirects from `byjoyaing.com` and `www.byjoyaing.com` preserve the path to `www.kristenaing.com`, use Change of Address in the verified old property.
 5. Submit `https://www.kristenaing.com/sitemap.xml` in **Sitemaps**.
 6. Record the indexed/not-indexed results and investigate canonical, crawl or noindex warnings. Submission is not a guarantee of indexing.
@@ -56,11 +56,11 @@ Implementation is proposed in a PR until merged and verified on production. Publ
 | Routes | Decision | Reason and next check |
 | --- | --- | --- |
 | /builder-academy/identity-journey; /builder-academy/credential-risk | Allow indexing with explicit page metadata and add to sitemap | Existing public explanations and fictional security exercises directly support the portfolio's security and learning focus. Verify effective robots metadata, canonical, sitemap, and exercise behavior on preview before publishing. |
-| /ai-academy/systems | Keep indexed | A published essay with illustrations and a capstone. The planned modules and lab list were removed in #350, so the page no longer presents a roadmap as courses. |
-| /ai-academy/programming | Keep excluded | Two guided tutorials, with the other eight modules planned. Revisit the broad language-learning description and completion state. |
-| /ai-academy/journeys/source-verification; /ai-academy/journeys/prompting; /ai-academy/journeys/follow-one-click | Keep excluded for this release | Strong next candidates. Review every step, feedback, keyboard flow and visible standalone explanation before promotion. Follow-one-click is now explicitly recorded in the exclusion registry. |
-| /ai-academy/playground; /ai-academy/playground/skill-builder; /ai-academy/playground/research-pipeline | Keep excluded | Review task completion and useful static explanations before promoting individual tools. |
-| /ai-academy/version-control; /ai-academy/devops/build-rate-limits; /ai-academy/dependencies/lockfiles | Keep excluded | Review exercises and current technical instructions before promoting. These are secondary to the security-focused lessons. |
+| /builder-academy/systems | Keep indexed | A published essay with illustrations and a capstone. The planned modules and lab list were removed in #350, so the page no longer presents a roadmap as courses. |
+| /builder-academy/programming | Keep excluded | Two guided tutorials, with the other eight modules planned. Revisit the broad language-learning description and completion state. |
+| /builder-academy/journeys/source-verification; /builder-academy/journeys/prompting; /builder-academy/journeys/follow-one-click | Keep excluded for this release | Strong next candidates. Review every step, feedback, keyboard flow and visible standalone explanation before promotion. Follow-one-click is now explicitly recorded in the exclusion registry. |
+| /builder-academy/playground; /builder-academy/playground/skill-builder; /builder-academy/playground/research-pipeline | Keep excluded | Review task completion and useful static explanations before promoting individual tools. |
+| /builder-academy/version-control; /builder-academy/devops/build-rate-limits; /builder-academy/dependencies/lockfiles | Keep excluded | Review exercises and current technical instructions before promoting. These are secondary to the security-focused lessons. |
 | /private-work | Keep excluded | Existing public access explainer only. No protected content or login is implemented by this change. |
 
 Parent layouts retain their exclusion defaults; only the two selected security pages opt in. No confidential content is added. Future Better Auth work must separately define authentication and resource-level authorization. A public summary can remain discoverable while approved supplementary material is access-controlled; noindex alone never protects that material.

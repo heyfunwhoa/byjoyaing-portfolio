@@ -1,6 +1,6 @@
 # AI Foundations Playground — first implementation
 
-Route: `/ai-academy/playground` (not linked into global navigation until reviewed).
+Route: `/builder-academy/playground` (not linked into global navigation until reviewed).
 The three labs use fictional content and deterministic evaluations. No live AI or retrieval, no account data, storage, API keys, or external network calls.
 
 ## Included

@@ -13,7 +13,7 @@ test("primary navigation stays six items and Academy is reached through Side Que
     ["Home", "About", "Work", "Field Notes", "Side Quests", "Contact"],
   );
   const sideQuests = source("app/side-quests/page.tsx");
-  const academyLink = sideQuests.indexOf('href="/ai-academy"');
+  const academyLink = sideQuests.indexOf('href="/builder-academy"');
   assert.ok(academyLink > 0);
   assert.match(sideQuests, /Open Builder Academy/);
   assert.ok(academyLink < sideQuests.indexOf("Other explorations"));

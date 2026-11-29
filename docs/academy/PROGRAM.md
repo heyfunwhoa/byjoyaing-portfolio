@@ -2,7 +2,7 @@
 
 **Status:** proposed curriculum and product architecture (not an assertion that labs are implemented).
 **Last reviewed:** 2026-11-04 for repository and PR status. The wider vision remains proposed; external product claims were not comprehensively reverified.
-**Canonical implementation:** `/ai-academy` in this repository. Preserve the existing catalog and Version Control Playground; do not create a competing app/repo. The seven-lesson MVP below is historical context, not the current catalog count.
+**Canonical implementation:** `/builder-academy` in this repository. Preserve the existing catalog and Version Control Playground; do not create a competing app/repo. The seven-lesson MVP below is historical context, not the current catalog count.
 **Other references:** [AI Command Center](https://app.notion.com/p/3f3cdefaec758139a149ef6b77d14f03), [existing academy MVP](../ai-academy.md).
 
 ## Revenue enablement extension — 2026-10-13
@@ -138,10 +138,10 @@ These links reuse the existing delivery lesson. They do not add catalog IDs, rou
 - Tests, typecheck, lint, build, scoped feature-branch PR, documented UX/security decisions.
 
 ## Product navigation proposal
-`/ai-academy` = shared Learning Home.
-`/ai-academy/foundations` = learn AI concepts.
-`/ai-academy/builder` = learn software development.
-`/ai-academy/playground` = choose deterministic labs.
-`/ai-academy/paths/gtm` = practical GTM exercises.
-Retain `/ai-academy/version-control` and its redirect from PR #16; do not break existing URLs. Route names are proposed, not implemented.
+`/builder-academy` = shared Learning Home.
+`/builder-academy/foundations` = learn AI concepts.
+`/builder-academy/builder` = learn software development.
+`/builder-academy/playground` = choose deterministic labs.
+`/builder-academy/paths/gtm` = practical GTM exercises.
+Retain `/builder-academy/version-control` and its redirect from PR #16; do not break existing URLs. Route names are proposed, not implemented.
 

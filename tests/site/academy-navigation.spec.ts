@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("lesson search preserves the open lesson and supports empty-result recovery", async ({
   page,
 }) => {
-  await page.goto("/ai-academy");
+  await page.goto("/builder-academy");
   const heading = page.locator("#academy-lesson-heading");
   const initialTitle = await heading.innerText();
   const library = page.getByRole("region", { name: "Lesson library" });
@@ -48,7 +48,7 @@ test("lesson search preserves the open lesson and supports empty-result recovery
 test("recommended path, lesson contents and resources form a keyboard journey", async ({
   page,
 }) => {
-  await page.goto("/ai-academy");
+  await page.goto("/builder-academy");
   await page
     .getByRole("button", { name: "Start recommended path" })
     .press("Enter");
@@ -102,7 +102,7 @@ test("library and lesson controls reflow at phone, tablet and desktop widths", a
   const width = configuredWidth < 768 ? 375 : configuredWidth;
   {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/ai-academy");
+    await page.goto("/builder-academy");
     const library = page.getByRole("region", { name: "Lesson library" });
     await library.getByRole("searchbox").fill("models");
     await expect(library.getByRole("status")).toContainText("found");

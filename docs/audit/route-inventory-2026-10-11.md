@@ -27,9 +27,9 @@
 | `/capabilities/revenue-operations` | Revenue Operations — Kristen Joy Aing | Revenue Operations | — | No |
 | `/capabilities/ai-product` | AI Product & Systems — Kristen Joy Aing | AI Product & Systems | — | No |
 | `/capabilities/sales-enablement` | Sales Enablement — Kristen Joy Aing | Sales Enablement | — | No |
-| `/ai-academy` | AI Enablement Academy \| Learn, Apply, Build | Learn the basics. Apply with purpose. | — | No |
-| `/ai-academy/programming` | Programming Foundations \| Builder Academy | Learn the languages behind the things you build. | noindex, nofollow | No. **Listed in the sitemap while noindex.** |
-| `/ai-academy/systems` | Systems Engineering \| Builder Academy | Engineering connected systems | — | No |
+| `/builder-academy` | AI Enablement Academy \| Learn, Apply, Build | Learn the basics. Apply with purpose. | — | No |
+| `/builder-academy/programming` | Programming Foundations \| Builder Academy | Learn the languages behind the things you build. | noindex, nofollow | No. **Listed in the sitemap while noindex.** |
+| `/builder-academy/systems` | Systems Engineering \| Builder Academy | Engineering connected systems | — | No |
 | `/work/detector-coverage-atlas` | Detector Coverage Atlas — Kristen Joy Aing | Compare coverage without calling a gray cell a gap. | — | Side quest on a `/work/` URL |
 | `/work/product-release-intelligence` | Product Release Intelligence — Kristen Joy Aing | Product Release Intelligence | — | Side quest |
 | `/work/truffle-camp` | Truffle Camp — Kristen Joy Aing | Truffle Camp | — | Side quest |
@@ -57,15 +57,15 @@
 | `/work/storytelling-guide` | 200 | same | — | Two kinds of work. Two ways to tell the story. | Indexable and unlisted. |
 | `/builder-academy/identity-journey` | 200 | same | — | Identity is more than a login. | Indexable and unlisted. |
 | `/builder-academy/credential-risk` | 200 | same | — | A leaked secret is the beginning of the investigation. | Indexable and unlisted. |
-| `/ai-academy/playground` | 200 | same | noindex, nofollow | AI Playground | Parent is noindex. |
-| `/ai-academy/playground/skill-builder` | 200 | same | — | Build a Skill | Child is indexable. |
-| `/ai-academy/playground/research-pipeline` | 200 | same | — | Research Pipeline Simulator | Child is indexable. |
-| `/ai-academy/journeys/prompting` | 200 | same | — | Turn a vague prompt into a research workflow | Indexable and unlisted. |
-| `/ai-academy/journeys/source-verification` | 200 | same | — | Can you trust an AI-generated claim? | Indexable and unlisted. |
-| `/ai-academy/devops/build-rate-limits` | 200 | same | — | Why did my deployment get rate-limited? | Indexable and unlisted. |
-| `/ai-academy/dependencies/lockfiles` | 200 | same | — | Lockfiles & reproducible builds | Indexable and unlisted. |
-| `/ai-academy/git-lab` | 200 | `/ai-academy/version-control` | noindex, nofollow | Git Workflow Essentials | `permanentRedirect` in the page module. |
-| `/ai-academy/version-control` | 200 | same | noindex, nofollow | Git Workflow Essentials | Unlisted, noindex. |
+| `/builder-academy/playground` | 200 | same | noindex, nofollow | AI Playground | Parent is noindex. |
+| `/builder-academy/playground/skill-builder` | 200 | same | — | Build a Skill | Child is indexable. |
+| `/builder-academy/playground/research-pipeline` | 200 | same | — | Research Pipeline Simulator | Child is indexable. |
+| `/builder-academy/journeys/prompting` | 200 | same | — | Turn a vague prompt into a research workflow | Indexable and unlisted. |
+| `/builder-academy/journeys/source-verification` | 200 | same | — | Can you trust an AI-generated claim? | Indexable and unlisted. |
+| `/builder-academy/devops/build-rate-limits` | 200 | same | — | Why did my deployment get rate-limited? | Indexable and unlisted. |
+| `/builder-academy/dependencies/lockfiles` | 200 | same | — | Lockfiles & reproducible builds | Indexable and unlisted. |
+| `/builder-academy/git-lab` | 200 | `/builder-academy/version-control` | noindex, nofollow | Git Workflow Essentials | `permanentRedirect` in the page module. |
+| `/builder-academy/version-control` | 200 | same | noindex, nofollow | Git Workflow Essentials | Unlisted, noindex. |
 | `/capabilities/sales-leadership` | 404 | same | noindex | none parsed | No such capability slug. |
 | `/this-route-should-404` | 404 | same | noindex | 404 | No `app/not-found.tsx`. Title falls back to the homepage title. |
 

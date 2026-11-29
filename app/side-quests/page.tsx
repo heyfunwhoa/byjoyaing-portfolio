@@ -86,7 +86,7 @@ export default function SideQuestsPage() {
         <h2 id="academy-entry-title" className="mt-2 font-display text-3xl">Builder Academy</h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">{academyEntry.summary}</p>
         <Link
-          href="/ai-academy"
+          href="/builder-academy"
           className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
         >
           Open Builder Academy

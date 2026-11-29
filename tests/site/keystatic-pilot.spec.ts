@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("verification keeps its source, keyboard navigation and independent review/check state", async ({
   page,
 }) => {
-  await page.goto("/ai-academy");
+  await page.goto("/builder-academy");
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
   const start = page.getByRole("button", {
     name: "Start this path: Verify an AI output",
@@ -64,7 +64,7 @@ test("verification keeps its source, keyboard navigation and independent review/
       exact: true,
     })
     .click();
-  await expect(page).toHaveURL(/\/ai-academy\/journeys\/source-verification$/);
+  await expect(page).toHaveURL(/\/builder-academy\/journeys\/source-verification$/);
 });
 
 test("pre-migration mission storage survives Academy reading and reload", async ({
@@ -80,7 +80,7 @@ test("pre-migration mission storage survives Academy reading and reload", async 
     practiced: true,
     passedCheckIds: ["denied-message"],
   };
-  await page.goto("/ai-academy");
+  await page.goto("/builder-academy");
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
   await page.evaluate(
     ({ key, fixture }) => localStorage.setItem(key, JSON.stringify(fixture)),
@@ -92,7 +92,7 @@ test("pre-migration mission storage survives Academy reading and reload", async 
       exact: true,
     })
     .click();
-  await page.goto("/ai-academy/journeys/follow-one-click");
+  await page.goto("/builder-academy/journeys/follow-one-click");
   await page.reload();
   await expect(
     page.getByRole("heading", { name: "Try", exact: true }),
@@ -124,7 +124,7 @@ test("blocked device storage retains the mission's safe session fallback", async
       },
     });
   });
-  await page.goto("/ai-academy/journeys/follow-one-click");
+  await page.goto("/builder-academy/journeys/follow-one-click");
   await expect(page.getByRole("status")).toContainText(
     "Device storage is unavailable.",
   );

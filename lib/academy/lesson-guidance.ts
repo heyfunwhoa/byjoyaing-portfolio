@@ -32,7 +32,7 @@ export const lessonGuidance = {
     ...availableLesson,
     prerequisites: ["mcp-vs-rest-api", "database-branching-recovery"],
     guide: guide("background-job-recovery", "Read the recovery exercise and answer key"),
-    practice: { label: "Explore related webhook and access demos", href: "/ai-academy/systems" },
+    practice: { label: "Explore related webhook and access demos", href: "/builder-academy/systems" },
   },
   "fde-ai-agent-engineering": {
     ...availableLesson,
@@ -164,7 +164,7 @@ export const lessonGuidance = {
     prerequisites: ["what-is-ai", "privacy"],
     practice: {
       label: "Open the Prompting Journey",
-      href: "/ai-academy/journeys/prompting",
+      href: "/builder-academy/journeys/prompting",
     },
   },
   verification: {
@@ -172,7 +172,7 @@ export const lessonGuidance = {
     prerequisites: [],
     practice: {
       label: "Open the Source Verification Journey",
-      href: "/ai-academy/journeys/source-verification",
+      href: "/builder-academy/journeys/source-verification",
     },
   },
   "gtm-research": {
@@ -180,7 +180,7 @@ export const lessonGuidance = {
     prerequisites: ["prompting", "privacy", "verification"],
     practice: {
       label: "Try the Research Pipeline Simulator",
-      href: "/ai-academy/playground/research-pipeline",
+      href: "/builder-academy/playground/research-pipeline",
     },
   },
   skills: {
@@ -188,7 +188,7 @@ export const lessonGuidance = {
     prerequisites: ["prompting", "verification"],
     practice: {
       label: "Open the Skill Builder",
-      href: "/ai-academy/playground/skill-builder",
+      href: "/builder-academy/playground/skill-builder",
     },
   },
   "frontend-building-blocks": {
@@ -196,7 +196,7 @@ export const lessonGuidance = {
     prerequisites: [],
     preparation: {
       label: "Optional: Programming Foundations",
-      href: "/ai-academy/programming",
+      href: "/builder-academy/programming",
     },
     practice: guide("editorial-project-card", "Practice with a project card"),
   },
@@ -205,7 +205,7 @@ export const lessonGuidance = {
     prerequisites: ["frontend-building-blocks"],
     preparation: {
       label: "Git Workflow Essentials",
-      href: "/ai-academy/version-control",
+      href: "/builder-academy/version-control",
     },
   },
   "idea-to-verified-release": {
@@ -213,7 +213,7 @@ export const lessonGuidance = {
     prerequisites: [],
     preparation: {
       label: "Optional: Git Workflow Essentials",
-      href: "/ai-academy/version-control",
+      href: "/builder-academy/version-control",
     },
   },
   "cursor-workflows": {
@@ -226,11 +226,11 @@ export const lessonGuidance = {
     prerequisites: [],
     preparation: {
       label: "Programming Foundations",
-      href: "/ai-academy/programming",
+      href: "/builder-academy/programming",
     },
     practice: {
       label: "Practice diagnosing lockfile drift",
-      href: "/ai-academy/dependencies/lockfiles",
+      href: "/builder-academy/dependencies/lockfiles",
     },
   },
   "mcp-vs-rest-api": {
@@ -238,7 +238,7 @@ export const lessonGuidance = {
     prerequisites: ["privacy"],
     practice: {
       label: "Start or resume Follow one click",
-      href: "/ai-academy/journeys/follow-one-click",
+      href: "/builder-academy/journeys/follow-one-click",
     },
     preparation: {
       label: "HTTP overview — public reference",
@@ -321,7 +321,7 @@ export const academyResources: readonly {
   {
     id: "follow-one-click",
     title: "Follow one click",
-    href: "/ai-academy/journeys/follow-one-click",
+    href: "/builder-academy/journeys/follow-one-click",
     availability: "available",
     format: "guided simulation",
     detail:
@@ -330,7 +330,7 @@ export const academyResources: readonly {
   {
     id: "programming",
     title: "Programming Foundations",
-    href: "/ai-academy/programming",
+    href: "/builder-academy/programming",
     availability: "partial",
     format: "guided tutorials",
     detail:
@@ -339,7 +339,7 @@ export const academyResources: readonly {
   {
     id: "version-control",
     title: "Git Workflow Essentials",
-    href: "/ai-academy/version-control",
+    href: "/builder-academy/version-control",
     availability: "available",
     format: "simulation",
     detail:
@@ -348,7 +348,7 @@ export const academyResources: readonly {
   {
     id: "playground",
     title: "Practice playground",
-    href: "/ai-academy/playground",
+    href: "/builder-academy/playground",
     availability: "available",
     format: "simulation",
     detail: "Source Detective, Prompt Studio and the Model & Tool Selector.",
@@ -372,7 +372,7 @@ export const academyResources: readonly {
   {
     id: "build-rate-limits",
     title: "Build Rate Limits & CI/CD",
-    href: "/ai-academy/devops/build-rate-limits",
+    href: "/builder-academy/devops/build-rate-limits",
     availability: "available",
     format: "guide",
     detail: "Distinguish deployment limits from failing application checks.",
@@ -380,7 +380,7 @@ export const academyResources: readonly {
   {
     id: "lockfiles",
     title: "Lockfiles & Reproducible Builds",
-    href: "/ai-academy/dependencies/lockfiles",
+    href: "/builder-academy/dependencies/lockfiles",
     availability: "available",
     format: "guide",
     detail: "Read a dependency mismatch and choose a safe repair.",
@@ -388,7 +388,7 @@ export const academyResources: readonly {
   {
     id: "systems-roadmap",
     title: "Connected Systems",
-    href: "/ai-academy/systems",
+    href: "/builder-academy/systems",
     availability: "partial",
     format: "demos and roadmap",
     detail:

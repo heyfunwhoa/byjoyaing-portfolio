@@ -7,7 +7,7 @@ export const metadata: Metadata = completePageMetadata({
   title: "Programming Foundations",
   description: "Learn JavaScript, TypeScript, Python, SQL, HTML, CSS and the difference between languages, frameworks and runtimes.",
   robots: robotsNoindex,
-}, "/ai-academy/programming");
+}, "/builder-academy/programming");
 
 export default function ProgrammingPage() {
   return <ProgrammingFoundations />;

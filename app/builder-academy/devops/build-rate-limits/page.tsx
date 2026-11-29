@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = completePageMetadata({
   title: "Build Rate Limits",
   description: "Learn the difference between GitHub CI and Vercel deployments, diagnose rate limits, and reduce unnecessary preview builds safely.",
-}, "/ai-academy/devops/build-rate-limits");
+}, "/builder-academy/devops/build-rate-limits");
 
 const cases = [
   {

@@ -1,7 +1,7 @@
 # What happens when a background job fails?
 
 Reviewed: 2026-10-30. Format: short lesson plus written self-review. Estimated time: 15 minutes, not measured learner timing.
-Prerequisites: MCP versus REST APIs; databases and recovery. Find this lesson in the **Connect systems and recover failures** path on [Builder Academy](https://www.byjoyaing.com/ai-academy).
+Prerequisites: MCP versus REST APIs; databases and recovery. Find this lesson in the **Connect systems and recover failures** path on [Builder Academy](https://www.byjoyaing.com/builder-academy).
 
 ## Goal and why it matters
 
@@ -80,7 +80,7 @@ Which record would let another person distinguish a failed execution from a comp
 
 ## Related practice and next step
 
-Try the [existing Systems examples](https://www.byjoyaing.com/ai-academy/systems) for webhook retry/duplicate handling and 401/403/200 access decisions. Those demos are related concepts, not a background-job queue simulator. Next, use **Protect identity and data** to examine permissions and safe release decisions.
+Try the [existing Systems examples](https://www.byjoyaing.com/builder-academy/systems) for webhook retry/duplicate handling and 401/403/200 access decisions. Those demos are related concepts, not a background-job queue simulator. Next, use **Protect identity and data** to examine permissions and safe release decisions.
 
 ## Sources and limits
 

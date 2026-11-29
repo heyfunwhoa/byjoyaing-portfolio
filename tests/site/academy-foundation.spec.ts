@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("review is independent of checks and practice, and does not gate navigation", async ({
   page,
 }) => {
-  await page.goto("/ai-academy");
+  await page.goto("/builder-academy");
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
   await page
     .getByRole("button", {
@@ -49,7 +49,7 @@ test("review is independent of checks and practice, and does not gate navigation
 test("builder paths, prerequisites and planned resources remain independently reachable", async ({
   page,
 }) => {
-  await page.goto("/ai-academy");
+  await page.goto("/builder-academy");
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
   await page
     .getByRole("button", {
@@ -93,14 +93,14 @@ test("builder paths, prerequisites and planned resources remain independently re
   await page
     .getByRole("link", { name: "Connected Systems", exact: true })
     .click();
-  await expect(page).toHaveURL(/\/ai-academy\/systems$/);
+  await expect(page).toHaveURL(/\/builder-academy\/systems$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
 test("path switching clears stale answers and links to existing practice", async ({
   page,
 }) => {
-  await page.goto("/ai-academy");
+  await page.goto("/builder-academy");
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
   await page
     .getByRole("button", {
@@ -118,11 +118,11 @@ test("path switching clears stale answers and links to existing practice", async
   });
   await expect(practice).toHaveAttribute(
     "href",
-    "/ai-academy/journeys/prompting",
+    "/builder-academy/journeys/prompting",
   );
   await practice.focus();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/ai-academy\/journeys\/prompting$/);
+  await expect(page).toHaveURL(/\/builder-academy\/journeys\/prompting$/);
   await page
     .getByRole("navigation", { name: "Breadcrumb", exact: true })
     .getByRole("link", { name: "Builder Academy", exact: true })
@@ -148,7 +148,7 @@ test("path switching clears stale answers and links to existing practice", async
 });
 
 test("lesson sequence supports keyboard next and previous without completing a quiz", async ({ page }) => {
-  await page.goto("/ai-academy");
+  await page.goto("/builder-academy");
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
   await page.getByRole("button", { name: "Start this path: Start with AI basics", exact: true }).click();
   await expect(page.getByRole("heading", { name: "AI, models and assistants", exact: true })).toBeFocused();
@@ -161,13 +161,13 @@ test("lesson sequence supports keyboard next and previous without completing a q
 });
 
 test("systems path reaches the recovery lesson and its written practice", async ({ page }) => {
-  await page.goto("/ai-academy");
+  await page.goto("/builder-academy");
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
   await page.getByRole("button", { name: "Start this path: Connect systems and recover failures", exact: true }).click();
   await page.getByRole("navigation", { name: "Selected learning path" }).getByRole("button", { name: "What happens when a background job fails?", exact: true }).click();
   await expect(page.getByRole("heading", { name: "What happens when a background job fails?", exact: true })).toBeFocused();
   await expect(page.getByRole("region", { name: "Lesson prerequisites" })).toContainText("Databases: branching, backups, and platform decisions");
-  await expect(page.getByRole("link", { name: "Explore related webhook and access demos", exact: true })).toHaveAttribute("href", "/ai-academy/systems");
+  await expect(page.getByRole("link", { name: "Explore related webhook and access demos", exact: true })).toHaveAttribute("href", "/builder-academy/systems");
   await expect(page.getByRole("link", { name: "Read the recovery exercise and answer key ↗", exact: true })).toHaveAttribute("href", /background-job-recovery\.md$/);
   const check = page.getByRole("group", { name: "Knowledge check" });
   await check.getByRole("radio", { name: "Repeat every write because there was no acknowledgement.", exact: true }).check();
@@ -179,7 +179,7 @@ test("systems path reaches the recovery lesson and its written practice", async 
 });
 
 test("SDLC orientation is the first recommended lesson and navigates to privacy", async ({ page }) => {
-  await page.goto("/ai-academy");
+  await page.goto("/builder-academy");
   await expect(page.getByRole("heading", { name: "From idea to verified release", exact: true })).toBeVisible();
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
   await page.getByRole("button", { name: "Start this path: Start here: Build software from idea to release", exact: true }).click();

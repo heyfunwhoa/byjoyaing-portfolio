@@ -62,7 +62,7 @@ function LearningPath({ pathIndex }: { pathIndex: number }) {
       <fieldset key={lesson.slug}><legend className="font-semibold">{lesson.check.question}</legend>{lesson.check.choices.map((choice, index) => <label key={choice} className="my-2 flex min-h-11 items-center gap-3 text-sm"><input type="radio" name={id + lesson.slug} checked={answers[lesson.slug] === index} onChange={() => setAnswers(current => ({ ...current, [lesson.slug]: index }))} />{choice}</label>)}</fieldset>
       <p role="status">{answers[lesson.slug] === undefined ? 'Choose an answer to see feedback.' : (answers[lesson.slug] === lesson.check.answer ? 'Practice check passed. ' : 'Try again. ') + lesson.check.explanation}</p>
       <ul>{lesson.sources.map(source => <li key={source.url}><a className="inline-block min-h-11 py-2 underline" href={source.url} target="_blank" rel="noopener noreferrer">{source.label} (new tab)</a></li>)}</ul>
-      <a href="/ai-academy" target="_blank" rel="noopener noreferrer" className="min-h-11 py-2 underline">Open Builder Academy (new tab)</a>
+      <a href="/builder-academy" target="_blank" rel="noopener noreferrer" className="min-h-11 py-2 underline">Open Builder Academy (new tab)</a>
     </Card>
   </div>;
 }

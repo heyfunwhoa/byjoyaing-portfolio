@@ -169,7 +169,7 @@ export function SystemsIllustrations() {
               <p className="mt-4 text-xs leading-5 text-muted">
                 An acknowledgment confirms receipt, not that every downstream task finished. Retries can still fail and need review.
               </p>
-              <a href="/ai-academy/journeys/follow-one-click" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">Follow a request through an app →</a>
+              <a href="/builder-academy/journeys/follow-one-click" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">Follow a request through an app →</a>
             </figcaption>
           </div>
         </figure>
@@ -213,7 +213,7 @@ export function SystemsIllustrations() {
             <p className="mt-3 text-xs leading-5 text-muted">
               Compare the example responses. Reloading resets your choices.
             </p>
-            <a href="/ai-academy/programming" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">Explore programming foundations →</a>
+            <a href="/builder-academy/programming" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">Explore programming foundations →</a>
             <p className="mt-3 text-xs leading-5 text-muted">
               This diagram explains a decision; the application must enforce both checks on the server.
             </p>
