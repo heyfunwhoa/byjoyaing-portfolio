@@ -56,18 +56,18 @@ export default async function CapabilityPage({ params }: PageProps) {
             role="listitem"
             variant="outline"
             style={riseIndex(index)}
-            className="card-lift rise-in group min-w-0 content-start items-start gap-3 rounded-2xl bg-card p-5"
+            className="card-lift rise-in group min-w-0 flex-col flex-nowrap items-stretch gap-3 rounded-2xl bg-card p-5"
           >
-            <ItemHeader className="flex-wrap justify-start gap-2">
+            <ItemHeader className="basis-auto flex-wrap justify-start gap-2">
               <ProjectStatusPill status={project.status} />
               <span className="text-xs text-muted">{project.categories[0]}</span>
             </ItemHeader>
-            <ItemContent className="basis-full gap-2">
+            <ItemContent className="basis-auto gap-2">
               <h3 className="text-xl font-semibold tracking-tight">{project.title}</h3>
-              <ItemDescription className="line-clamp-none text-pretty text-muted">{project.summary}</ItemDescription>
+              <ItemDescription className="line-clamp-none leading-6 text-pretty text-muted">{project.summary}</ItemDescription>
               <p className="text-sm leading-6">{project.role}</p>
             </ItemContent>
-            <ItemFooter>
+            <ItemFooter className="mt-auto basis-auto">
               <Link href={project.caseStudyUrl} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline-offset-4 hover:underline">
                 View case study<span className="sr-only">: {project.title}</span>
                 <span aria-hidden="true" className="nudge-link ml-1.5">→</span>
