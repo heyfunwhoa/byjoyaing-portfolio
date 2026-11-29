@@ -10,12 +10,14 @@ test("contact keeps pending focus, prevents duplicate requests, and recovers aft
     requests += 1;
     if (requests === 1) {
       await pending;
-      await route.fulfill({ status: 503, json: { error: "Email is not configured yet." } });
+      await route.fulfill({ status: 503, json: { error: "The form is temporarily unavailable." } });
     } else {
       await route.fulfill({ json: { ok: true } });
     }
   });
   await page.goto("/contact");
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Message me on LinkedIn" })).toBeVisible();
   await page.getByRole("textbox", { name: "Name", exact: true }).fill("Synthetic QA");
   await page.getByRole("textbox", { name: "Email", exact: true }).fill("qa@example.com");
   const message = page.getByRole("textbox", { name: "Message", exact: true });
@@ -31,19 +33,21 @@ test("contact keeps pending focus, prevents duplicate requests, and recovers aft
   expect(requests).toBe(1);
   release();
   await expect(page.getByRole("status")).toContainText("Message not sent");
-  await expect(page.getByRole("status")).toContainText("Email is not configured yet.");
+  await expect(page.getByRole("status")).toContainText("The form is temporarily unavailable.");
   await expect(message).toHaveValue("Synthetic submission feedback check.");
-  await expect(page.getByRole("link", { name: "Email me instead" })).toHaveAttribute("href", /^mailto:/);
+  await expect(page.getByRole("link", { name: "Message me on LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/kristenaing");
   await send.click();
   await expect(page.getByRole("status")).toContainText("Message sent.");
   await expect(message).toHaveValue("");
-  await expect(page.getByRole("link", { name: "Email me instead" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Message me on LinkedIn" })).toBeVisible();
   expect(requests).toBe(2);
 });
 
 test("contact network failure preserves the draft and exposes recovery", async ({ page }) => {
   await page.route("**/api/contact", (route) => route.abort());
   await page.goto("/contact");
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Message me on LinkedIn" })).toBeVisible();
   await page.getByRole("textbox", { name: "Name", exact: true }).fill("Synthetic QA");
   await page.getByRole("textbox", { name: "Email", exact: true }).fill("qa@example.com");
   const message = page.getByRole("textbox", { name: "Message", exact: true });
@@ -51,5 +55,5 @@ test("contact network failure preserves the draft and exposes recovery", async (
   await page.getByRole("button", { name: "Send message", exact: true }).click();
   await expect(page.getByRole("status")).toContainText("Could not send");
   await expect(message).toHaveValue("Synthetic network failure check.");
-  await expect(page.getByRole("link", { name: "Email me instead" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Message me on LinkedIn" })).toBeVisible();
 });

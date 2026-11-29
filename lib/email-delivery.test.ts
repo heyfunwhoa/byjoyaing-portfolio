@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { missingMailConfigResponse } from "./email.ts";
 import { acceptMessageAndConfirm } from "./email-delivery.ts";
 
 test("primary failure prevents confirmation and reports a safe failure", async () => {
@@ -49,4 +50,12 @@ test("both provider acceptances are reported without claiming delivery", async (
     ),
     { accepted: true, confirmationAccepted: true },
   );
+});
+
+test("unavailable delivery returns a retry message without mailbox details", async () => {
+  const response = missingMailConfigResponse();
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), {
+    error: "The form is temporarily unavailable. Please try again later.",
+  });
 });
