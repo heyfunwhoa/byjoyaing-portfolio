@@ -43,7 +43,7 @@ The current typed portfolio registry has `security-signal-intelligence` and `acc
 2. Validate internal links, status text, access/privacy, mobile and keyboard nav; run full CI.
 3. Separate PR: align case-study templates with Work vs Side Quests, review claims and links individually.
 4. Separate PR: production SEO/social previews, contact success/error, real-device usability and deployment.
-5. **Only then**: prioritize Account Signal Engine, Detector Coverage Atlas and Academy based on ability to demonstrate value, not just architecture complexity.
+5. **Only then**: prioritize Account Signal Engine, Secret Scanning Atlas and Academy based on ability to demonstrate value, not just architecture complexity.
 
 ## Definition of done
 Site visitor can reach professional Work in one tap, see clearly labeled independent builds, understand the founder/leader story, and contact the owner. Existing shared links still work. No broken status claims, private info, or red CI. No requirement that every side project is completed.

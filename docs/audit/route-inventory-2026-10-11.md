@@ -30,7 +30,7 @@
 | `/builder-academy` | AI Enablement Academy \| Learn, Apply, Build | Learn the basics. Apply with purpose. | — | No |
 | `/builder-academy/programming` | Programming Foundations \| Builder Academy | Learn the languages behind the things you build. | noindex, nofollow | No. **Listed in the sitemap while noindex.** |
 | `/builder-academy/systems` | Systems Engineering \| Builder Academy | Engineering connected systems | — | No |
-| `/work/detector-coverage-atlas` | Detector Coverage Atlas — Kristen Joy Aing | Compare coverage without calling a gray cell a gap. | — | Side quest on a `/work/` URL |
+| `/work/detector-coverage-atlas` | Secret Scanning Atlas — Kristen Joy Aing | Compare coverage without calling a gray cell a gap. | — | Side quest on a `/work/` URL |
 | `/work/product-release-intelligence` | Product Release Intelligence — Kristen Joy Aing | Product Release Intelligence | — | Side quest |
 | `/work/truffle-camp` | Truffle Camp — Kristen Joy Aing | Truffle Camp | — | Side quest |
 | `/work/competitive-intelligence-engine` | Competitive Intelligence Engine — Kristen Joy Aing | Know what changed. Understand why it matters. Act with confidence. | — | Only `kind: "work"` software study |

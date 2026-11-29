@@ -13,7 +13,7 @@ Local SVGs in `public/logos/technology/`, sourced from [Logoforge](https://githu
 | `react` | React | Yes |
 | `typescript` | TypeScript | Yes |
 | `tailwindcss` | Tailwind CSS | Yes |
-| `github` | GitHub | Detector Coverage Atlas detail only. That project publishes `heyfunwhoa/byjoyaing-portfolio` |
+| `github` | GitHub | Secret Scanning Atlas detail only. That project publishes `heyfunwhoa/byjoyaing-portfolio` |
 | `vercel` | Vercel | Registered, not shown. This repo has no Vercel config or dependency |
 
 Shared display: `components/portfolio/technology-stack.tsx`.
@@ -23,7 +23,7 @@ Per-project ids: `lib/portfolio/verified-stacks.ts`.
 ## What is verified
 `package.json` in this repository depends on Next.js, React, TypeScript, and Tailwind CSS. These pages are that app:
 
-- Detector Coverage Atlas
+- Secret Scanning Atlas
 - Account Intelligence
 - Competitive Intelligence Engine
 - Customer Feedback Intelligence

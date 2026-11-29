@@ -160,7 +160,7 @@ Contact →
 
 1. Hero. Builder portrait. H1. One sentence: stages differ, and none of this is an employer deployment.
 2. Subject links: GTM & Revenue Systems, Security Research & Intelligence, Learning & Developer Tools, Creative Experiments. Creative Experiments states that nothing is filed there yet. The other three deep-link to the current `/projects` category only when the mapping in the taxonomy is direct. Where the mapping says "needs a per-project choice," the link is the unfiltered directory until that choice is made.
-3. Selected. Existing four: account intelligence, detector coverage atlas, truffle camp, customer feedback. Each shows status and one limitation sentence already in the registry.
+3. Selected. Existing four: account intelligence, Secret Scanning Atlas, truffle camp, customer feedback. Each shows status and one limitation sentence already in the registry.
 4. Other explorations. Title and status only.
 5. Roadmap repositories stay labeled "not finished applications."
 6. Link: full directory at `/projects`.

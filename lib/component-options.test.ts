@@ -54,7 +54,7 @@ test("search combines purpose, components, project and availability filters", ()
     ["identity"],
   );
   assert.deepEqual(
-    optionsForApp("Detector Coverage Atlas", "column filters", "Candidate").map(
+    optionsForApp("Secret Scanning Atlas", "column filters", "Candidate").map(
       (option) => option.id,
     ),
     ["data"],
@@ -78,7 +78,7 @@ test("visx recommendations stay candidates with focused destination filters", ()
   const visx = componentOptions.filter((option) => option.id.startsWith("visx-"));
   assert.equal(visx.length, 4);
   assert.ok(visx.every((option) => option.availability === "Candidate"));
-  assert.deepEqual(optionsForApp("Detector Coverage Atlas", "heatmap", "Candidate").map((option) => option.id), ["visx-coverage"]);
+  assert.deepEqual(optionsForApp("Secret Scanning Atlas", "heatmap", "Candidate").map((option) => option.id), ["visx-coverage"]);
   assert.equal(optionsForApp("Portfolio", "Heatmap").length, 0);
 });
 
