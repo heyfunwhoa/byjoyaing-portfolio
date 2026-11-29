@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { Handshake, Route, Users } from "lucide-react";
 import { MovedPlaybookLinks } from "@/components/field-notes/moved-playbook-links";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { PageMain } from "@/components/page-main";
@@ -16,19 +17,22 @@ const guides = [
   {
     title: "How I'd Build a Motion at Your Stage",
     href: "/field-notes/build-the-motion",
-    kind: "Illustrative model",
+    task: "Build a sales motion",
+    icon: Route,
     when: "Start here when you’re deciding what the first seller should prove and who to hire next.",
   },
   {
     title: "Strategic Enterprise Deal Anatomy",
     href: "/field-notes/enterprise-deal",
-    kind: "Illustrative framework",
+    task: "Run an enterprise deal",
+    icon: Handshake,
     when: "Use this when a technical evaluation is moving forward but the buying decision is still unclear.",
   },
   {
     title: "Multithreading & Stakeholder Mapping",
     href: "/field-notes/multithreading",
-    kind: "Interactive playbook",
+    task: "Coach a seller",
+    icon: Users,
     when: "Use this to coach a seller whose deal depends on one contact.",
   },
 ];
@@ -51,13 +55,16 @@ export default function FieldNotesPage() {
       <section id="featured" aria-labelledby="featured-heading" className="scroll-mt-24 border-b border-border py-8">
         <h2 id="featured-heading" className="font-display text-3xl tracking-tight">Start with these three</h2>
         <div className="mt-5 grid gap-3 md:grid-cols-3">
-          {guides.map((guide) => (
-            <article key={guide.href} className="card-lift relative min-w-0 rounded-xl border border-border bg-surface-clay p-5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring">
-              <p className="text-xs font-medium text-muted">{guide.kind}</p>
+          {guides.map(({ icon: Icon, task, title, href, when }) => (
+            <article key={href} className="card-lift relative min-w-0 rounded-xl border border-border bg-surface-clay p-5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring">
+              <p className="flex items-center gap-2 text-sm font-medium text-accent">
+                <Icon size={16} className="shrink-0" aria-hidden="true" focusable="false" />
+                {task}
+              </p>
               <h3 className="mt-2 font-display text-xl tracking-tight">
-                <Link href={guide.href} className="underline decoration-current/40 underline-offset-4 after:absolute after:inset-0 after:rounded-xl">{guide.title}</Link>
+                <Link href={href} className="underline decoration-current/40 underline-offset-4 after:absolute after:inset-0 after:rounded-xl">{title}</Link>
               </h3>
-              <p className="mt-3 text-sm leading-6 text-muted">{guide.when}</p>
+              <p className="mt-3 text-sm leading-6 text-muted">{when}</p>
             </article>
           ))}
         </div>

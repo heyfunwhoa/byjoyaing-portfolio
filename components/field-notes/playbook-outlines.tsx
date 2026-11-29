@@ -5,7 +5,7 @@ export function PlaybookOutlines({ playbooks }: { playbooks: readonly PlaybookOu
   return (
     <div className="mt-6 grid items-start gap-4 md:grid-cols-2">
       {playbooks.map((playbook) => (
-        <article key={playbook.id} aria-labelledby={`title-${playbook.id}`} className="relative min-w-0 rounded-2xl border border-border bg-card p-6 has-[[data-playbook-bookmark]:focus-visible]:outline-2 has-[[data-playbook-bookmark]:focus-visible]:outline-ring">
+        <article key={playbook.id} aria-labelledby={`title-${playbook.id}`} className="relative min-w-0 rounded-2xl border border-border bg-card p-6 has-[details[open]]:border-accent has-[[data-playbook-bookmark]:focus-visible]:outline-2 has-[[data-playbook-bookmark]:focus-visible]:outline-ring">
           <h3 id={`title-${playbook.id}`} className="font-display text-2xl tracking-tight">{playbook.title}</h3>
           <p className="mt-3 text-sm leading-6 text-muted">{playbook.purpose}</p>
           <details className="mt-3">
@@ -22,11 +22,25 @@ export function PlaybookOutlines({ playbooks }: { playbooks: readonly PlaybookOu
                 Link to this playbook<span className="sr-only">: {playbook.title}</span>
               </a>
               <dl className="mt-3 space-y-4 text-sm leading-6">
+                <div>
+                  <dt className="font-medium">When to use it</dt>
+                  <dd className="mt-1 text-muted">{playbook.when}</dd>
+                </div>
+              </dl>
+              <ol aria-label="Playbook stages" className="mt-4 space-y-3 text-sm leading-6" role="list">
                 {[
-                  ["When to use it", playbook.when],
                   ["Before", playbook.before],
                   ["During", playbook.during],
                   ["After", playbook.after],
+                ].map(([stage, instruction]) => (
+                  <li key={stage} className="border-s-2 border-accent ps-3">
+                    <h4 className="font-semibold text-foreground">{stage}</h4>
+                    <p className="mt-1 text-muted">{instruction}</p>
+                  </li>
+                ))}
+              </ol>
+              <dl className="mt-4 space-y-4 text-sm leading-6">
+                {[
                   ["Starter kit", playbook.artifacts],
                   ["Measures to define", playbook.measures],
                   ...(playbook.advanceEvidence ? [["Evidence to move forward", playbook.advanceEvidence]] : []),

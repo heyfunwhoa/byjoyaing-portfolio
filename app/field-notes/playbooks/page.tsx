@@ -25,9 +25,9 @@ export default function PlaybookLibraryPage() {
           Choose the task in front of you. Each outline covers what to do before, during and after, with starter materials and examples from related work.
         </p>
       </header>
-      <OnThisPage compact label="Playbook Library sections" heading="Jump to section" items={[
-        { id: "sales-playbooks", label: "Sales playbooks" },
-        { id: "marketing-playbooks", label: "Marketing playbooks" },
+      <OnThisPage compact showCurrentSection label="Playbook Library sections" heading="Jump to section" items={[
+        { id: "sales-playbooks", label: `Sales playbooks · ${salesPlaybooks.length}` },
+        { id: "marketing-playbooks", label: `Marketing playbooks · ${marketingPlaybooks.length}` },
       ]} />
       <section id="sales-playbooks" aria-labelledby="sales-playbooks-heading" className="scroll-mt-24 border-b border-border py-8">
         <h2 id="sales-playbooks-heading" className="font-display text-3xl tracking-tight">Sales playbooks</h2>

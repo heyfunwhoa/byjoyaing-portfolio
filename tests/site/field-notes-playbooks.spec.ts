@@ -34,13 +34,18 @@ for (const width of [375, 768, 1280]) {
     const names: string[] = [];
 
     for (const [id, linkName, count] of [
-      ["sales-playbooks", "Sales playbooks", 10],
-      ["marketing-playbooks", "Marketing playbooks", 5],
+      ["sales-playbooks", "Sales playbooks · 10", 10],
+      ["marketing-playbooks", "Marketing playbooks · 5", 5],
     ] as const) {
       if (width < 640) await nav.locator("summary").press("Enter");
       await nav.getByRole("link", { name: linkName, exact: true }).press("Enter");
       await expect(page).toHaveURL(new RegExp("#" + id + "$"));
       const section = page.locator("#" + id);
+      if (width < 640) {
+        await expect(nav.locator("summary")).toContainText(linkName);
+      } else {
+        await expect(nav.getByRole("link", { name: linkName, exact: true })).toHaveAttribute("aria-current", "location");
+      }
       if (width < 640) {
         await expect(section).toBeFocused();
         await expect(nav.locator("details")).not.toHaveAttribute("open", "");
@@ -82,10 +87,11 @@ for (const width of [375, 768, 1280]) {
             parseFloat(style.outlineWidth) >= 2 &&
             style.outlineColor !== "rgba(0, 0, 0, 0)";
         }), "Keyboard focus must have a visible outline").toBe(true);
-        await expect(card.locator("dl")).toBeHidden();
+        await expect(card.locator("dl").first()).toBeHidden();
         await page.keyboard.press("Enter");
         await expect(details).toHaveAttribute("open", "");
-        await expect(card.locator("dl")).toBeVisible();
+        await expect(card.locator("dl").first()).toBeVisible();
+        await expect(card.getByRole("list", { name: "Playbook stages" }).getByRole("heading")).toHaveText(["Before", "During", "After"]);
         await expect(card.getByText("Next to build", { exact: true })).toBeVisible();
         if (id === "sales-playbooks") {
           await expect(card.getByText("Evidence to move forward", { exact: true })).toBeVisible();
@@ -155,7 +161,7 @@ test("outlines remain useful with JavaScript disabled", async ({ browser, baseUR
       await expect(card.getByText("Connected work", { exact: true })).toBeVisible();
       await expect(card.getByText("Next to build", { exact: true })).toBeVisible();
       await summary.press("Space");
-      await expect(card.locator("dl")).toBeHidden();
+      await expect(card.locator("dl").first()).toBeHidden();
     }
     await page.goto("/field-notes#playbook-partner-campaigns");
     await page.getByRole("link", { name: "Open Partner campaigns in the Playbook Library" }).click();
@@ -172,6 +178,10 @@ test("the three selected guides lead to sales leadership, execution and coaching
   const guides = page.locator("#featured");
   const links = guides.locator("a");
   await expect(links).toHaveCount(3);
+  for (const task of ["Build a sales motion", "Run an enterprise deal", "Coach a seller"]) {
+    await expect(guides.getByText(task, { exact: true })).toBeVisible();
+  }
+  await expect(guides.locator('svg[aria-hidden="true"][focusable="false"]')).toHaveCount(3);
   const expected = ["/field-notes/build-the-motion", "/field-notes/enterprise-deal", "/field-notes/multithreading"];
   for (let index = 0; index < expected.length; index++) {
     await expect(links.nth(index)).toHaveAttribute("href", expected[index]);
