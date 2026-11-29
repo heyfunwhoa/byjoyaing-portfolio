@@ -18,7 +18,12 @@ import { learningPaths } from "@/lib/academy/learning-paths";
 import { LearningPathPicker } from "@/components/ai-academy/learning-path-picker";
 import { LessonLibrary } from "@/components/ai-academy/lesson-library";
 import { LessonOutline } from "@/components/ai-academy/lesson-outline";
-import { lessons, workflows, type Track } from "@/lib/ai-academy";
+import { lessons, workflows } from "@/lib/ai-academy";
+import {
+  getLessonTopic,
+  lessonTopics,
+  type TopicId,
+} from "@/lib/academy/topics";
 const academyTabs = [
   ["learn", "01 / Learn"],
   ["apply", "02 / Apply AI"],
@@ -30,7 +35,9 @@ const button =
 export function Academy({ resources }: { resources?: ReactNode }) {
   const [tab, setTab] = useState<AcademyTab>("learn");
   const [pathId, setPathId] = useState<string | null>(null);
-  const [track, setTrack] = useState<Track | "All">("All");
+  const [topic, setTopic] = useState<TopicId | "All">("All");
+  const inTopic = (slug: string) =>
+    topic === "All" || getLessonTopic(slug)?.id === topic;
   const [active, setActive] = useState("idea-to-verified-release");
   const [answer, setAnswer] = useState<number | null>(null);
   const [reviewed, setReviewed] = useState<string[]>([]);
@@ -38,14 +45,15 @@ export function Academy({ resources }: { resources?: ReactNode }) {
   const [category, setCategory] = useState("All");
   const [selected, setSelected] = useState(workflows[0].title);
   const lesson =
-    lessons.find(
-      (l) => l.slug === active && (track === "All" || l.track === track),
-    ) ??
-    lessons.find((l) => track === "All" || l.track === track) ??
+    lessons.find((l) => l.slug === active && inTopic(l.slug)) ??
+    lessons.find((l) => inTopic(l.slug)) ??
     lessons[0];
   const filtered = useMemo(
-    () => lessons.filter((l) => track === "All" || l.track === track),
-    [track],
+    () =>
+      lessons.filter(
+        (l) => topic === "All" || getLessonTopic(l.slug)?.id === topic,
+      ),
+    [topic],
   );
   const matches = useMemo(
     () =>
@@ -80,7 +88,7 @@ export function Academy({ resources }: { resources?: ReactNode }) {
     const path = learningPaths.find((item) => item.id === id);
     if (!path) return;
     setPathId(path.id);
-    setTrack("All");
+    setTopic("All");
     selectLesson(path.slugs[0], true);
   }
   function markReviewed() {
@@ -211,7 +219,7 @@ export function Academy({ resources }: { resources?: ReactNode }) {
                           aria-label={item.title}
                           className={`min-h-11 w-full rounded-lg border px-3 py-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${active === slug ? "border-accent bg-background font-semibold" : "border-border"}`}
                           onClick={() => {
-                            setTrack("All");
+                            setTopic("All");
                             selectLesson(slug, true);
                           }}
                         >
@@ -239,13 +247,15 @@ export function Academy({ resources }: { resources?: ReactNode }) {
               <LessonLibrary
                 lessons={filtered}
                 active={lesson.slug}
-                track={track}
+                topic={topic}
                 reviewed={reviewed}
-                onTrackChange={(nextTrack) => {
-                  setTrack(nextTrack);
+                onTopicChange={(nextTopic) => {
+                  setTopic(nextTopic);
                   setPathId(null);
                   const first = lessons.find(
-                    (item) => nextTrack === "All" || item.track === nextTrack,
+                    (item) =>
+                      nextTopic === "All" ||
+                      getLessonTopic(item.slug)?.id === nextTopic,
                   );
                   if (first) selectLesson(first.slug);
                 }}
@@ -301,7 +311,7 @@ export function Academy({ resources }: { resources?: ReactNode }) {
                           type="button"
                           className="min-h-11 text-left text-sm text-accent underline underline-offset-4"
                           onClick={() => {
-                            setTrack("All");
+                            setTopic("All");
                             selectLesson(slug);
                           }}
                         >
@@ -467,7 +477,7 @@ export function Academy({ resources }: { resources?: ReactNode }) {
               <p className="text-sm text-muted">
                 {selectedPath
                   ? selectedPath.title
-                  : `${track === "All" ? "All lessons" : track} catalog`}{" "}
+                  : `${topic === "All" ? "All lessons" : (lessonTopics.find((item) => item.id === topic)?.title ?? "All lessons")} catalog`}{" "}
                 · Lesson {position + 1} of {sequence.length}
               </p>
               <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:justify-between">

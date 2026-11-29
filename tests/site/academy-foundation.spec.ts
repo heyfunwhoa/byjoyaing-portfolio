@@ -80,7 +80,7 @@ test("builder paths, prerequisites and planned resources remain independently re
   await expect(
     page.getByRole("navigation", { name: "Selected learning path" }),
   ).toHaveCount(0);
-  await expect(page.locator("#track")).toHaveValue("All");
+  await expect(page.locator("#topic")).toHaveValue("All");
   await page
     .getByText("Explore guides, labs and planned modules", { exact: true })
     .click();

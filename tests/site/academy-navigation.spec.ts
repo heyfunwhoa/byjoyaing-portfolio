@@ -124,7 +124,7 @@ test("library and lesson controls reflow at phone, tablet and desktop widths", a
       );
     }
     if (width >= 1024) {
-      const list = library.locator("ul");
+      const list = library.locator("ul").first();
       expect((await list.boundingBox())?.height).toBeGreaterThan(0);
       const sidebar = await page
         .getByRole("complementary", { name: "Lessons" })

@@ -1,15 +1,12 @@
 import { useRef, useState } from "react";
 import { Search, ArrowDown, Check } from "lucide-react";
-import type { Lesson, Track } from "@/lib/ai-academy";
+import type { Lesson } from "@/lib/ai-academy";
+import {
+  getLessonTopic,
+  lessonTopics,
+  type TopicId,
+} from "@/lib/academy/topics";
 
-const tracks = [
-  "All",
-  "Foundations",
-  "Prompting",
-  "Responsible AI",
-  "GTM",
-  "Builder",
-] as const;
 const control =
   "min-h-11 w-full rounded-lg border border-border bg-card px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
@@ -17,16 +14,16 @@ const control =
 export function LessonLibrary({
   lessons,
   active,
-  track,
+  topic,
   reviewed,
-  onTrackChange,
+  onTopicChange,
   onSelect,
 }: {
   lessons: Lesson[];
   active: string;
-  track: Track | "All";
+  topic: TopicId | "All";
   reviewed: string[];
-  onTrackChange: (track: Track | "All") => void;
+  onTopicChange: (topic: TopicId | "All") => void;
   onSelect: (slug: string) => void;
 }) {
   const [query, setQuery] = useState("");
@@ -34,12 +31,22 @@ export function LessonLibrary({
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matches = lessons.filter((lesson) =>
     terms.every((term) =>
-      `${lesson.title} ${lesson.summary} ${lesson.track}`
+      `${lesson.title} ${lesson.summary} ${lesson.track} ${getLessonTopic(lesson.slug)?.title ?? ""}`
         .toLowerCase()
         .includes(term),
     ),
   );
   const selectedInResults = matches.some((lesson) => lesson.slug === active);
+  // Group results under their topic, in catalog order.
+  const groups = lessonTopics
+    .map((item) => ({
+      ...item,
+      lessons: matches.filter(
+        (lesson) => getLessonTopic(lesson.slug)?.id === item.id,
+      ),
+    }))
+    .filter((group) => group.lessons.length > 0);
+  const showHeadings = groups.length > 1;
 
   return (
     <section
@@ -77,20 +84,23 @@ export function LessonLibrary({
           aria-describedby="lesson-results"
         />
       </div>
-      <label htmlFor="track" className="mt-4 mb-2 block text-sm font-medium">
-        Learning track
+      <label htmlFor="topic" className="mt-4 mb-2 block text-sm font-medium">
+        Topic
       </label>
       <select
-        id="track"
-        value={track}
+        id="topic"
+        value={topic}
         onChange={(event) => {
           setQuery("");
-          onTrackChange(event.target.value as Track | "All");
+          onTopicChange(event.target.value as TopicId | "All");
         }}
         className={control}
       >
-        {tracks.map((item) => (
-          <option key={item}>{item}</option>
+        <option value="All">All topics</option>
+        {lessonTopics.map((item) => (
+          <option key={item.id} value={item.id}>
+            {item.title} ({item.slugs.length})
+          </option>
         ))}
       </select>
       <p
@@ -128,39 +138,69 @@ export function LessonLibrary({
                   Choose from the results
                 </option>
               )}
-              {matches.map((lesson) => (
-                <option key={lesson.slug} value={lesson.slug}>
-                  {lesson.title}
-                </option>
-              ))}
+              {groups.map((group) =>
+                showHeadings ? (
+                  <optgroup key={group.id} label={group.title}>
+                    {group.lessons.map((lesson) => (
+                      <option key={lesson.slug} value={lesson.slug}>
+                        {lesson.title}
+                      </option>
+                    ))}
+                  </optgroup>
+                ) : (
+                  group.lessons.map((lesson) => (
+                    <option key={lesson.slug} value={lesson.slug}>
+                      {lesson.title}
+                    </option>
+                  ))
+                ),
+              )}
             </select>
           </div>
           <div className="mt-3 hidden max-h-[min(55vh,28rem)] overflow-y-auto overscroll-contain p-1 lg:block">
-            <ul className="space-y-2">
-              {matches.map((lesson) => (
-                <li key={lesson.slug}>
-                  <button
-                    type="button"
-                    onClick={() => onSelect(lesson.slug)}
-                    aria-current={active === lesson.slug ? "true" : undefined}
-                    className={`min-h-11 w-full rounded-lg border p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${active === lesson.slug ? "border-accent bg-background" : "border-transparent hover:border-border hover:bg-background"}`}
+            {groups.map((group) => (
+              <section
+                key={group.id}
+                aria-labelledby={showHeadings ? `topic-${group.id}` : undefined}
+                className="mb-4 last:mb-0"
+              >
+                {showHeadings && (
+                  <h3
+                    id={`topic-${group.id}`}
+                    className="mb-1 px-3 text-xs font-semibold tracking-wide text-muted uppercase"
                   >
-                    <span className="text-xs text-muted">
-                      {lesson.track} · {lesson.minutes} min
-                    </span>
-                    <span className="mt-1 block text-sm leading-6 font-semibold">
-                      {lesson.title}
-                    </span>
-                    {reviewed.includes(lesson.slug) && (
-                      <span className="mt-1 flex items-center gap-1 text-xs text-muted">
-                        <Check size={12} aria-hidden="true" /> Reviewed this
-                        session
-                      </span>
-                    )}
-                  </button>
-                </li>
-              ))}
-            </ul>
+                    {group.title}
+                  </h3>
+                )}
+                <ul className="space-y-2">
+                  {group.lessons.map((lesson) => (
+                    <li key={lesson.slug}>
+                      <button
+                        type="button"
+                        onClick={() => onSelect(lesson.slug)}
+                        aria-current={
+                          active === lesson.slug ? "true" : undefined
+                        }
+                        className={`min-h-11 w-full rounded-lg border p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${active === lesson.slug ? "border-accent bg-background" : "border-transparent hover:border-border hover:bg-background"}`}
+                      >
+                        <span className="text-xs text-muted">
+                          {lesson.track} · {lesson.minutes} min
+                        </span>
+                        <span className="mt-1 block text-sm leading-6 font-semibold">
+                          {lesson.title}
+                        </span>
+                        {reviewed.includes(lesson.slug) && (
+                          <span className="mt-1 flex items-center gap-1 text-xs text-muted">
+                            <Check size={12} aria-hidden="true" /> Reviewed this
+                            session
+                          </span>
+                        )}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
           </div>
         </>
       ) : (
