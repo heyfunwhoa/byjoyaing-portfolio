@@ -221,6 +221,7 @@ test("About in-page navigation reaches real sections with keyboard links", async
     ["Work & writing", "work-and-writing"],
   ] as const;
   for (const [label, id] of sections) {
+    await nav.locator("summary").press("Enter");
     const link = nav.getByRole("link", { name: label, exact: true });
     await expect(link).toHaveAttribute("href", `#${id}`);
     await link.focus();
@@ -228,6 +229,8 @@ test("About in-page navigation reaches real sections with keyboard links", async
     await link.press("Enter");
     await expect(page).toHaveURL(new RegExp(`#${id}$`));
     const destination = page.locator(`#${id}`);
+    await expect(destination).toBeFocused();
+    await expect(nav.locator("details")).not.toHaveAttribute("open", "");
     await expect(destination).toHaveCount(1);
     await expect(destination).toBeInViewport();
   }
