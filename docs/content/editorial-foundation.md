@@ -168,7 +168,7 @@ Hosted editing is not one of these. Career-prose cleanup comes after them, still
 ## Rollback for the Academy lesson slice
 
 - Unsaved edit: reload the editor.
-- Saved local experiment: `git restore --source=HEAD -- content/academy/lessons/reading-code-and-yaml.json content/academy/lessons/mcp-vs-rest-api.json`, then reload `/ai-academy` and the editor.
+- Saved local experiment: `git restore --source=HEAD -- content/academy/lessons/reading-code-and-yaml.json content/academy/lessons/mcp-vs-rest-api.json`, then reload `/builder-academy` and the editor.
 - After a reviewed content commit: revert that commit and review the rollback PR.
 - Remove the slice: revert the implementation commit so the lesson literals return to `lib/ai-academy.ts` together with the verification-only config. Do not delete only the JSON files while the adapter imports remain.
 

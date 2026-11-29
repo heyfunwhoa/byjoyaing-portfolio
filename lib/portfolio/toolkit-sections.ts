@@ -109,7 +109,7 @@ const definitions = [
       "I use AI for drafting support and am learning how structured, source-grounded information could support research workflows.",
     steps: ["Define the output", "Ground it in sources", "Review the result"],
     status: "Learning · proposed workflow",
-    evidence: { label: "Explore my AI learning lab", href: "/ai-academy" },
+    evidence: { label: "Explore my AI learning lab", href: "/builder-academy" },
     ids: ["chatgpt", "claude", "postgres", "aisdk", "schema", "ingest"],
   },
 ];

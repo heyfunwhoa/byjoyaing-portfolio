@@ -3,14 +3,14 @@ import { expect, test } from "@playwright/test";
 test("Academy metadata discovers the available mission and supports direct resume", async ({
   page,
 }) => {
-  await page.goto("/ai-academy");
+  await page.goto("/builder-academy");
   await page
     .getByText("Explore guides, labs and planned modules", { exact: true })
     .click();
   await page
     .getByRole("link", { name: "Follow one click", exact: true })
     .click();
-  await expect(page).toHaveURL(/\/ai-academy\/journeys\/follow-one-click$/);
+  await expect(page).toHaveURL(/\/builder-academy\/journeys\/follow-one-click$/);
   await expect(
     page.getByRole("heading", { name: "Follow one click", exact: true }),
   ).toBeVisible();
@@ -29,5 +29,5 @@ test("Academy metadata discovers the available mission and supports direct resum
     .getByRole("navigation", { name: "Breadcrumb", exact: true })
     .getByRole("link", { name: "Builder Academy", exact: true })
     .click();
-  await expect(page).toHaveURL(/\/ai-academy$/);
+  await expect(page).toHaveURL(/\/builder-academy$/);
 });

@@ -32,7 +32,18 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [{ source: "/approach", destination: "/about", permanent: true }];
+    return [
+      { source: "/approach", destination: "/about", permanent: true },
+      // Builder Academy moved from /ai-academy (Nov 2026). Keep old links working.
+      { source: "/ai-academy", destination: "/builder-academy", permanent: true },
+      {
+        source: "/ai-academy/:path*",
+        destination: "/builder-academy/:path*",
+        permanent: true,
+      },
+      // Retired orphan page; Home does the same job.
+      { source: "/builder-guide", destination: "/", permanent: true },
+    ];
   },
 };
 

@@ -1,16 +1,16 @@
 import { expect, test } from "@playwright/test";
 
 const lessons = [
-  ["/ai-academy/programming", "Programming Foundations"],
-  ["/ai-academy/version-control", "Git Workflow Essentials"],
-  ["/ai-academy/systems", "Systems Engineering"],
-  ["/ai-academy/dependencies/lockfiles", "Lockfiles & Reproducible Builds"],
-  ["/ai-academy/devops/build-rate-limits", "Build Rate Limits"],
-  ["/ai-academy/playground", "Playground"],
-  ["/ai-academy/playground/skill-builder", "Build a Skill"],
-  ["/ai-academy/playground/research-pipeline", "Research Pipeline Simulator"],
-  ["/ai-academy/journeys/prompting", "Prompting Journey"],
-  ["/ai-academy/journeys/source-verification", "Source Verification Journey"],
+  ["/builder-academy/programming", "Programming Foundations"],
+  ["/builder-academy/version-control", "Git Workflow Essentials"],
+  ["/builder-academy/systems", "Systems Engineering"],
+  ["/builder-academy/dependencies/lockfiles", "Lockfiles & Reproducible Builds"],
+  ["/builder-academy/devops/build-rate-limits", "Build Rate Limits"],
+  ["/builder-academy/playground", "Playground"],
+  ["/builder-academy/playground/skill-builder", "Build a Skill"],
+  ["/builder-academy/playground/research-pipeline", "Research Pipeline Simulator"],
+  ["/builder-academy/journeys/prompting", "Prompting Journey"],
+  ["/builder-academy/journeys/source-verification", "Source Verification Journey"],
   ["/builder-academy/identity-journey", "Identity Journey Lab"],
   ["/builder-academy/credential-risk", "Credential to Identity Risk"],
 ];
@@ -21,9 +21,9 @@ test("direct lesson links expose a usable hierarchy without missing category pag
     const trail = page.getByRole("navigation", { name: "Breadcrumb", exact: true });
     await expect(trail).toHaveCount(1);
     await expect(trail.locator('[aria-current="page"]')).toHaveText(title);
-    await expect(trail.getByRole("link", { name: "Builder Academy", exact: true })).toHaveAttribute("href", "/ai-academy");
+    await expect(trail.getByRole("link", { name: "Builder Academy", exact: true })).toHaveAttribute("href", "/builder-academy");
     const destinations = await trail.getByRole("link").evaluateAll(links => links.map(link => link.getAttribute("href")));
-    expect(destinations.every(href => ["/", "/side-quests", "/ai-academy", "/ai-academy/playground"].includes(href!))).toBe(true);
+    expect(destinations.every(href => ["/", "/side-quests", "/builder-academy", "/builder-academy/playground"].includes(href!))).toBe(true);
     for (const link of await trail.getByRole("link").all()) {
       const box = await link.boundingBox();
       expect(box!.height).toBeGreaterThanOrEqual(44);
@@ -33,24 +33,23 @@ test("direct lesson links expose a usable hierarchy without missing category pag
 });
 
 test("a nested lab can return through Playground to Academy using keyboard links", async ({ page }) => {
-  await page.goto("/ai-academy/playground/research-pipeline");
+  await page.goto("/builder-academy/playground/research-pipeline");
   let trail = page.getByRole("navigation", { name: "Breadcrumb", exact: true });
   const parent = trail.getByRole("link", { name: "Playground", exact: true });
   await parent.focus();
   await expect(parent).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/ai-academy\/playground$/);
+  await expect(page).toHaveURL(/\/builder-academy\/playground$/);
   trail = page.getByRole("navigation", { name: "Breadcrumb", exact: true });
   await trail.getByRole("link", { name: "Builder Academy", exact: true }).click();
-  await expect(page).toHaveURL(/\/ai-academy$/);
+  await expect(page).toHaveURL(/\/builder-academy$/);
 });
 
 const supportingPages = [
   ["/projects?category=technical", "Projects", "Side Quests", "/side-quests"],
   ["/experience", "Experience", "Work", "/work"],
   ["/capabilities", "Capabilities", "Work", "/work"],
-  ["/ai-academy", "Builder Academy", "Side Quests", "/side-quests"],
-  ["/builder-guide", "Builder Guide", "Home", "/"],
+  ["/builder-academy", "Builder Academy", "Side Quests", "/side-quests"],
   ["/account-signal", "LimaCharlie research brief", "Side Quests", "/side-quests"],
   ["/private-work", "Private case studies", "Field Notes", "/field-notes"],
 ];

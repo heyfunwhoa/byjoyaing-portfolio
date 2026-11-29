@@ -1,6 +1,6 @@
 # Builder Academy — Package registries and software supply chains
 
-**Audience:** beginner developers. **Lesson route:** `/ai-academy` → Builder → Package registries, npm and lockfiles.
+**Audience:** beginner developers. **Lesson route:** `/builder-academy` → Builder → Package registries, npm and lockfiles.
 
 ## One-minute explanation
 

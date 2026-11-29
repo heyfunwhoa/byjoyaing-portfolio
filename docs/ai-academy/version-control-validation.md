@@ -1,6 +1,6 @@
 # Builder Academy Git Workflow Essentials — release validation
 
-**Route:** `/ai-academy/version-control`
+**Route:** `/builder-academy/version-control`
 **PR:** [#16](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/16)
 **Release status:** Draft. No claim of live interactive browser QA or user-test success.
 
@@ -39,7 +39,7 @@ Without coaching, ask a beginner to:
 
 Capture device, task success, observed confusion and notes. Do not fabricate test sessions.
 
-The legacy `/ai-academy/git-lab` URL permanently redirects to the new, unambiguous route. Avoid the ambiguous “Git Lab” name because GitLab is an established DevOps product.
+The legacy `/builder-academy/git-lab` URL permanently redirects to the new, unambiguous route. Avoid the ambiguous “Git Lab” name because GitLab is an established DevOps product.
 
 ## Release gate
 

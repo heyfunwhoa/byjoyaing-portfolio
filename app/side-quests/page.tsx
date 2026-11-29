@@ -3,11 +3,10 @@ import { riseIndex } from "@/lib/motion";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { FeaturedSideQuestStrip } from "@/components/featured-side-quest-strip";
 import { GtmRevenueSystem } from "@/components/gtm-revenue-system";
+import { BuildNotes } from "@/components/tools-map";
 import { PageMain } from "@/components/page-main";
-import { featuredSideQuestSlides, featuredSideQuestSlugs,
-} from "@/lib/featured-work";
+import { featuredSideQuestSlides } from "@/lib/featured-work";
 import { academyEntry } from "@/lib/project-presentation";
-import { portfolioEntries } from "@/lib/portfolio-registry";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -21,8 +20,6 @@ export const metadata: Metadata = completePageMetadata(
 },
   "/side-quests",
 );
-
-const featuredSlugSet = new Set<string>(featuredSideQuestSlugs);
 
 const focusLinks = [
   {
@@ -43,9 +40,6 @@ const focusLinks = [
 ] as const;
 
 export default function SideQuestsPage() {
-  const items = portfolioEntries.filter((entry) => entry.kind === "side-quest");
-  const more = items.filter((entry) => !featuredSlugSet.has(entry.slug));
-
   return (
     <PageMain>
       <section className="grid items-center gap-10 border-b border-border py-12 sm:py-16 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
@@ -71,8 +65,8 @@ export default function SideQuestsPage() {
           Selected examples
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-          Start with an account conversation, a source-backed coverage comparison, or a synthetic learning exercise.
-          Filter this short set, then open the directory for every independent project.
+          Start with an account conversation, a source-backed coverage comparison, or a short interactive lesson.
+          The project directory below lists every independent project.
         </p>
         <FeaturedSideQuestStrip slides={featuredSideQuestSlides()} />
       </section>
@@ -86,86 +80,80 @@ export default function SideQuestsPage() {
         <h2 id="academy-entry-title" className="mt-2 font-display text-3xl">Builder Academy</h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">{academyEntry.summary}</p>
         <Link
-          href="/ai-academy"
+          href="/builder-academy"
           className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
         >
           Open Builder Academy
         </Link>
       </section>
 
-      <nav aria-label="Explore independent projects by focus" className="grid gap-3 border-b border-border py-8 md:grid-cols-3">
-        {focusLinks.map((item, index) => (
-          <Link key={item.label} href={item.href} style={riseIndex(index)} className="card-lift rise-in rounded-xl border border-border bg-card p-4 hover:border-accent">
-            <span className="block font-display text-xl">{item.label}</span>
-            <span className="mt-2 block text-sm leading-6 text-muted">{item.detail}</span>
-            <span className="mt-3 block text-sm font-medium text-accent">Explore →</span>
-          </Link>
-        ))}
-      </nav>
-
-      <section className="border-b border-border py-8">
-        <details className="rounded-xl border border-border bg-card p-4 sm:p-5">
-          <summary className="min-h-11 cursor-pointer py-2 font-display text-2xl">
-            Other explorations ({more.length})
-          </summary>
-          <div className="pt-3">
-            <p className="text-sm text-muted">
-              Supporting experiments and concepts; not all are active priorities.
-            </p>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              {more.map((item) => (
-                <Link
-                  href={item.href}
-                  key={item.slug}
-                  className="rounded-lg border border-border p-4 hover:border-accent"
-                >
-                  <span className="block font-semibold">{item.title}</span>
-                  <span className="mt-2 block text-sm leading-6 text-muted">{item.summary}</span>
-                  <span className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent">Explore the project</span>
-                </Link>
-              ))}
-            </div>
-            <div className="mt-9 rounded-xl border border-border bg-card p-6">
-              <h3 className="text-lg font-semibold">Research and tools still taking shape</h3>
-              <p className="mt-2 text-sm leading-6 text-muted">
-                These repositories are part of the longer-term roadmap. They are
-                intentionally not represented as finished portfolio
-                applications.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-4 text-sm">
-                <a
-                  href="https://github.com/heyfunwhoa/security-market-map"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-accent underline"
-                >
-                  Security Market Map ↗
-                </a>
-                <a
-                  href="https://github.com/heyfunwhoa/technical-docs-platform"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-accent underline"
-                >
-                  Technical Documentation Foundation ↗
-                </a>
-              </div>
-            </div>
-          </div>
-        </details>
-      </section>
-      <section id="look-closer" className="scroll-mt-24 py-8"
+      <section
+        id="how-its-built"
+        aria-labelledby="how-its-built-title"
+        className="scroll-mt-24 border-b border-border py-12"
       >
-        <h2 className="font-display text-2xl">Look closer</h2>
-        <p className="mt-3 text-sm leading-6 text-muted">
-          Open a project to inspect its sample, contribution and implementation
-          limits.
+        <p className="editorial-eyebrow text-accent">Behind the builds</p>
+        <h2 id="how-its-built-title" className="mt-2 font-display text-3xl">
+          How I build
+        </h2>
+        <div className="mt-6">
+          <BuildNotes />
+        </div>
+      </section>
+
+      <section
+        id="look-closer"
+        aria-labelledby="look-closer-title"
+        className="scroll-mt-24 py-12"
+      >
+        <h2 id="look-closer-title" className="font-display text-3xl">
+          All independent projects
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+          The directory lists every independent project with its status, sample,
+          and limits. Not all of them are active priorities.
         </p>
-        <Link href="/projects#directory"
-          className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
+        <nav
+          aria-label="Explore independent projects by focus"
+          className="mt-6 grid gap-3 md:grid-cols-3"
         >
-          Explore the project directory →
-        </Link>
+          {focusLinks.map((item, index) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              style={riseIndex(index)}
+              className="card-lift rise-in rounded-xl border border-border bg-card p-4 hover:border-accent"
+            >
+              <span className="block font-display text-xl">{item.label}</span>
+              <span className="mt-2 block text-sm leading-6 text-muted">{item.detail}</span>
+              <span className="mt-3 block text-sm font-medium text-accent">Explore →</span>
+            </Link>
+          ))}
+        </nav>
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <Link
+            href="/projects#directory"
+            className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
+          >
+            Explore the project directory →
+          </Link>
+          <a
+            href="https://github.com/heyfunwhoa/security-market-map"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center text-accent underline"
+          >
+            Security Market Map (research repo) ↗
+          </a>
+          <a
+            href="https://github.com/heyfunwhoa/technical-docs-platform"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center text-accent underline"
+          >
+            Technical Documentation Foundation (repo) ↗
+          </a>
+        </div>
       </section>
     </PageMain>
   );

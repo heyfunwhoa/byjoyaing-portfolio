@@ -29,7 +29,7 @@ test("edit and save the singleton, render the change, then roll back through the
     expect(saved).not.toHaveProperty("check");
     expect(saved).not.toHaveProperty("reviewed");
     const reader = await context.newPage();
-    await reader.goto("/ai-academy");
+    await reader.goto("/builder-academy");
     await reader.getByText(/^Explore learning paths \(\d+\)$/).click();
     await reader
       .getByRole("button", {

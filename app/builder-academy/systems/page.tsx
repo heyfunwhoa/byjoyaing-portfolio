@@ -9,7 +9,7 @@ export const metadata: Metadata = completePageMetadata(
     description:
       "Learn systems architecture, research pipelines, evidence and operations through applied exercises.",
   },
-  "/ai-academy/systems",
+  "/builder-academy/systems",
 );
 
 export default function SystemsPage() {

@@ -174,7 +174,7 @@ Preserve the top-level navigation. Page-level purpose, wireframes, the migration
 | Field Notes | Share practical thinking and useful frameworks | Index and published guides | Real inventories. Unpublished titles labeled. |
 | Side Quests | Introduce independent projects and learning experiences | Index plus `/projects`. Academy was reachable, but not introduced here | Link Academy from this page. Keep it out of primary navigation. |
 | Project pages | Explain a problem, show the contribution, and offer one useful example | `/work/[slug]` | Lead with those three. Status stays secondary. |
-| Builder Academy | Hold the deeper learning experience, reached through Side Quests | `/ai-academy` | One entry from Side Quests. Do not add a seventh nav item. |
+| Builder Academy | Hold the deeper learning experience, reached through Side Quests | `/builder-academy` | One entry from Side Quests. Do not add a seventh nav item. |
 | Contact | Make a conversation easy | Form and links | Keep the working form. |
 
 **Work collections (proposed structure, existing facts only):**

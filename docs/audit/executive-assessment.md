@@ -19,7 +19,7 @@ A visitor who opens a project from Side Quests lands on `/work/[slug]`. The head
 
 `/prototype` is a public 200 with `noindex`. Its `h1` is "Commercial Leader. Curious Builder." The page says it is not the published homepage. The headline still contradicts the accepted positioning for anyone who has the URL.
 
-The sitemap and the index flags disagree. `/ai-academy/programming` is in `app/sitemap.ts` and ships `noindex`. Several academy and builder routes return 200 with no robots meta and are absent from the sitemap, including playground children whose parent is `noindex`. `/work/storytelling-guide` is the same pattern: indexable, unlisted.
+The sitemap and the index flags disagree. `/builder-academy/programming` is in `app/sitemap.ts` and ships `noindex`. Several academy and builder routes return 200 with no robots meta and are absent from the sitemap, including playground children whose parent is `noindex`. `/work/storytelling-guide` is the same pattern: indexable, unlisted.
 
 Title patterns differ because the root title template is `"%s"` only: "About — Kristen Joy Aing" beside "Work | Revenue & GTM Leadership". That is a metadata consistency issue, not a positioning failure.
 
@@ -71,7 +71,7 @@ Ordered by impact on a founder, a sales hiring manager, or a crawler. Effort is 
 | Rank | ID | Priority | Improvement | Evidence | Why it matters |
 | --- | --- | --- | --- | --- | --- |
 | 1 | AUD-01 | P1 | Stop serving "Commercial Leader" on `/prototype`, or require the same production `notFound()` gate the design lab uses. | Live 200, `h1` verified, `app/prototype/page.tsx` | A shared URL contradicts the positioning the homepage gets right. |
-| 2 | AUD-02 | P1 | Make sitemap, `noindex`, and academy routes describe one index policy. | `app/sitemap.ts` includes `/ai-academy/programming`, which is `noindex`. Playground children, journeys, builder-academy pages, and `/work/storytelling-guide` are 200 and unlisted. | Search engines get mixed instructions about what this site is. |
+| 2 | AUD-02 | P1 | Make sitemap, `noindex`, and academy routes describe one index policy. | `app/sitemap.ts` includes `/builder-academy/programming`, which is `noindex`. Playground children, journeys, builder-academy pages, and `/work/storytelling-guide` are 200 and unlisted. | Search engines get mixed instructions about what this site is. |
 | 3 | AUD-03 | P1 | On every `/work/[slug]` page, show Work or Side Quest from `kindBySlug`, and point the header at the matching index without changing the URL. | `isActive` ignores nested `/work/` paths. Detail page does not branch on kind. | Journey C and Journey A currently share a URL that looks like employment work. |
 | 4 | AUD-04 | P1 | Keep the three Work stories as the commercial proof, and fill the case-study frame only with already approved sentences. | `public-stories.ts` withholds amounts. Registry evidence is `requires-review`. | Hiring managers need the selling story to stay easier to scan than the simulators. |
 | 5 | AUD-05 | P2 | Give the homepage one job: positioning, two proof points, one side quest, contact. Leave the full collections on `/work` and `/side-quests`. | Homepage already leads correctly. It also repeats role lines and a side-quest teaser. | Density is the remaining homepage risk, not the headline. |

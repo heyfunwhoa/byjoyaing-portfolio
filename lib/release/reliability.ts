@@ -1,6 +1,6 @@
 export const MAX_GITHUB_ATTEMPTS = 3;
 
-export const PUBLIC_SMOKE_ROUTES = ["/", "/about", "/work", "/contact", "/ai-academy"] as const;
+export const PUBLIC_SMOKE_ROUTES = ["/", "/about", "/work", "/contact", "/builder-academy"] as const;
 
 export const VERCEL_SKIP_PREFIXES = ["docs/operations/", "docs/audit/", ".release/notes/"] as const;
 
