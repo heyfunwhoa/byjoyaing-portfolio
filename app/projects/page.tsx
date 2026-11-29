@@ -45,7 +45,7 @@ export default async function ProjectsPage({
         </div>
       </section>
 
-      <section id="directory" className="scroll-mt-24 border-b border-border py-12">
+      <section id="directory" className="section-enter scroll-mt-24 border-b border-border py-12">
         <h2 className="font-display text-3xl tracking-tight sm:text-4xl">Explore all projects</h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
           Filter by focus or lifecycle stage, then open a project for the problem, the contribution, and one next step.
@@ -62,7 +62,7 @@ export default async function ProjectsPage({
         </div>
       </section>
 
-      <section id="systems" className="scroll-mt-24 py-12">
+      <section id="systems" className="section-enter scroll-mt-24 py-12">
         <h2 className="font-display text-3xl tracking-tight sm:text-4xl">Connected GTM systems</h2>
         <p className="mt-3 max-w-2xl text-base leading-7 text-muted">From market intelligence to customer execution.</p>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
