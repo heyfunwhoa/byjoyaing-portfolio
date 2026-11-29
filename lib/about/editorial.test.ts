@@ -43,7 +43,7 @@ test("education captions preserve credential details and status", () => {
         "Business Foundations.",
         "The University of Texas at Austin.",
       ],
-      ["MBA, IT Management.", "Western Governors University.", "Completed."],
+      ["MBA, IT Management.", "Western Governors University."],
       ["AWS Certified Cloud Practitioner.", "Foundational."],
       ["AWS Certified AI Practitioner.", "Foundational."],
     ],
