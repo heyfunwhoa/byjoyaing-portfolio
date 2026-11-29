@@ -1,7 +1,6 @@
 import { completePageMetadata } from "@/lib/page-metadata";
 import { KeepPhrases } from "@/components/keep-phrases";
 import { BrandAvatar, homeBrandAvatarPortrait } from "@/components/brand-avatar";
-import { ArrowUpRight } from "@/components/icons/arrow-up-right";
 import { ArrowRight } from "@/components/icons/arrow-right";
 import { CelestialFrame } from "@/components/celestial-frame";
 import { EditorialBento } from "@/components/editorial-bento";
@@ -14,7 +13,6 @@ import { getProject, roles, statusCopy, statusHelp } from "@/lib/portfolio";
 import { salesFor } from "@/lib/sales";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PUBLIC_BOOKING_URL } from "@/lib/portfolio/public-contact";
 
 export const metadata: Metadata = completePageMetadata(
   {
@@ -242,16 +240,6 @@ export default function Home() {
             Get in touch {" "}
             <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
           </Link>
-          <a
-            href={PUBLIC_BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Book a time with Kristen Aing (opens Cal.com in a new tab)"
-            className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 min-[420px]:px-1"
-          >
-            Book a time
-            <ArrowUpRight size={16} className="ml-1.5 inline-block size-4 shrink-0" />
-          </a>
           <Link
             href="/about"
             className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 min-[420px]:px-1"
