@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useState, type KeyboardEvent } from "react";
 import {
   atlasInstallGuide,
   findInstallMethod,
@@ -141,29 +141,6 @@ export function InstallMethodLab() {
   const index = installSituations.findIndex((item) => item.id === situationId);
   const situation = installSituations[index];
   const method = findInstallMethod(situation.method);
-  const tablistRef = useRef<HTMLDivElement>(null);
-  const [indicator, setIndicator] = useState<CSSProperties | null>(null);
-
-  // A shared highlight glides to the selected tab so the change is easy to follow.
-  // Until it has measured once, the selected tab keeps its own border (no-JS and
-  // first-paint fallback). Reduced motion turns the glide off.
-  useLayoutEffect(() => {
-    const list = tablistRef.current;
-    if (!list) return;
-    const measure = () => {
-      const tab = list.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
-      if (!tab || list.offsetParent === null) return;
-      setIndicator({
-        transform: `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`,
-        width: tab.offsetWidth,
-        height: tab.offsetHeight,
-      });
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(list);
-    return () => observer.disconnect();
-  }, [situationId]);
 
   function onTabKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     let next = index;
@@ -235,17 +212,8 @@ export function InstallMethodLab() {
         role="tablist"
         aria-label="Where does it need to run?"
         onKeyDown={onTabKeyDown}
-        ref={tablistRef}
-        className="relative mt-2 hidden flex-wrap gap-2 lg:flex"
+        className="mt-2 hidden flex-wrap gap-2 lg:flex"
       >
-        {indicator && (
-          <span
-            aria-hidden="true"
-            data-testid="install-tab-indicator"
-            style={indicator}
-            className="pointer-events-none absolute left-0 top-0 z-10 rounded-lg border border-accent transition-[transform,width,height] duration-200 ease-out motion-reduce:transition-none"
-          />
-        )}
         {installSituations.map((item) => {
           const selected = item.id === situationId;
           return (
@@ -258,10 +226,8 @@ export function InstallMethodLab() {
               aria-controls="install-panel"
               tabIndex={selected ? 0 : -1}
               onClick={() => setSituationId(item.id)}
-              className={`min-h-11 rounded-lg border bg-card px-3 text-sm transition-colors duration-200 motion-reduce:transition-none ${
-                selected
-                  ? `font-semibold text-accent ${indicator ? "border-transparent" : "border-accent"}`
-                  : "border-border"
+              className={`min-h-11 rounded-lg border bg-card px-3 text-sm ${
+                selected ? "border-accent font-semibold text-accent" : "border-border"
               }`}
             >
               {item.label}
