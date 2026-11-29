@@ -1,6 +1,6 @@
 "use client";
 
-import { PUBLIC_CONTACT_EMAIL } from "@/lib/portfolio/public-contact";
+import { linkedinProfile } from "@/lib/portfolio/external-links";
 import {
   useEffect,
   useRef,
@@ -64,7 +64,7 @@ export function InquiryForm({
     } catch {
       setStatus("error");
       setMessage(
-        "Could not send that message. Please try again or use the email link below.",
+        "Could not send that message. Please try again or message me on LinkedIn.",
       );
     } finally {
       submitting.current = false;
@@ -137,14 +137,12 @@ export function InquiryForm({
           </>
         ) : null}
       </div>
-      {status === "error" ? (
-        <a
-          href={`mailto:${PUBLIC_CONTACT_EMAIL}`}
-          className="inline-flex min-h-11 items-center self-start rounded-sm text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-        >
-          Email me instead
-        </a>
-      ) : null}
+      <a
+        href={linkedinProfile.href}
+        className="inline-flex min-h-11 items-center self-start rounded-sm text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      >
+        Message me on LinkedIn
+      </a>
     </form>
   );
 }

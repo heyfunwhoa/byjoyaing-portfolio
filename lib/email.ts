@@ -1,5 +1,4 @@
 import { Resend } from "resend";
-import { PUBLIC_CONTACT_EMAIL } from "./portfolio/public-contact";
 
 export const EMAIL_MAX = {
   name: 80,
@@ -32,15 +31,12 @@ export function getMailConfig() {
   const from =
     process.env.RESEND_FROM ?? "Kristen Aing <onboarding@resend.dev>";
 
-  return { apiKey, inbox, from };
+  return { apiKey, inbox, from, replyTo: process.env.CONTACT_REPLY_TO };
 }
 
 export function missingMailConfigResponse() {
   return Response.json(
-    {
-      error:
-        `Email is not configured yet. Email ${PUBLIC_CONTACT_EMAIL} instead.`,
-    },
+    { error: "The form is temporarily unavailable. Please try again later." },
     { status: 503 },
   );
 }
@@ -146,9 +142,7 @@ export function rejectIfRateLimited(request: Request, email: string) {
     )
   ) {
     return Response.json(
-      {
-        error: `Too many requests. Email ${PUBLIC_CONTACT_EMAIL} instead.`,
-      },
+      { error: "Too many requests. Please try again later." },
       { status: 429 },
     );
   }

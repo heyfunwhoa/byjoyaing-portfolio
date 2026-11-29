@@ -1,6 +1,8 @@
 /** Verified public profiles and official product destinations. No employer/customer links. */
+export const linkedinProfile = { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/kristenaing" } as const;
+
 export const socialProfiles = [
-  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/kristenaing" },
+  linkedinProfile,
   { id: "github", label: "GitHub", href: "https://github.com/heyfunwhoa" },
 ] as const;
 

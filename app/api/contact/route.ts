@@ -9,7 +9,6 @@ import {
   rejectIfBot,
   rejectIfRateLimited,
 } from "@/lib/email";
-import { PUBLIC_CONTACT_EMAIL } from "@/lib/portfolio/public-contact";
 
 export const runtime = "nodejs";
 
@@ -59,7 +58,7 @@ export async function POST(request: Request) {
   const limited = rejectIfRateLimited(request, email);
   if (limited) return limited;
 
-  const { apiKey, inbox, from } = getMailConfig();
+  const { apiKey, inbox, from, replyTo } = getMailConfig();
   if (!apiKey || !inbox) {
     return missingMailConfigResponse();
   }
@@ -90,12 +89,12 @@ export async function POST(request: Request) {
       resend.emails.send({
     from,
     to: email,
-    replyTo: PUBLIC_CONTACT_EMAIL,
+    replyTo,
     subject: "I received your message",
     html: `
       <p>Hi ${safeName},</p>
       <p>Thanks for writing from the portfolio site. I got your note and will reply if I can help.</p>
-      <p>If you want to add context in the meantime, just reply to this email.</p>
+      ${replyTo ? "<p>If you want to add context in the meantime, just reply to this email.</p>" : ""}
       <p>— Kristen Aing</p>
     `,
   }),
@@ -103,7 +102,7 @@ export async function POST(request: Request) {
 
   if (!delivery.accepted) {
     return Response.json(
-      { error: "Could not send that message. Try email instead." },
+      { error: "Could not send that message. Please try again later." },
       { status: 502 },
     );
   }

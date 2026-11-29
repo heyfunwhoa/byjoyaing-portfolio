@@ -1,7 +1,6 @@
 import { publicSiteOrigin } from "@/lib/site-origin";
 import { Mark } from "@/components/mark";
 import { VercelAnalytics } from "@/components/vercel-analytics";
-import { EmailLink } from "@/components/email-link";
 import { SiteHeader } from "@/components/site-header";
 import { SocialLinks } from "@/components/social-links";
 import { socialProfiles } from "@/lib/portfolio/external-links";
@@ -109,10 +108,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   </Link>
                 ))}
               </nav>
-              <div className="flex items-center gap-2" aria-label="Contact and social links">
-                <EmailLink placement="footer" />
-                <SocialLinks placement="footer" />
-              </div>
+              <SocialLinks placement="footer" />
               </div>
             </div>
           </footer>
