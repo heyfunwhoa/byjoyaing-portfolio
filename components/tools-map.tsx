@@ -30,8 +30,8 @@ export function BuildNotes({
         <p className="editorial-eyebrow text-accent">Behind the build</p>
         <h3 className="mt-2 text-xl font-semibold">How this site is built</h3>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-          This portfolio is an independent build where I practice turning ideas
-          into clear content, useful interactions, and reusable resources.
+          This portfolio is where I practice turning ideas into clear content,
+          useful interactions, and reusable resources.
         </p>
         <details className="mt-4 rounded-xl border border-border bg-background px-4 open:border-accent">
           <summary className="min-h-11 cursor-pointer rounded-sm py-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
