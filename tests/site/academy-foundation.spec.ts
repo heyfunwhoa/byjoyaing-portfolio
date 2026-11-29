@@ -80,10 +80,11 @@ test("builder paths, prerequisites and planned resources remain independently re
   await expect(
     page.getByRole("navigation", { name: "Selected learning path" }),
   ).toHaveCount(0);
-  await expect(page.locator("#topic")).toHaveValue("All");
-  await page
-    .getByText("Explore guides, labs and planned modules", { exact: true })
-    .click();
+  const library = page.getByRole("region", { name: "Lesson library" });
+  // The open lesson's topic is expanded; other topics open on demand.
+  await expect(library.locator("details", { hasText: "Frontend and content" })).toHaveAttribute("open", "");
+  await library.locator("summary", { hasText: "How software gets built" }).click();
+  await library.locator("summary", { hasText: "APIs, data and integrations" }).click();
   await expect(
     page.getByText("Partly available · guided tutorials", { exact: true }),
   ).toBeVisible();

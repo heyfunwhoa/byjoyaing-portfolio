@@ -1,6 +1,6 @@
 "use client";
 import { CollectionBreadcrumb } from "@/components/collection-breadcrumb";
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   getLessonGuidance,
@@ -19,11 +19,7 @@ import { LearningPathPicker } from "@/components/ai-academy/learning-path-picker
 import { LessonLibrary } from "@/components/ai-academy/lesson-library";
 import { LessonOutline } from "@/components/ai-academy/lesson-outline";
 import { lessons, workflows } from "@/lib/ai-academy";
-import {
-  getLessonTopic,
-  lessonTopics,
-  type TopicId,
-} from "@/lib/academy/topics";
+
 const academyTabs = [
   ["learn", "01 / Learn"],
   ["apply", "02 / Apply AI"],
@@ -32,29 +28,16 @@ const academyTabs = [
 type AcademyTab = (typeof academyTabs)[number][0];
 const button =
   "rounded-lg border border-border px-3 py-2 text-sm transition hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-export function Academy({ resources }: { resources?: ReactNode }) {
+export function Academy() {
   const [tab, setTab] = useState<AcademyTab>("learn");
   const [pathId, setPathId] = useState<string | null>(null);
-  const [topic, setTopic] = useState<TopicId | "All">("All");
-  const inTopic = (slug: string) =>
-    topic === "All" || getLessonTopic(slug)?.id === topic;
   const [active, setActive] = useState("idea-to-verified-release");
   const [answer, setAnswer] = useState<number | null>(null);
   const [reviewed, setReviewed] = useState<string[]>([]);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [selected, setSelected] = useState(workflows[0].title);
-  const lesson =
-    lessons.find((l) => l.slug === active && inTopic(l.slug)) ??
-    lessons.find((l) => inTopic(l.slug)) ??
-    lessons[0];
-  const filtered = useMemo(
-    () =>
-      lessons.filter(
-        (l) => topic === "All" || getLessonTopic(l.slug)?.id === topic,
-      ),
-    [topic],
-  );
+  const lesson = lessons.find((l) => l.slug === active) ?? lessons[0];
   const matches = useMemo(
     () =>
       workflows.filter(
@@ -75,7 +58,7 @@ export function Academy({ resources }: { resources?: ReactNode }) {
     ? selectedPath.slugs
         .map((slug) => lessons.find((item) => item.slug === slug)!)
         .filter(Boolean)
-    : filtered;
+    : lessons;
   const position = sequence.findIndex((item) => item.slug === lesson.slug);
   function selectLesson(slug: string, keepPath = false) {
     setActive(slug);
@@ -88,7 +71,6 @@ export function Academy({ resources }: { resources?: ReactNode }) {
     const path = learningPaths.find((item) => item.id === id);
     if (!path) return;
     setPathId(path.id);
-    setTopic("All");
     selectLesson(path.slugs[0], true);
   }
   function markReviewed() {
@@ -218,10 +200,7 @@ export function Academy({ resources }: { resources?: ReactNode }) {
                           aria-current={active === slug ? "step" : undefined}
                           aria-label={item.title}
                           className={`min-h-11 w-full rounded-lg border px-3 py-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${active === slug ? "border-accent bg-background font-semibold" : "border-border"}`}
-                          onClick={() => {
-                            setTopic("All");
-                            selectLesson(slug, true);
-                          }}
+                          onClick={() => selectLesson(slug, true)}
                         >
                           {index + 1}. {item.title}
                         </button>
@@ -245,20 +224,9 @@ export function Academy({ resources }: { resources?: ReactNode }) {
               </nav>
             ) : (
               <LessonLibrary
-                lessons={filtered}
+                lessons={lessons}
                 active={lesson.slug}
-                topic={topic}
                 reviewed={reviewed}
-                onTopicChange={(nextTopic) => {
-                  setTopic(nextTopic);
-                  setPathId(null);
-                  const first = lessons.find(
-                    (item) =>
-                      nextTopic === "All" ||
-                      getLessonTopic(item.slug)?.id === nextTopic,
-                  );
-                  if (first) selectLesson(first.slug);
-                }}
                 onSelect={selectLesson}
               />
             )}
@@ -310,10 +278,7 @@ export function Academy({ resources }: { resources?: ReactNode }) {
                         <button
                           type="button"
                           className="min-h-11 text-left text-sm text-accent underline underline-offset-4"
-                          onClick={() => {
-                            setTopic("All");
-                            selectLesson(slug);
-                          }}
+                          onClick={() => selectLesson(slug)}
                         >
                           {prerequisite.title}
                         </button>
@@ -475,10 +440,8 @@ export function Academy({ resources }: { resources?: ReactNode }) {
               className="mt-7 border-t border-border pt-5"
             >
               <p className="text-sm text-muted">
-                {selectedPath
-                  ? selectedPath.title
-                  : `${topic === "All" ? "All lessons" : (lessonTopics.find((item) => item.id === topic)?.title ?? "All lessons")} catalog`}{" "}
-                · Lesson {position + 1} of {sequence.length}
+                {selectedPath ? selectedPath.title : "All lessons catalog"} ·
+                Lesson {position + 1} of {sequence.length}
               </p>
               <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:justify-between">
                 {position > 0 ? (
@@ -700,7 +663,6 @@ export function Academy({ resources }: { resources?: ReactNode }) {
           {copyStatus}
         </p>
       ) : null}
-      <div className="mt-10">{resources}</div>
       <p className="mt-5 text-xs leading-6 text-muted">
         Reviewed this session: {reviewed.length} / {lessons.length}. Review
         tracking resets when you leave this page.

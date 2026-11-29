@@ -34,7 +34,7 @@ test("lesson search preserves the open lesson and supports empty-result recovery
     .press("Enter");
   await expect(library.getByRole("searchbox")).toBeFocused();
   await expect(library.getByRole("status")).toHaveText(
-    "39 lessons in this view",
+    "39 lessons in 8 topics",
   );
   await expect(heading).toHaveText("What happens when a background job fails?");
   await expect(
@@ -79,20 +79,6 @@ test("recommended path, lesson contents and resources form a keyboard journey", 
     page.getByRole("region", { name: "Lesson library" }),
   ).toBeVisible();
   await expect(heading).toHaveText("Privacy, security and human oversight");
-  // Supporting resources follow the workspace, so they cannot push the lesson down.
-  expect(
-    await page.locator("#academy-panel").evaluate((panel) => {
-      const resources = [...document.querySelectorAll("summary")].find((item) =>
-        item.textContent?.includes("Explore guides, labs"),
-      );
-      return resources
-        ? Boolean(
-            panel.compareDocumentPosition(resources) &
-            Node.DOCUMENT_POSITION_FOLLOWING,
-          )
-        : false;
-    }),
-  ).toBe(true);
 });
 
 test("library and lesson controls reflow at phone, tablet and desktop widths", async ({
@@ -106,9 +92,10 @@ test("library and lesson controls reflow at phone, tablet and desktop widths", a
     const library = page.getByRole("region", { name: "Lesson library" });
     await library.getByRole("searchbox").fill("models");
     await expect(library.getByRole("status")).toContainText("found");
+    // Search opens every matching topic, at every width.
     await expect(
-      library.getByLabel("Choose a lesson", { exact: true }),
-    ).toBeVisible({ visible: width < 1024 });
+      library.getByRole("button", { name: /LLMs, models, inference/ }),
+    ).toBeVisible();
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

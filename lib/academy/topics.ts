@@ -1,6 +1,7 @@
 /**
  * Library topics. Each lesson belongs to exactly one topic; the catalog lists
- * topics in this order. Learning paths are separate curated sequences.
+ * topics in this order. `labs` are academyResources ids shown as practice for
+ * the topic. Learning paths are separate curated sequences.
  */
 export const lessonTopics = [
   {
@@ -12,6 +13,7 @@ export const lessonTopics = [
       "package-registries",
       "cursor-workflows",
     ],
+    labs: ["programming", "version-control", "lockfiles", "build-rate-limits"],
   },
   {
     id: "frontend",
@@ -21,6 +23,7 @@ export const lessonTopics = [
       "storybook-visual-regression",
       "cms-fundamentals",
     ],
+    labs: [],
   },
   {
     id: "systems",
@@ -32,6 +35,7 @@ export const lessonTopics = [
       "integration-registry-finops",
       "measure-product-use-safely",
     ],
+    labs: ["follow-one-click", "systems-roadmap"],
   },
   {
     id: "security",
@@ -41,6 +45,7 @@ export const lessonTopics = [
       "security-hardening-release-gates",
       "secure-account-import-research",
     ],
+    labs: ["identity-journey", "credential-risk"],
   },
   {
     id: "ai-basics",
@@ -53,16 +58,19 @@ export const lessonTopics = [
       "privacy",
       "verification",
     ],
+    labs: ["playground"],
   },
   {
     id: "building-with-ai",
     title: "Building with AI",
     slugs: ["evaluate-ai-models", "skills", "fde-ai-agent-engineering"],
+    labs: [],
   },
   {
     id: "gtm-research",
     title: "GTM research",
     slugs: ["gtm-research", "evidence-based-product-request"],
+    labs: [],
   },
   {
     id: "enterprise-deal-cycle",
@@ -82,6 +90,7 @@ export const lessonTopics = [
       "evaluation-readout",
       "evaluation-handoff",
     ],
+    labs: [],
   },
 ] as const;
 

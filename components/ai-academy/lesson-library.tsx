@@ -1,34 +1,38 @@
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { Search, ArrowDown, Check } from "lucide-react";
 import type { Lesson } from "@/lib/ai-academy";
 import {
-  getLessonTopic,
-  lessonTopics,
-  type TopicId,
-} from "@/lib/academy/topics";
+  academyResources,
+  availabilityLabels,
+} from "@/lib/academy/lesson-guidance";
+import { getLessonTopic, lessonTopics } from "@/lib/academy/topics";
 
 const control =
   "min-h-11 w-full rounded-lg border border-border bg-card px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-/** A bounded catalog. Searching never changes the open lesson or its answer. */
+/**
+ * Lessons grouped into collapsible topics. Each topic shows its size, time and
+ * this session's review progress; practice labs sit under their topic.
+ * Searching never changes the open lesson or its answer.
+ */
 export function LessonLibrary({
   lessons,
   active,
-  topic,
   reviewed,
-  onTopicChange,
   onSelect,
 }: {
   lessons: Lesson[];
   active: string;
-  topic: TopicId | "All";
   reviewed: string[];
-  onTopicChange: (topic: TopicId | "All") => void;
   onSelect: (slug: string) => void;
 }) {
   const [query, setQuery] = useState("");
+  // Topics the reader has opened or closed; unset topics follow the default.
+  const [toggled, setToggled] = useState<Record<string, boolean>>({});
   const searchRef = useRef<HTMLInputElement>(null);
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const searching = terms.length > 0;
   const matches = lessons.filter((lesson) =>
     terms.every((term) =>
       `${lesson.title} ${lesson.summary} ${lesson.track} ${getLessonTopic(lesson.slug)?.title ?? ""}`
@@ -36,17 +40,28 @@ export function LessonLibrary({
         .includes(term),
     ),
   );
-  const selectedInResults = matches.some((lesson) => lesson.slug === active);
-  // Group results under their topic, in catalog order.
+  const activeTopic = getLessonTopic(active)?.id;
   const groups = lessonTopics
-    .map((item) => ({
-      ...item,
-      lessons: matches.filter(
-        (lesson) => getLessonTopic(lesson.slug)?.id === item.id,
-      ),
-    }))
-    .filter((group) => group.lessons.length > 0);
-  const showHeadings = groups.length > 1;
+    .map((topic) => {
+      const all = lessons.filter(
+        (lesson) => getLessonTopic(lesson.slug)?.id === topic.id,
+      );
+      return {
+        ...topic,
+        all,
+        shown: searching
+          ? matches.filter(
+              (lesson) => getLessonTopic(lesson.slug)?.id === topic.id,
+            )
+          : all,
+        minutes: all.reduce((sum, lesson) => sum + lesson.minutes, 0),
+        done: all.filter((lesson) => reviewed.includes(lesson.slug)).length,
+        labs: topic.labs
+          .map((id) => academyResources.find((item) => item.id === id))
+          .filter((item) => item !== undefined),
+      };
+    })
+    .filter((group) => !searching || group.shown.length > 0);
 
   return (
     <section
@@ -84,34 +99,16 @@ export function LessonLibrary({
           aria-describedby="lesson-results"
         />
       </div>
-      <label htmlFor="topic" className="mt-4 mb-2 block text-sm font-medium">
-        Topic
-      </label>
-      <select
-        id="topic"
-        value={topic}
-        onChange={(event) => {
-          setQuery("");
-          onTopicChange(event.target.value as TopicId | "All");
-        }}
-        className={control}
-      >
-        <option value="All">All topics</option>
-        {lessonTopics.map((item) => (
-          <option key={item.id} value={item.id}>
-            {item.title} ({item.slugs.length})
-          </option>
-        ))}
-      </select>
       <p
         id="lesson-results"
         role="status"
         className="mt-3 text-xs leading-5 text-muted"
       >
-        {matches.length} {matches.length === 1 ? "lesson" : "lessons"}
-        {query.trim() ? " found" : " in this view"}
+        {searching
+          ? `${matches.length} ${matches.length === 1 ? "lesson" : "lessons"} found`
+          : `${lessons.length} lessons in ${lessonTopics.length} topics`}
       </p>
-      {query && (
+      {searching && (
         <button
           type="button"
           className="min-h-11 text-sm text-accent underline underline-offset-4"
@@ -123,57 +120,40 @@ export function LessonLibrary({
           Clear lesson search
         </button>
       )}
-      {matches.length ? (
-        <>
-          <div className="mt-3 flex flex-col gap-2 text-sm font-medium lg:hidden">
-            <label htmlFor="lesson-choice">Choose a lesson</label>
-            <select
-              id="lesson-choice"
-              className={control}
-              value={selectedInResults ? active : ""}
-              onChange={(event) => onSelect(event.target.value)}
-            >
-              {!selectedInResults && (
-                <option value="" disabled>
-                  Choose from the results
-                </option>
-              )}
-              {groups.map((group) =>
-                showHeadings ? (
-                  <optgroup key={group.id} label={group.title}>
-                    {group.lessons.map((lesson) => (
-                      <option key={lesson.slug} value={lesson.slug}>
-                        {lesson.title}
-                      </option>
-                    ))}
-                  </optgroup>
-                ) : (
-                  group.lessons.map((lesson) => (
-                    <option key={lesson.slug} value={lesson.slug}>
-                      {lesson.title}
-                    </option>
-                  ))
-                ),
-              )}
-            </select>
-          </div>
-          <div className="mt-3 hidden max-h-[min(55vh,28rem)] overflow-y-auto overscroll-contain p-1 lg:block">
-            {groups.map((group) => (
-              <section
+      {groups.length ? (
+        <div className="mt-3 space-y-2">
+          {groups.map((group) => {
+            const open = searching
+              ? true
+              : (toggled[group.id] ?? group.id === activeTopic);
+            return (
+              <details
                 key={group.id}
-                aria-labelledby={showHeadings ? `topic-${group.id}` : undefined}
-                className="mb-4 last:mb-0"
+                open={open}
+                onToggle={(event) => {
+                  if (searching) return;
+                  const next = event.currentTarget.open;
+                  if (next !== open)
+                    setToggled((current) => ({ ...current, [group.id]: next }));
+                }}
+                className="rounded-lg border border-border bg-background px-3 open:border-accent"
               >
-                {showHeadings && (
-                  <h3
-                    id={`topic-${group.id}`}
-                    className="mb-1 px-3 text-xs font-semibold tracking-wide text-muted uppercase"
-                  >
-                    {group.title}
-                  </h3>
-                )}
-                <ul className="space-y-2">
-                  {group.lessons.map((lesson) => (
+                <summary className="min-h-11 cursor-pointer rounded-sm py-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                  <span className="text-sm font-semibold">{group.title}</span>
+                  <span className="mt-0.5 block text-xs text-muted">
+                    {group.all.length}{" "}
+                    {group.all.length === 1 ? "lesson" : "lessons"} ·{" "}
+                    {group.minutes} min
+                    {group.done > 0 && (
+                      <>
+                        {" "}
+                        · {group.done} of {group.all.length} reviewed
+                      </>
+                    )}
+                  </span>
+                </summary>
+                <ul className="space-y-1 pb-3">
+                  {group.shown.map((lesson) => (
                     <li key={lesson.slug}>
                       <button
                         type="button"
@@ -181,10 +161,10 @@ export function LessonLibrary({
                         aria-current={
                           active === lesson.slug ? "true" : undefined
                         }
-                        className={`min-h-11 w-full rounded-lg border p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${active === lesson.slug ? "border-accent bg-background" : "border-transparent hover:border-border hover:bg-background"}`}
+                        className={`min-h-11 w-full rounded-lg border p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${active === lesson.slug ? "border-accent bg-card" : "border-transparent hover:border-border hover:bg-card"}`}
                       >
                         <span className="text-xs text-muted">
-                          {lesson.track} · {lesson.minutes} min
+                          {lesson.level} · {lesson.minutes} min
                         </span>
                         <span className="mt-1 block text-sm leading-6 font-semibold">
                           {lesson.title}
@@ -199,10 +179,33 @@ export function LessonLibrary({
                     </li>
                   ))}
                 </ul>
-              </section>
-            ))}
-          </div>
-        </>
+                {!searching && group.labs.length > 0 && (
+                  <div className="border-t border-border pt-3 pb-3">
+                    <p className="px-3 text-xs font-semibold tracking-wide text-muted uppercase">
+                      Practice
+                    </p>
+                    <ul className="mt-1 space-y-1">
+                      {group.labs.map((lab) => (
+                        <li key={lab.id} className="px-3 py-1">
+                          <span className="block text-xs text-muted">
+                            {availabilityLabels[lab.availability]} ·{" "}
+                            {lab.format}
+                          </span>
+                          <Link
+                            href={lab.href}
+                            className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          >
+                            {lab.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </details>
+            );
+          })}
+        </div>
       ) : (
         <div className="mt-3 rounded-lg border border-dashed border-border p-4 text-sm leading-6">
           <p className="font-semibold">No lessons found</p>

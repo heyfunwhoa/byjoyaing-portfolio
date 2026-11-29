@@ -36,3 +36,17 @@ test("learning paths keep their own sequences", () => {
   const delivery = learningPaths.find((path) => path.id === "delivery");
   assert.equal(delivery?.slugs[1], "privacy");
 });
+
+test("every non-planned academy resource is listed under exactly one topic", async () => {
+  const { academyResources } = await import("./lesson-guidance.ts");
+  const listed = lessonTopics.flatMap((topic) => [...topic.labs]);
+  assert.equal(
+    new Set(listed).size,
+    listed.length,
+    "a lab is listed in two topics",
+  );
+  const ids = academyResources
+    .filter((resource) => resource.availability !== "planned")
+    .map((resource) => resource.id);
+  assert.deepEqual([...listed].sort(), [...ids].sort());
+});
