@@ -1,5 +1,9 @@
 # Component adoption
 
+## Portfolio navigation and feedback cues (proposed)
+
+Side Quests pairs Lucide file, play and external-link icons with destination-specific actions. Interactive cards jump to the existing guided example disclosure. Academy reuses its path order, named lesson navigation and session review state. The practice mission uses a check for its existing passed-check result. Experience reuses its timeline rail and applies role, company and dates in the same order. Contact keeps its existing live status region and pairs the written result with a success or error icon. All status and action icons are supplementary to visible text.
+
 ## Work story cues (proposed)
 
 Work reuses its three Radix disclosure cards and existing Lucide symbols. Each card uses one evidence label. The expanded story uses the existing responsibility text under My role and the existing evidence under What changed. The section remains in the same reading order and uses the existing evidence panel. Card labels wrap on phones, and the keyboard disclosure and return focus use the existing controls. Verification and preview are recorded in the adopting PR.

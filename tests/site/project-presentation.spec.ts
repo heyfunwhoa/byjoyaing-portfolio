@@ -90,3 +90,20 @@ test("side quests offers one academy entry, one revenue system, and no status pi
   await expect(card.getByText(/does not save a scenario/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
+
+
+test("featured Side Quests distinguish interactive examples, case studies, and source links", async ({ page }) => {
+  await page.goto("/side-quests");
+  const links = page.getByRole("list", { name: "Featured builds", exact: true });
+  const examples = links.getByRole("link", { name: /^Try the interactive example for / });
+  await expect(examples).toHaveCount(2);
+  const destinations = ["/work/account-intelligence#guided-example", "/work/detector-coverage-atlas#guided-example"];
+  for (const [index, href] of destinations.entries()) {
+    await expect(examples.nth(index)).toHaveAttribute("href", href);
+    await examples.nth(index).press("Enter");
+    await expect(page.locator("#guided-example")).toHaveAttribute("open", "");
+    await page.goBack();
+  }
+  await expect(links.getByRole("link", { name: /^Read the case study for / })).toHaveAttribute("href", "/work/a-keys-day");
+  await expect(page.getByRole("link", { name: /View Security Market Map source on GitHub/ })).toHaveAttribute("target", "_blank");
+});

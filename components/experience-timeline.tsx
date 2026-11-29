@@ -2,9 +2,22 @@ import { roles } from "@/lib/portfolio";
 import Link from "next/link";
 import { TimelineTrack } from "@/components/timeline-track";
 import { riseIndex } from "@/lib/motion";
-import { Item, ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item";
+import { Item, ItemContent, ItemDescription } from "@/components/ui/item";
 
 type RelatedLink = { href: string; label: string };
+
+function RoleHeading({ role, earlier = false }: { role: (typeof roles)[number]; earlier?: boolean }) {
+  const Heading = earlier ? "h4" : "h3";
+  return (
+    <div>
+      <Heading className={earlier ? "text-base font-semibold" : "text-xl font-semibold"}>{role.title}</Heading>
+      <p className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
+        <span className="font-medium">{role.company}</span>
+        {role.years && <span className="tabular-nums text-accent">{role.years}</span>}
+      </p>
+    </div>
+  );
+}
 
 /** Roles before this index are the security selling career; later ones render compactly. */
 const EARLIER_CAREER_START = 4;
@@ -56,11 +69,7 @@ export function ExperienceTimeline({
                 data-timeline-dot
                 className={`timeline-dot absolute top-1.5 -left-[0.4375rem] size-3.5 rounded-full border-2 border-accent data-[reached=true]:bg-accent ${index === 0 ? "bg-accent" : "bg-background"}`}
               />
-              {"years" in role && role.years ? (
-                <p className="editorial-eyebrow text-accent">{role.years}</p>
-              ) : null}
-              <h3 className="mt-1 text-xl font-semibold">{role.company}</h3>
-              <p className="mt-1 font-medium">{role.title}</p>
+              <RoleHeading role={role} />
               <p className="mt-1 text-sm text-muted">{role.category}</p>
               <ul className="mt-3 max-w-2xl list-disc space-y-2 pl-5 text-base leading-7 text-muted">
                 {role.points.map((point) => (
@@ -92,13 +101,7 @@ export function ExperienceTimeline({
                 >
                   <li>
                     <ItemContent className="min-w-0">
-                      <ItemTitle className="flex-wrap gap-x-2 text-base">
-                        <span className="font-semibold">{role.company}</span>
-                        {"years" in role && role.years ? (
-                          <span className="font-normal text-muted">{role.years}</span>
-                        ) : null}
-                      </ItemTitle>
-                      <p className="text-sm font-medium">{role.title}</p>
+                      <RoleHeading role={role} earlier />
                       <ItemDescription className="line-clamp-none max-w-2xl text-pretty text-muted">
                         {role.points[0]}
                       </ItemDescription>

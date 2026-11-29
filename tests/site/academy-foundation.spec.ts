@@ -154,8 +154,13 @@ test("lesson sequence supports keyboard next and previous without completing a q
   await expect(page.getByRole("heading", { name: "AI, models and assistants", exact: true })).toBeFocused();
   const sequence = page.getByRole("navigation", { name: "Lesson sequence" });
   await expect(sequence.getByRole("button", { name: /Previous:/ })).toHaveCount(0);
-  await sequence.getByRole("button", { name: /^Next:/ }).press("Enter");
+  await expect(page.getByRole("article").getByText(/^Lesson 1 of /)).toBeVisible();
+  await sequence.getByRole("button", { name: "Next: From rules to AI agents", exact: true }).press("Enter");
   await expect(page.getByRole("heading", { name: "From rules to AI agents", exact: true })).toBeFocused();
+  await expect(page.getByRole("article").getByText(/^Lesson 2 of /)).toBeVisible();
+  await page.getByRole("button", { name: "Mark as reviewed", exact: true }).press("Enter");
+  const path = page.getByRole("navigation", { name: "Selected learning path" });
+  await expect(path.getByRole("button", { name: /From rules to AI agents Reviewed this session/ })).toBeVisible();
   await sequence.getByRole("button", { name: /Previous:/ }).press("Enter");
   await expect(page.getByRole("heading", { name: "AI, models and assistants", exact: true })).toBeFocused();
 });

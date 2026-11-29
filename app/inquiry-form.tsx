@@ -1,6 +1,8 @@
 "use client";
 
 import { contactFieldError, contactFields, EMAIL_MAX, minMessageLength, minNameLength, type ContactField } from "@/lib/contact-fields";
+import Image from "next/image";
+import { CircleAlert, CircleCheck, Mail } from "lucide-react";
 import { linkedinProfile } from "@/lib/portfolio/external-links";
 import {
   useEffect,
@@ -118,7 +120,10 @@ export function InquiryForm({
       data-ph-no-autocapture=""
       className="relative scroll-mt-24 flex max-w-xl flex-col gap-4 lg:max-w-none"
     >
-      <h2 id="access" className="scroll-mt-24 text-xl font-semibold">Send a message</h2>
+      <h2 id="access" className="flex scroll-mt-24 items-center gap-2 text-xl font-semibold">
+        <Mail size={20} className="shrink-0 text-accent" aria-hidden="true" />
+        Send a message
+      </h2>
       <p className="text-sm text-muted">All fields are required.</p>
       <div className="hidden" aria-hidden="true">
         <label>
@@ -179,7 +184,9 @@ export function InquiryForm({
       >
         {message ? (
           <>
-            <p className="font-medium text-foreground">
+            <p className="flex items-center gap-2 font-medium text-foreground">
+              {status === "error" && <CircleAlert size={18} className="shrink-0 text-accent" aria-hidden="true" />}
+              {status === "sent" && <CircleCheck size={18} className="shrink-0 text-accent" aria-hidden="true" />}
               {status === "error" ? "Message not sent" : status === "sent" ? "Message sent" : "Sending"}
             </p>
             <p className="mt-1 text-muted">{message}</p>
@@ -188,8 +195,9 @@ export function InquiryForm({
       </div>
       <a
         href={linkedinProfile.href}
-        className="inline-flex min-h-11 items-center self-start rounded-sm text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className="inline-flex min-h-11 items-center gap-2 self-start rounded-sm text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
+        <Image src="/logos/social/linkedin.svg" width={18} height={18} alt="" unoptimized className="shrink-0" />
         Message me on LinkedIn
       </a>
     </form>
