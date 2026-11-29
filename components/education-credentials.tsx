@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import {
   Item,
-  ItemActions,
   ItemContent,
   ItemDescription,
   ItemGroup,
@@ -147,8 +146,8 @@ export function EducationCredentials({
                   ))}
                   {credential.status ? (
                     <Badge
-                      variant="outline"
-                      className="mt-1.5 border-accent/40 bg-background text-accent"
+                      variant="secondary"
+                      className="mt-1.5 bg-surface-sage text-foreground"
                     >
                       {credential.status}
                     </Badge>
@@ -196,17 +195,15 @@ export function EducationCredentials({
                       {detail}
                     </ItemDescription>
                   ))}
-                </ItemContent>
-                {credential.status ? (
-                  <ItemActions>
+                  {credential.status ? (
                     <Badge
                       variant="secondary"
-                      className="bg-surface-sage text-foreground"
+                      className="mt-1.5 bg-surface-sage text-foreground"
                     >
                       {credential.status}
                     </Badge>
-                  </ItemActions>
-                ) : null}
+                  ) : null}
+                </ItemContent>
               </Item>
             ))}
           </ItemGroup>
