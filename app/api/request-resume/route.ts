@@ -53,7 +53,7 @@ export async function POST(request: Request) {
   const limited = rejectIfRateLimited(request, email);
   if (limited) return limited;
 
-  const { apiKey, inbox, from } = getMailConfig();
+  const { apiKey, inbox, from, replyTo } = getMailConfig();
   if (!apiKey || !inbox) {
     return missingMailConfigResponse();
   }
@@ -98,12 +98,12 @@ export async function POST(request: Request) {
       resend.emails.send({
     from,
     to: email,
-    replyTo: inbox,
+    replyTo,
     subject: "I received your resume request",
     html: `
       <p>Hi ${safeName},</p>
       <p>Thanks for requesting my resume from the portfolio site. I got it, and I’ll email the PDF if it’s a good fit.</p>
-      <p>If you want to add context in the meantime, just reply to this email.</p>
+      ${replyTo ? "<p>If you want to add context in the meantime, just reply to this email.</p>" : ""}
       <p>— Kristen Aing</p>
     `,
   }),
@@ -111,7 +111,7 @@ export async function POST(request: Request) {
 
   if (!delivery.accepted) {
     return Response.json(
-      { error: "Could not send that request. Try email instead." },
+      { error: "Could not send that request. Please try again later." },
       { status: 502 },
     );
   }

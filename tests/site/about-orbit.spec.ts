@@ -191,7 +191,7 @@ test("Mobile About header and footer remain readable and reachable", async ({ pa
     const links = footer.getByRole("navigation", { name: "Footer" });
     await expect(links.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");
     const navBounds = await links.boundingBox();
-    const social = footer.getByLabel("Contact and social links");
+    const social = footer.getByRole("list", { name: "Social profiles" });
     const socialBounds = await social.boundingBox();
     expect(navBounds).not.toBeNull();
     expect(socialBounds).not.toBeNull();

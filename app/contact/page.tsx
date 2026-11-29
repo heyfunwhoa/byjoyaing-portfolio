@@ -1,9 +1,7 @@
 import { completePageMetadata } from "@/lib/page-metadata";
 import { resolvePlaybookRequest } from "@/lib/playbook-request";
 import { InquiryForm } from "@/app/inquiry-form";
-import { EmailLink } from "@/components/email-link";
 import { PageMain } from "@/components/page-main";
-import { SocialLinks } from "@/components/social-links";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = completePageMetadata({
@@ -30,15 +28,6 @@ export default async function ContactPage({
           </h1>
           <p className="max-w-xl text-base leading-7 text-muted">Looking for someone to own complex enterprise deals and help build the sales motion? Send me a message about the role or the team, or ask for a closer look at my work.</p>
           <p className="text-sm font-medium text-muted">US-based, open to remote</p>
-
-          <div
-            role="group"
-            aria-label="Contact links"
-            className="flex flex-wrap items-center gap-3"
-          >
-            <EmailLink placement="contact" />
-            <SocialLinks placement="contact" />
-          </div>
         </div>
         <InquiryForm selectedPlaybook={selectedPlaybook} />
       </section>

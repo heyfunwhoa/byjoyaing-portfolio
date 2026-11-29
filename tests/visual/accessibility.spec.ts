@@ -58,7 +58,7 @@ test("a simulated contact error stays readable and accessible", async ({ page })
   await page.getByRole("textbox", { name: "Message", exact: true }).fill("A local accessibility check.");
   await page.getByRole("button", { name: "Send message", exact: true }).click();
   await expect(page.getByRole("status")).toContainText("Simulated delivery error.");
-  await expect(page.getByRole("link", { name: "Email me instead" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Message me on LinkedIn" })).toBeVisible();
   await checkAccessibility(page);
 });
 

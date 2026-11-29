@@ -172,17 +172,18 @@ Contact →
 
 **Purpose.** A direct way to write, and a reviewed request for deeper work examples.  
 **Primary audience.** Anyone who finished another page, especially someone evaluating enterprise selling, coaching, or GTM systems.  
-**Owns.** Email, LinkedIn, GitHub, and `InquiryForm`.  
+**Owns.** `InquiryForm` and the labeled LinkedIn fallback.
 **Does not own.** A résumé download, a second biography, a login, or an automatic grant of private files.
 
 **Section order**
 
 1. H1: Let's talk about the work.
-2. Email, LinkedIn, GitHub.
-3. The form. Two pressed buttons: Message and Request work examples. Message is the fields only. Request work examples asks which focus would help, what the visitor is evaluating, and keeps the note that a submission does not unlock private files. The URL hash `#access` selects that mode. `#write` stays the general note. No resume control, and no extra card beside the form.
+2. The form accepts a general message or an editable request for a selected work example.
+3. “Message me on LinkedIn” follows the form and stays available after a delivery error.
 
-**Mobile.** Headline, links, then the form, full width.  
-**Desktop.** Headline and links on the left. Form on the right. The form does not jump above the headline in the DOM.
+**Mobile.** The introduction comes first, followed by the form and LinkedIn link.
+
+**Desktop.** The introduction sits on the left. The form and LinkedIn link sit on the right.
 
 ## Supporting pages (not in the header)
 

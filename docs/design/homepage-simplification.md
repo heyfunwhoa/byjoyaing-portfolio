@@ -20,7 +20,7 @@ Positioning stays **Revenue & GTM Leader · Curious Builder**. The philosophy is
 | Side Quests | Introduce independent projects and learning experiences | What has she built or studied on her own? | One project, or Builder Academy for the deeper lesson. |
 | Project pages | Explain a problem, show the contribution, and offer one useful example | What was hard, what did she do, and what can I try? | The example, then a related note or Contact. |
 | Builder Academy | Hold the deeper learning experience, reached through Side Quests | Where do I practice the idea? | A lesson or lab, then back to Side Quests. |
-| Contact | Make a conversation easy | How do I reach Kristen? | Send a message through the form or by email. |
+| Contact | Make a conversation easy | How do I reach Kristen? | Send a message through the form or reach out on LinkedIn. |
 
 Home and About still differ. Repeat the name, enterprise cybersecurity context, positioning, and philosophy where needed for direct visitors. Home states the philosophy; About explains how it shows up in practice. Keep the expanded education, toolkit, writing excerpts, and personal interests on About. Keep the three selected role cards and large destination bento on Home.
 
