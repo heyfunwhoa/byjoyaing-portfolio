@@ -10,32 +10,6 @@ import { portfolioEntries } from "@/lib/portfolio-registry";
 import { publicStories } from "@/lib/public-stories";
 
 const demonstrationSlugs = ["account-intelligence", "detector-coverage-atlas"] as const;
-
-// Audience paths from docs/brand/brand-guidelines.md §2, grouped into the two
-// kinds of role: a hands-on seller, and a seller who also builds the motion.
-// Audience roles, not titles held. Every link points at evidence on the site.
-const hiringPaths = [
-  {
-    role: "You need someone to own complex enterprise deals",
-    roles: "Enterprise AE · Strategic AE",
-    question: "Full-cycle security deals across security, engineering and executive buyers, from discovery to a commercial decision.",
-    links: [
-      { label: "Enterprise selling story", href: "#enterprise-sales" },
-      { label: "Strategic enterprise deal anatomy", href: "/field-notes/enterprise-deal" },
-      { label: "Multithreading and stakeholder mapping", href: "/field-notes/multithreading" },
-    ],
-  },
-  {
-    role: "You need someone to sell and build the motion",
-    roles: "Founding AE · GTM Lead · Head of Sales",
-    question: "Win the first customers, turn what works into playbooks and partner motions, and develop the team, while still carrying a number.",
-    links: [
-      { label: "How I'd build a motion at your stage", href: "/field-notes/build-the-motion" },
-      { label: "Coaching and enablement story", href: "#people-leadership" },
-      { label: "GTM motions story", href: "#gtm-strategy" },
-    ],
-  },
-] as const;
 export const metadata: Metadata = completePageMetadata(
   {
     alternates: { canonical: "/work" },
@@ -66,51 +40,6 @@ export default function WorkPage() {
           own enterprise opportunities, develop field playbooks and help teammates
           build their skills.
         </p>
-      </section>
-      <section
-        aria-labelledby="hiring-paths-heading"
-        className="border-b border-border py-12 sm:py-16"
-      >
-        <h2 id="hiring-paths-heading" className="font-display text-3xl">
-          Start with the role you&apos;re hiring for
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-          The same professional evidence, read two ways. Each path starts with
-          the story that answers your first question.
-        </p>
-        <ul className="mt-6 grid gap-4 md:grid-cols-2">
-          {hiringPaths.map((path) => (
-            <li
-              key={path.role}
-              className="flex min-w-0 flex-col rounded-xl border border-border bg-card p-6"
-            >
-              <p className="editorial-eyebrow text-accent">{path.roles}</p>
-              <h3 className="mt-2 text-xl font-semibold">{path.role}</h3>
-              <p className="mt-3 text-sm leading-6 text-muted">{path.question}</p>
-              <ul className="mt-4 space-y-1">
-                {path.links.map((link) => (
-                  <li key={link.href}>
-                    {link.href.startsWith("#") ? (
-                      <a
-                        href={link.href}
-                        className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4"
-                      >
-                        {link.label} →
-                      </a>
-                    ) : (
-                      <Link
-                        href={link.href}
-                        className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4"
-                      >
-                        {link.label} →
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
       </section>
       <section
         aria-labelledby="featured-work-heading"
