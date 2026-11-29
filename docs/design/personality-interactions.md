@@ -11,7 +11,7 @@ The site should feel editorial, geometric, and a little playful. It should still
 
 | Surface | What exists | Decision |
 | --- | --- | --- |
-| Homepage | Cover: hero, Truffle credibility, three-tile bento, one field practice, close | Keep. Add one Side Quest row, Detector Coverage Atlas, using its existing summary and Prototype label. Not a project grid. |
+| Homepage | Cover: hero, Truffle credibility, three-tile bento, one field practice, close | Keep. Add one Side Quest row, Secret Scanning Atlas, using its existing summary and Prototype label. Not a project grid. |
 | About, Work, Projects, Field Notes | Pages already own the long copy | Do not retell them. Field Notes featured guides use the same entrance motion as the cover. |
 | Joy Index | Private. Not readable from this repository. ADR 0002 forbids a public route or a paste. | No index content, no public mention of the index. The public easter egg is the approved signature `joy.` |
 | Avatars | One file, `/brand/avatar/illustrated-portrait.png`, for Leader, Explorer, and Builder | Crop marks ease outward on hover and focus. No facial animation. |

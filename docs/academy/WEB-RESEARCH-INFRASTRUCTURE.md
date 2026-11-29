@@ -68,7 +68,7 @@ Server-only scoped provider keys and no credential logging; allowlisted outbound
 ## Cross-project connections
 - **Account Signal Engine Research Hub:** source registry, RSS collection, Inngest and evidence workflow; start here with evaluation, not a second ingestion service.
 - **Security Market Map:** read approved claims through a documented API later.
-- **Detector Coverage Atlas:** provider documents are research signals; actual detector behavior needs reproducible tests, not marketing claims.
+- **Secret Scanning Atlas:** provider documents are research signals; actual detector behavior needs reproducible tests, not marketing claims.
 - **AI Foundations:** RAG, grounding, model/tool selection and evaluations.
 
 ## Suggested evaluation rubric

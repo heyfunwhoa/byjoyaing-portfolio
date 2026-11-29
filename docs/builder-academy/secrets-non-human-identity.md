@@ -6,7 +6,7 @@ Prerequisites: [Authentication vs Authorization](authentication-vs-authorization
 
 **Try it:** [Identity Journey Lab](/builder-academy/identity-journey) shows how service accounts, deployment workloads and agents differ from a human using a login link.
 
-**Hands-on lab:** [Credential-to-Identity Risk Explorer](/builder-academy/credential-risk) uses provider signatures, regex patterns, entropy, structural and contextual analysis to detect a candidate; then identifies its type and workload, verifies status safely, assesses blast radius, investigates activity and remediates. It links to [Detector Coverage Atlas](https://github.com/heyfunwhoa/detector-coverage-atlas) and [Security Market Map](https://github.com/heyfunwhoa/security-market-map) without ingesting real credentials.
+**Hands-on lab:** [Credential-to-Identity Risk Explorer](/builder-academy/credential-risk) uses provider signatures, regex patterns, entropy, structural and contextual analysis to detect a candidate; then identifies its type and workload, verifies status safely, assesses blast radius, investigates activity and remediates. It links to [Secret Scanning Atlas](https://github.com/heyfunwhoa/detector-coverage-atlas) and [Security Market Map](https://github.com/heyfunwhoa/security-market-map) without ingesting real credentials.
 
 ## Start with three different objects
 
@@ -72,7 +72,7 @@ The registry uses fictional examples; it does not connect to live GitHub secrets
 
 **Security Market Map:** connect secrets detection → secrets management → NHI governance → IAM/IGA/PAM/CIEM → identity threat detection. Every vendor capability requires sourced evidence, never inferred feature checkmarks.
 
-**Detector Coverage Atlas:** map detectable secret types, verification limits and remediation context to credential families and potential NHIs, without claiming the scanner provides a complete identity inventory.
+**Secret Scanning Atlas:** map detectable secret types, verification limits and remediation context to credential families and potential NHIs, without claiming the scanner provides a complete identity inventory.
 
 **Selected Work / Better Auth:** a real example of human authentication (Better Auth), transactional secret-bearing email integration (Resend), machine-to-database authentication (Neon), and per-resource authorization.
 

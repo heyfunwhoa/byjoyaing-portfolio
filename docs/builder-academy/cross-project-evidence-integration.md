@@ -4,7 +4,7 @@
 
 Related draft reviews:
 - [Security Market Map PR #11](https://github.com/heyfunwhoa/security-market-map/pull/11)
-- [Detector Coverage Atlas PR #10](https://github.com/heyfunwhoa/detector-coverage-atlas/pull/10)
+- [Secret Scanning Atlas PR #10](https://github.com/heyfunwhoa/detector-coverage-atlas/pull/10)
 - [Builder Academy identity education PR #32](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/32)
 
 ## Source-of-truth boundaries

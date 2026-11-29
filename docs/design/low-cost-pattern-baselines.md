@@ -61,7 +61,7 @@ The relevant Storybook IDs are `design-lab-no-cost-baselines--validated-form`, `
 1. Reconcile open PRs touching `lib/component-options.ts`, its tests and the Design Lab workbench before editing shared catalog records. Do not overwrite the broader candidate inventory in PR #258.
 2. Pilot the native review-table interaction in **Account Signal Engine**. If the real workflow exceeds the baseline, compare TanStack Table's total size/complexity, accessibility and maintainability against the native implementation.
 3. Pilot a scenario table/visualization in **GTM Revenue OS**, preserving deterministic formulas, synthetic data and source/date labels.
-4. Use documented UI patterns for Security Market Map, Detector Atlas and Truffle Camp only after inspecting each consumer's local stack and active PRs. Portfolio Ops Runtime remains a lightweight independent app.
+4. Use documented UI patterns for Security Market Map, Secret Scanning Atlas and Truffle Camp only after inspecting each consumer's local stack and active PRs. Portfolio Ops Runtime remains a lightweight independent app.
 5. Do not auto-install anything across the portfolio, create unrequested paid subscriptions, or assume draft Storybook stories are shipped in production.
 
 **Merge gate:** tests pass on the exact PR head, manual accessibility and UX review completed, no unexpected runtime bundle imports, no private data, no incremental subscriptions, and owner acceptance recorded. Rollback: revert the new story, test and this documentation. No data migration.

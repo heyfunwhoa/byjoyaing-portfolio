@@ -80,7 +80,7 @@ export const orbitPillars: readonly OrbitPillar[] = [
     links: [
       { label: "Career timeline", href: "/experience", collection: "Experience" },
       { label: "Side Quests", href: "/side-quests", collection: "Side Quests" },
-      { label: "Detector Coverage Atlas", href: "/work/detector-coverage-atlas", collection: "Side Quests" },
+      { label: "Secret Scanning Atlas", href: "/work/detector-coverage-atlas", collection: "Side Quests" },
     ],
   },
 ];

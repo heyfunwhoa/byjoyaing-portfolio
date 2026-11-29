@@ -211,7 +211,7 @@ Status conventions: proposed / implemented in branch / automated checks passing 
 - Use existing sample components as visuals on selected Side Quest cards, the full project directory and featured project displays. This is **not** a claim to possess screenshots of separately deployed apps.
 - Reusable `ProjectEvidence` supplies an explicit evidence category and plain-language limitation for each existing `DirectoryPreview` kind: coverage sample, field brief, fictional account, or written concept.
 - Keep genuine screenshots out of the site until the target build/revision and image rights are confirmed, the capture is redacted, and alt text identifies the depicted interface.
-- Correct the Detector Coverage Atlas on-site sample link to the existing `/projects#featured` section; it no longer points to `/#atlas` on the abbreviated homepage.
+- Correct the Secret Scanning Atlas on-site sample link to the existing `/projects#featured` section; it no longer points to `/#atlas` on the abbreviated homepage.
 - For future real screenshots: record repository/commit, app route, screenshot capture date, synthetic/live data status, license/permission, and accessibility alt text; store only explicitly approved redacted images in the repository.
 
 **Acceptance:** Responsive preview scrollers at 320/375/768/1280px and 200% zoom, caption readability, links to existing project pages, keyboard focus and scroll discoverability, lint/test/build/security passing, Vercel deployment READY. Do not claim the visual checks until separately executed.

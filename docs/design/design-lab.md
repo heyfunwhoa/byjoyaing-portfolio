@@ -85,7 +85,7 @@ Use [shadcn/create](https://ui.shadcn.com/docs/installation#use-create) for a **
 | Portfolio | Cards, avatar, tabs, accordion, short carousel | Brief rise or panel slide |
 | Account Signal Engine | Data table, filters, evidence sheet, combobox, state feedback | Panel change; keep dense data stable |
 | Security Market Map | Search, category tabs, comparison table, evidence sheet | Selected detail change; keep the map stable |
-| Detector Coverage Atlas | Data table, column filters, comparison detail, empty/loading states | State changes; no animation of numeric meaning |
+| Secret Scanning Atlas | Data table, column filters, comparison detail, empty/loading states | State changes; no animation of numeric meaning |
 | Truffle Camp | Lesson cards, accordion, progress, tabs | Short grouped reveal |
 | Interview dashboard | Calendar/date picker, owner avatar, action dialog, sidebar | Context panel change |
 | GTM Revenue OS | Tables, workspace navigation, date filters, charts | Subtle view changes |
@@ -115,7 +115,7 @@ Status: candidate specifications for scoped adoption, not new components or a cr
 | --- | --- | --- | --- |
 | Filterable collection / summaries, search, data | `components/projects-directory.tsx`; existing project-filter and project-bento inventory entries | Portfolio project discovery; account, vendor, detector and partner lists in their owning apps | Adapt local filter behavior and stable record IDs; do not copy portfolio taxonomy. Work overview grid is separately proposed in PR #120, not shipped by this note. |
 | Summary with evidence details / summaries, context, feedback | Existing card and sheet primitives; no generic evidence composition verified | Account Signal Engine: summary → sourced change → evidence → next action. Security Market Map: comparison → supporting sources → limitations | Candidate domain composition. Keep source attribution, review state, material caveats and freshness visible beside the summary. |
-| Comparison panel / data, measurement | Workbench native record comparison described in design-lab.md; candidate data-table/chart catalog entries | Security Market Map vendor comparison; Detector Coverage Atlas coverage; GTM Revenue OS scenario assumptions and outputs | Adapt semantic table first. Unknown differs from absent/false. Preserve units, dates and per-claim sources. Scenario output must be labeled modeled. |
+| Comparison panel / data, measurement | Workbench native record comparison described in design-lab.md; candidate data-table/chart catalog entries | Security Market Map vendor comparison; Secret Scanning Atlas coverage; GTM Revenue OS scenario assumptions and outputs | Adapt semantic table first. Unknown differs from absent/false. Preserve units, dates and per-claim sources. Scenario output must be labeled modeled. |
 | Workflow accordion / disclosure | `components/ui/accordion.tsx`, `components/ui/tabs.tsx` (inventory references) | About toolkit, public playbook previews, Builder Academy and Truffle Camp lessons | Compose a visible workflow summary with optional steps. Tabs are peer views, not filter buttons. Completion requires real state, never animation alone. |
 | Responsive detail sheet / context | `components/ui/sheet.tsx` (Radix Dialog-based source inspected) | Account evidence, vendor sources, detector metadata, partner/territory details | Adapt installed primitive in the destination component family. Provide a durable detail link for long or shareable material. Do not replace the portfolio header. |
 
@@ -153,7 +153,7 @@ References checked against official source pages during this task; per-file lice
 1. Portfolio: reconcile the existing Work grid PR #120; choose one toolkit or collection interaction using installed primitives.
 2. Account Signal Engine: one fictional account demonstrates summary → change → evidence → action, including a corrected/withdrawn source. Keep the pilot private.
 3. Security Market Map: one comparison demonstrates source links, unknown values and visible limitations.
-4. Detector Coverage Atlas / GTM Revenue OS: adapt comparisons after inspecting each repo's stack, current UI and open work.
+4. Secret Scanning Atlas / GTM Revenue OS: adapt comparisons after inspecting each repo's stack, current UI and open work.
 5. Channel Territory Mapping: evaluate filterable partner collection + detail sheet after local audit. Builder Academy / Truffle Camp: evaluate workflow accordion with honest progress.
 
 This order is a proposal, not evidence of deployment or enrollment. Technical Docs Platform remains the engineering-policy owner; do not copy vendor facts or portfolio branding into it. Joy Index remains private.

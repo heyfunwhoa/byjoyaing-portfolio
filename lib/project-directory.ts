@@ -300,7 +300,8 @@ export function filterDirectoryProjects(category: DirectoryCategory, stage: Life
     (category === "All work" || project.categories.includes(category)) &&
     (stage === "All" || project.phase === stage) &&
     (!normalizedQuery || [
-      project.title, project.summary, project.role, project.scope, project.sampleNote ?? "",
+      project.title, project.slug.replaceAll("-", " "),
+      project.summary, project.role, project.scope, project.sampleNote ?? "",
       directoryStatus(project.status).label,
       project.phase, ...project.categories,
     ].join(" ").toLocaleLowerCase().includes(normalizedQuery))

@@ -16,7 +16,7 @@ Text equivalent: observe the signal and its source; review evidence and unknowns
 | docs/operations/deployment-architecture.md and docs/architecture.md | Precise system diagrams | Keep repo-native Mermaid/text for exact architecture; Excalidraw can support early sketches. Do not replace actual topology with the fictional starter. |
 | components/customer-feedback-workflow.tsx | Charts for evidence summaries | Keep its existing native chart/text composition; evaluate Vega-Lite only for unmet export/analysis needs. |
 | GTM Revenue OS | Enablement slides, one-pagers, demo/audio assets | Carry recipe/candidate IDs into its existing content brief. Calendar, audience, approvals and performance stay there. Destination PR work remains separate. |
-| Security Market Map / Detector Coverage Atlas | Research figures and coverage visuals | Proposed fit only. Verify consumer source and data requirements before implementation; figures need actual evidence and denominators. |
+| Security Market Map / Secret Scanning Atlas | Research figures and coverage visuals | Proposed fit only. Verify consumer source and data requirements before implementation; figures need actual evidence and denominators. |
 
 ## Handoff fields
 

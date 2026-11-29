@@ -521,7 +521,7 @@ See [Frontend pilot](../academy/FRONTEND-PILOT.md) for ownership, responsive beh
 
 - **Status:** Design Lab teaching specimen, not adopted on public case-study routes. Roadmap #322.
 - **Source:** existing `ProjectEvidence`, `ProjectPreview`, `directoryProjects`, `getProject`, canonical case-study pages, and current brand tokens. No new package, registry family, images, or invented claims.
-- **Implementation:** `components/design-lab/case-study-evidence-comparison.tsx`, Storybook specimen and bounded visual/browser test. Compare story-first vs evidence-first layouts with two existing examples: Detector Coverage Atlas and Account Intelligence.
+- **Implementation:** `components/design-lab/case-study-evidence-comparison.tsx`, Storybook specimen and bounded visual/browser test. Compare story-first vs evidence-first layouts with two existing examples: Secret Scanning Atlas and Account Intelligence.
 - **Boundary:** Atlas shows a fixed illustrative table, not live scanning or proof of vendor gaps. Account Intelligence uses a fictional browser walkthrough with no live sources or outbound sending. Do not conflate this portfolio example with a separately deployed Account Signal Engine.
 - **Responsive / accessibility:** Normal document reading order, native pressed buttons, visible titles and sample captions, no autoplay, no added animation. Verify focus, 375/768/1280 widths, 200% zoom, reduced-motion settings, and real screen-reader use before adoption.
 - **Decision gate:** After evidence and UX approval, pilot only one case study at a time. Keep the existing public contents links and source attributions; prefer existing approved figures over synthetic product screenshots. Rollback by removing the single Lab mount and specimen.
@@ -536,7 +536,7 @@ See [Frontend pilot](../academy/FRONTEND-PILOT.md) for ownership, responsive beh
 
 ## Account Intelligence reading guide (November 9, 2026)
 
-- **Scope:** Companion public case-study pilot to the Detector Coverage Atlas evidence guide, using existing Account Intelligence page content. No new screenshots, metrics, libraries, registry entries or external connections.
+- **Scope:** Companion public case-study pilot to the Secret Scanning Atlas evidence guide, using existing Account Intelligence page content. No new screenshots, metrics, libraries, registry entries or external connections.
 - **Reader task:** Separate the fictional on-page walkthrough from proposed production architecture and unmeasured business outcomes before a visitor explores the page.
 - **Adoption:** A native three-part definition list below the introductory project example, with existing fragment links to the workflow, architecture and success-measures sections. No additional motion or application state; reuse ivory/sage/copper tokens and the existing contents navigation.
 - **Evidence boundaries:** Demo is browser-only and fictional; source integrations, database, CRM and sequencer are planned, not connected; usage and pipeline outcomes are proposed measures, not results.

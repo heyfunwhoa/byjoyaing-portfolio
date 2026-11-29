@@ -27,7 +27,7 @@ test("edit and save a case-study summary, render it, then restore the sentence",
     await reader.goto("/projects");
     const directory = reader.locator("#directory");
     await expect(directory.getByText(edited, { exact: true })).toBeVisible();
-    await expect(directory.getByRole("link", { name: "Detector Coverage Atlas" })).toBeVisible();
+    await expect(directory.getByRole("link", { name: "Secret Scanning Atlas" })).toBeVisible();
     await page.reload();
     await expect(summary).toHaveValue(edited);
     await summary.fill(original.summary);

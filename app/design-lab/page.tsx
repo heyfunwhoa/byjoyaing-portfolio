@@ -246,7 +246,7 @@ export default function DesignLabPage() {
               items={[
                 { href: "/", label: "Home" },
                 { href: "/side-quests", label: "Side Quests" },
-                { label: "Detector Coverage Atlas" },
+                { label: "Secret Scanning Atlas" },
               ]}
             />
             <CollectionBreadcrumb

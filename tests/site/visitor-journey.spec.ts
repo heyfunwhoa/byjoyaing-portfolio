@@ -16,10 +16,10 @@ test("visitor can discover a documented project and reach Contact", async ({ pag
     await expect(page).toHaveURL(/\/projects#directory$/);
 
     const search = page.getByRole("searchbox", { name: "Search projects" });
-    await search.fill("detector coverage");
+    await search.fill("Secret Scanning Atlas");
     await expect(page.getByRole("status")).toHaveText("1 matching project");
     const card = page.locator("#directory article").filter({
-      has: page.getByRole("heading", { name: "Detector Coverage Atlas", exact: true }),
+      has: page.getByRole("heading", { name: "Secret Scanning Atlas", exact: true }),
     });
     await card.locator('a[href^="/work/detector-coverage-atlas?"]').last().click();
     await expect(page).toHaveURL(/\/work\/detector-coverage-atlas\?from=projects/);
