@@ -1,6 +1,7 @@
 import { roles } from "@/lib/portfolio";
 import Link from "next/link";
 import { TimelineTrack } from "@/components/timeline-track";
+import { riseIndex } from "@/lib/motion";
 
 type RelatedLink = { href: string; label: string };
 
@@ -48,7 +49,7 @@ export function ExperienceTimeline({
         {recent.map((role, index) => {
           const links = related[role.company] ?? [];
           return (
-            <li key={role.company} className="relative pb-10 pl-6 sm:pl-8">
+            <li key={role.company} style={riseIndex(index)} className="rise-in relative pb-10 pl-6 sm:pl-8">
               <span
                 aria-hidden="true"
                 data-timeline-dot
