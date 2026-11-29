@@ -32,7 +32,7 @@ function CommandBlock({ command, label }: { command: string; label: string }) {
   }
   return (
     <div>
-      <pre className="max-w-full rounded-lg border border-border bg-card p-3 text-sm leading-6 break-all whitespace-pre-wrap">
+      <pre className="max-w-full whitespace-pre-wrap break-all rounded-lg border border-border bg-card p-3 text-sm leading-6">
         <code>{command}</code>
       </pre>
       <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -55,9 +55,7 @@ function MethodFields({ method }: { method: InstallMethod }) {
   return (
     <dl className="mt-4 grid min-w-0 gap-4 [&>div]:min-w-0">
       <div>
-        <dt className="text-sm font-semibold">
-          {method.command ? "Command" : "Step"}
-        </dt>
+        <dt className="text-sm font-semibold">{method.command ? "Command" : "Step"}</dt>
         <dd className="mt-2">
           {method.command ? (
             <CommandBlock command={method.command} label="command" />
@@ -73,7 +71,7 @@ function MethodFields({ method }: { method: InstallMethod }) {
             {method.walkthrough.map((step) => (
               <li key={step.code ?? step.text}>
                 {step.code ? (
-                  <code className="mb-0.5 block w-fit max-w-full rounded bg-background px-1.5 py-0.5 font-mono text-[0.8125rem] break-all">
+                  <code className="mb-0.5 block w-fit max-w-full break-all rounded bg-background px-1.5 py-0.5 font-mono text-[0.8125rem]">
                     {step.code}
                   </code>
                 ) : null}
@@ -92,12 +90,9 @@ function MethodFields({ method }: { method: InstallMethod }) {
         <dd className="mt-1 text-sm leading-6 text-muted">{method.updates}</dd>
       </div>
       <div>
-        <dt className="text-sm font-semibold">
-          Can a git hook find trufflehog?
-        </dt>
+        <dt className="text-sm font-semibold">Can a git hook find trufflehog?</dt>
         <dd className="mt-1 text-sm leading-6 text-muted">
-          <strong className="text-foreground">{method.hookFinds.answer}</strong>
-          , {method.hookFinds.detail}
+          <strong className="text-foreground">{method.hookFinds.answer}</strong>, {method.hookFinds.detail}
         </dd>
       </div>
       <div>
@@ -108,13 +103,7 @@ function MethodFields({ method }: { method: InstallMethod }) {
   );
 }
 
-function MethodDetail({
-  method,
-  showPlain = true,
-}: {
-  method: InstallMethod;
-  showPlain?: boolean;
-}) {
+function MethodDetail({ method, showPlain = true }: { method: InstallMethod; showPlain?: boolean }) {
   return (
     <>
       {showPlain ? (
@@ -148,17 +137,14 @@ function MethodDetail({
 }
 
 export function InstallMethodLab() {
-  const [situationId, setSituationId] = useState<InstallSituationId>(
-    installSituations[0].id,
-  );
+  const [situationId, setSituationId] = useState<InstallSituationId>(installSituations[0].id);
   const index = installSituations.findIndex((item) => item.id === situationId);
   const situation = installSituations[index];
   const method = findInstallMethod(situation.method);
 
   function onTabKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     let next = index;
-    if (event.key === "ArrowRight" || event.key === "ArrowDown")
-      next = (index + 1) % installSituations.length;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % installSituations.length;
     else if (event.key === "ArrowLeft" || event.key === "ArrowUp")
       next = (index - 1 + installSituations.length) % installSituations.length;
     else if (event.key === "Home") next = 0;
@@ -175,59 +161,44 @@ export function InstallMethodLab() {
       aria-labelledby="install-lab-title"
       className="mt-7 min-w-0 rounded-xl border border-border bg-background p-4 sm:p-6"
     >
-      <p className="editorial-eyebrow text-accent">
-        Practice lab · Your own machine
-      </p>
+      <p className="editorial-eyebrow text-accent">Practice lab · Your own machine</p>
       <h3 id="install-lab-title" className="mt-2 text-xl font-semibold">
         Install a tool and check it worked
       </h3>
       <div className="mt-3 rounded-lg border border-border bg-card p-4">
         <p className="text-sm font-semibold">Why this matters</p>
         <p className="mt-1 text-sm leading-6">
-          A secret scanner only protects you if your computer can find it. This
-          portfolio runs a check before every commit. When it can&apos;t find
-          TruffleHog, it lets the commit through without scanning and only
-          prints a warning.
+          A secret scanner only protects you if your computer can find it. This portfolio runs a check before every
+          commit. When it can&apos;t find TruffleHog, it lets the commit through without scanning and only prints a
+          warning.
         </p>
       </div>
       <p className="mt-4 text-sm leading-6 text-muted">
-        <strong className="text-foreground">Before you start:</strong>{" "}
-        you&apos;ll type commands into Terminal. On a Mac, press Command and
-        Space, type Terminal, and press Return. Paste a command, press Return,
-        and wait until it finishes.
+        <strong className="text-foreground">Before you start:</strong> you&apos;ll type commands into Terminal. On a
+        Mac, press Command and Space, type Terminal, and press Return. Paste a command, press Return, and wait until it
+        finishes.
       </p>
       <details className="mt-4 rounded-lg border border-border bg-card px-4 py-1">
-        <summary className="min-h-11 cursor-pointer content-center text-sm font-semibold">
-          Words you&apos;ll see
-        </summary>
-        <dl className="mt-1 mb-3 grid gap-3">
+        <summary className="min-h-11 cursor-pointer content-center text-sm font-semibold">Words you&apos;ll see</summary>
+        <dl className="mb-3 mt-1 grid gap-3">
           {installGlossary.map((item) => (
             <div key={item.term}>
               <dt className="text-sm font-semibold">{item.term}</dt>
-              <dd className="mt-0.5 text-sm leading-6 text-muted">
-                {item.meaning}
-              </dd>
+              <dd className="mt-0.5 text-sm leading-6 text-muted">{item.meaning}</dd>
             </div>
           ))}
         </dl>
       </details>
 
-      <p className="mt-6 text-sm font-semibold">
-        Step 1 · Where does the tool need to run?
-      </p>
+      <p className="mt-6 text-sm font-semibold">Step 1 · Where does the tool need to run?</p>
       <div className="mt-2 lg:hidden">
-        <label
-          htmlFor="install-situation"
-          className="mb-2 block text-sm text-muted"
-        >
+        <label htmlFor="install-situation" className="mb-2 block text-sm text-muted">
           Choose one ({index + 1} of {installSituations.length})
         </label>
         <select
           id="install-situation"
           value={situationId}
-          onChange={(event) =>
-            setSituationId(event.target.value as InstallSituationId)
-          }
+          onChange={(event) => setSituationId(event.target.value as InstallSituationId)}
           className="min-h-12 w-full min-w-0 rounded-lg border border-border bg-card px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {installSituations.map((item) => (
@@ -256,9 +227,7 @@ export function InstallMethodLab() {
               tabIndex={selected ? 0 : -1}
               onClick={() => setSituationId(item.id)}
               className={`min-h-11 rounded-lg border bg-card px-3 text-sm ${
-                selected
-                  ? "border-accent font-semibold text-accent"
-                  : "border-border"
+                selected ? "border-accent font-semibold text-accent" : "border-border"
               }`}
             >
               {item.label}
@@ -289,13 +258,8 @@ export function InstallMethodLab() {
           {installMethods
             .filter((item) => item.id !== method.id)
             .map((item) => (
-              <details
-                key={item.id}
-                className="min-w-0 rounded-lg border border-border bg-card px-4 py-1"
-              >
-                <summary className="min-h-11 cursor-pointer content-center text-sm font-semibold">
-                  {item.name}
-                </summary>
+              <details key={item.id} className="min-w-0 rounded-lg border border-border bg-card px-4 py-1">
+                <summary className="min-h-11 cursor-pointer content-center text-sm font-semibold">{item.name}</summary>
                 <div className="mb-3 min-w-0">
                   <MethodDetail method={item} />
                 </div>
@@ -308,7 +272,7 @@ export function InstallMethodLab() {
         <summary className="min-h-11 cursor-pointer content-center text-sm font-semibold">
           Other options to note
         </summary>
-        <ul className="mt-1 mb-3 grid gap-4">
+        <ul className="mb-3 mt-1 grid gap-4">
           {otherOptions.map((option) => (
             <li key={option.title} className="min-w-0">
               <p className="text-sm font-semibold">{option.title}</p>
@@ -346,43 +310,25 @@ export function InstallMethodLab() {
           role="region"
           aria-label="Install methods comparison, scrolls sideways on narrow screens"
           tabIndex={0}
-          className="mt-2 mb-3 overflow-x-auto"
+          className="mb-3 mt-2 overflow-x-auto"
         >
           <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
-            <caption className="sr-only">
-              How the five TruffleHog install methods compare
-            </caption>
+            <caption className="sr-only">How the five TruffleHog install methods compare</caption>
             <thead>
               <tr className="border-b border-border">
-                <th scope="col" className="py-2 pr-3 font-semibold">
-                  Method
-                </th>
-                <th scope="col" className="py-2 pr-3 font-semibold">
-                  How it updates
-                </th>
-                <th scope="col" className="py-2 pr-3 font-semibold">
-                  Git hook finds it?
-                </th>
-                <th scope="col" className="py-2 font-semibold">
-                  What you are trusting
-                </th>
+                <th scope="col" className="py-2 pr-3 font-semibold">Method</th>
+                <th scope="col" className="py-2 pr-3 font-semibold">How it updates</th>
+                <th scope="col" className="py-2 pr-3 font-semibold">Git hook finds it?</th>
+                <th scope="col" className="py-2 font-semibold">What you are trusting</th>
               </tr>
             </thead>
             <tbody>
               {installMethods.map((item) => (
-                <tr
-                  key={item.id}
-                  className="border-b border-border align-top last:border-0"
-                >
-                  <th scope="row" className="py-2 pr-3 font-semibold">
-                    {item.name}
-                  </th>
+                <tr key={item.id} className="border-b border-border align-top last:border-0">
+                  <th scope="row" className="py-2 pr-3 font-semibold">{item.name}</th>
                   <td className="py-2 pr-3 text-muted">{item.updates}</td>
                   <td className="py-2 pr-3 text-muted">
-                    <strong className="text-foreground">
-                      {item.hookFinds.answer}
-                    </strong>
-                    , {item.hookFinds.detail}
+                    <strong className="text-foreground">{item.hookFinds.answer}</strong>, {item.hookFinds.detail}
                   </td>
                   <td className="py-2 text-muted">{item.trust}</td>
                 </tr>
@@ -400,9 +346,7 @@ export function InstallMethodLab() {
         <p className="mt-2 text-sm leading-6">
           <strong>Done when:</strong> {verifyExpected}
         </p>
-        <p className="mt-3 text-sm font-semibold">
-          If nothing prints, try these in order
-        </p>
+        <p className="mt-3 text-sm font-semibold">If nothing prints, try these in order</p>
         <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm leading-6 text-muted">
           {verifyIfNothing.map((step) => (
             <li key={step.text}>
@@ -423,9 +367,7 @@ export function InstallMethodLab() {
             </li>
           ))}
         </ol>
-        <p className="mt-3 text-xs leading-5 text-muted">
-          This lab doesn&apos;t check your computer or save progress.
-        </p>
+        <p className="mt-3 text-xs leading-5 text-muted">This lab doesn&apos;t check your computer or save progress.</p>
       </div>
 
       <p className="mt-5 text-sm leading-6">
