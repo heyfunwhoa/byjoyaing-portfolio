@@ -23,11 +23,11 @@ test("case-study URLs highlight the registry kind and leave unclassified paths q
   assert.equal(isActive("/work/storytelling-guide", "/work"), true);
   assert.equal(isActive("/work/storytelling-guide", "/side-quests"), false);
   assert.equal(isActive("/side-quests", "/side-quests"), true);
-  assert.equal(isActive("/ai-academy", "/side-quests"), true);
-  assert.equal(isActive("/ai-academy/programming", "/side-quests"), true);
+  assert.equal(isActive("/builder-academy", "/side-quests"), true);
+  assert.equal(isActive("/builder-academy/programming", "/side-quests"), true);
   assert.equal(isActive("/builder-academy/identity-journey", "/side-quests"), true);
-  assert.equal(isActive("/ai-academy", "/work"), false);
-  assert.equal(navCurrent("/ai-academy", "/side-quests"), "true");
+  assert.equal(isActive("/builder-academy", "/work"), false);
+  assert.equal(navCurrent("/builder-academy", "/side-quests"), "true");
   // Supporting pages highlight the same section their breadcrumb names as parent.
   assert.equal(isActive("/projects", "/side-quests"), true);
   assert.equal(isActive("/account-signal", "/side-quests"), true);

@@ -23,16 +23,16 @@ const routes = [
   "/work/account-intelligence",
   "/work/customer-feedback-intelligence",
   "/work/detector-coverage-atlas",
-  "/ai-academy",
-  "/ai-academy/dependencies/lockfiles",
-  "/ai-academy/devops/build-rate-limits",
-  "/ai-academy/journeys/prompting",
-  "/ai-academy/journeys/source-verification",
-  "/ai-academy/playground",
-  "/ai-academy/playground/research-pipeline",
-  "/ai-academy/playground/skill-builder",
-  "/ai-academy/programming",
-  "/ai-academy/systems",
+  "/builder-academy",
+  "/builder-academy/dependencies/lockfiles",
+  "/builder-academy/devops/build-rate-limits",
+  "/builder-academy/journeys/prompting",
+  "/builder-academy/journeys/source-verification",
+  "/builder-academy/playground",
+  "/builder-academy/playground/research-pipeline",
+  "/builder-academy/playground/skill-builder",
+  "/builder-academy/programming",
+  "/builder-academy/systems",
 ] as const;
 
 // A test must never send mail, even if a later UI change bypasses validation.
@@ -199,7 +199,7 @@ test("project filters retain a shareable focus and stage after reload", async ({
 test("the mobile menu confines focus and restores it on Escape", async ({
   page,
 }) => {
-  await page.goto("/ai-academy/programming");
+  await page.goto("/builder-academy/programming");
   const menu = page.getByRole("button", {
     name: /^(Open|Close) navigation menu$/,
     exact: true,
@@ -292,7 +292,7 @@ test("professional requests retain context without granting private access", asy
   ).toBeVisible();
   await expect(
     story.getByText(
-      "Peer coaching, onboarding and resource creation alongside enterprise selling.",
+      "Peer coaching, onboarding and resource creation alongside my own enterprise selling, across my security roles.",
       { exact: true },
     ),
   ).toBeVisible();
@@ -319,7 +319,7 @@ test("professional requests retain context without granting private access", asy
 test("Academy starting paths select existing lessons and keep navigation usable", async ({
   page,
 }) => {
-  await page.goto("/ai-academy");
+  await page.goto("/builder-academy");
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
   await page
     .getByRole("button", {

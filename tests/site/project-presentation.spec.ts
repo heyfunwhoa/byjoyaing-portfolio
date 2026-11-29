@@ -46,7 +46,7 @@ test("side quests offers one academy entry, one revenue system, and no status pi
   await page.goto("/side-quests");
   await expect(page.getByRole("heading", { name: "GTM Revenue OS" })).toBeVisible();
   const academy = page.getByRole("link", { name: "Open Builder Academy" });
-  await expect(academy).toHaveAttribute("href", "/ai-academy");
+  await expect(academy).toHaveAttribute("href", "/builder-academy");
   await expect(page.getByRole("link", { name: /Explore the project\s*:\s*Planning$/ })).toHaveAttribute("href", "/work/revenue-planning-simulator");
   await expect(page.getByRole("link", { name: /Explore the project\s*:\s*Coverage and capacity$/ })).toHaveAttribute("href", "/work/gtm-operating-plan");
   await expect(page.getByRole("link", { name: /Explore the project\s*:\s*Pipeline review$/ })).toHaveAttribute("href", "/work/revenue-intelligence");
@@ -61,7 +61,7 @@ test("side quests offers one academy entry, one revenue system, and no status pi
   await academy.focus();
   await expect(academy).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/ai-academy$/);
+  await expect(page).toHaveURL(/\/builder-academy$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
   for (const width of [375, 768, 1280]) {

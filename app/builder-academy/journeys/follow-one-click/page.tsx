@@ -10,7 +10,7 @@ export const metadata: Metadata = completePageMetadata(
     description:
       "Trace a fictional account request, understand permission checks and practice explaining HTTP responses. Resume progress on this device.",
   },
-  "/ai-academy/journeys/follow-one-click",
+  "/builder-academy/journeys/follow-one-click",
 );
 
 export default function FollowOneClickPage() {

@@ -6,7 +6,7 @@ Status: implemented in the pilot branch on merged Academy foundation #130 (`d4d1
 
 This change owns the mission layout, challenge feedback and browser-local resume behavior. The Academy foundation owns lesson identities, prerequisites, resource metadata, paths, available/planned labels and navigation. Do not duplicate that registry or replace the Academy landing page.
 
-Practice activity `follow-one-click` belongs to existing lesson `mcp-vs-rest-api`. The pilot introduces no new Academy lesson ID. Route: `/ai-academy/journeys/follow-one-click`. Parent title and prerequisite names are derived from `lessons` and `getLessonGuidance`; the practice link is added to the existing lesson metadata. The shared `academyResources` entry provides the mission title and availability, rendered using `availabilityLabels`. Retain the foundation's resource status vocabulary. Readiness must not be inferred from an activity file existing.
+Practice activity `follow-one-click` belongs to existing lesson `mcp-vs-rest-api`. The pilot introduces no new Academy lesson ID. Route: `/builder-academy/journeys/follow-one-click`. Parent title and prerequisite names are derived from `lessons` and `getLessonGuidance`; the practice link is added to the existing lesson metadata. The shared `academyResources` entry provides the mission title and availability, rendered using `availabilityLabels`. Retain the foundation's resource status vocabulary. Readiness must not be inferred from an activity file existing.
 
 ## Progress contract
 

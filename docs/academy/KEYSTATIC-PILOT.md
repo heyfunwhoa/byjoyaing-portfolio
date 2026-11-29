@@ -16,7 +16,7 @@ Keystatic's fixed singleton path and single-option ID prevent editor rename/crea
 
 The agreed schema remains in `keystatic.config.ts`: title, summary, analogy, takeaways, exercise, sources, track/level/minutes and editorial ownership/version/review/classification/status. Optional `lastReviewed` is omitted until a human records a review; Keystatic serializes an empty date by omitting the field. A date is not proof of source accuracy. `reviewer` explicitly says review is pending. A long body is unnecessary for this short lesson. Editorial status is descriptive metadata, **not** an access control or automatic publication switch; merging the reviewed file is the publication decision.
 
-Code still owns the slug, answer key, check behavior, prerequisites, practice links, availability, path order and progress. Existing routes remain `/ai-academy` and `/ai-academy/journeys/source-verification`; no new learner lesson route is invented. Academy review remains session-only. The separate Follow one click mission retains `academy:practice:mcp-vs-rest-api:follow-one-click:v1` and its reviewed/practiced/passed distinctions. No progress migration or new learner store is introduced.
+Code still owns the slug, answer key, check behavior, prerequisites, practice links, availability, path order and progress. Existing routes remain `/builder-academy` and `/builder-academy/journeys/source-verification`; no new learner lesson route is invented. Academy review remains session-only. The separate Follow one click mission retains `academy:practice:mcp-vs-rest-api:follow-one-click:v1` and its reviewed/practiced/passed distinctions. No progress migration or new learner store is introduced.
 
 Reuse decision: `components/ai-academy/academy.tsx` is reused without changes for phone/tablet/desktop rendering, native controls, focus and navigation. Existing source-verification and Follow one click experiences are reused unchanged. Keystatic supplies the editor because the existing workbench has no repository-backed editorial form/save infrastructure. Its two MIT packages are the only new direct dependencies; no site-wide style, shell, navigation, disclosure or component adoption changes are needed.
 
@@ -35,7 +35,7 @@ KEYSTATIC_LOCAL=true npm run dev -- --hostname 127.0.0.1
 
 If the branch already exists locally, use `git switch codex/kru-75-keystatic-verification` instead. Keep this editor on loopback; do not expose or tunnel the development server. Do not run an editing test while another editor is saving the same record.
 
-1. Open `http://127.0.0.1:3000/ai-academy`.
+1. Open `http://127.0.0.1:3000/builder-academy`.
 2. Expand **Explore learning paths**. In the **Verify an AI output** card, choose **Start this path**. The existing lesson **Grounding and source quality** appears, with its NIST source and practice link.
 3. Choose **False** in the knowledge check. **Correct.** appears independently of **Mark as reviewed**. Navigate next/back: reading review survives within the mounted Academy; quiz selection clears as before.
 4. Open `http://127.0.0.1:3000/keystatic`. Choose **Verification lesson**. Change **Summary**, then **Save**. This writes your current worktree only; it does not publish or create a PR.

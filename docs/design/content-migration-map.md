@@ -75,7 +75,7 @@ Creative Experiments has no current member. Do not move a project there to fill 
 | --- | --- |
 | `/approach` | Already permanent-redirects to `/about`. Keep. |
 | `/capabilities` and `/capabilities/[slug]` | Leave. Not a seventh nav item. About may link once. The pages already say they are not job titles. |
-| `/ai-academy/*`, `/builder-academy/*`, `/builder-guide` | Leave under learning. Side Quests may link the academy index. Do not merge these URLs into Field Notes. |
+| `/builder-academy/*`, `/builder-academy/*`, `/builder-guide` | Leave under learning. Side Quests may link the academy index. Do not merge these URLs into Field Notes. |
 | `/account-signal` | Leave. Noindex. Not a public case study lead. |
 | `/prototype` | Leave off the nav. Copy still says "Commercial Leader." A later review either aligns that sentence or noindexes the page. Not this change. |
 | `/work/storytelling-guide` | Leave. It is a fictional guide. It must stay labeled as such. |

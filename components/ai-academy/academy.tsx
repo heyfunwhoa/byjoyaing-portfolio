@@ -506,7 +506,7 @@ export function Academy({ resources }: { resources?: ReactNode }) {
                 )}
               </div>
               <Link
-                href="/ai-academy/playground"
+                href="/builder-academy/playground"
                 className="mt-3 inline-flex min-h-11 items-center text-sm text-accent underline"
               >
                 Explore practice labs

@@ -17,7 +17,7 @@ const categories = [
     title: "Enterprise Sales",
     eyebrow: "01 / Revenue execution",
     description:
-      "I closed enterprise web-security deals at Forcepoint and led threat-intelligence opportunities at Rapid7.",
+      "Full-cycle enterprise selling at Truffle Security, Darktrace, Rapid7 and Forcepoint: new logos, expansion, greenfield territory and strategic threat-intelligence opportunities.",
     tags: ["Discovery", "Alignment", "Execution"],
     Icon: Crosshair,
   },
@@ -33,8 +33,8 @@ const categories = [
     id: "gtm-strategy",
     title: "GTM Strategy",
     eyebrow: "03 / Systems",
-    description: "I wrote the threat-intelligence playbooks Rapid7’s portfolio team used in the field.",
-    tags: ["Research", "Positioning"],
+    description: "Targeting playbooks at Quantcast, a global channel program at Das Keyboard, threat-intelligence playbooks at Rapid7, and field feedback to Product and Marketing at Truffle.",
+    tags: ["Playbooks", "Channel", "Positioning"],
     Icon: Layers,
   },
 ] as const;

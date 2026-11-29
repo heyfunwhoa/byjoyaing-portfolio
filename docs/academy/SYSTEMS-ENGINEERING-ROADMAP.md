@@ -1,6 +1,6 @@
 # Systems Engineering learning roadmap
 Status: curriculum and lab specifications; only the overview page is implemented in this PR.
-Route: /ai-academy/systems
+Route: /builder-academy/systems
 Reviewed: 2026-10-10
 
 ## Current sequencing

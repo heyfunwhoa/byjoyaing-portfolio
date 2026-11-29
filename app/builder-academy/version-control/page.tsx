@@ -7,7 +7,7 @@ export const metadata: Metadata = completePageMetadata({
   title: "Git Workflow Essentials",
   description: "Interactive beginner practice for commits, branches, rebasing, pull requests and CI troubleshooting.",
   robots: robotsNoindex,
-}, "/ai-academy/version-control");
+}, "/builder-academy/version-control");
 
 export default function VersionControlPlaygroundPage() {
   return <VersionControlPlayground />;

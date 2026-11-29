@@ -515,7 +515,7 @@ export function FollowOneClick({
                 </p>
               )}
               <Link
-                href="/ai-academy"
+                href="/builder-academy"
                 className="inline-flex min-h-11 items-center font-semibold text-accent underline"
               >
                 Back to Builder Academy

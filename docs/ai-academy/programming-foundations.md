@@ -8,7 +8,7 @@ Teach beginners how code works, explain the major language families, and disting
 ## Architecture
 - `lib/academy/programming.ts` — typed technology registry, official documentation links, prerequisites and 10 lessons.
 - `components/ai-academy/programming-foundations.tsx` — client-side searchable explorer, selected language example, lesson roadmap and knowledge check.
-- `app/ai-academy/programming/page.tsx` — Next.js route and metadata.
+- `app/builder-academy/programming/page.tsx` — Next.js route and metadata.
 - `lib/academy/guided-lessons.ts` and `components/ai-academy/guided-programming-lesson.tsx` — guided beginner reading, annotated examples and interactive assessments.
 - `lib/academy/guided-lessons.test.ts` — guided content integrity and scoring tests.
 - `lib/academy/programming.test.ts` — registry uniqueness, source-link format, valid relations and prerequisite integrity.

@@ -184,8 +184,8 @@ Rollback: revert this focused PR and retire any distributed QR assets if needed.
 
 - Task: orient a reader arriving directly at a nested lesson, lab, case or capability and offer predictable parent links.
 - Reuse/adapt `components/collection-breadcrumb.tsx`; add the small `AcademyBreadcrumb` composition. No dependency, URL migration, browser-history button, fetch, animation or new client directive.
-- Destinations: all 12 current Academy lesson/lab routes across `/ai-academy` and `/builder-academy`, capability details and the storytelling guide. Existing Work/Side Quest and Field Notes trails retain their collection-aware behavior. The Design Lab Navigation section demonstrates the deeper Academy trail.
-- Parent pages: `/ai-academy` is the Academy home; `/ai-academy/playground` is the practice hub. `journeys`, `devops`, `dependencies` and `/builder-academy` have no index page, so do not manufacture links to them. Exercise progress is not page hierarchy; keep step indicators separate. Planned lessons receive no Next links.
+- Destinations: all 12 current Academy lesson/lab routes across `/builder-academy` and `/builder-academy`, capability details and the storytelling guide. Existing Work/Side Quest and Field Notes trails retain their collection-aware behavior. The Design Lab Navigation section demonstrates the deeper Academy trail.
+- Parent pages: `/builder-academy` is the Academy home; `/builder-academy/playground` is the practice hub. `journeys`, `devops`, `dependencies` and `/builder-academy` have no index page, so do not manufacture links to them. Exercise progress is not page hierarchy; keep step indicators separate. Planned lessons receive no Next links.
 - Phone/tablet/desktop: same compact, wrapping list; long labels may wrap, no horizontal rail or sticky overlay. Actual links have a minimum 44px height, with existing focus styles, semantic nav/ordered list, decorative separators and one non-linked current-page label. No motion means reduced-motion remains unchanged. Async/error/loading states are not applicable to static navigation.
 - Workbench availability is not deployment evidence. Automated build and browser evidence belongs in the PR; real-device and manual 200% zoom review remain separate. Revert call-site additions and the Academy wrapper to roll back.
 - Owner: portfolio maintainer. Future lesson integration should reuse this composition; use explicit known parents, never split a URL into guessed links. Top-level About/Contact pages do not need a redundant breadcrumb. Filter persistence and previous/next lesson sequencing are separate work.
@@ -193,7 +193,7 @@ Rollback: revert this focused PR and retire any distributed QR assets if needed.
 
 ## Academy navigation foundation — 2026-10-13
 
-Reuse the existing Academy card, native disclosure, track selector and lesson selector in `components/ai-academy/academy.tsx`; adapt the existing learning-path buttons into ordered steps and previous/next navigation. Keep `AcademyBreadcrumb` and its shared collection trail unchanged. Resource cards remain server-rendered in `app/ai-academy/page.tsx`. No new dependency, animation or parallel badge system: availability uses plain text because existing project-status badges have different semantics.
+Reuse the existing Academy card, native disclosure, track selector and lesson selector in `components/ai-academy/academy.tsx`; adapt the existing learning-path buttons into ordered steps and previous/next navigation. Keep `AcademyBreadcrumb` and its shared collection trail unchanged. Resource cards remain server-rendered in `app/builder-academy/page.tsx`. No new dependency, animation or parallel badge system: availability uses plain text because existing project-status badges have different semantics.
 
 The primary task is choosing an appropriate entry point, reading a lesson and reaching its existing practice. Phone/tablet use the existing lesson select; desktop retains the sidebar. Path steps stack on phones and use two columns from the small breakpoint. The lesson heading receives focus on navigation; buttons have accessible names and a minimum 44px height. Native disclosures preserve keyboard behavior. Existing global reduced-motion behavior applies, with no added motion.
 
@@ -213,7 +213,7 @@ Verification: metadata integrity and navigation browser regression tests added f
 
 ## Page hierarchy adjustments — KRU-150 (proposed)
 
-- Owner: portfolio maintainer. Destinations: `/projects` (`components/projects-directory.tsx`), `/side-quests` (`app/side-quests/page.tsx`), `/ai-academy` (`components/ai-academy/academy.tsx`), `/about` (`app/about/page.tsx`), `/experience` (`app/experience/page.tsx`), and long `/work/*` case-study routes. Status: proposed until review and merge.
+- Owner: portfolio maintainer. Destinations: `/projects` (`components/projects-directory.tsx`), `/side-quests` (`app/side-quests/page.tsx`), `/builder-academy` (`components/ai-academy/academy.tsx`), `/about` (`app/about/page.tsx`), `/experience` (`app/experience/page.tsx`), and long `/work/*` case-study routes. Status: proposed until review and merge.
 - Task: let readers find a project by topic or stage, keep featured independent work ahead of the long tail, and choose a learning path once with enough context to start confidently.
 - Reuse existing `ProjectsDirectory` filter controls, public project registry/status labels, learning-path data, tokenized card styles, and native HTML disclosure. Adapt the local filter group to wrap and add a labeled search; keep the six learning paths in an optional disclosure so lesson readers can start directly, and add a jump link to the lesson catalog; put only supporting Side Quest items behind a disclosure. Add one small shared `CaseStudyContents` component because multiple long case pages need the same responsive anchor navigation and disclosure-fragment behavior. No dependency, animation, or imported primitive.
 - Use existing brand surface tokens by context: sage groups project controls, mist marks supporting research explorations, and clay appears only inside the expanded personal-interest disclosure. These are existing palette roles, not new brand colors; copper remains for actions and links.
@@ -291,7 +291,7 @@ Owner: portfolio maintainer. Extend PR #224 rather than create a competing About
 ## Systems Engineering illustrations · 2026-10-30
 
 Owner: portfolio maintainer. Status: draft implementation, not merged or deployed.
-Destination: /ai-academy/systems, components/academy/systems-illustrations.tsx.
+Destination: /builder-academy/systems, components/academy/systems-illustrations.tsx.
 
 - Task: give readers three concrete visual entry points before the existing planned module outlines. Reuse the page's figure/card conventions, responsive grid and canonical ivory/charcoal/copper/sage tokens. No new interaction or template system.
 - References: https://devl.dev/illustrations/webhook-relay, https://devl.dev/illustrations/server-rack and https://devl.dev/illustrations/shield-lock. Their pages identify MIT licensing and Motion dependencies. Webhook registry source was inspected at https://devl.dev/r/webhook-relay.json; downloaded JSON SHA-256 29fd06f44e8266853bf5e242874182345efe07bc3b0dedf438b1b3672875a8ac. The web reader could not retrieve the registry but a subsequent HTTP download succeeded.
@@ -311,7 +311,7 @@ This supersedes the static-only scope above for the two selected examples. Statu
 - Existing WebhookScene and access illustration are reused inside the same component. New pure fixture logic lives in lib/academy/systems-demo.ts. No third-party source copied, additional package, real webhook, auth check, model call, timer or persistent state.
 - Explicit advance controls teach initial failure, backoff, successful retry and repeated delivery of demo-001. Business actions stay at one across duplicates. Reset restores all counters. The middle receiver changes from a waiting symbol to a check; the illustration remains decorative and the complete state is visible in text.
 - Native radio group distinguishes simulated 401, 403 and 200 outcomes. Every explanation states the relevant identity/record-permission scope. No real permissions change. Page reload resets both examples.
-- Existing verified routes /ai-academy/journeys/follow-one-click and /ai-academy/programming provide next learning steps. No new catalog or private source publication.
+- Existing verified routes /builder-academy/journeys/follow-one-click and /builder-academy/programming provide next learning steps. No new catalog or private source publication.
 - Buttons and radio-label targets are at least 44px; status regions announce changes. Focus stays on the activated control; radio keys are native. No animation, autoplay, delays or hover-only content. Existing responsive layout retained.
 - Verified locally: four node tests for transitions, repeated duplicate suppression, initial fixture immutability and distinct access outcomes; isolated strict TypeScript and Vite/Tailwind component build. Added tests/site/systems-illustrations.spec.ts for real-route keyboard, reset, repeated duplicates, access choices, links and overflow at 375/768/1280px.
 - Browser execution remains pending: local Chromium installation failed with a corrupt/empty archive. Prior static head 2bc24ebb5547cc324c27abb182e28e9631dbaa6d passed CI, Security scans, Semgrep and bounded Visual QA; those results do not certify this new interaction.
@@ -320,7 +320,7 @@ This supersedes the static-only scope above for the two selected examples. Statu
 
 ## Explanatory systems graphics · KRU-168 · October 29, 2026
 
-Extends PR #225 after user approval. Adapt the existing systems component, state helper, semantic lists and card tokens; no third-party source, new package or motion. Destination remains /ai-academy/systems. The webhook gains an ordered delivery timeline with explicit Upcoming/Current step/Completed text and aria-current. The access illustration becomes a branching HTML decision diagram reflecting the existing radio choice, with a textual Selected outcome marker. Infrastructure becomes a labeled API → worker → database example, explicitly one possible flow. No new app or simulated production telemetry.
+Extends PR #225 after user approval. Adapt the existing systems component, state helper, semantic lists and card tokens; no third-party source, new package or motion. Destination remains /builder-academy/systems. The webhook gains an ordered delivery timeline with explicit Upcoming/Current step/Completed text and aria-current. The access illustration becomes a branching HTML decision diagram reflecting the existing radio choice, with a textual Selected outcome marker. Infrastructure becomes a labeled API → worker → database example, explicitly one possible flow. No new app or simulated production telemetry.
 
 Phone: vertically stacked steps and decision branches. Tablet: access branches may sit side by side; at narrower desktop card widths they stack again. No fixed text heights, canvas or SVG text. Native controls and polite status regions retain keyboard behavior; diagram updates add no live regions or motion. Extend existing route tests to assert timeline and selected branch states at all existing widths. Prior commit dcf39d4 passed full CI (206 browser tests passed, one skipped) and manual interaction review; new-commit checks pending. Manual zoom, contrast and screen-reader review remain separate outstanding checks. Rollback this graphics commit to restore prior illustrations and controls.
 
@@ -452,7 +452,7 @@ The owner also reported that expanding Architecture looked cramped on desktop. T
 
 ## Academy curriculum organization (2026-10-30, KRU-174)
 
-Proposed data-only reuse of the existing Academy navigation foundation. Source/destination: `components/ai-academy/academy.tsx` and `app/ai-academy/page.tsx` for path data. This section does not remove the Frontend lesson mount recorded above, and it does not remove the breadcrumb sections from main. Existing native path disclosure, responsive path cards, lesson selector, focused headings, prerequisite buttons and resource cards consume nine paths and corrected availability metadata. Owner: portfolio maintainer. No dependencies, new tokens, animation or external source imports.
+Proposed data-only reuse of the existing Academy navigation foundation. Source/destination: `components/ai-academy/academy.tsx` and `app/builder-academy/page.tsx` for path data. This section does not remove the Frontend lesson mount recorded above, and it does not remove the breadcrumb sections from main. Existing native path disclosure, responsive path cards, lesson selector, focused headings, prerequisite buttons and resource cards consume nine paths and corrected availability metadata. Owner: portfolio maintainer. No dependencies, new tokens, animation or external source imports.
 
 Phone retains stacked cards/select controls, tablet the existing two-column breakpoints and desktop the existing three-column chooser/sidebar. All path steps remain skippable. Reduced-motion behavior is inherited; no new loading, network or permission state. New browser coverage checks the recovery lesson and related Systems destination; prerequisite/coverage tests guard the data contract. The keyboard sequence test already on main stays. Manual keyboard, 200% zoom, screen reader and real-device checks were not run for this organization. Revert the path and recovery files to roll back; publication is not claimed.
 
@@ -468,10 +468,10 @@ Phone retains stacked cards/select controls, tablet the existing two-column brea
 
 ## Page jobs (2026-11-07)
 
-- **Owner / destination:** portfolio maintainer. Home, Work, Field Notes, Side Quests, `/ai-academy`, and project pages at `/work/[slug]` plus `FieldAssetCase`.
+- **Owner / destination:** portfolio maintainer. Home, Work, Field Notes, Side Quests, `/builder-academy`, and project pages at `/work/[slug]` plus `FieldAssetCase`.
 - **Task:** Each area does one job. Side Quests introduces independent projects and the way into Builder Academy. Project pages explain the problem, the contribution, and one example before status.
 - **Reuse:** Existing `PageMain`, bento tiles, collection links, `SampleRecordView`, and `CaseStudyContents`. `ProjectStoryLead` groups three existing fields. No new dependency, motion, or navigation item.
-- **Phone / tablet / desktop:** Sections stack in source order. The Academy link and contents links keep a 44px target and the existing underline focus style. Side Quests stays current in the header on `/ai-academy` and `/builder-academy`.
+- **Phone / tablet / desktop:** Sections stack in source order. The Academy link and contents links keep a 44px target and the existing underline focus style. Side Quests stays current in the header on `/builder-academy` and `/builder-academy`.
 - **States:** A project without a saved sample uses the existing field note or smallest-version sentence. Academy lessons stay on their current routes.
 - **Verification:** `lib/page-jobs.test.ts` and the Side Quests active-state assertions in `lib/site-nav.test.ts`. Browser checks belong with the pull request. Manual zoom, real devices, and screen readers remain separate.
 - **Rollback:** Remove the Academy section, restore the previous openers, and stop rendering `ProjectStoryLead`.
@@ -484,7 +484,7 @@ Local Design Lab only: reuse BentoGrid/Card/ProjectStatusPill and catalog data f
 
 - **Source:** existing directory articles, `FeaturedSideQuestStrip`, native `details`, and `DisclosureSection`. No new dependency or motion.
 - **Destination:** `/side-quests`, `/projects`, and the shared case-study cards those pages link to. Design Lab cards stay on `ProjectStatusPill`.
-- **Decision:** Reuse the card and disclosure. Lead with the problem, intended value, and contribution. Keep the recorded stage inside “How it works.” One GTM Revenue OS group links the three existing revenue write-ups. One Builder Academy link reuses `/ai-academy`.
+- **Decision:** Reuse the card and disclosure. Lead with the problem, intended value, and contribution. Keep the recorded stage inside “How it works.” One GTM Revenue OS group links the three existing revenue write-ups. One Builder Academy link reuses `/builder-academy`.
 - **Responsive and access:** One column on a phone, the revenue workflows sit three across from 768px. Actions keep a 44px target, visible focus, and keyboard activation. Reduced motion is unchanged. Empty search stays the existing directory message.
 - **Verification:** `lib/project-presentation.test.ts` and `tests/site/project-presentation.spec.ts`. Manual 200% zoom and screen-reader review remain separate from an automated zoom proxy.
 - **Rollback:** Revert this presentation slice. Routes stay the same.

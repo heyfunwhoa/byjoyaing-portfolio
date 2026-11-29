@@ -4,7 +4,7 @@ for (const width of [375, 768, 1280]) {
   test(`systems examples at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/ai-academy/systems");
+    await page.goto("/builder-academy/systems");
     const section = page.getByRole("region", { name: "Make the invisible parts easier to understand." });
     const webhook = section.locator("figure").filter({ hasText: "One event. Several destinations." });
     await expect(webhook).toContainText("Ready. No requests");
@@ -41,6 +41,6 @@ for (const width of [375, 768, 1280]) {
     await expect(diagram.locator('[data-selected="true"]')).toContainText("No → 401");
     await expect(timeline.locator('[aria-current="step"]')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await expect(section.getByRole("link", { name: "Follow a request through an app" })).toHaveAttribute("href", "/ai-academy/journeys/follow-one-click");
+    await expect(section.getByRole("link", { name: "Follow a request through an app" })).toHaveAttribute("href", "/builder-academy/journeys/follow-one-click");
   });
 }

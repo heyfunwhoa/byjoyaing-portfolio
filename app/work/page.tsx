@@ -5,12 +5,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { riseIndex } from "@/lib/motion";
 import { PageMain } from "@/components/page-main";
-import { ProjectStatusPill } from "@/components/project-status-pill";
-import { directoryProjects } from "@/lib/project-directory";
 import { portfolioEntries } from "@/lib/portfolio-registry";
 import { publicStories } from "@/lib/public-stories";
 
-const demonstrationSlugs = ["account-intelligence", "detector-coverage-atlas"] as const;
 export const metadata: Metadata = completePageMetadata(
   {
     alternates: { canonical: "/work" },
@@ -23,10 +20,6 @@ export const metadata: Metadata = completePageMetadata(
 );
 export default function WorkPage() {
   const work = portfolioEntries.filter((entry) => entry.kind === "work");
-  const demonstrations = demonstrationSlugs.flatMap((slug) => {
-    const project = directoryProjects.find((item) => item.slug === slug);
-    return project ? [project] : [];
-  });
   return (
     <PageMain>
       <section className="border-b border-border py-12 sm:py-16">
@@ -122,38 +115,19 @@ export default function WorkPage() {
           </article>
         </div>
       </section>
-      <section className="section-enter py-12 sm:py-16" aria-labelledby="side-quest-demonstrations-heading">
-        <p className="editorial-eyebrow text-accent">Side Quests / After the professional stories</p>
-        <h2 id="side-quest-demonstrations-heading" className="mt-2 font-display text-3xl">
-          Two workflows you can explore
+      <section className="section-enter py-12 sm:py-16" aria-labelledby="independent-builds-heading">
+        <h2 id="independent-builds-heading" className="font-display text-2xl">
+          Independent builds
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-          Independent projects I built on my own time, separate from my employer
-          work.
+          Projects I built on my own time, separate from my employer work, live
+          in Side Quests.
         </p>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {demonstrations.map((project, index) => (
-            <article key={project.slug} style={riseIndex(index)} className="card-lift rise-in flex min-w-0 flex-col rounded-xl border border-border bg-card p-6">
-              <div className="flex flex-wrap items-center gap-2">
-                <ProjectStatusPill status={project.status} />
-                <p className="text-xs font-semibold tracking-wide text-accent">Side Quest</p>
-              </div>
-              <h3 className="mt-3 text-xl font-semibold">{project.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-muted">{project.summary}</p>
-              <Link
-                href={project.caseStudyUrl}
-                className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                Open this Side Quest →
-              </Link>
-            </article>
-          ))}
-        </div>
         <Link
           href="/side-quests"
-          className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          All Side Quests →
+          See Side Quests →
         </Link>
       </section>
     </PageMain>

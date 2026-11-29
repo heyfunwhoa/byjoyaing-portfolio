@@ -7,7 +7,7 @@ export const metadata: Metadata = completePageMetadata({
   title: "Lockfiles & Reproducible Builds",
   description:
     "A hands-on lesson about npm package manifests, package-lock.json, deterministic installs, and fixing lockfile drift in CI.",
-}, "/ai-academy/dependencies/lockfiles");
+}, "/builder-academy/dependencies/lockfiles");
 
 const checks = [
   {
@@ -154,7 +154,7 @@ export default function LockfilesLesson() {
           npm ci fail. Restore the manifest or regenerate the lockfile, and verify the command passes. Use a synthetic
           practice project—not production credentials.
         </p>
-        <p><Link className="text-accent underline underline-offset-4" href="/ai-academy/devops/build-rate-limits">
+        <p><Link className="text-accent underline underline-offset-4" href="/builder-academy/devops/build-rate-limits">
           Related lesson: Build Rate Limits & CI/CD
         </Link></p>
         <p className="text-sm text-muted">

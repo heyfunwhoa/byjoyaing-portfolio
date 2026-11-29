@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 async function openFrontend(page: Page) {
-  await page.goto("/ai-academy");
+  await page.goto("/builder-academy");
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
   await page
     .getByRole("button", {

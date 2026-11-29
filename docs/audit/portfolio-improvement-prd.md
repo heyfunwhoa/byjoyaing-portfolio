@@ -55,7 +55,7 @@ Same audiences as the brand guide. Journeys A, B, and C in the content audit. Su
 ### 6.2 Index policy
 
 **Proposed.** `app/sitemap.ts` includes only URLs that are allowed to be indexed. Academy exercises, the playground and its children, version-control, and the storytelling guide are `noindex` unless a short editorial note promotes one of them into Field Notes.  
-**Verified constraint.** `/ai-academy/programming` cannot remain in both states.
+**Verified constraint.** `/builder-academy/programming` cannot remain in both states.
 
 ### 6.3 Kind labeling
 

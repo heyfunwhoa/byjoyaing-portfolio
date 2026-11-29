@@ -518,7 +518,7 @@ A **direct dependency** is explicitly listed by your project. A **transitive dep
 
 In an npm project, `package.json` declares packages and allowed versions. `package-lock.json` records a resolved dependency tree. It helps reproduce installations; it does not guarantee identical results across every operating system or configuration. See the [npm lockfile reference](https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/).
 
-An upgrade may fix a vulnerability or change behavior. Read its changes, keep the manifest and lockfile consistent, and verify the affected features. Practice next in [Lockfiles and reproducible builds](https://www.byjoyaing.com/ai-academy/dependencies/lockfiles).
+An upgrade may fix a vulnerability or change behavior. Read its changes, keep the manifest and lockfile consistent, and verify the affected features. Practice next in [Lockfiles and reproducible builds](https://www.byjoyaing.com/builder-academy/dependencies/lockfiles).
 
 ### Full head SHA: which saved version?
 
@@ -744,7 +744,7 @@ A correct model precedes a hiring recommendation. M3 captures not just *what shi
 
 ## Full-stack bridge: trace one fictional discovery note
 
-**Optional extension after the core three stops · Suggested time: 15–20 minutes.** This is a single, **synthetic** product case and a written transfer task, not a newly registered Academy lesson or an implemented feature in another repository. The current Academy's [six-stage delivery lifecycle lab](https://www.byjoyaing.com/ai-academy) already practices intake → definition → planning → build → verify → measure; select **From idea to verified release** there. This extension teaches the technical parts *between* its stages, rather than duplicating that interaction.
+**Optional extension after the core three stops · Suggested time: 15–20 minutes.** This is a single, **synthetic** product case and a written transfer task, not a newly registered Academy lesson or an implemented feature in another repository. The current Academy's [six-stage delivery lifecycle lab](https://www.byjoyaing.com/builder-academy) already practices intake → definition → planning → build → verify → measure; select **From idea to verified release** there. This extension teaches the technical parts *between* its stages, rather than duplicating that interaction.
 
 **The fictional product decision:** Sellers want to save a short, structured discovery note and retrieve it before the next customer call. One invented request is not proof of a widespread problem. Before building, compare an existing CRM's notes feature with a custom workspace; record the user, frequency, privacy need, measurable outcome and why a custom solution might be justified. The aim is to save **one authorized fictional note**, not build CRM synchronization, AI summaries, authentication from scratch or a complex enterprise platform.
 

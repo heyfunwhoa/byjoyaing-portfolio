@@ -55,7 +55,7 @@ export function featuredWorkSlides(): FeaturedSlide[] {
 export const featuredSideQuestSlugs = [
   "account-intelligence",
   "detector-coverage-atlas",
-  "truffle-camp",
+  "a-keys-day",
 ] as const;
 
 /** Selected independent builds for `/side-quests`. Not used on `/work`. */

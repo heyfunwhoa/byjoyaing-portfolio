@@ -184,4 +184,4 @@ Release verdict, in code: `assessRelease` returns verified only when the full SH
 | Shared standards repo | Not resolvable. | This file could drift from a future shared copy. | Keep one working copy and record the gap. | `gh repo view heyfunwhoa/technical-docs-platform` |
 | Carousel CI | Unit test `installed primitives are present and public pages do not adopt them` failed because `app/work/page.tsx` adopted a primitive. | Easy to misread as the deployment failure. | Leave it to PR #94. | Actions run 38250954246 |
 
-The same check requested `https://www.byjoyaing.com/`, `/about`, `/work`, `/contact`, and `/ai-academy`. Each returned HTTP 200. That smoke evidence belongs to READY SHA `7486b46706880137672ab606aa72a6f99664d964`, which still owned the domain. It does not verify `8c37fc1`.
+The same check requested `https://www.byjoyaing.com/`, `/about`, `/work`, `/contact`, and `/builder-academy`. Each returned HTTP 200. That smoke evidence belongs to READY SHA `7486b46706880137672ab606aa72a6f99664d964`, which still owned the domain. It does not verify `8c37fc1`.

@@ -100,19 +100,19 @@ Each row is an available short card with one knowledge check. “Companion” me
 
 | Route / source | Observed implementation classification |
 | --- | --- |
-| [/ai-academy/dependencies/lockfiles](../../app/ai-academy/dependencies/lockfiles/page.tsx) | Reference guide |
-| [/ai-academy/devops/build-rate-limits](../../app/ai-academy/devops/build-rate-limits/page.tsx) | Reference guide |
-| [/ai-academy/git-lab](../../app/ai-academy/git-lab/page.tsx) | Legacy redirect to version-control |
-| [/ai-academy/journeys/follow-one-click](../../app/ai-academy/journeys/follow-one-click/page.tsx) | Existing practice surface; no new capability asserted |
-| [/ai-academy/journeys/prompting](../../app/ai-academy/journeys/prompting/page.tsx) | Existing practice surface; no new capability asserted |
-| [/ai-academy/journeys/source-verification](../../app/ai-academy/journeys/source-verification/page.tsx) | Existing practice surface; no new capability asserted |
-| [/ai-academy](../../app/ai-academy/page.tsx) | Catalog and path entry |
-| [/ai-academy/playground](../../app/ai-academy/playground/page.tsx) | Existing practice surface; no new capability asserted |
-| [/ai-academy/playground/research-pipeline](../../app/ai-academy/playground/research-pipeline/page.tsx) | Existing practice surface; no new capability asserted |
-| [/ai-academy/playground/skill-builder](../../app/ai-academy/playground/skill-builder/page.tsx) | Existing practice surface; no new capability asserted |
-| [/ai-academy/programming](../../app/ai-academy/programming/page.tsx) | Partial: 2 guided tutorials, 8 planned module records |
-| [/ai-academy/systems](../../app/ai-academy/systems/page.tsx) | Partial: 2 interactive examples, infrastructure explainer, 13 planned module outlines and 7 future lab ideas |
-| [/ai-academy/version-control](../../app/ai-academy/version-control/page.tsx) | Existing practice surface; no new capability asserted |
+| [/builder-academy/dependencies/lockfiles](../../app/builder-academy/dependencies/lockfiles/page.tsx) | Reference guide |
+| [/builder-academy/devops/build-rate-limits](../../app/builder-academy/devops/build-rate-limits/page.tsx) | Reference guide |
+| [/builder-academy/git-lab](../../app/builder-academy/git-lab/page.tsx) | Legacy redirect to version-control |
+| [/builder-academy/journeys/follow-one-click](../../app/builder-academy/journeys/follow-one-click/page.tsx) | Existing practice surface; no new capability asserted |
+| [/builder-academy/journeys/prompting](../../app/builder-academy/journeys/prompting/page.tsx) | Existing practice surface; no new capability asserted |
+| [/builder-academy/journeys/source-verification](../../app/builder-academy/journeys/source-verification/page.tsx) | Existing practice surface; no new capability asserted |
+| [/builder-academy](../../app/builder-academy/page.tsx) | Catalog and path entry |
+| [/builder-academy/playground](../../app/builder-academy/playground/page.tsx) | Existing practice surface; no new capability asserted |
+| [/builder-academy/playground/research-pipeline](../../app/builder-academy/playground/research-pipeline/page.tsx) | Existing practice surface; no new capability asserted |
+| [/builder-academy/playground/skill-builder](../../app/builder-academy/playground/skill-builder/page.tsx) | Existing practice surface; no new capability asserted |
+| [/builder-academy/programming](../../app/builder-academy/programming/page.tsx) | Partial: 2 guided tutorials, 8 planned module records |
+| [/builder-academy/systems](../../app/builder-academy/systems/page.tsx) | Partial: 2 interactive examples, infrastructure explainer, 13 planned module outlines and 7 future lab ideas |
+| [/builder-academy/version-control](../../app/builder-academy/version-control/page.tsx) | Existing practice surface; no new capability asserted |
 | [/builder-academy/credential-risk](../../app/builder-academy/credential-risk/page.tsx) | Existing practice surface; no new capability asserted |
 | [/builder-academy/identity-journey](../../app/builder-academy/identity-journey/page.tsx) | Existing practice surface; no new capability asserted |
 
@@ -211,7 +211,7 @@ The following 2026-10-12 inventory and status statements describe their dated sn
 
 **2026-10-12 follow-up:** The user authorized one beginner code/file/YAML lesson and this comparison. This supersedes the authoring hold only for that slice. The prior full inventory remains a historical baseline; this follow-up inspected the current catalog, guidance, paths, programming registry, program and open PR #131. It is not a fresh exhaustive route or browser audit.
 
-The shared catalog has 22 lessons before this change and 23 with `reading-code-and-yaml`. Keep one Academy and two clearly described entry paths; `/ai-academy` is the shared implementation, not proof of a separate competing AI product. Keep legacy `/builder-academy/*` lab links intact.
+The shared catalog has 22 lessons before this change and 23 with `reading-code-and-yaml`. Keep one Academy and two clearly described entry paths; `/builder-academy` is the shared implementation, not proof of a separate competing AI product. Keep legacy `/builder-academy/*` lab links intact.
 
 | Area | Current evidence | Decision / next action |
 | --- | --- | --- |
@@ -244,7 +244,7 @@ No paid providers, model calls, customer records, private research exports, new 
 | --- | --- | --- |
 | Main catalog | 22 records in `lib/ai-academy.ts` | Registered short lessons, not 22 full courses |
 | Programming | 10 module records; 2 guided tutorials; 8 planned | Technology explorer examples do not complete the planned lessons |
-| Page files | 14 across `app/ai-academy` and `app/builder-academy` | Includes catalog home, overviews and a legacy Git redirect; do not add this count to lesson count |
+| Page files | 14 across `app/builder-academy` and `app/builder-academy` | Includes catalog home, overviews and a legacy Git redirect; do not add this count to lesson count |
 | Systems pathway | 13 topic outlines and 7 proposed lab cards | Overview exists; named systems labs are not thereby implemented |
 | Companion documents | 23 in `docs/builder-academy` | Mix of guides, practice material and integration plans; not all independent courses |
 | Curated paths | 5: foundations (AI), delivery, frontend, research, verification | Foundation navigation adds independent entry points; no complete beginner app-understanding sequence yet |
@@ -305,18 +305,18 @@ Route names below are observed source paths, not newly proposed URLs. Preserve e
 
 | Route / surface | Current coverage | Audit action |
 | --- | --- | --- |
-| `/ai-academy` | 22 cards, five workflow prompts, three paths | P0: plan honest depth/status and prerequisite metadata; P1: coherent starting point |
-| `/ai-academy/programming` | Two guided tutorials, ten-module outline, technology explorer | Complete selected foundations, not all languages |
-| `/ai-academy/version-control` | Branch/rebase/merge/squash explanations and failure scenarios | Retain; later add small conflict-reading/recovery practice within this course |
-| `/ai-academy/git-lab` | Redirect to version-control | Preserve; never count as another lesson |
-| `/ai-academy/devops/build-rate-limits` | CI versus deployment, queue/rate-limit diagnosis, recovery | Retain as troubleshooting case after general debugging; quotas are not fixed curriculum facts |
-| `/ai-academy/dependencies/lockfiles` | Worked mismatch and repair exercise | Retain as package-management practice; illustrative versions are not upgrade recommendations |
-| `/ai-academy/systems` | Thirteen topic outlines, seven planned lab concepts | P0: retain explicit planned status and stage topics using mapping below |
-| `/ai-academy/journeys/prompting` | Guided prompt composition and heuristic feedback | Link from prompting; completeness checks are not measured model quality |
-| `/ai-academy/journeys/source-verification` | Source cases, decisions, feedback and transfer | Retain; reuse Source Detective fixtures |
-| `/ai-academy/playground` | Source Detective, Prompt Studio, Model & Tool Selector | Connect from prerequisites; no duplicate standalone versions |
-| `/ai-academy/playground/skill-builder` | Draft fields, basic checks, Markdown preview | P2: validate YAML serialization and show normal/failure evaluation examples |
-| `/ai-academy/playground/research-pipeline` | Original, duplicate, changed, contradiction and injection scenarios | P3: add downstream correction/revocation decisions; basic version/conflict coverage already exists |
+| `/builder-academy` | 22 cards, five workflow prompts, three paths | P0: plan honest depth/status and prerequisite metadata; P1: coherent starting point |
+| `/builder-academy/programming` | Two guided tutorials, ten-module outline, technology explorer | Complete selected foundations, not all languages |
+| `/builder-academy/version-control` | Branch/rebase/merge/squash explanations and failure scenarios | Retain; later add small conflict-reading/recovery practice within this course |
+| `/builder-academy/git-lab` | Redirect to version-control | Preserve; never count as another lesson |
+| `/builder-academy/devops/build-rate-limits` | CI versus deployment, queue/rate-limit diagnosis, recovery | Retain as troubleshooting case after general debugging; quotas are not fixed curriculum facts |
+| `/builder-academy/dependencies/lockfiles` | Worked mismatch and repair exercise | Retain as package-management practice; illustrative versions are not upgrade recommendations |
+| `/builder-academy/systems` | Thirteen topic outlines, seven planned lab concepts | P0: retain explicit planned status and stage topics using mapping below |
+| `/builder-academy/journeys/prompting` | Guided prompt composition and heuristic feedback | Link from prompting; completeness checks are not measured model quality |
+| `/builder-academy/journeys/source-verification` | Source cases, decisions, feedback and transfer | Retain; reuse Source Detective fixtures |
+| `/builder-academy/playground` | Source Detective, Prompt Studio, Model & Tool Selector | Connect from prerequisites; no duplicate standalone versions |
+| `/builder-academy/playground/skill-builder` | Draft fields, basic checks, Markdown preview | P2: validate YAML serialization and show normal/failure evaluation examples |
+| `/builder-academy/playground/research-pipeline` | Original, duplicate, changed, contradiction and injection scenarios | P3: add downstream correction/revocation decisions; basic version/conflict coverage already exists |
 | `/builder-academy/identity-journey` | Human, service, pipeline and agent identities; access simulation | Reuse as generic identity prerequisite to the Better Auth case |
 | `/builder-academy/credential-risk` | Detection → identification → verification → impact → investigation → remediation | Retain specialization; review whether the `contained` label after revocation can overstate recovery; source code still lists follow-up checks |
 | Embedded Product Request Lab | Fictional request fields and feedback | Link to discovery and outcome measurement |
@@ -439,7 +439,7 @@ Implementation acceptance follows [LEARNING-DEPTH.md](LEARNING-DEPTH.md): observ
 - Original inventory snapshot: `569c1f5`; reconciled merged breadcrumbs and FinOps source changes through `a9cb44e`. Counts remain unchanged. Production rendered behavior was not verified.
 - Repository work reconciled on 2026-10-12: [PR #126](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/126) merged breadcrumbs; [PR #127](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/127) merged the FinOps billing walkthrough; open issues #23 and #74 concern dependency/security and analytics work, not a replacement curriculum backlog. Their current technical findings were not revalidated here.
 - Existing source pointers to KRU-17, KRU-22 and KRU-61 identify related work; Linear status was not queried and no duplicate tasks were created.
-- Primary evidence: [lesson catalog](../../lib/ai-academy.ts), [path definitions](../../lib/academy/learning-paths.ts), [programming curriculum](../../lib/academy/programming.ts), [guided tutorials](../../lib/academy/guided-lessons.ts), [Academy renderer](../../components/ai-academy/academy.tsx), [programming renderer](../../components/ai-academy/programming-foundations.tsx), [systems page](../../app/ai-academy/systems/page.tsx), [advanced lab scenarios](../../lib/ai-academy-advanced-labs.ts), [identity scenarios](../../lib/builder-academy/identity-journey.ts), [credential-risk scenarios](../../lib/builder-academy/credential-risk.ts).
+- Primary evidence: [lesson catalog](../../lib/ai-academy.ts), [path definitions](../../lib/academy/learning-paths.ts), [programming curriculum](../../lib/academy/programming.ts), [guided tutorials](../../lib/academy/guided-lessons.ts), [Academy renderer](../../components/ai-academy/academy.tsx), [programming renderer](../../components/ai-academy/programming-foundations.tsx), [systems page](../../app/builder-academy/systems/page.tsx), [advanced lab scenarios](../../lib/ai-academy-advanced-labs.ts), [identity scenarios](../../lib/builder-academy/identity-journey.ts), [credential-risk scenarios](../../lib/builder-academy/credential-risk.ts).
 - This is a content/coverage audit, not a legal/security fact check, learner efficacy study, full accessibility audit or certification.
 - Docs-only validation: catalog/module/guide/route counts reconciled, inventory coverage checked, relative links checked, whitespace diff checked. Application tests/build/browser checks are not required for unchanged runtime and were not run in this change.
 

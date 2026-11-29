@@ -13,7 +13,7 @@ export const metadata: Metadata = completePageMetadata(
     description:
       "Start with the software development lifecycle or choose an AI, systems, security, or research path. Explore available lessons and practice labs.",
   },
-  "/ai-academy",
+  "/builder-academy",
 );
 
 export default function Page() {
