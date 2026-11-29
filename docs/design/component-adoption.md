@@ -1,5 +1,9 @@
 # Component adoption
 
+## Field Notes and the Playbook Library (November 29, 2026, proposed)
+
+The Field Notes hub keeps three guide cards, two reading links and the walkthrough request. Its two collection links lead to one library. The library reuses the shared breadcrumb, sticky section navigation and native outline disclosure. Each of the 15 original records supplies its own title, purpose, steps and public work references. Its fragment link opens the outline directly. Old hub bookmarks forward to the library and expose an ordinary link when scripting is disabled. These changes supersede the earlier compact/full split and the sticky menu on the Field Notes hub.
+
 ## Portfolio usability and keyboard access (November 29, 2026, proposed)
 
 - Work keeps the Radix disclosure and its full-card click area. A heading now introduces each story, and a single named button announces its action. Featured Field Notes cards use a heading link with a stretched click area.

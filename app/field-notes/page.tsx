@@ -1,180 +1,88 @@
-import { completePageMetadata } from "@/lib/page-metadata";
-import { riseIndex } from "@/lib/motion";
-import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
-import { OnThisPage } from "@/components/on-this-page";
-import { PageMain } from "@/components/page-main";
-import { marketingPlaybooks } from "@/lib/field-notes/marketing-playbooks";
-import { salesPlaybooks } from "@/lib/field-notes/sales-playbooks";
-
-const featuredSalesIds = new Set(["territory-planning", "discovery-qualification", "champion-development", "stalled-deal-recovery", "deal-inspection-forecasting"]);
-const featuredSales = salesPlaybooks.filter((playbook) => featuredSalesIds.has(playbook.id));
-const moreSales = salesPlaybooks.filter((playbook) => !featuredSalesIds.has(playbook.id));
-const featuredMarketingIds = new Set(["partner-campaigns", "account-based-campaigns", "sales-activation"]);
-const featuredMarketing = marketingPlaybooks.filter((playbook) => featuredMarketingIds.has(playbook.id));
-const moreMarketing = marketingPlaybooks.filter((playbook) => !featuredMarketingIds.has(playbook.id));
-import { CompactPlaybooks, PlaybookOutlines } from "@/components/field-notes/playbook-outlines";
-import type { Metadata } from "next";
 import Link from "next/link";
-import { Fragment } from "react";
+import type { Metadata } from "next";
+import { MovedPlaybookLinks } from "@/components/field-notes/moved-playbook-links";
+import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
+import { PageMain } from "@/components/page-main";
+import { completePageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = completePageMetadata(
-  {
+export const metadata: Metadata = completePageMetadata({
+  title: "Field Notes",
+  description: "How I build a sales motion, run an enterprise deal and coach a seller. Read a field guide or browse the sales and marketing playbooks.",
   alternates: { canonical: "/field-notes" },
   openGraph: { url: "/field-notes" },
-  title: "Field Notes",
-  description: "Playbooks, frameworks, lessons learned, and operating systems for relationships, revenue, and teams.",
-},
-  "/field-notes",
-);
+}, "/field-notes");
 
-const plannedTopics = ["Strategic account planning", "ICP and segmentation"] as const;
+const guides = [
+  {
+    title: "How I'd Build a Motion at Your Stage",
+    href: "/field-notes/build-the-motion",
+    kind: "Illustrative model",
+    when: "Start here when you’re deciding what the first seller should prove and who to hire next.",
+  },
+  {
+    title: "Strategic Enterprise Deal Anatomy",
+    href: "/field-notes/enterprise-deal",
+    kind: "Illustrative framework",
+    when: "Use this when a technical evaluation is moving forward but the buying decision is still unclear.",
+  },
+  {
+    title: "Multithreading & Stakeholder Mapping",
+    href: "/field-notes/multithreading",
+    kind: "Interactive playbook",
+    when: "Use this to coach a seller whose deal depends on one contact.",
+  },
+];
+
+const textLink = "inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2";
 
 export default function FieldNotesPage() {
   return (
     <PageMain>
-      <header className="grid items-center gap-8 border-b border-border py-12 sm:py-16 md:grid-cols-[minmax(0,1fr)_12rem]">
-        <div className="min-w-0">
-        <p className="orbital-section-label text-sm font-medium text-muted">How I think · How I operate</p>
-        <h1 className="editorial-title mt-3 max-w-3xl">Thinking out loud. Building in practice.</h1>
-        <p className="mt-4 text-lg font-medium">Field Notes</p>
-        <p className="mt-5 max-w-2xl text-base leading-7 text-muted">
-          Practical thinking and useful frameworks for revenue, people, and
-          go-to-market work. Start with the sales motion, enterprise deal or
-          coaching question you want to explore.
-        </p>
+      <header className="grid items-center gap-5 border-b border-border py-8 sm:py-12 md:grid-cols-[minmax(0,1fr)_9rem]">
+        <div>
+          <h1 className="editorial-title">Field Notes</h1>
+          <p className="mt-4 max-w-2xl leading-7 text-muted">
+            Practical thinking and useful frameworks for building a sales motion, running an enterprise deal and coaching the people doing the work.
+          </p>
         </div>
-        <div className="mx-auto w-full max-w-[12rem]"><OrbitStudyIllustration variant="field-notes" /></div>
+        <div className="hidden md:block"><OrbitStudyIllustration variant="field-notes" /></div>
       </header>
-      <OnThisPage
-        compact
-        label="Field Notes sections"
-        heading="Jump to section"
-        items={[
-          { id: "featured", label: "Published guides" },
-          { id: "sales-playbooks", label: "Sales playbooks" },
-          { id: "marketing-playbooks", label: "Marketing playbooks" },
-          { id: "private", label: "Private work" },
-        ]}
-      />
-      <section id="featured" className="section-enter scroll-mt-24 border-b border-border py-12">
-        <div className="flex flex-wrap items-end justify-between gap-4"><h2 className="font-display text-3xl tracking-tight">Start with these three</h2><span className="text-xs text-muted">Published guides · Illustrative frameworks</span></div>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {[
-            {
-              title: "How I'd Build a Motion at Your Stage",
-              description: "A sell-first plan in three gated phases, with the team I'd build at each stage and the trigger for the first hire. I keep carrying a number throughout.",
-              href: "/field-notes/build-the-motion",
-              label: "Illustrative model",
-              when: "Use when an early team needs its first repeatable sales motion and a plan for the team that will run it.",
-            },
-            {
-              title: "Strategic Enterprise Deal Anatomy",
-              description: "A transparent walkthrough of the account hypothesis, buying group, technical evaluation, and commercial decision, with seller and leader views.",
-              href: "/field-notes/enterprise-deal",
-              label: "Illustrative framework",
-              when: "Use when technical evaluation, stakeholder alignment and commercial review need a shared plan.",
-            },
-            {
-              title: "Multithreading & Stakeholder Mapping",
-              description: "An interactive buying-committee coverage exercise plus a coaching playbook, connected conceptually to other portfolio research projects.",
-              href: "/field-notes/multithreading",
-              label: "Interactive playbook",
-              when: "Use when a deal depends on one contact or the buying group is unclear.",
-            },
-            {
-              title: "From Technical Evaluation to Buying Decision",
-              description: "An original fictional case study with a POC scorecard, executive brief, mutual action plan, procurement and security checklists, and a decision readout. Opens the repository toolkit.",
-              href: "https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/docs/enterprise-evaluation/case-study.md",
-              label: "Illustrative model · Reading and templates",
-              when: "Use when an evaluation needs measurable criteria, shared commitments and a clear buying decision.",
-            },
-            {
-              title: "The Developer Workstation Is the New Soft Target",
-              description: "A point of view on why developer machines and CI became a primary attack path, who owns the problem, and how I'd test a motion around it.",
-              href: "/field-notes/developer-workstations",
-              label: "Point of view · Exploring",
-              when: "Use when deciding where a security product fits current buyer pain, or which segment to test next.",
-            },
-          ].map((note, index) => (
-            <Fragment key={note.href}>
-              {index === 3 ? <h3 className="mt-6 border-t border-border pt-6 font-display text-xl md:col-span-2">More published reading</h3> : null}
-            <article style={riseIndex(index)} className={`card-lift rise-in relative block rounded-2xl border border-border p-6 transition-colors hover:border-accent has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-ring ${index === 0 ? "md:col-span-2" : ""} ${index < 3 ? "bg-surface-clay" : "bg-card"}`}>
-              <p className="text-xs font-medium text-muted">{note.label}</p>
-              <h3 className="mt-3 font-display text-2xl tracking-tight">
-                <Link href={note.href} className="after:absolute after:inset-0 after:rounded-2xl">{note.title}</Link>
+
+      <section id="featured" aria-labelledby="featured-heading" className="scroll-mt-24 border-b border-border py-8">
+        <h2 id="featured-heading" className="font-display text-3xl tracking-tight">Start with these three</h2>
+        <div className="mt-5 grid gap-3 md:grid-cols-3">
+          {guides.map((guide) => (
+            <article key={guide.href} className="card-lift relative min-w-0 rounded-xl border border-border bg-surface-clay p-5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring">
+              <p className="text-xs font-medium text-muted">{guide.kind}</p>
+              <h3 className="mt-2 font-display text-xl tracking-tight">
+                <Link href={guide.href} className="underline decoration-current/40 underline-offset-4 after:absolute after:inset-0 after:rounded-xl">{guide.title}</Link>
               </h3>
-              <p className="mt-3 text-sm leading-6 text-muted"><strong>When to use it:</strong> {note.when}</p>
-              <p className="mt-3 text-sm leading-6 text-muted">{note.description}</p>
-              <span className="mt-4 inline-block text-sm font-medium text-accent">Explore the guide →</span>
+              <p className="mt-3 text-sm leading-6 text-muted">{guide.when}</p>
             </article>
-            </Fragment>
           ))}
         </div>
       </section>
-      <section id="sales-playbooks" aria-labelledby="sales-playbooks-heading" className="scroll-mt-24 border-b border-border py-12">
-        <p className="text-xs font-medium text-muted">Exploring · Playbook outlines</p>
-        <h2 id="sales-playbooks-heading" className="mt-3 font-display text-3xl tracking-tight">Sales, from account choice to buyer progress</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          Practical starting points for account planning, conversations, deal
-          decisions and coaching. The five outlined below include the evidence
-          to move forward and when to pause. The rest are listed more briefly,
-          each with a connection to the work behind it.
-        </p>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          Connected work links to public project stories or source material.
-          The connections show how the ideas support each other.
-        </p>
-        <PlaybookOutlines playbooks={featuredSales} />
-        <CompactPlaybooks title="More sales playbooks" playbooks={moreSales} />
-        <p className="mt-6 max-w-2xl text-sm leading-6 text-muted">
-          For business cases, technical evaluations, mutual action plans,
-          procurement, negotiation and handoffs, start with the{' '}
-          <Link href="https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/docs/enterprise-evaluation/README.md" className="text-accent underline underline-offset-4">existing evaluation toolkit</Link>.
-        </p>
-      </section>
-      <section id="marketing-playbooks" aria-labelledby="marketing-playbooks-heading" className="scroll-mt-24 border-b border-border py-12">
-        <p className="text-xs font-medium text-muted">Exploring · Playbook outlines</p>
-        <h2 id="marketing-playbooks-heading" className="mt-3 font-display text-3xl tracking-tight">Marketing, from idea to follow-through</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          Starting points for connecting audience value, campaign execution and
-          sales follow-through. Each outline covers preparation, delivery and
-          learning, with an artifact to build next.
-        </p>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          Start with one audience, one useful outcome and a named owner. Define
-          the measures before launch, including the source, time window,
-          denominator and what is still unknown.
-        </p>
-        <PlaybookOutlines playbooks={featuredMarketing} />
-        <CompactPlaybooks title="More marketing playbooks" playbooks={moreMarketing} />
-      </section>
-      <section id="coming-later" className="scroll-mt-24 border-b border-border py-12">
-        <h2 className="font-display text-3xl tracking-tight">Notes still in outline</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          Future frameworks for developing one account in depth and defining
-          the segments worth pursuing. These will complement the playbooks above.
-        </p>
-        <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-muted">
-          {plannedTopics.map((topic) => <li key={topic}>{topic}</li>)}
+
+      <section aria-labelledby="more-reading" className="border-b border-border py-6">
+        <h2 id="more-reading" className="font-display text-2xl tracking-tight">More published reading</h2>
+        <ul className="mt-2">
+          <li><Link className={textLink} href="https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/docs/enterprise-evaluation/case-study.md">From Technical Evaluation to Buying Decision (GitHub)</Link></li>
+          <li><Link className={textLink} href="/field-notes/developer-workstations">The Developer Workstation Is the New Soft Target</Link></li>
         </ul>
       </section>
-      <section id="private" className="scroll-mt-24 border-t border-border py-12">
-        <p className="mb-4 text-xs font-medium uppercase tracking-wide text-muted">Deeper, permissioned material</p>
-        <Link href="/contact" className="card-lift mb-8 block rounded-2xl border border-border bg-surface-mist p-5 hover:border-accent">
-          <h2 className="text-xl font-semibold">Request a walkthrough</h2>
-          <p className="mt-2 text-sm leading-6 text-muted">Detailed deal and operating examples aren&apos;t public. Ask, and I&apos;ll walk you through what I can share.</p>
-          <span className="mt-3 inline-block text-sm font-medium text-accent">Get in touch →</span>
-        </Link>
-        <h2 className="font-display text-3xl tracking-tight">See the work behind the ideas</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          Professional experience and independently built projects have different evidence and confidentiality boundaries. Frameworks demonstrate an approach; real selling and leadership outcomes belong in Work.
-        </p>
-        <div className="mt-5 flex flex-wrap gap-5 text-sm font-medium">
-          <Link href="/work" className="inline-flex min-h-11 items-center text-accent">Professional work</Link>
-          <Link href="/side-quests" className="inline-flex min-h-11 items-center text-accent">Explore Side Quests</Link>
-          <Link href="/contact" className="inline-flex min-h-11 items-center text-accent">Get in touch</Link>
-        </div>
+
+      <section id="coming-later" aria-labelledby="library-heading" className="scroll-mt-24 border-b border-border py-8">
+        <h2 id="library-heading" className="font-display text-2xl tracking-tight">Playbook Library</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Pick a task to see the steps, starter materials and related projects.</p>
+        <nav aria-label="Playbook collections" className="mt-2 flex flex-wrap gap-x-6">
+          <Link id="sales-playbooks" data-moved-playbook href="/field-notes/playbooks#sales-playbooks" className={textLink}>Browse sales playbooks</Link>
+          <Link id="marketing-playbooks" data-moved-playbook href="/field-notes/playbooks#marketing-playbooks" className={textLink}>Browse marketing playbooks</Link>
+        </nav>
+        <MovedPlaybookLinks />
       </section>
+      <p id="private" className="scroll-mt-24 py-6 text-sm text-muted">
+        For a closer look at a deal or operating example, <Link className={textLink} href="/contact">request a walkthrough</Link>.
+      </p>
     </PageMain>
   );
 }

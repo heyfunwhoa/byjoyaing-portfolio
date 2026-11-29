@@ -26,18 +26,16 @@ for (const width of [375, 768, 1280]) {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.setViewportSize({ width, height: 900 });
-    const response = await page.goto("/field-notes");
+    const response = await page.goto("/field-notes/playbooks");
     expect(response?.status()).toBe(200);
     await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true);
-    const nav = page.getByRole("navigation", { name: "Field Notes sections", exact: true });
-    const guide = page.getByRole("link", { name: "Strategic Enterprise Deal Anatomy", exact: true });
-    await expect(guide).toHaveAttribute("href", "/field-notes/enterprise-deal");
+    const nav = page.getByRole("navigation", { name: "Playbook Library sections", exact: true });
     const names: string[] = [];
 
     for (const [id, linkName, count] of [
-      ["sales-playbooks", "Sales playbooks", 5],
-      ["marketing-playbooks", "Marketing playbooks", 3],
+      ["sales-playbooks", "Sales playbooks", 10],
+      ["marketing-playbooks", "Marketing playbooks", 5],
     ] as const) {
       if (width < 640) await nav.locator("summary").press("Enter");
       await nav.getByRole("link", { name: linkName, exact: true }).press("Enter");
@@ -62,21 +60,10 @@ for (const width of [375, 768, 1280]) {
         expect(second.x).toBeGreaterThanOrEqual(first.x + first.width);
       }
 
-      // Start at the first connected project, then use actual Tab navigation
-      // through every card without resetting focus between cards.
-      await cards.first().locator(":scope > div").getByRole("link").first().focus();
+      await cards.first().locator("summary").focus();
       for (let index = 0; index < count; index++) {
         const card = cards.nth(index);
-        await expect(card.getByText("Connected work", { exact: true })).toBeVisible();
-        const links = card.locator(":scope > div").getByRole("link");
-        expect(await links.count()).toBeGreaterThan(0);
-        for (const link of await links.all()) {
-          await expect(link).toBeFocused();
-          await expect(link).toBeVisible();
-          const bounds = (await link.boundingBox())!;
-          expect(bounds.height).toBeGreaterThanOrEqual(44);
-          await page.keyboard.press("Tab");
-        }
+        await expect(card.getByText("Connected work", { exact: true })).toBeHidden();
 
         const summary = card.locator("summary");
         const details = card.locator("details");
@@ -104,6 +91,12 @@ for (const width of [375, 768, 1280]) {
           await expect(card.getByText("Evidence to move forward", { exact: true })).toBeVisible();
           await expect(card.getByText("When to pause or walk away", { exact: true })).toBeVisible();
         }
+        const related = card.locator("details ul a");
+        expect(await related.count()).toBeGreaterThan(0);
+        for (const link of await related.all()) {
+          await expect(link).toBeVisible();
+          expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+        }
         await expectReflow(page, card);
         await page.keyboard.press("Space");
         await expect(details).not.toHaveAttribute("open", "");
@@ -111,16 +104,7 @@ for (const width of [375, 768, 1280]) {
         if (index < count - 1) await page.keyboard.press("Tab");
       }
     }
-    expect(new Set(names).size).toBe(8);
-    const compact = page.locator("#sales-playbooks [data-compact-playbooks] > ul > li");
-    await expect(compact).toHaveCount(5);
-    await expect(page.locator("#marketing-playbooks [data-compact-playbooks] > ul > li")).toHaveCount(2);
-    await expect(page.locator("[data-compact-playbooks] details")).toHaveCount(0);
-    for (const item of await compact.all()) {
-      const link = item.getByRole("link").first();
-      await expect(link).toBeVisible();
-      expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-    }
+    expect(new Set(names).size).toBe(15);
     await expectReflow(page);
     expect(errors).toEqual([]);
   });
@@ -128,38 +112,25 @@ for (const width of [375, 768, 1280]) {
 
 test("connected work and existing guides support a browser round trip", async ({ page }) => {
   test.setTimeout(60_000);
-  await page.goto("/field-notes");
-  const sections = page.locator("#sales-playbooks, #marketing-playbooks");
-  const connections = sections.locator("article > div a, [data-compact-playbooks] a");
-  const hrefs = [...new Set(await connections.evaluateAll((links) =>
-    links.map((link) => link.getAttribute("href")!),
-  ))];
+  await page.goto("/field-notes/playbooks");
+  const connections = page.locator("article details ul a");
+  const hrefs = [...new Set(await connections.evaluateAll((links) => links.map((link) => link.getAttribute("href")!)))];
   expect(hrefs.length).toBeGreaterThan(1);
-  for (const href of hrefs) {
+  const guides = ["/field-notes/enterprise-deal", "/field-notes/multithreading"];
+  for (const href of [...hrefs, ...guides]) {
     if (!href.startsWith("/")) {
-      // Only the inspected public repository may leave the portfolio.
       expect(href).toBe("https://github.com/heyfunwhoa/security-market-map");
       continue;
     }
-    expect(href).toMatch(/^\/work\/[a-z0-9-]+$/);
-    await connections.and(page.locator('a[href="' + href + '"]')).first().click();
-    await expect(page).toHaveURL(new RegExp(href + "$"));
-    await expect(page.getByRole("main")).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await page.goBack();
-    await expect(page).toHaveURL(/\/field-notes$/);
-    await expect(page.locator("#sales-playbooks article")).toHaveCount(5);
-  }
-
-  for (const href of ["/field-notes/enterprise-deal", "/field-notes/multithreading"]) {
-    const guide = sections.locator('details a[href="' + href + '"]').first();
-    const card = guide.locator("..");
-    await card.locator("summary").click();
-    await guide.click();
+    if (!guides.includes(href)) expect(href).toMatch(/^\/work\/[a-z0-9-]+$/);
+    const details = page.locator("details").filter({ has: page.locator(`a[href="${href}"]`) }).first();
+    if (await details.getAttribute("open") === null) await details.locator("summary").click();
+    await details.locator(`a[href="${href}"]`).first().click();
     await expect(page).toHaveURL(new RegExp(href + "$"));
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await page.goBack();
-    await expect(page).toHaveURL(/\/field-notes$/);
+    await expect(page).toHaveURL(/\/field-notes\/playbooks$/);
+    await expect(page.locator("#sales-playbooks article")).toHaveCount(10);
   }
 });
 
@@ -173,18 +144,24 @@ test("outlines remain useful with JavaScript disabled", async ({ browser, baseUR
   });
   try {
     const page = await context.newPage();
-    expect((await page.goto("/field-notes"))?.status()).toBe(200);
+    expect((await page.goto("/field-notes/playbooks"))?.status()).toBe(200);
     for (const id of ["sales-playbooks", "marketing-playbooks"]) {
       const card = page.locator("#" + id + " article").first();
-      await expect(card.getByText("Connected work", { exact: true })).toBeVisible();
+      await expect(card.getByText("Connected work", { exact: true })).toBeHidden();
       const summary = card.locator("summary");
       await summary.focus();
       await summary.press("Enter");
       await expect(card.locator("details")).toHaveAttribute("open", "");
+      await expect(card.getByText("Connected work", { exact: true })).toBeVisible();
       await expect(card.getByText("Next to build", { exact: true })).toBeVisible();
       await summary.press("Space");
       await expect(card.locator("dl")).toBeHidden();
     }
+    await page.goto("/field-notes#playbook-partner-campaigns");
+    await page.getByRole("link", { name: "Open Partner campaigns in the Playbook Library" }).click();
+    const shared = page.getByRole("article", { name: "Partner campaigns" });
+    await expect(shared.locator("details")).toHaveAttribute("open", "");
+    await expect(shared.getByText("Connected work", { exact: true })).toBeVisible();
   } finally {
     await context.close();
   }
@@ -194,12 +171,45 @@ test("the three selected guides lead to sales leadership, execution and coaching
   await page.goto("/field-notes");
   const guides = page.locator("#featured");
   const links = guides.locator("a");
-  await expect(links).toHaveCount(5);
+  await expect(links).toHaveCount(3);
   const expected = ["/field-notes/build-the-motion", "/field-notes/enterprise-deal", "/field-notes/multithreading"];
   for (let index = 0; index < expected.length; index++) {
     await expect(links.nth(index)).toHaveAttribute("href", expected[index]);
   }
-  await expect(guides.getByRole("heading", { name: "More published reading" })).toBeVisible();
-  await expect(page.locator("#sales-playbooks")).toBeAttached();
-  await expect(page.locator("#marketing-playbooks")).toBeAttached();
+  await expect(page.getByRole("heading", { name: "More published reading" })).toBeVisible();
+  await expect(page.locator("#more-reading").locator("..").getByRole("link")).toHaveCount(2);
+  await expect(page.locator("main details")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "request a walkthrough" })).toHaveAttribute("href", "/contact");
+  for (const category of ["sales", "marketing"]) {
+    await page.getByRole("link", { name: `Browse ${category} playbooks` }).click();
+    await expect(page).toHaveURL(new RegExp("/field-notes/playbooks#" + category + "-playbooks$"));
+    await expect(page.locator("#" + category + "-playbooks-heading")).toBeInViewport();
+    await page.getByRole("link", { name: "Back to Field Notes" }).click();
+  }
+});
+
+test("shared and legacy links open the exact outline, while index fragments stay on the index", async ({ page }) => {
+  const library = "/field-notes/playbooks";
+  for (const id of ["stalled-deal-recovery", "partner-campaigns"]) {
+    const hash = "#playbook-" + id;
+    await page.goto(library + hash);
+    const target = page.locator(hash);
+    await expect(target).toBeVisible();
+    await expect(target.locator("..")).toHaveAttribute("open", "");
+    const details = target.locator("..");
+    await expect(details.getByRole("link", { name: /Link to this playbook/ })).toHaveAttribute("href", hash);
+    await expect.poll(() => target.evaluate((element) => {
+      const heading = element.closest("article")!.querySelector("h3")!.getBoundingClientRect();
+      const nav = document.querySelector("[data-on-this-page]")!.getBoundingClientRect();
+      return heading.top >= nav.bottom && heading.bottom <= window.innerHeight;
+    })).toBe(true);
+    await page.goto("/field-notes" + hash);
+    await expect(page).toHaveURL(new RegExp(library + hash + "$"));
+    await expect(target).toBeVisible();
+  }
+  await page.goto("/field-notes#marketing-playbooks");
+  await expect(page).toHaveURL(/\/field-notes\/playbooks#marketing-playbooks$/);
+  await page.goto("/field-notes#private");
+  await expect(page.locator("#private").getByRole("link")).toBeInViewport();
+  await expect(page).toHaveURL(/\/field-notes#private$/);
 });
