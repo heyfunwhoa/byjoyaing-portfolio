@@ -19,7 +19,6 @@ import { LearningPathPicker } from "@/components/ai-academy/learning-path-picker
 import { LessonLibrary } from "@/components/ai-academy/lesson-library";
 import { LessonOutline } from "@/components/ai-academy/lesson-outline";
 import { lessons, workflows } from "@/lib/ai-academy";
-
 const academyTabs = [
   ["learn", "01 / Learn"],
   ["apply", "02 / Apply AI"],
