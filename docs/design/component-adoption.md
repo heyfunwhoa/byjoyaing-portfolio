@@ -16,6 +16,17 @@
 
 No new runtime dependency. Geist Sans and Geist Mono stay loaded through `next/font/google` in `app/layout.tsx`.
 
+## About education credentials and page-entry motion (November 2026, proposed)
+
+- Owner: portfolio maintainer. Destination: `/about#career-progression` (education), plus entry motion on `/about`, `/work`, `/experience`, `/projects`, `/capabilities/[slug]` and `/work/[slug]` case sections.
+- Source: shadcn/ui `item` and `badge`, new-york-v4 registry, pinned commit `0e5b2e6` (MIT, Copyright (c) 2023 shadcn). Copied to `components/ui/item.tsx` and `components/ui/badge.tsx` with the license notice in each file. The CLI could not reach the registry from the build sandbox, so files were copied from the pinned GitHub source. `ItemSeparator` dropped (no Separator primitive installed); copper hover fill removed from linked items. No new package.
+- Decision: adapt. Public use is scoped to `components/education-credentials.tsx`, recorded in `lib/shadcn-setup.test.ts`. Degrees and certifications render as separate `role="list"` groups; logos sit in a uniform framed tile; status/level words from the editable Keystatic list (In progress, Foundational) become a badge, and every other authored line stays as visible text.
+- Composition: one column below 768px, two from 768px. Decorative marks keep `alt=""`; credential text carries the meaning.
+- Motion: reuses existing `.rise-in` (staggered via `riseIndex`), `.section-enter` and `.card-lift`. No new keyframes or timing tokens. Applied to About sections and cards, Work related/demo cards, Experience role entries, Projects directory/systems sections, capability related-project cards (with `.card-lift`) and Work case-study sections. Left still on purpose: page heroes, Contact (single hero + form), anything inside a `details` disclosure (AI Academy resources, Experience related systems), Design Lab and `/prototype`. The About orbit already animates its own panel changes. All gated by `prefers-reduced-motion: no-preference`; the global reduce rule removes it.
+- Keyboard: no new interactive controls. Card lift on Work cards follows existing hover/focus-within behavior.
+- Follow-up in the same PR: `Item` also adopted for `/experience` earlier-career roles (as `li` via `asChild`, existing per-role disclosure kept) and `/capabilities/[slug]` related-project cards (header/content/footer; card title corrected to h3 under the section h2; link gains the existing `.nudge-link` arrow and a screen-reader project name). `.card-lift` added to whole-card links: Side Quests "more" links, About orbit evidence links and case-study previous/next. Design Lab-only cards (`EditorialProjectCard`, `ProjectCard`) left unchanged.
+- Rollback: revert the PR. The old inline education list returns from `app/about/page.tsx`.
+
 ## Standards already in the site
 
 | Concern        | Rule                                                                                                                                                                                         |

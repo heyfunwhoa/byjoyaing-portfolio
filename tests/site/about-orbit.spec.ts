@@ -154,14 +154,15 @@ test("About education marks load beside visible credentials at phone and desktop
       await expect(education.getByText(new RegExp(credential))).toBeVisible();
     }
     await expect(education).toContainText("Western Governors University");
-    await expect(education.getByText("In progress", { exact: true })).toBeVisible();
-    const stacked = await education.locator("li p").evaluateAll((paragraphs) =>
-      paragraphs.map((paragraph) => {
-        const lines = [...paragraph.querySelectorAll("span")];
-        return (
-          lines.length >= 2 &&
-          lines.every((line, index) => index === 0 || line.offsetTop > lines[index - 1].offsetTop)
-        );
+    await expect(education.getByText("Completed", { exact: true })).toBeVisible();
+    // Each credential is a list item: title first, then supporting detail and/or a status badge.
+    const stacked = await education.getByRole("listitem").evaluateAll((items) =>
+      items.map((item) => {
+        const title = item.querySelector<HTMLElement>('[data-slot="item-title"]');
+        const detail = item.querySelector<HTMLElement>('[data-slot="item-description"]');
+        const badge = item.querySelector<HTMLElement>('[data-slot="badge"]');
+        if (!title || !(detail || badge)) return false;
+        return !detail || detail.getBoundingClientRect().top >= title.getBoundingClientRect().bottom - 1;
       }),
     );
     expect(stacked).toEqual([true, true, true, true]);

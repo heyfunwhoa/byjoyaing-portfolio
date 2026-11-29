@@ -80,6 +80,8 @@ test("installed primitives are present and public adoption stays explicitly scop
     "components/ui/carousel.tsx",
     "components/ui/button.tsx",
     "components/ui/bento-grid.tsx",
+    "components/ui/item.tsx",
+    "components/ui/badge.tsx",
   ]) {
     assert.equal(read(file).length > 0, true, file);
   }
@@ -101,6 +103,10 @@ test("installed primitives are present and public adoption stays explicitly scop
     "components/toolkit-explorer.tsx": ["@/components/ui/tabs", "@/components/ui/button"],
     "components/stakeholder-map/stakeholder-node.tsx": ["@/components/ui/button"],
     "components/stakeholder-map/stakeholder-detail.tsx": ["@/components/ui/card"],
+    // About education list: shadcn Item + Badge (MIT), scoped to this one wrapper.
+    "components/education-credentials.tsx": ["@/components/ui/badge", "@/components/ui/item"],
+    "components/experience-timeline.tsx": ["@/components/ui/item"],
+    "app/capabilities/[slug]/page.tsx": ["@/components/ui/item"],
   };
   const offenders: string[] = [];
   for (const file of [...sourceFiles("app"), ...sourceFiles("components")]) {

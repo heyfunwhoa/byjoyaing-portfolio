@@ -6,12 +6,13 @@ import { OrbitArtwork } from "@/components/orbit-artwork";
 import { CareerRail } from "@/components/career-rail";
 import { PageMain } from "@/components/page-main";
 import { ToolsMap } from "@/components/tools-map";
-import { aboutPage, educationCaptionLines } from "@/lib/about/editorial";
+import { aboutPage } from "@/lib/about/editorial";
+import { EducationCredentials } from "@/components/education-credentials";
+import { riseIndex } from "@/lib/motion";
 import { careerRailNodes } from "@/lib/career-rail";
 import { fieldNoteBodies } from "@/lib/field-notes/bodies";
 import { Headphones, Palette, Plane, Wrench } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { OnThisPage } from "@/components/on-this-page";
 import { PUBLIC_BOOKING_URL } from "@/lib/portfolio/public-contact";
@@ -22,42 +23,6 @@ const interestIcons = new Map([
   ["making", Wrench],
   ["creative", Palette],
 ]);
-
-// Match the institution name rather than the editable education list's order.
-// Other credentials keep their visible text without receiving an unrelated mark.
-const educationMarks = [
-  {
-    name: "The University of Texas at Austin",
-    src: "/logos/education/ut-austin.svg",
-    width: 1037,
-    height: 298,
-    widthClass: "h-6 w-auto sm:h-7",
-  },
-  {
-    name: "Western Governors University",
-    src: "/logos/education/wgu.svg",
-    width: 133,
-    height: 30,
-    widthClass: "h-6 w-auto sm:h-7",
-  },
-] as const;
-
-const certificationMarks = [
-  {
-    name: "AWS Certified Cloud Practitioner",
-    src: "/badges/aws-certified-cloud-practitioner.png",
-    width: 600,
-    height: 600,
-    widthClass: "h-auto w-12 sm:w-14",
-  },
-  {
-    name: "AWS Certified AI Practitioner",
-    src: "/badges/aws-certified-ai-practitioner.png",
-    width: 600,
-    height: 600,
-    widthClass: "h-auto w-12 sm:w-14",
-  },
-] as const;
 
 export const metadata: Metadata = completePageMetadata(
   {
@@ -107,7 +72,7 @@ export default function AboutPage() {
         ]}
       />
 
-      <section id="philosophy" className="scroll-mt-24 border-b border-border py-12">
+      <section id="philosophy" className="section-enter scroll-mt-24 border-b border-border py-12">
         <p className="orbital-section-label text-sm font-medium text-muted">
           {aboutPage.philosophyLabel}
         </p>
@@ -115,10 +80,11 @@ export default function AboutPage() {
           <KeepPhrases text={aboutPage.philosophyHeading} />
         </h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {aboutPage.principles.map((principle) => (
+          {aboutPage.principles.map((principle, index) => (
             <article
               key={principle.name}
-              className="rounded-xl border border-border bg-card p-5"
+              style={riseIndex(index)}
+              className="rise-in rounded-xl border border-border bg-card p-5"
             >
               <h3 className="text-lg font-semibold">{principle.name}</h3>
               <p className="mt-2 text-sm leading-6 text-muted">
@@ -135,7 +101,7 @@ export default function AboutPage() {
       <section
         id="how-i-work"
         aria-labelledby="how-i-work-heading"
-        className="scroll-mt-24 border-b border-border py-12"
+        className="section-enter scroll-mt-24 border-b border-border py-12"
       >
         <p className="orbital-section-label editorial-eyebrow text-accent">
           {aboutPage.approachEyebrow}
@@ -149,7 +115,7 @@ export default function AboutPage() {
         <CapabilityOrbit />
       </section>
 
-      <section id="career-progression" className="scroll-mt-24 border-b border-border py-12">
+      <section id="career-progression" className="section-enter scroll-mt-24 border-b border-border py-12">
         <h2 className="font-display text-3xl tracking-tight">
           {aboutPage.careerHeading}
         </h2>
@@ -176,76 +142,15 @@ export default function AboutPage() {
             See capabilities
           </Link>
         </div>
-        <div className="mt-6 scroll-mt-28 border-t border-border pt-6 sm:pt-5">
-          <h3 className="text-lg font-semibold">
-            {aboutPage.educationHeading}
-          </h3>
-          <ul className="mt-4 grid gap-x-6 gap-y-5 text-sm leading-6 text-muted sm:grid-cols-2 sm:gap-y-4">
-            {aboutPage.education.map((item) => {
-              const school = educationMarks.find((mark) => item.includes(mark.name));
-              const certification = certificationMarks.find((mark) =>
-                item.includes(mark.name),
-              );
-              const mark = school ?? certification;
-              const lines = educationCaptionLines(item);
-              return (
-                <li
-                  key={item}
-                  className={
-                    certification
-                      ? "flex min-w-0 items-center gap-3 sm:gap-4"
-                      : school
-                        ? "min-w-0"
-                        : "sm:col-span-2"
-                  }
-                >
-                  {mark ? (
-                    <div
-                      aria-hidden="true"
-                      className={
-                        school
-                          ? "mb-1 flex h-10 items-center px-1 sm:h-12 sm:px-3"
-                          : "shrink-0"
-                      }
-                    >
-                      <Image
-                        src={mark.src}
-                        alt=""
-                        width={mark.width}
-                        height={mark.height}
-                        unoptimized
-                        className={`max-w-full ${mark.widthClass}`}
-                      />
-                    </div>
-                  ) : null}
-                  <p>
-                    {/* First line is the credential; the rest (school, level,
-                        status) are supporting detail. Sentence periods from the
-                        editable source are dropped for display only. */}
-                    {lines.map((line, index) => (
-                      <span
-                        key={line}
-                        className={
-                          index === 0
-                            ? "block font-medium text-foreground"
-                            : "block text-sm leading-6 text-muted"
-                        }
-                      >
-                        {line.replace(/\.$/, "")}
-                        {index < lines.length - 1 ? " " : ""}
-                      </span>
-                    ))}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <EducationCredentials
+          heading={aboutPage.educationHeading}
+          items={aboutPage.education}
+        />
       </section>
 
       <section
         id="technologies"
-        className="scroll-mt-24 border-b border-border py-12"
+        className="section-enter scroll-mt-24 border-b border-border py-12"
       >
         <p className="editorial-eyebrow text-accent">
           {aboutPage.practiceEyebrow}
@@ -269,7 +174,7 @@ export default function AboutPage() {
       <section
         id="work-and-writing"
         aria-labelledby="work-and-writing-heading"
-        className="scroll-mt-24 border-b border-border py-8"
+        className="section-enter scroll-mt-24 border-b border-border py-8"
       >
         <h2 id="work-and-writing-heading" className="font-display text-2xl">
           {aboutPage.exploreHeading}
@@ -278,10 +183,10 @@ export default function AboutPage() {
           aria-label="Featured illustrative guides"
           className="mt-5 divide-y divide-border border-y border-border"
         >
-          {(["enterprise-deal", "multithreading"] as const).map((id) => {
+          {(["enterprise-deal", "multithreading"] as const).map((id, index) => {
             const guide = fieldNoteBodies[id];
             return (
-              <li key={id} className="py-4">
+              <li key={id} style={riseIndex(index)} className="rise-in py-4">
                 <p className="text-xs font-medium text-muted">Illustrative guide</p>
                 <h3 className="text-base font-semibold">
                   <Link

@@ -27,7 +27,7 @@ function DiveLinks({ links }: { links: readonly OrbitLink[] }) {
         <li key={link.href}>
           <Link
             href={link.href}
-            className="flex min-h-12 flex-col justify-center rounded-lg border border-border bg-background px-4 py-3 hover:border-accent"
+            className="card-lift flex min-h-12 flex-col justify-center rounded-lg border border-border bg-background px-4 py-3 hover:border-accent"
           >
             <span className="text-xs text-muted">{link.collection}</span>
             <span className="mt-1 text-sm font-semibold text-accent">{link.label} →</span>

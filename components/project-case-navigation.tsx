@@ -57,7 +57,7 @@ export function ProjectSequence({ slug }: { slug: string }) {
       {[{ project: projects[index - 1], label: "Previous" }, { project: projects[index + 1], label: "Next" }].map(({ project, label }) =>
         project ? (
           <Link key={label} href={`${project.caseStudyUrl}?${context.toString()}`}
-            className={`flex min-h-11 min-w-0 flex-col gap-1 rounded-lg border border-border p-4 text-accent hover:border-accent ${label === "Next" ? "sm:col-start-2" : ""}`}>
+            className={`card-lift flex min-h-11 min-w-0 flex-col gap-1 rounded-lg border border-border p-4 text-accent hover:border-accent ${label === "Next" ? "sm:col-start-2" : ""}`}>
             <span className="text-sm">{label}</span>
             <span className="break-words font-medium">{project.title}</span>
           </Link>

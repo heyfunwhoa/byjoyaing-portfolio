@@ -33,7 +33,7 @@ test("the About page renders one validated record and keeps interaction in code"
   );
 });
 
-test("education captions preserve credential details and in-progress status", () => {
+test("education captions preserve credential details and status", () => {
   const page = readAboutEditorial(record);
   assert.deepEqual(
     page.education.map(educationCaptionLines),
@@ -43,7 +43,7 @@ test("education captions preserve credential details and in-progress status", ()
         "Business Foundations.",
         "The University of Texas at Austin.",
       ],
-      ["MBA, IT Management.", "Western Governors University.", "In progress."],
+      ["MBA, IT Management.", "Western Governors University.", "Completed."],
       ["AWS Certified Cloud Practitioner.", "Foundational."],
       ["AWS Certified AI Practitioner.", "Foundational."],
     ],

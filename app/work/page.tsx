@@ -3,6 +3,7 @@ import { ProfessionalCaseStudy } from "@/components/editorial/professional-case-
 import { WorkExplorer } from "@/components/work-explorer";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { riseIndex } from "@/lib/motion";
 import { PageMain } from "@/components/page-main";
 import { portfolioEntries } from "@/lib/portfolio-registry";
 import { publicStories } from "@/lib/public-stories";
@@ -36,7 +37,7 @@ export default function WorkPage() {
       </section>
       <section
         aria-labelledby="featured-work-heading"
-        className="border-b border-border py-12 sm:py-16"
+        className="section-enter border-b border-border py-12 sm:py-16"
       >
         <h2 id="featured-work-heading" className="mt-2 font-display text-3xl">
           Selected work
@@ -71,13 +72,14 @@ export default function WorkPage() {
           <Link href="/field-notes/build-the-motion" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">How I&apos;d build a motion at your stage →</Link>
         </div>
       </section>
-      <section className="border-b border-border py-12" aria-label="Related professional work">
+      <section className="section-enter border-b border-border py-12" aria-label="Related professional work">
         <h2 className="font-display text-2xl">Related field systems</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-2">
-          {work.map((item) => (
+          {work.map((item, index) => (
             <article
               key={item.slug}
-              className="rounded-xl border border-border bg-card p-6"
+              style={riseIndex(index)}
+              className="card-lift rise-in rounded-xl border border-border bg-card p-6"
             >
               <p className="editorial-eyebrow text-accent">
                 Professional practice
@@ -94,7 +96,7 @@ export default function WorkPage() {
               </Link>
             </article>
           ))}
-          <article className="rounded-xl border border-border p-6">
+          <article style={riseIndex(work.length)} className="card-lift rise-in rounded-xl border border-border p-6">
             <p className="editorial-eyebrow text-muted">Career context</p>
             <h3 className="mt-2 text-xl font-semibold">
               Career and leadership experience
@@ -113,7 +115,7 @@ export default function WorkPage() {
           </article>
         </div>
       </section>
-      <section className="py-12 sm:py-16" aria-labelledby="independent-builds-heading">
+      <section className="section-enter py-12 sm:py-16" aria-labelledby="independent-builds-heading">
         <h2 id="independent-builds-heading" className="font-display text-2xl">
           Independent builds
         </h2>

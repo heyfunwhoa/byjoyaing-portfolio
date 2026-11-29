@@ -58,7 +58,7 @@ function Block({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-24 flex flex-col gap-3 border-t border-border py-8">
+    <section id={id} className="section-enter scroll-mt-24 flex flex-col gap-3 border-t border-border py-8">
       <h2 className="text-lg font-semibold tracking-tight text-foreground">
         {title}
       </h2>
