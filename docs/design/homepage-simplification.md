@@ -31,7 +31,7 @@ Visuals support these roles: Home uses the dark editorial hero and approved port
 1. **Hero:** name, professional positioning, one philosophy line, a short description, portrait and caption. Explore Work is the primary action; About Me is secondary.
 2. **Professional credibility:** three responsive role cards for Truffle Security, Rapid7, and Forcepoint, each with a short supported contribution and an evidence or timeline link. The proposed refinement adds adopted playbook/setup-guide detail, a compact reference to Quantcast and Das Keyboard early GTM work, and a clearly labeled link to the existing illustrative sales-motion plan.
 3. **Destination bento:** Work, Field Notes, and Side Quests, in that reading order. Work is visually dominant.
-4. **One Side Quest:** Detector Coverage Atlas, its observed status, a concise summary, scope information and a link to the sample. Independent ownership stays explicit.
+4. **One Side Quest:** Secret Scanning Atlas, its observed status, a concise summary, scope information and a link to the sample. Independent ownership stays explicit.
 5. **Contact close:** a specific invitation to discuss owning complex enterprise deals and helping build the sales motion, with Get in touch, booking and About Me.
 
 There is no separate competitive field-practice section on Home. That professional evidence belongs in Work. The full career history belongs on Experience, and practical guide detail belongs in Field Notes.
@@ -45,7 +45,7 @@ There is no separate competitive field-practice section on Home. That profession
 | Role evidence links | Relevant Work section, or `/experience#career-details` |
 | Field Notes tile | `/field-notes`: practical guides and frameworks |
 | Side Quests tile | `/side-quests`: independent projects, then Builder Academy for the deeper learning experience |
-| Detector Coverage Atlas sample | `/work/detector-coverage-atlas`: the existing case-study route, labeled as an independent project |
+| Secret Scanning Atlas sample | `/work/detector-coverage-atlas`: the existing case-study route, labeled as an independent project |
 | Get in touch | `/contact`: the conversation and contact options |
 
 On About, the on-page links follow the section order and include **Work & writing**. The capability and career sections offer professional evidence paths. The writing section links directly to two illustrative guides and the relevant collections. The compact personal section comes near the end, followed by Start a conversation.

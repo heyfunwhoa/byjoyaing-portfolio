@@ -195,7 +195,7 @@ Preserve the top-level navigation. Page-level purpose, wireframes, the migration
 - Professional stories use: context, problem, specific contribution, decision, execution, verified outcome, evidence, reflection. If an outcome is not verified, the section says what is known and stops.
 - Individual selling, team contribution, informal coaching, and direct management are different sentences.
 - Field Notes use Used in practice, Illustrative model, or Exploring. The two live guides stay illustrative until a source says otherwise.
-- Side Quests state what runs today. Detector Coverage Atlas remains a reviewed static comparison, not a pipeline. Account Signal remains the documented local slice. Synthetic GTM Revenue OS studies stay fictional, unfeatured, and labeled.
+- Side Quests state what runs today. Secret Scanning Atlas remains a reviewed static comparison, not a pipeline. Account Signal remains the documented local slice. Synthetic GTM Revenue OS studies stay fictional, unfeatured, and labeled.
 - Employment revenue figures stay off the site. The planning prohibition includes quota attainment, rankings, and employer growth percentages that were removed in earlier public copy. Do not restore them.
 - The Joy Index is not a source that can be pasted. A public paragraph requires a deliberate review of already public material.
 

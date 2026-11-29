@@ -16,7 +16,7 @@
 
 ## Walkthrough: TruffleHog without prematurely forking
 1. Explore the official [repository](https://github.com/trufflesecurity/trufflehog) and [contribution guide](https://github.com/trufflesecurity/trufflehog/blob/main/CONTRIBUTING.md).
-2. Use a particular upstream commit SHA to track metadata in the independent [Detector Coverage Atlas](https://github.com/heyfunwhoa/detector-coverage-atlas). Reading metadata does not imply implementing or owning upstream detectors.
+2. Use a particular upstream commit SHA to track metadata in the independent [Secret Scanning Atlas](https://github.com/heyfunwhoa/detector-coverage-atlas). Reading metadata does not imply implementing or owning upstream detectors.
 3. If you later intend to modify upstream Go detectors, fork and clone:
    ```sh
    git clone https://github.com/YOUR_USERNAME/trufflehog.git

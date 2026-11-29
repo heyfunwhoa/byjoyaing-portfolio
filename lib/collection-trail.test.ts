@@ -9,10 +9,10 @@ test("Work and Side Quest trails follow kind, not the /work/ URL", () => {
     { href: "/work", label: "Work" },
     { label: "Competitive Intelligence Engine" },
   ]);
-  assert.deepEqual(workCaseTrail("detector-coverage-atlas", "Detector Coverage Atlas"), [
+  assert.deepEqual(workCaseTrail("detector-coverage-atlas", "Secret Scanning Atlas"), [
     { href: "/", label: "Home" },
     { href: "/side-quests", label: "Side Quests" },
-    { label: "Detector Coverage Atlas" },
+    { label: "Secret Scanning Atlas" },
   ]);
   assert.deepEqual(workCaseTrail("storytelling-guide", "Two Ways to Tell the Work"), [
     { href: "/", label: "Home" },

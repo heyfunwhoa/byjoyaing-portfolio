@@ -6,7 +6,7 @@
 
 Start here: [Authentication vs. Authorization](authentication-vs-authorization.md) — a beginner-friendly lesson with the portfolio example, authorization failure cases, and a knowledge check.
 
-Related lessons: [Identity Across Channels](identity-across-channels.md) explains MFA/SSO/SCIM across web, mobile, CLI, API, cloud, integrations, and agents. [Secrets, Non-Human Identities & IAM](secrets-non-human-identity.md) connects credential exposure, workload identities, resource permissions, and the Detector Coverage Atlas / Security Market Map.
+Related lessons: [Identity Across Channels](identity-across-channels.md) explains MFA/SSO/SCIM across web, mobile, CLI, API, cloud, integrations, and agents. [Secrets, Non-Human Identities & IAM](secrets-non-human-identity.md) connects credential exposure, workload identities, resource permissions, and the Secret Scanning Atlas / Security Market Map.
 
 **Applied builder case study:** [Better Auth for a private GTM workspace](better-auth-gtm-workspace.md) connects authenticated sessions to server-side account ownership and a step-by-step learning journal, using fictional data. It supplements rather than replaces the foundational [AuthN vs. AuthZ lesson](authentication-vs-authorization.md).
 
@@ -80,7 +80,7 @@ Related lessons: [Identity Across Channels](identity-across-channels.md) explain
 - **Builder Academy:** the full course, protocol diagrams, glossary, self-checks and synthetic exercises.
 - **Selected Work / Better Auth:** real AuthN, AuthZ, approved resource grants, admin MFA and audit trail; integrate only what is needed.
 - **Security Market Map:** IAM ecosystem analysis, vendor capability taxonomy and identity lifecycle use cases, using cited sources.
-- **Detector Coverage Atlas:** non-human identities, exposed credentials, service accounts, lifecycle and remediation links (not a full SCIM/IAM feature).
+- **Secret Scanning Atlas:** non-human identities, exposed credentials, service accounts, lifecycle and remediation links (not a full SCIM/IAM feature).
 - **Portfolio Builder Guide:** public explanations/lesson discovery. Never surface private Joy Index or protected records in public retrieval.
 
 ## Verified reference material

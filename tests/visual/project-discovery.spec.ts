@@ -22,6 +22,6 @@ test("project discovery comparison filters, previews, and switches layouts", asy
 
   await section.getByRole("button", { name: "Relationship map" }).click();
   await section.getByRole("button", { name: "Text list" }).click();
-  await expect(section.getByRole("link", { name: "Detector Coverage Atlas" })).toBeVisible();
+  await expect(section.getByRole("link", { name: "Secret Scanning Atlas" })).toBeVisible();
   await expect(section.getByText(/not a data integration/i)).toBeVisible();
 });

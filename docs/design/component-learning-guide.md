@@ -81,7 +81,7 @@ These are recommendations for a later, separate change in the owning repository.
 | Concept                | Possible use                                                                     | Owner                                                      |
 | ---------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | Typography             | Keep one title and quieter metadata in long writing.                             | Portfolio editorial pages. Technical Docs Platform guides. |
-| Color and contrast     | Pair status words with the existing tokens. Do not create a new palette per app. | Portfolio. Detector Coverage Atlas.                        |
+| Color and contrast     | Pair status words with the existing tokens. Do not create a new palette per app. | Portfolio. Secret Scanning Atlas.                        |
 | Spacing                | Reuse the page column and section rhythm, and tighten only a dense review list.  | Portfolio. Channel Territory Mapping.                      |
 | Alignment              | Give a screen one primary action.                                                | GTM Revenue OS. Security Market Map.                       |
 | Responsive breakpoints | Check 375, 768, and 1280, and keep tables inside a named scroll region.          | Account Signal Engine. Builder Academy.                    |

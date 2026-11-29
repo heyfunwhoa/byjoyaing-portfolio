@@ -6,7 +6,7 @@ export const CARD_LOGO_LIMIT = 4;
 /**
  * Dependencies of heyfunwhoa/byjoyaing-portfolio (package.json):
  * next, react, typescript, tailwindcss.
- * GitHub is added only for Detector Coverage Atlas, the one project whose
+ * GitHub is added only for Secret Scanning Atlas, the one project whose
  * public repository URL points at this repo.
  */
 const portfolioPage = ["nextjs", "react", "typescript", "tailwindcss"] as const satisfies readonly TechnologyId[];

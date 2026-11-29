@@ -38,7 +38,7 @@ License observations are not blanket approval of bundled dependencies or hosted 
 
 ## Repository audit and next placements
 
-Abbreviations in the inventory: ASE = Account Signal Engine; Market Map = Security Market Map; Atlas = Detector Coverage Atlas; Camp = Truffle Camp; Academy = Builder Academy inside the portfolio. “All apps” means applicability to the seven inspected application repositories, not automatic enrollment.
+Abbreviations in the inventory: ASE = Account Signal Engine; Market Map = Security Market Map; Atlas = Secret Scanning Atlas; Camp = Truffle Camp; Academy = Builder Academy inside the portfolio. “All apps” means applicability to the seven inspected application repositories, not automatic enrollment.
 
 | Repo | Evidence inspected | Proposed next placement | Priority / boundary |
 | --- | --- | --- | --- |

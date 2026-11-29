@@ -41,7 +41,7 @@ Use a **branded-house** relationship:
 - `joy. / Security Market Map`
 - `joy. / Account Signal Engine`
 - `joy. / GTM Revenue OS`
-- `joy. / Detector Coverage Atlas`
+- `joy. / Secret Scanning Atlas`
 - `joy. / Partner Workspace`
 
 The parent identity supplies recognizable DNA. Each product may retain a domain-specific visual accent when it improves comprehension.

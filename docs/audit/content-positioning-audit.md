@@ -26,7 +26,7 @@
 
 ## Commercial work and technical projects
 
-**Verified.** Side quests are a separate index. The homepage features one, the Detector Coverage Atlas. Work's GTM section says a software prototype is not proof of employer deployment.
+**Verified.** Side quests are a separate index. The homepage features one, the Secret Scanning Atlas. Work's GTM section says a software prototype is not proof of employer deployment.
 
 **Judgment.** The connection is understandable on the Work index. It gets muddy on the detail URL, because a side quest and the competitive study share `/work/`. AUD-03 is the fix.
 

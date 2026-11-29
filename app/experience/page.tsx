@@ -73,7 +73,7 @@ export default function ExperiencePage() {
             ],
             ["Competitive positioning", "Competitive Intelligence Engine", "/work/competitive-intelligence-engine",
             ],
-            ["Technical evaluations", "Detector Coverage Atlas", "/work/detector-coverage-atlas",
+            ["Technical evaluations", "Secret Scanning Atlas", "/work/detector-coverage-atlas",
             ],
             ["Onboarding and mentoring", "Truffle Camp", "/work/truffle-camp"],
             ["Customer and product feedback", "Customer Feedback Intelligence", "/work/customer-feedback-intelligence",
