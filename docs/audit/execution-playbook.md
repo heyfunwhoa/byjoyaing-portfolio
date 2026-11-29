@@ -20,7 +20,7 @@ Indexed, because they are the hiring story or an already published essay:
 
 - Home, About, Experience, Work, Side Quests, Field Notes and the two guides, Contact
 - Projects, Capabilities and the five capability views, Builder Guide
-- `/ai-academy` and `/ai-academy/systems`
+- `/builder-academy` and `/builder-academy/systems`
 - Every portfolio case study at `/work/[slug]`
 
 Not indexed, because they are practice labs, a design demonstration, or a prototype:
@@ -30,11 +30,11 @@ Not indexed, because they are practice labs, a design demonstration, or a protot
 - `/work/storytelling-guide`
 - `/prototype`, `/private-work`, `/account-signal`, `/design-lab`
 
-`/ai-academy/git-lab` permanently redirects to the noindex version-control page and is not in the sitemap.
+`/builder-academy/git-lab` permanently redirects to the noindex version-control page and is not in the sitemap.
 
 **Engineering.** `lib/indexing.ts` holds the static index list, the noindex list, and `robotsNoindex`. `app/sitemap.ts` builds URLs from the static list plus capability views plus `projects`. Lab routes set `robots: robotsNoindex` on the page or on a parent layout. A test fails if a noindex path is also indexed, or if its source file forgets `robotsNoindex`.
 
-**This branch.** `/ai-academy/programming` left the sitemap and stayed noindex. The previously indexable lab pages are noindex.
+**This branch.** `/builder-academy/programming` left the sitemap and stayed noindex. The previously indexable lab pages are noindex.
 
 ## 3. Show Work or Side Quest, and highlight that nav item
 

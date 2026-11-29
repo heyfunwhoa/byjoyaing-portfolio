@@ -10,7 +10,7 @@ The navigation and lesson metadata foundation organizes existing content. Missio
 | `lib/academy/lesson-guidance.ts` | `LessonId`, `lessonGuidance`, `getLessonGuidance`, prerequisite IDs, preparation/practice/guide links, and availability. `academyResources` describes separate guides, simulations and planned resources; its IDs are not lesson IDs. |
 | `lib/academy/learning-paths.ts` | Stable path IDs and ordered lesson slugs. AI starts at `what-is-ai`; frontend and delivery have independent entry points. |
 | `components/ai-academy/academy.tsx` | Path chooser, selected-path steps, track/lesson selectors, prerequisites and previous/next navigation. Extend these handlers and focused lesson heading rather than creating a competing catalog. |
-| `app/ai-academy/page.tsx` | Server-rendered resource disclosure and availability labels, passed into Academy as a slot. |
+| `app/builder-academy/page.tsx` | Server-rendered resource disclosure and availability labels, passed into Academy as a slot. |
 | `components/academy-breadcrumb.tsx` | Academy return navigation; reuses the shared collection breadcrumb. Preserve existing route trails in new mission routes. |
 | `lib/academy/programming.ts`, `lib/academy/guided-lessons.ts` | Existing programming module IDs and actual guided content. Two tutorials exist; the remaining eight modules are planned. Keep these distinct from short-lesson IDs. |
 | `components/ai-academy/programming-foundations.tsx` | Existing programming explorer and guided/planned presentation. |

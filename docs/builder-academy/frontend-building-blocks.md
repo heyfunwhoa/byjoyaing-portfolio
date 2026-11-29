@@ -205,7 +205,7 @@ This is a fictional reading exercise using the existing project-card pattern abo
 
 A **domain** is a human-readable address; **DNS** helps resolve it. An **environment variable** supplies configuration for a particular environment. Anything included in client code can be exposed to visitors, regardless of whether it began as an environment variable. A **rollback** restores an earlier deployed version, but does not automatically reverse external database changes.
 
-GitHub Actions checks and a hosting provider's builds are separate jobs and may have separate budgets. A passing build does not prove a working user journey. Follow the existing [Build Rate Limits & CI/CD guide](https://www.byjoyaing.com/ai-academy/devops/build-rate-limits) for deeper explanation; no new hosting track or provider migration is needed for this lesson.
+GitHub Actions checks and a hosting provider's builds are separate jobs and may have separate budgets. A passing build does not prove a working user journey. Follow the existing [Build Rate Limits & CI/CD guide](https://www.byjoyaing.com/builder-academy/devops/build-rate-limits) for deeper explanation; no new hosting track or provider migration is needed for this lesson.
 
 ### Explain your understanding
 

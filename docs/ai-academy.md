@@ -1,6 +1,6 @@
 # Builder Academy — AI Foundations and applied learning
 
-Route: `/ai-academy` on the portfolio. The established Academy and its Frontend lesson are already on `main`. The nine-path organization and background-job recovery lesson are under review in [PR #238](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/238), not yet merged.
+Route: `/builder-academy` on the portfolio. The established Academy and its Frontend lesson are already on `main`. The nine-path organization and background-job recovery lesson are under review in [PR #238](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/238), not yet merged.
 
 ## Goal
 Start with core AI literacy, practice on realistic exercises, then recommend a workflow and graduate repeatable activities into version-controlled skills. Notion stays the human-facing knowledge layer; GitHub is canonical for code and skills.

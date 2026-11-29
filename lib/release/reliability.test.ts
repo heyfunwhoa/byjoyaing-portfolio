@@ -112,7 +112,7 @@ test("a merged commit is not verified without READY alias, SHA, and smoke eviden
     { path: "/work", status: 500 },
     { path: "/contact", status: 200 },
   ]);
-  assert.deepEqual(gaps, ["/work", "/ai-academy"]);
+  assert.deepEqual(gaps, ["/work", "/builder-academy"]);
 
   const blocked = assessRelease({
     intendedSha: INTENDED,
@@ -141,7 +141,7 @@ test("a merged commit is not verified without READY alias, SHA, and smoke eviden
     readyState: "ERROR",
     productionAliasOwned: false,
     classes: ["git_provider_rate_limit"],
-    smokeGaps: ["/", "/about", "/work", "/contact", "/ai-academy"],
+    smokeGaps: ["/", "/about", "/work", "/contact", "/builder-academy"],
   });
   assert.equal(failedFetch.verified, false);
 });

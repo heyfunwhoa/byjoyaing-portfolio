@@ -18,13 +18,13 @@
 | JSON-LD | Person: name, url, description, knowsAbout, sameAs LinkedIn and GitHub. No telephone. |
 | H1 | Every sitemap URL had one parsed h1. |
 | `/approach` | 301/308-style permanent redirect to `/about` (Next `permanent: true`). Final URL `/about`. |
-| `/ai-academy/git-lab` | Permanent redirect to `/ai-academy/version-control`. |
+| `/builder-academy/git-lab` | Permanent redirect to `/builder-academy/version-control`. |
 
 ## SEO — defects
 
-1. **AUD-02.** `/ai-academy/programming` is in the sitemap and marked `noindex, nofollow`.
-2. **AUD-02.** Indexable 200s missing from the sitemap: `/work/storytelling-guide`, `/builder-academy/identity-journey`, `/builder-academy/credential-risk`, `/ai-academy/playground/skill-builder`, `/ai-academy/playground/research-pipeline`, `/ai-academy/journeys/prompting`, `/ai-academy/journeys/source-verification`, `/ai-academy/devops/build-rate-limits`, `/ai-academy/dependencies/lockfiles`, `/ai-academy/systems` is in the sitemap. The journeys and builder-academy pages are not.
-3. Parent `/ai-academy/playground` is noindex while two children are indexable.
+1. **AUD-02.** `/builder-academy/programming` is in the sitemap and marked `noindex, nofollow`.
+2. **AUD-02.** Indexable 200s missing from the sitemap: `/work/storytelling-guide`, `/builder-academy/identity-journey`, `/builder-academy/credential-risk`, `/builder-academy/playground/skill-builder`, `/builder-academy/playground/research-pipeline`, `/builder-academy/journeys/prompting`, `/builder-academy/journeys/source-verification`, `/builder-academy/devops/build-rate-limits`, `/builder-academy/dependencies/lockfiles`, `/builder-academy/systems` is in the sitemap. The journeys and builder-academy pages are not.
+3. Parent `/builder-academy/playground` is noindex while two children are indexable.
 4. Title separators are inconsistent (`—`, `|`, and the homepage em dash). AUD-07.
 5. 404 documents use the homepage title, so an error looks like the homepage in a tab. There is no `app/not-found.tsx`.
 6. `/capabilities/sales-leadership` 404s. Nothing in the five capability slugs uses that path. Dead only if an old link exists. No inbound link was searched beyond the crawl list.

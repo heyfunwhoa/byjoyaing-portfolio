@@ -2,7 +2,7 @@
  * Static routes a crawler may index. Capability views and /work/[slug]
  * case studies are added in app/sitemap.ts from their registries.
  * Selected public security lessons explicitly override the noindex parent layout.
- * /ai-academy and /ai-academy/systems stay because they are published essays.
+ * /builder-academy and /builder-academy/systems stay because they are published essays.
  * Other practice labs, prototypes and private-work remain excluded. See docs/seo/search-console-p0.md for the route review.
  * Search directives do not provide authentication or authorization.
  */
@@ -12,8 +12,7 @@ export const indexableStaticPaths = [
   "/experience",
   "/work",
   "/side-quests",
-  "/builder-guide",
-  "/ai-academy",
+  "/builder-academy",
   "/projects",
   "/capabilities",
   "/field-notes",
@@ -21,23 +20,23 @@ export const indexableStaticPaths = [
   "/field-notes/multithreading",
   "/field-notes/build-the-motion",
   "/field-notes/developer-workstations",
-  "/ai-academy/systems",
+  "/builder-academy/systems",
   "/builder-academy/identity-journey",
   "/builder-academy/credential-risk",
   "/contact",
 ] as const;
 
 export const noindexPaths = [
-  "/ai-academy/journeys/follow-one-click",
-  "/ai-academy/programming",
-  "/ai-academy/playground",
-  "/ai-academy/playground/skill-builder",
-  "/ai-academy/playground/research-pipeline",
-  "/ai-academy/version-control",
-  "/ai-academy/journeys/prompting",
-  "/ai-academy/journeys/source-verification",
-  "/ai-academy/devops/build-rate-limits",
-  "/ai-academy/dependencies/lockfiles",
+  "/builder-academy/journeys/follow-one-click",
+  "/builder-academy/programming",
+  "/builder-academy/playground",
+  "/builder-academy/playground/skill-builder",
+  "/builder-academy/playground/research-pipeline",
+  "/builder-academy/version-control",
+  "/builder-academy/journeys/prompting",
+  "/builder-academy/journeys/source-verification",
+  "/builder-academy/devops/build-rate-limits",
+  "/builder-academy/dependencies/lockfiles",
   "/work/storytelling-guide",
   "/prototype",
   "/private-work",

@@ -6,8 +6,8 @@ export function AcademyBreadcrumb({ title, playground = false }: { title: string
     <CollectionBreadcrumb items={[
       { href: "/", label: "Home" },
       { href: "/side-quests", label: "Side Quests" },
-      { href: "/ai-academy", label: "Builder Academy" },
-      ...(playground ? [{ href: "/ai-academy/playground", label: "Playground" }] : []),
+      { href: "/builder-academy", label: "Builder Academy" },
+      ...(playground ? [{ href: "/builder-academy/playground", label: "Playground" }] : []),
       { label: title },
     ]} />
   );

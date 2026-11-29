@@ -30,7 +30,7 @@ A file is named content saved on a computer. A folder groups files; a path tells
 | `package.json` | Node project metadata and scripts | Dependencies and the command behind each script |
 | `package-lock.json` | Resolved npm dependency information | Exact resolutions; use the package manager to update it |
 
-HTML describes structure, CSS presentation, and JavaScript behavior. React is a UI library, Next.js a framework, and Node.js a runtime. They are not alternative names for one language. Continue in [Programming Foundations](/ai-academy/programming) for the existing technology explorer.
+HTML describes structure, CSS presentation, and JavaScript behavior. React is a UI library, Next.js a framework, and Node.js a runtime. They are not alternative names for one language. Continue in [Programming Foundations](/builder-academy/programming) for the existing technology explorer.
 
 ## 2. Read code as input → decision → output
 
@@ -193,7 +193,7 @@ verified: false
 
 ## Next steps and sources
 
-Continue with [Programming Foundations](/ai-academy/programming), then [Git Workflow Essentials](/ai-academy/version-control). Read [package registries and lockfiles](../../lib/ai-academy.ts) through the Academy catalog. HTTP, runtime validation and debugging need their own deeper lessons; this introduction does not complete them.
+Continue with [Programming Foundations](/builder-academy/programming), then [Git Workflow Essentials](/builder-academy/version-control). Read [package registries and lockfiles](../../lib/ai-academy.ts) through the Academy catalog. HTTP, runtime validation and debugging need their own deeper lessons; this introduction does not complete them.
 
 1. [MDN: Working with JSON](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON) — JSON syntax and data structures; checked 2026-10-12.
 2. [YAML 1.2.2 specification](https://yaml.org/spec/1.2.2/) — mappings, sequences, scalars and indentation; checked 2026-10-12. Parser versions and schemas can affect implicit typing.

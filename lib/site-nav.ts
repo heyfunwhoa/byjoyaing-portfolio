@@ -22,7 +22,6 @@ export function isActive(pathname: string, href: string) {
       pathname === "/side-quests" ||
       pathname === "/projects" ||
       pathname === "/account-signal" ||
-      pathname.startsWith("/ai-academy") ||
       pathname.startsWith("/builder-academy")
     ) {
       return true;
