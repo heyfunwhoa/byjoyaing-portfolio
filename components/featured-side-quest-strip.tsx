@@ -135,7 +135,7 @@ export function FeaturedSideQuestStrip({
       ) : (
         <ul
           ref={scroller}
-          aria-label="Featured independent builds"
+          aria-label="Featured builds"
           tabIndex={overflows ? 0 : undefined}
           className="mt-4 flex w-full min-w-0 max-w-full snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 focus-visible:outline-2 focus-visible:outline-ring motion-reduce:scroll-auto"
         >
@@ -218,7 +218,7 @@ export function FeaturedSideQuestStrip({
         href="/projects#directory"
         className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
       >
-        Browse all independent projects →
+        Browse all projects →
       </Link>
     </div>
   );
