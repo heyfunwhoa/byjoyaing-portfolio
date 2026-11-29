@@ -76,7 +76,7 @@ test("source guard: Side Quests mounts a snap strip, not Embla", () => {
   assert.match(strip, /bg-surface-sage/);
   assert.match(strip, /projectAction/);
   assert.doesNotMatch(strip, /ProjectStatusPill/);
-  assert.match(strip, /aria-label="Featured independent builds"/);
+  assert.match(strip, /aria-label="Featured builds"/);
   assert.match(strip, /Previous featured build/);
   assert.match(strip, /Next featured build/);
   assert.match(strip, /Problem:/);

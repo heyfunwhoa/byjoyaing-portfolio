@@ -16,7 +16,7 @@ export const metadata: Metadata = completePageMetadata(
   openGraph: { url: "/side-quests" },
   title: "Side Quests",
   description:
-    "Independent projects and learning experiences, including Builder Academy. Each one leads with the problem, the contribution, and a next step. Projects are not employer deployments.",
+    "Projects and learning experiences, including Builder Academy. Each one leads with the problem, the contribution, and a next step. Projects are not employer deployments.",
 },
   "/side-quests",
 );
@@ -52,7 +52,7 @@ export default function SideQuestsPage() {
             Curiosity, put to work.
           </h1>
           <p className="mt-4 max-w-2xl leading-7 text-muted">
-            Independent projects and learning experiences from cybersecurity and go-to-market work.
+            Projects and learning experiences from cybersecurity and go-to-market work.
             These are not employer deployments. Builder Academy holds the deeper lessons.
             Start with an example, then open the project for the decision behind it.
           </p>
@@ -66,7 +66,7 @@ export default function SideQuestsPage() {
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
           Start with an account conversation, a source-backed coverage comparison, or a short interactive lesson.
-          The project directory below lists every independent project.
+          The project directory below lists every project.
         </p>
         <FeaturedSideQuestStrip slides={featuredSideQuestSlides()} />
       </section>
@@ -107,14 +107,14 @@ export default function SideQuestsPage() {
         className="scroll-mt-24 py-12"
       >
         <h2 id="look-closer-title" className="font-display text-3xl">
-          All independent projects
+          All projects
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          The directory lists every independent project with its status, sample,
+          The directory lists every project with its status, sample,
           and limits. Not all of them are active priorities.
         </p>
         <nav
-          aria-label="Explore independent projects by focus"
+          aria-label="Explore projects by focus"
           className="mt-6 grid gap-3 md:grid-cols-3"
         >
           {focusLinks.map((item, index) => (
