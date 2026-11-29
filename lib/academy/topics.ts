@@ -1,7 +1,9 @@
 /**
  * Library topics. Each lesson belongs to exactly one topic; the catalog lists
  * topics in this order. `labs` are academyResources ids shown as practice for
- * the topic. Learning paths are separate curated sequences.
+ * the topic. AI basics comes second because its privacy and grounding lessons
+ * are prerequisites across later topics. Learning paths are separate curated
+ * sequences.
  */
 export const lessonTopics = [
   {
@@ -14,6 +16,19 @@ export const lessonTopics = [
       "cursor-workflows",
     ],
     labs: ["programming", "version-control", "lockfiles", "build-rate-limits"],
+  },
+  {
+    id: "ai-basics",
+    title: "AI basics",
+    slugs: [
+      "what-is-ai",
+      "evolution",
+      "privacy",
+      "prompting",
+      "verification",
+      "llms-models-inference-gateways",
+    ],
+    labs: ["playground"],
   },
   {
     id: "frontend",
@@ -46,19 +61,6 @@ export const lessonTopics = [
       "secure-account-import-research",
     ],
     labs: ["identity-journey", "credential-risk"],
-  },
-  {
-    id: "ai-basics",
-    title: "AI basics",
-    slugs: [
-      "what-is-ai",
-      "llms-models-inference-gateways",
-      "evolution",
-      "prompting",
-      "privacy",
-      "verification",
-    ],
-    labs: ["playground"],
   },
   {
     id: "building-with-ai",

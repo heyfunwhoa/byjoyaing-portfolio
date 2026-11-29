@@ -58,3 +58,16 @@ test("featured paths exist and the recommended path is featured", async () => {
   assert.equal(featuredPathIds.length, 4);
   assert.ok(featuredPathIds.includes(learningPaths[0].id));
 });
+
+test("no lesson is listed before one of its prerequisites", async () => {
+  const { getLessonGuidance } = await import("./lesson-guidance.ts");
+  const position = new Map(topicOrder.map((slug, index) => [slug, index]));
+  for (const slug of topicOrder) {
+    for (const prerequisite of getLessonGuidance(slug)?.prerequisites ?? []) {
+      assert.ok(
+        position.get(prerequisite)! < position.get(slug)!,
+        `${slug} is listed before its prerequisite ${prerequisite}`,
+      );
+    }
+  }
+});
