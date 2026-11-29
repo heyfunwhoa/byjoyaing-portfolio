@@ -16,7 +16,8 @@ test("primary navigation stays six items and Academy is reached through Side Que
   const academyLink = sideQuests.indexOf('href="/ai-academy"');
   assert.ok(academyLink > 0);
   assert.match(sideQuests, /Open Builder Academy/);
-  assert.ok(academyLink < sideQuests.indexOf("Other explorations"));
+  assert.ok(academyLink < sideQuests.indexOf('href="/projects#directory"'));
+  assert.doesNotMatch(sideQuests, /Other explorations/);
   const academy = source("components/ai-academy/academy.tsx");
   assert.match(academy, /deeper learning experience/);
   assert.match(academy, /Side Quests is the way in/);
