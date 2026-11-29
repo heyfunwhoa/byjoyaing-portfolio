@@ -34,3 +34,16 @@ for (const width of [375, 768, 1280]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 }
+
+test("hiring paths route each audience to existing evidence", async ({ page }) => {
+  await page.goto("/work");
+  const paths = page.getByRole("region", { name: "Start with the role you're hiring for" });
+  await expect(paths.getByRole("heading", { level: 3 })).toHaveText([
+    "A founding AE or Head of Sales",
+    "A strategic enterprise AE",
+    "A GTM leadership role",
+  ]);
+  await paths.getByRole("link", { name: "Enterprise selling story →" }).click();
+  await expect(page).toHaveURL(/#enterprise-sales$/);
+  await expect(page.locator("#enterprise-sales button").first()).toHaveAttribute("aria-expanded", "true");
+});
