@@ -39,9 +39,8 @@ test("hiring paths route each audience to existing evidence", async ({ page }) =
   await page.goto("/work");
   const paths = page.getByRole("region", { name: "Start with the role you're hiring for" });
   await expect(paths.getByRole("heading", { level: 3 })).toHaveText([
-    "A founding AE or Head of Sales",
-    "A strategic enterprise AE",
-    "A GTM leadership role",
+    "You need someone to own complex enterprise deals",
+    "You need someone to sell and build the motion",
   ]);
   await paths.getByRole("link", { name: "Enterprise selling story →" }).click();
   await expect(page).toHaveURL(/#enterprise-sales$/);

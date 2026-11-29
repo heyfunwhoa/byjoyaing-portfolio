@@ -11,21 +11,14 @@ import { publicStories } from "@/lib/public-stories";
 
 const demonstrationSlugs = ["account-intelligence", "detector-coverage-atlas"] as const;
 
-// Audience paths from docs/brand/brand-guidelines.md §2. Audience roles, not
-// titles held. Every link points at evidence already on the site.
+// Audience paths from docs/brand/brand-guidelines.md §2, grouped into the two
+// kinds of role: a hands-on seller, and a seller who also builds the motion.
+// Audience roles, not titles held. Every link points at evidence on the site.
 const hiringPaths = [
   {
-    role: "A founding AE or Head of Sales",
-    question: "Can she win the first customers, build the motion and develop the team, while still selling?",
-    links: [
-      { label: "How I'd build a motion at your stage", href: "/field-notes/build-the-motion" },
-      { label: "Coaching and enablement story", href: "#people-leadership" },
-      { label: "Career timeline", href: "/experience" },
-    ],
-  },
-  {
-    role: "A strategic enterprise AE",
-    question: "Can she run complex security deals across technical, business and executive buyers?",
+    role: "You need someone to own complex enterprise deals",
+    roles: "Enterprise AE · Strategic AE",
+    question: "Full-cycle security deals across security, engineering and executive buyers, from discovery to a commercial decision.",
     links: [
       { label: "Enterprise selling story", href: "#enterprise-sales" },
       { label: "Strategic enterprise deal anatomy", href: "/field-notes/enterprise-deal" },
@@ -33,12 +26,13 @@ const hiringPaths = [
     ],
   },
   {
-    role: "A GTM leadership role",
-    question: "Can she build repeatable targeting, partner and positioning motions with other teams?",
+    role: "You need someone to sell and build the motion",
+    roles: "Founding AE · GTM Lead · Head of Sales",
+    question: "Win the first customers, turn what works into playbooks and partner motions, and develop the team, while still carrying a number.",
     links: [
+      { label: "How I'd build a motion at your stage", href: "/field-notes/build-the-motion" },
+      { label: "Coaching and enablement story", href: "#people-leadership" },
       { label: "GTM motions story", href: "#gtm-strategy" },
-      { label: "Competitive intelligence field approach", href: "/work/competitive-intelligence-engine" },
-      { label: "Early GTM and channel work", href: "/experience#career-details" },
     ],
   },
 ] as const;
@@ -81,16 +75,16 @@ export default function WorkPage() {
           Start with the role you&apos;re hiring for
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-          The same professional evidence, read three ways. Each path starts with
+          The same professional evidence, read two ways. Each path starts with
           the story that answers your first question.
         </p>
-        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+        <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {hiringPaths.map((path) => (
             <li
               key={path.role}
               className="flex min-w-0 flex-col rounded-xl border border-border bg-card p-6"
             >
-              <p className="editorial-eyebrow text-accent">Hiring for</p>
+              <p className="editorial-eyebrow text-accent">{path.roles}</p>
               <h3 className="mt-2 text-xl font-semibold">{path.role}</h3>
               <p className="mt-3 text-sm leading-6 text-muted">{path.question}</p>
               <ul className="mt-4 space-y-1">
