@@ -154,7 +154,7 @@ test("About education marks load beside visible credentials at phone and desktop
       await expect(education.getByText(new RegExp(credential))).toBeVisible();
     }
     await expect(education).toContainText("Western Governors University");
-    await expect(education.getByText("Completed", { exact: true })).toBeVisible();
+    await expect(education.getByText("In progress", { exact: true })).toBeVisible();
     // Each credential is a list item: title first, then supporting detail and/or a status badge.
     const stacked = await education.getByRole("listitem").evaluateAll((items) =>
       items.map((item) => {
