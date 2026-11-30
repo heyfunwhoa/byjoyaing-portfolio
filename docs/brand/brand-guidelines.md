@@ -89,7 +89,11 @@ The brand expression “Curious by nature. Builder by instinct.” remains appro
 
 ## 4. Visual identity
 
-### Colors: warm celestial editorial
+### Visual direction: human-centered modernism with warm celestial accents
+
+Humanist Modernism is the foundation (clarity, connection and approachability); Technical Humanism guides functional interfaces (evidence, systems and accessible interactions); Celestial Minimalism supplies restrained visual personality (discovery, interconnectedness and possibility). Modern Explorer is a supporting influence for Beyond Work and the Personal Atlas only. Editorial composition supports reading, not a magazine-first identity. The unifying theme is exploration with purpose. Keep Geist Sans and Geist Mono; no additional font family or motion dependency is required.
+
+### Colors
 
 The November palette evolution retains warm ivory and restrained celestial geometry while introducing midnight ink and antique bronze. It is a refinement of joy., not a second brand. The palette is intended to feel independently editorial rather than imitate a vendor.
 
