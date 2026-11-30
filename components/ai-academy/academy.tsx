@@ -1,6 +1,6 @@
 "use client";
 import { CollectionBreadcrumb } from "@/components/collection-breadcrumb";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import {
@@ -28,7 +28,7 @@ const academyTabs = [
 type AcademyTab = (typeof academyTabs)[number][0];
 const button =
   "rounded-lg border border-border px-3 py-2 text-sm transition hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-export function Academy() {
+export function Academy({ resources }: { resources?: ReactNode }) {
   const [tab, setTab] = useState<AcademyTab>("learn");
   const [pathId, setPathId] = useState<string | null>(null);
   const [active, setActive] = useState("idea-to-verified-release");
@@ -715,6 +715,7 @@ export function Academy() {
           {copyStatus}
         </p>
       ) : null}
+      {resources ? <div className="mt-10">{resources}</div> : null}
       <p className="mt-5 text-xs leading-6 text-muted">
         Reviewed this session: {reviewed.length} / {lessons.length}. Review
         tracking resets when you leave this page.

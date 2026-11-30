@@ -1,3 +1,4 @@
+import { InferenceEconomics, EvidenceDecision } from "@/components/interactive-planning";
 import { completePageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import { Academy } from "@/components/ai-academy/academy";
@@ -13,5 +14,11 @@ export const metadata: Metadata = completePageMetadata(
 
 export default function Page() {
   // Guides and labs are listed under their topics in the lesson library.
-  return <Academy />;
+  return (
+    <Academy
+      resources={
+        <details className="mb-6 rounded-xl border border-border bg-card p-4"><summary className="min-h-11 cursor-pointer py-2 font-medium">Practice AI economics and evidence decisions</summary><div className="mt-3 grid gap-4 md:grid-cols-2"><InferenceEconomics /><EvidenceDecision /></div></details>
+      }
+    />
+  );
 }
