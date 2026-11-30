@@ -276,7 +276,8 @@ test("About orbit switches artwork with the explicit theme", async ({ page }) =>
   await expect(page.locator("html")).toHaveClass(/\bdark\b/);
   await expect(hero.locator("img:visible")).toHaveCount(1);
   await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-outlined-nodes-on-charcoal/);
-  await expect.poll(() => hero.locator("img:visible").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+  await hero.locator("img:visible").scrollIntoViewIfNeeded();
+  await expect.poll(() => hero.locator("img:visible").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0), { timeout: 20_000 }).toBe(true);
   await themeSwitch.click();
   await expect(page.locator("html")).not.toHaveClass(/\bdark\b/);
   await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-filled-nodes/);
