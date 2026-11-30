@@ -1,3 +1,4 @@
+import { TactileWorkbench } from "@/components/design-lab/tactile-workbench";
 import { CreativeRecipes } from "@/components/design-lab/creative-recipes";
 import { AcademyBreadcrumb } from "@/components/academy-breadcrumb";
 import { completePageMetadata } from "@/lib/page-metadata";
@@ -373,6 +374,8 @@ export default function DesignLabPage() {
           </ul>
           <ProjectConstellation />
         </section>
+
+        <TactileWorkbench />
 
         <section aria-labelledby="interactions-title">
           <h2 id="interactions-title" className="font-display text-2xl tracking-tight">Interactions</h2>
