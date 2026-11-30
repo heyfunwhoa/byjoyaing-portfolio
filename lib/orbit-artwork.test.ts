@@ -111,3 +111,13 @@ test("public placement keeps only the orbit on About and the plate on the charco
   assert.match(artwork, /alt=""/);
   assert.doesNotMatch(artwork, /animate-|motion/);
 });
+
+test("orbit artwork uses explicit theme and approved dark asset", () => {
+  const artwork = read("components/orbit-artwork.tsx");
+  const css = read("app/globals.css");
+  assert.match(artwork, /orbitArtFor\("charcoal", "charcoal"\)/);
+  assert.match(artwork, /orbit-art-light/);
+  assert.match(artwork, /orbit-art-dark/);
+  assert.match(css, /html\.dark \.orbit-art-light \{ display: none; \}/);
+  assert.match(css, /html\.dark \.orbit-art-dark \{ display: block; \}/);
+});
