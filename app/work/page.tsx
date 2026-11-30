@@ -7,6 +7,7 @@ import Link from "next/link";
 import { riseIndex } from "@/lib/motion";
 import { PageMain } from "@/components/page-main";
 import { portfolioEntries } from "@/lib/portfolio-registry";
+import { projects } from "@/lib/portfolio";
 import { publicStories } from "@/lib/public-stories";
 
 export const metadata: Metadata = completePageMetadata(
@@ -90,6 +91,12 @@ export default function WorkPage() {
               <p className="mt-3 text-sm leading-6 text-muted">
                 {item.summary}
               </p>
+              {projects.find((project) => project.slug === item.slug)?.mvp?.version ? (
+                <p className="mt-2 text-sm leading-6">
+                  <span className="font-medium">What I built:</span>{" "}
+                  {projects.find((project) => project.slug === item.slug)?.mvp?.version}
+                </p>
+              ) : null}
               <Link
                 href={item.href}
                 className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4"
