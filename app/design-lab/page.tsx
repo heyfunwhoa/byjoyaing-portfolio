@@ -21,6 +21,7 @@ import { BrandAvatar } from "@/components/brand-avatar";
 import { CapabilityOrbit } from "@/components/capability-orbit";
 import { CollectionBreadcrumb } from "@/components/collection-breadcrumb";
 import { CelestialFrame } from "@/components/celestial-frame";
+import { CelestialKitShowcase } from "@/components/celestial/celestial-kit-showcase";
 import { DesignLabGallery } from "@/components/design-lab-gallery";
 import { FeaturedSideQuestStrip } from "@/components/featured-side-quest-strip";
 import { FeaturedWorkCarousel } from "@/components/featured-work-carousel";
@@ -286,6 +287,16 @@ export default function DesignLabPage() {
                 Ivory strokes on charcoal. Crop marks may ease outward on hover or focus. Customize placement by wrapping the same portrait. Do not add a second illustration file here.
               </p>
             </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="celestial-kit-title" id="celestial-kit" className="scroll-mt-24">
+          <h2 id="celestial-kit-title" className="font-display text-2xl tracking-tight">Warm-celestial kit</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+            Proposed components for the November brand direction and Beyond Work (KRU-392). Lab availability is not approval for public use.
+          </p>
+          <div className="mt-8">
+            <CelestialKitShowcase />
           </div>
         </section>
 

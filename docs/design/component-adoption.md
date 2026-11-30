@@ -27,6 +27,17 @@ No new runtime dependency. Geist Sans and Geist Mono stay loaded through `next/f
 - Follow-up in the same PR: `Item` also adopted for `/experience` earlier-career roles (as `li` via `asChild`, existing per-role disclosure kept) and `/capabilities/[slug]` related-project cards (header/content/footer; card title corrected to h3 under the section h2; link gains the existing `.nudge-link` arrow and a screen-reader project name). `.card-lift` added to whole-card links: Side Quests "more" links, About orbit evidence links and case-study previous/next. Design Lab-only cards (`EditorialProjectCard`, `ProjectCard`) left unchanged.
 - Rollback: revert the PR. The old inline education list returns from `app/about/page.tsx`.
 
+## Warm-celestial kit and Personal Atlas prototype (November 2026, proposed, KRU-392)
+
+- Owner: portfolio maintainer. Destination: Design Lab only (`/design-lab#celestial-kit`, local development). Intended consumer: Beyond Work (PR #392) after owner review.
+- Source: built here from existing tokens and patterns: `.orbital-section-label`, `.editorial-dark`, the CelestialFrame ring vocabulary, the timeline dot, and the existing Radix Sheet. No new package.
+- Components: `OrbitSectionHeader`, `PullNote`, `MidnightPanel`, `EvidenceCallout` (My part / What you can check / Limits, from the Integrity principle), `MilestoneTimeline`, `CuriosityCabinet`, `PersonalAtlas`.
+- Content rules: demos use copy already public on the site or text labelled as a placeholder. `approvedDestinations` ships empty; Design Lab sample markers are named "Sample marker N", flagged `sample`, and say "not a real destination" in the details panel.
+- Atlas: equirectangular SVG graticule only. Country boundaries wait on a reviewed geometry source (rights, size, accessibility). Map markers are pointer shortcuts and aria-hidden. The destination list is the keyboard and screen-reader path, with status written in text. Details open in the Sheet, and focus returns to the list button on close.
+- Responsive: milestone timeline is vertical below 1024px; the atlas legend and list sit beside the map from 1024px and below it under that. No horizontal overflow at 390 or 1280.
+- Motion: none added.
+- Rollback: delete `components/celestial/`, `lib/atlas*` and the Design Lab section.
+
 ## Standards already in the site
 
 | Concern        | Rule                                                                                                                                                                                         |

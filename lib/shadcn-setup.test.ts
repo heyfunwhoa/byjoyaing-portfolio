@@ -99,6 +99,8 @@ test("installed primitives are present and public adoption stays explicitly scop
   const scopedImports: Record<string, string[]> = {
     "components/ai-academy/frontend-example.tsx": ["@/components/ui/tabs"],
     "components/ai-academy/frontend-glossary.tsx": ["@/components/ui/sheet"],
+    // Personal Atlas prototype (KRU-392): destination details open in the existing Sheet.
+    "components/celestial/personal-atlas.tsx": ["@/components/ui/sheet"],
     "components/work-explorer.tsx": ["@/components/ui/bento-grid"],
     "components/toolkit-explorer.tsx": ["@/components/ui/tabs", "@/components/ui/button"],
     "components/stakeholder-map/stakeholder-node.tsx": ["@/components/ui/button"],
