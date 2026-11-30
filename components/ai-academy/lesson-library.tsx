@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Search, ArrowDown, Check, ChevronDown } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { Lesson } from "@/lib/ai-academy";
@@ -9,6 +9,9 @@ import {
   getLessonGuidance,
 } from "@/lib/academy/lesson-guidance";
 import { getLessonTopic, lessonTopics } from "@/lib/academy/topics";
+
+/** GOV.UK Accordion pattern: remember open topics for this browser session. */
+const openTopicsKey = "academy-open-topics";
 
 const control =
   "min-h-11 w-full rounded-lg border border-border bg-card px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -32,6 +35,27 @@ export function LessonLibrary({
   const [query, setQuery] = useState("");
   // Topics the reader has opened or closed; unset topics follow the default.
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(openTopicsKey);
+      // Restore after hydration so server and first client render match.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (saved) setToggled(JSON.parse(saved));
+    } catch {
+      // Storage can be unavailable (privacy mode); topics fall back to defaults.
+    }
+  }, []);
+  function toggleTopic(id: string, open: boolean) {
+    setToggled((current) => {
+      const next = { ...current, [id]: open };
+      try {
+        sessionStorage.setItem(openTopicsKey, JSON.stringify(next));
+      } catch {
+        // Ignore unavailable storage.
+      }
+      return next;
+    });
+  }
   const searchRef = useRef<HTMLInputElement>(null);
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const searching = terms.length > 0;
@@ -143,8 +167,7 @@ export function LessonLibrary({
                 onToggle={(event) => {
                   if (searching) return;
                   const next = event.currentTarget.open;
-                  if (next !== open)
-                    setToggled((current) => ({ ...current, [group.id]: next }));
+                  if (next !== open) toggleTopic(group.id, next);
                 }}
                 className="group rounded-lg border border-border bg-background px-3 open:border-accent"
               >
