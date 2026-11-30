@@ -297,3 +297,9 @@ When a proposed change contradicts this guide, describe the tradeoff in the PR a
 - [ ] No private Joy Index content or sensitive employer/customer data is published.
 - [ ] All relevant checks pass; final design is approved before homepage replacement.
 
+
+### Daylight and after dusk appearance (proposed rollout)
+
+Use the existing next-themes dependency and CSS semantic tokens. Default to daylight, persist explicit preference locally, and use a sun/moon two-position switch with a 400 ms sliding thumb; reduced motion removes travel. The initial control is in the footer to avoid crowding or breaking the mobile menu focus trap. Dark mode is opt-in until public route, third-party assets, fixed dark panels, dialogs, forms, charts and learning experiences are audited in both themes. Do not invert photography or external logos globally.
+
+Motion vocabulary: 120 ms immediate feedback, 160 ms selection, 240 ms contextual transitions, 400 ms expressive transitions, 700 ms optional journey reveal; use shared CSS tokens. Signature patterns are orbital connections, progressive discovery and purposeful transitions. Extend the existing Design Lab with comparisons of connection paths, story disclosure, reading progression, systems maps and atlas transitions. Reuse native CSS/SVG, Radix and existing React Flow first. Motion Primitives, React Bits, Magic UI, Aceternity, Motion and Rive remain reference candidates subject to exact rights, compatibility, performance and accessibility review; no blanket installation. Each interaction must communicate a real state change and have a static reduced-motion equivalent. 
