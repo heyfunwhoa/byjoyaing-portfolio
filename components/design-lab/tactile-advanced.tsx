@@ -118,22 +118,22 @@ function MotionPreview() {
 
 export function TactileAdvanced() {
   const demos:[string,ReactNode,string,string][]=[
-    ["Multi-thumb range",<MultiThumb/>,"Bound a numeric interval.","Radix Slider"],
-    ["Physical split divider",<SplitDivider/>,"Resize evidence beside analysis.","shadcn Resizable inspiration"],
-    ["Drag sorting",<SortAndBoard/>,"Reorder a sequence.","dnd-kit reference; native HTML drag"],
-    ["Kanban movement",<SortAndBoard board/>,"Move work across stages.","dnd-kit reference; native HTML drag"],
-    ["Swipeable stack",<SwipeCards/>,"Browse short content collections.","React Bits Stack inspiration"],
-    ["Circular gallery",<SwipeCards circular/>,"Explore a radial collection.","React Bits Circular Gallery inspiration"],
-    ["Option wheel",<SwipeCards circular/>,"Select a topic from a cyclic set.","React Bits Option Wheel inspiration"],
-    ["Pinch and zoom",<Spatial pinch/>,"Inspect visual detail.","Native pointer gestures"],
-    ["Pan and zoom",<Spatial/>,"Navigate a diagram.","React Flow inspiration"],
-    ["Interactive hotspots",<Hotspots/>,"Reveal contextual details.","Native SVG and buttons"],
-    ["Atlas exploration",<Hotspots atlas/>,"Explore locations with an equivalent list.","MapLibre reference; fictional geometry only"],
-    ["Workflow trace",<Trace/>,"Follow the stages of a process.","Magic UI Animated Beam inspiration"],
-    ["Chapter storytelling",<Chapters/>,"Navigate a long narrative.","Aceternity Sticky Scroll Reveal inspiration"],
-    ["Discovery command search",<Search/>,"Find content across a small catalog.","shadcn Command inspiration; Radix Dialog"],
-    ["Decision tree",<Decision/>,"Branch on an explicit decision.","React Flow reference; local state"],
-    ["Motion configuration",<MotionPreview/>,"Compare transition timing and easing.","Existing CSS motion system"]
+    ["Multi-thumb range",<MultiThumb key="multi-thumb-range"/>,"Bound a numeric interval.","Radix Slider"],
+    ["Physical split divider",<SplitDivider key="physical-split-divider"/>,"Resize evidence beside analysis.","shadcn Resizable inspiration"],
+    ["Drag sorting",<SortAndBoard key="drag-sorting"/>,"Reorder a sequence.","dnd-kit reference; native HTML drag"],
+    ["Kanban movement",<SortAndBoard key="kanban-movement" board/>,"Move work across stages.","dnd-kit reference; native HTML drag"],
+    ["Swipeable stack",<SwipeCards key="swipeable-stack"/>,"Browse short content collections.","React Bits Stack inspiration"],
+    ["Circular gallery",<SwipeCards key="circular-gallery" circular/>,"Explore a radial collection.","React Bits Circular Gallery inspiration"],
+    ["Option wheel",<SwipeCards key="option-wheel" circular/>,"Select a topic from a cyclic set.","React Bits Option Wheel inspiration"],
+    ["Pinch and zoom",<Spatial key="pinch-and-zoom" pinch/>,"Inspect visual detail.","Native pointer gestures"],
+    ["Pan and zoom",<Spatial key="pan-and-zoom"/>,"Navigate a diagram.","React Flow inspiration"],
+    ["Interactive hotspots",<Hotspots key="interactive-hotspots"/>,"Reveal contextual details.","Native SVG and buttons"],
+    ["Atlas exploration",<Hotspots key="atlas-exploration" atlas/>,"Explore locations with an equivalent list.","MapLibre reference; fictional geometry only"],
+    ["Workflow trace",<Trace key="workflow-trace"/>,"Follow the stages of a process.","Magic UI Animated Beam inspiration"],
+    ["Chapter storytelling",<Chapters key="chapter-storytelling"/>,"Navigate a long narrative.","Aceternity Sticky Scroll Reveal inspiration"],
+    ["Discovery command search",<Search key="discovery-command-search"/>,"Find content across a small catalog.","shadcn Command inspiration; Radix Dialog"],
+    ["Decision tree",<Decision key="decision-tree"/>,"Branch on an explicit decision.","React Flow reference; local state"],
+    ["Motion configuration",<MotionPreview key="motion-configuration"/>,"Compare transition timing and easing.","Existing CSS motion system"]
   ];
   return <section aria-labelledby="advanced-tactile-title" className="mt-8"><h3 id="advanced-tactile-title" className="font-display text-xl">Advanced tactile patterns</h3><p className="mt-2 text-sm text-muted">Synthetic local prototypes. Inspect usage, evaluation and source notes for each pattern.</p><div className="mt-4 grid gap-4 md:grid-cols-2">{demos.map(([title,example,usage,source])=><Demo key={title} title={title} usage={usage} source={source}>{example}</Demo>)}</div></section>;
 }
