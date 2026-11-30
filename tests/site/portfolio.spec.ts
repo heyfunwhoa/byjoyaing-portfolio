@@ -158,7 +158,12 @@ for (const slug of [
     await expect(architecture).toHaveAttribute("open", "");
     await architecture.locator(":scope > summary").click();
     await expect(architecture).not.toHaveAttribute("open", "");
-    await page.locator('a[href="#architecture"]').first().click();
+    const contents = page.getByRole("navigation", { name: "Case study contents" });
+    const menu = contents.locator("summary");
+    if (await menu.isVisible()) await menu.press("Enter");
+    await contents.getByRole("link", { name: "Architecture", exact: false }).or(
+      contents.getByRole("link", { name: "How the brief works", exact: true }),
+    ).click();
     await expect(architecture).toHaveAttribute("open", "");
   });
 }
