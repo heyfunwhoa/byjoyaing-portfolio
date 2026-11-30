@@ -18,7 +18,7 @@ import { learningPaths } from "@/lib/academy/learning-paths";
 import { LearningPathPicker } from "@/components/ai-academy/learning-path-picker";
 import { LessonLibrary } from "@/components/ai-academy/lesson-library";
 import { LessonOutline } from "@/components/ai-academy/lesson-outline";
-import { lessons, workflows, type Track } from "@/lib/ai-academy";
+import { lessons, workflows } from "@/lib/ai-academy";
 const academyTabs = [
   ["learn", "01 / Learn"],
   ["apply", "02 / Apply AI"],
@@ -30,23 +30,13 @@ const button =
 export function Academy({ resources }: { resources?: ReactNode }) {
   const [tab, setTab] = useState<AcademyTab>("learn");
   const [pathId, setPathId] = useState<string | null>(null);
-  const [track, setTrack] = useState<Track | "All">("All");
   const [active, setActive] = useState("idea-to-verified-release");
   const [answer, setAnswer] = useState<number | null>(null);
   const [reviewed, setReviewed] = useState<string[]>([]);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [selected, setSelected] = useState(workflows[0].title);
-  const lesson =
-    lessons.find(
-      (l) => l.slug === active && (track === "All" || l.track === track),
-    ) ??
-    lessons.find((l) => track === "All" || l.track === track) ??
-    lessons[0];
-  const filtered = useMemo(
-    () => lessons.filter((l) => track === "All" || l.track === track),
-    [track],
-  );
+  const lesson = lessons.find((l) => l.slug === active) ?? lessons[0];
   const matches = useMemo(
     () =>
       workflows.filter(
@@ -67,7 +57,7 @@ export function Academy({ resources }: { resources?: ReactNode }) {
     ? selectedPath.slugs
         .map((slug) => lessons.find((item) => item.slug === slug)!)
         .filter(Boolean)
-    : filtered;
+    : lessons;
   const position = sequence.findIndex((item) => item.slug === lesson.slug);
   function selectLesson(slug: string, keepPath = false) {
     setActive(slug);
@@ -80,7 +70,6 @@ export function Academy({ resources }: { resources?: ReactNode }) {
     const path = learningPaths.find((item) => item.id === id);
     if (!path) return;
     setPathId(path.id);
-    setTrack("All");
     selectLesson(path.slugs[0], true);
   }
   function markReviewed() {
@@ -210,10 +199,7 @@ export function Academy({ resources }: { resources?: ReactNode }) {
                           aria-current={active === slug ? "step" : undefined}
                           aria-label={item.title}
                           className={`min-h-11 w-full rounded-lg border px-3 py-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${active === slug ? "border-accent bg-background font-semibold" : "border-border"}`}
-                          onClick={() => {
-                            setTrack("All");
-                            selectLesson(slug, true);
-                          }}
+                          onClick={() => selectLesson(slug, true)}
                         >
                           {index + 1}. {item.title}
                         </button>
@@ -237,18 +223,9 @@ export function Academy({ resources }: { resources?: ReactNode }) {
               </nav>
             ) : (
               <LessonLibrary
-                lessons={filtered}
+                lessons={lessons}
                 active={lesson.slug}
-                track={track}
                 reviewed={reviewed}
-                onTrackChange={(nextTrack) => {
-                  setTrack(nextTrack);
-                  setPathId(null);
-                  const first = lessons.find(
-                    (item) => nextTrack === "All" || item.track === nextTrack,
-                  );
-                  if (first) selectLesson(first.slug);
-                }}
                 onSelect={selectLesson}
               />
             )}
@@ -300,10 +277,7 @@ export function Academy({ resources }: { resources?: ReactNode }) {
                         <button
                           type="button"
                           className="min-h-11 text-left text-sm text-accent underline underline-offset-4"
-                          onClick={() => {
-                            setTrack("All");
-                            selectLesson(slug);
-                          }}
+                          onClick={() => selectLesson(slug)}
                         >
                           {prerequisite.title}
                         </button>
@@ -428,6 +402,27 @@ export function Academy({ resources }: { resources?: ReactNode }) {
                 are separate; neither is marked passed by this button.
               </span>
             </div>
+            <div aria-live="polite">
+              {reviewed.includes(lesson.slug) &&
+                position >= 0 &&
+                position < sequence.length - 1 && (
+                  <p className="mt-3 text-sm leading-6">
+                    <span className="text-muted">Up next: </span>
+                    <button
+                      type="button"
+                      className="min-h-11 text-left font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      onClick={() =>
+                        selectLesson(
+                          sequence[position + 1].slug,
+                          Boolean(selectedPath),
+                        )
+                      }
+                    >
+                      {sequence[position + 1].title}
+                    </button>
+                  </p>
+                )}
+            </div>
             {!lesson.companion && guidance?.guide ? (
               <a
                 href={guidance.guide.href}
@@ -465,10 +460,8 @@ export function Academy({ resources }: { resources?: ReactNode }) {
               className="mt-7 border-t border-border pt-5"
             >
               <p className="text-sm text-muted">
-                {selectedPath
-                  ? selectedPath.title
-                  : `${track === "All" ? "All lessons" : track} catalog`}{" "}
-                · Lesson {position + 1} of {sequence.length}
+                {selectedPath ? selectedPath.title : "All lessons catalog"} ·
+                Lesson {position + 1} of {sequence.length}
               </p>
               <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:justify-between">
                 {position > 0 ? (
@@ -690,7 +683,7 @@ export function Academy({ resources }: { resources?: ReactNode }) {
           {copyStatus}
         </p>
       ) : null}
-      <div className="mt-10">{resources}</div>
+      {resources ? <div className="mt-10">{resources}</div> : null}
       <p className="mt-5 text-xs leading-6 text-muted">
         Reviewed this session: {reviewed.length} / {lessons.length}. Review
         tracking resets when you leave this page.

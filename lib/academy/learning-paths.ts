@@ -139,6 +139,3 @@ export const learningPaths = [
     ]
   }
 ] as const;
-
-/** First appearance gives the full catalog a beginner-first browsing order. */
-export const lessonOrder: readonly string[] = [...new Set(learningPaths.flatMap((path) => [...path.slugs]))];
