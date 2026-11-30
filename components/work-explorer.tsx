@@ -122,7 +122,7 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
                     type="button"
                     aria-label={`Close story: ${title}`}
                     onClick={() => close(id)}
-                    className="min-h-11 rounded-lg px-3 text-sm font-semibold text-accent underline underline-offset-4"
+                    className="min-h-11 rounded-lg px-3 text-sm font-semibold text-foreground underline underline-offset-4"
                   >
                     Close story<span className="sr-only">: {title}</span>
                   </button>

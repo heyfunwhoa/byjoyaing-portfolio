@@ -184,11 +184,11 @@ test("the three selected guides lead to sales leadership, execution and coaching
     await expect(guides.getByText(format, { exact: true })).toBeVisible();
   }
   expect(await page.locator("main section > h2").allTextContents()).toEqual([
-    "Start with these three", "Playbook Library", "More published reading", "See the work behind the ideas",
+    "Run a discovery call. Coach the next one.", "Sales strategy and deal guides", "Playbook Library", "More published reading", "See the work behind the ideas",
   ]);
   const links = guides.locator("a");
   await expect(links).toHaveCount(3);
-  for (const task of ["Build a sales motion", "Run an enterprise deal", "Coach a seller"]) {
+  for (const task of ["Build a sales motion", "Run an enterprise deal", "Map a buying group"]) {
     await expect(guides.getByText(task, { exact: true })).toBeVisible();
   }
   await expect(guides.locator('svg[aria-hidden="true"][focusable="false"]')).toHaveCount(3);

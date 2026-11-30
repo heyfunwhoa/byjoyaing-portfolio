@@ -79,10 +79,10 @@ export default function Home() {
         className="editorial-dark -mx-5 grid min-w-0 items-center gap-8 px-5 py-12 sm:-mx-8 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1.45fr)_minmax(13rem,0.55fr)] lg:gap-12 lg:py-20"
       >
         <div className="min-w-0">
-          <p className="editorial-eyebrow text-[#DFC1A9]">{homePage.eyebrow}</p>
+          <p className="editorial-eyebrow text-surface-dark-accent">{homePage.eyebrow}</p>
           <h1 id="home-title" className="editorial-title mt-5 max-w-[15ch]">
             {homePage.headline}
-            <span className="mt-2 block italic text-[#E6B59A]">{homePage.headlineAccent}</span>
+            <span className="mt-2 block italic text-surface-dark-accent">{homePage.headlineAccent}</span>
           </h1>
           <p className="mt-5 max-w-[38rem] text-base font-medium leading-7 sm:text-lg sm:leading-8">
             <KeepPhrases text={homePage.philosophy} />
@@ -100,7 +100,7 @@ export default function Home() {
             </Link>
             <Link
               href="/about"
-              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#D4CEC4] px-5 py-3 text-center text-sm font-semibold text-[#F3EFE6] hover:bg-[#4A504B]"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#D4CEC4] px-5 py-3 text-center text-sm font-semibold text-[#F3EFE6] hover:bg-white/10"
             >
               About Me {" "}
               <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />

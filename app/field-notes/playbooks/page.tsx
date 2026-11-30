@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FieldNoteBreadcrumb } from "@/components/collection-breadcrumb";
 import { PlaybookOutlines } from "@/components/field-notes/playbook-outlines";
 import { OnThisPage } from "@/components/on-this-page";
+import { AutomationEconomics, RevenueCapacity } from "@/components/interactive-planning";
 import { PageMain } from "@/components/page-main";
 import { marketingPlaybooks } from "@/lib/field-notes/marketing-playbooks";
 import { salesPlaybooks } from "@/lib/field-notes/sales-playbooks";
@@ -28,6 +29,7 @@ export default function PlaybookLibraryPage() {
       <OnThisPage compact showCurrentSection label="Playbook Library sections" heading="Jump to section" items={[
         { id: "sales-playbooks", label: `Sales playbooks · ${salesPlaybooks.length}` },
         { id: "marketing-playbooks", label: `Marketing playbooks · ${marketingPlaybooks.length}` },
+        { id: "interactive-planning", label: "Planning calculators" },
       ]} />
       <section id="sales-playbooks" aria-labelledby="sales-playbooks-heading" className="scroll-mt-24 border-b border-border py-8">
         <h2 id="sales-playbooks-heading" className="font-display text-3xl tracking-tight">Sales playbooks</h2>
@@ -41,6 +43,11 @@ export default function PlaybookLibraryPage() {
         <h2 id="marketing-playbooks-heading" className="font-display text-3xl tracking-tight">Marketing playbooks</h2>
         <p className="mt-2 text-sm leading-6 text-muted">Plan a campaign, support a launch or coordinate the follow-up with Sales.</p>
         <PlaybookOutlines playbooks={marketingPlaybooks} />
+      </section>
+      <section id="interactive-planning" aria-labelledby="interactive-planning-heading" className="scroll-mt-24 border-b border-border py-8">
+        <h2 id="interactive-planning-heading" className="font-display text-3xl tracking-tight">Planning calculators</h2>
+        <p className="mt-2 max-w-2xl leading-7 text-muted">Adjust the assumptions to estimate sales capacity and the value of time saved. Both calculators use illustrative inputs.</p>
+        <div className="mt-5 grid gap-4 md:grid-cols-2"><RevenueCapacity /><AutomationEconomics /></div>
       </section>
       <Link href="/field-notes" className="my-5 inline-flex min-h-11 items-center self-start text-sm font-medium text-accent underline underline-offset-4">Back to Field Notes</Link>
     </PageMain>

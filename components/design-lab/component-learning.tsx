@@ -115,7 +115,7 @@ function ColorDemo() {
         className="mt-4 rounded-lg border border-border p-4"
         style={{
           background: "#f3efe6",
-          color: weak ? "#ead5c7" : "#1b211d",
+          color: weak ? "#eadcd0" : "#232936",
         }}
       >
         <p className="text-sm font-medium">

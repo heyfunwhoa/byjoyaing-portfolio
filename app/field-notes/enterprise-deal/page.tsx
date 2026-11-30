@@ -6,6 +6,7 @@ import { OnThisPage } from "@/components/on-this-page";
 import { SourceAndEvidencePanel } from "@/components/editorial/source-and-evidence-panel";
 import { FieldNoteNextStep } from "@/components/field-notes/next-step";
 import { DealJourney } from "@/components/field-notes/deal-journey";
+import { ReadingPosition } from "@/components/editorial/reading-position";
 import { fieldNoteBodies } from "@/lib/field-notes/bodies.ts";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -23,6 +24,7 @@ export const metadata: Metadata = completePageMetadata({
 export default function EnterpriseDealPage() {
   return (
     <PageMain>
+      <article className="min-w-0">
       <header className="border-b border-border py-8 sm:py-12">
         <FieldNoteBreadcrumb title={note.title} />
         <p className="mt-5 text-sm font-medium text-accent">Illustrative walkthrough</p>
@@ -40,6 +42,8 @@ export default function EnterpriseDealPage() {
         { id: "decision-packet", label: "Decision packet" },
         { id: "apply-the-approach", label: "Apply the approach" },
       ]} />
+      {/* Sits under the compact section nav (about 50px tall), which shares the same sticky top. */}
+      <ReadingPosition stickyTop="calc(var(--site-header-offset, 4rem) + 3.125rem)" />
       <section id="deal-walkthrough" aria-label="Illustrative deal walkthrough" className="min-w-0 scroll-mt-32 border-b border-border py-8">
         <DealJourney />
       </section>
@@ -59,6 +63,7 @@ export default function EnterpriseDealPage() {
       <FieldNoteNextStep href="/work#enterprise-sales">
         See how I run enterprise deals
       </FieldNoteNextStep>
+      </article>
     </PageMain>
   );
 }

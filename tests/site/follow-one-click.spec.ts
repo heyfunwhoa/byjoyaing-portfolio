@@ -5,12 +5,15 @@ test("Academy metadata discovers the available mission and supports direct resum
 }) => {
   await page.goto("/builder-academy");
   await page
-    .getByText("Explore guides, labs and planned modules", { exact: true })
+    .getByRole("region", { name: "Lesson library" })
+    .locator("summary", { hasText: "APIs, data and integrations" })
     .click();
   await page
     .getByRole("link", { name: "Follow one click", exact: true })
     .click();
-  await expect(page).toHaveURL(/\/builder-academy\/journeys\/follow-one-click$/);
+  await expect(page).toHaveURL(
+    /\/builder-academy\/journeys\/follow-one-click$/,
+  );
   await expect(
     page.getByRole("heading", { name: "Follow one click", exact: true }),
   ).toBeVisible();

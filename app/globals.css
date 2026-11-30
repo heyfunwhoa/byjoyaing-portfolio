@@ -2,32 +2,43 @@
 @import "shadcn/tailwind.css";
 
 :root {
+  --motion-quick: 120ms;
+  --motion-select: 160ms;
+  --motion-standard: 240ms;
+  --motion-expressive: 400ms;
+  --motion-journey: 700ms;
+  --motion-ease: cubic-bezier(.2,.7,.2,1);
+  --page-glow: #e8dfd0;
   --background: #f3efe6;
-  --foreground: #1b211d;
-  /* Muted stays the secondary text color. Quiet fills use --surface-sage. */
-  --muted: #4a504b;
-  --muted-foreground: #4a504b;
-  --accent: #8a4b2a;
+  --foreground: #232936;
+  /* Muted stays the secondary text color. Quiet fills use editorial surface tokens. */
+  --muted: #5f6472;
+  --muted-foreground: #5f6472;
+  --accent: #8a6040;
   --accent-foreground: #fbf8f2;
   --card: #fbf8f2;
-  --card-foreground: #1b211d;
+  --card-foreground: #232936;
   --popover: #fbf8f2;
-  --popover-foreground: #1b211d;
-  --primary: #8a4b2a;
+  --popover-foreground: #232936;
+  --primary: #8a6040;
+  --primary-hover: #795133;
   --primary-foreground: #fbf8f2;
-  --secondary: #dde3d7;
-  --secondary-foreground: #1b211d;
+  --secondary: #e5e4e9;
+  --secondary-foreground: #232936;
   /* No brand error red. Destructive actions use charcoal until the guide adds one. */
-  --destructive: #1b211d;
+  --destructive: #232936;
   --border: #cfc3b3;
-  --input: #cfc3b3;
-  --ring: #8a4b2a;
+  --input: #8b8176;
+  --ring: #8a6040;
   /* Editorial surfaces extend, rather than replace, the foundation palette. */
-  --surface-sage: #dde3d7;
+  --surface-sage: #e5e4e9;
   --surface-mist: #dce6ed;
-  --surface-clay: #ead5c7;
-  --surface-dark: #1b211d;
+  --surface-clay: #eadcd0;
+  --surface-dark: #232936;
   --surface-dark-ink: #f3efe6;
+  --surface-dusk: #e8e0e8;
+  --celestial-accent: #b4a4b9;
+  --surface-dark-accent: #d6b99d;
 }
 
 @theme inline {
@@ -42,6 +53,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -53,6 +65,10 @@
   --color-surface-mist: var(--surface-mist);
   --color-surface-clay: var(--surface-clay);
   --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-ink: var(--surface-dark-ink);
+  --color-surface-dusk: var(--surface-dusk);
+  --color-celestial-accent: var(--celestial-accent);
+  --color-surface-dark-accent: var(--surface-dark-accent);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -84,12 +100,40 @@
   }
 }
 
+html.dark {
+  color-scheme: dark;
+  --background: #1b202b;
+  --foreground: #f3efe6;
+  --muted: #b9bfca;
+  --muted-foreground: #b9bfca;
+  --accent: #d6b99d;
+  --accent-foreground: #232936;
+  --card: #252b38;
+  --card-foreground: #f3efe6;
+  --popover: #252b38;
+  --popover-foreground: #f3efe6;
+  --primary: #d6b99d;
+  --primary-hover: #e7cdb1;
+  --primary-foreground: #232936;
+  --secondary: #343a49;
+  --secondary-foreground: #f3efe6;
+  --destructive: #f2b8b5;
+  --border: #505664;
+  --input: #81899a;
+  --ring: #d6b99d;
+  --surface-sage: #343a49;
+  --surface-mist: #283e50;
+  --surface-clay: #42352f;
+  --surface-dusk: #3d3447;
+  --celestial-accent: #c8b7d2;
+  --page-glow: #303243;
+}
 html {
   color-scheme: light;
   background-color: var(--background);
   background-image: radial-gradient(
     ellipse 90% 55% at 50% -10%,
-    #e8dfd0 0%,
+    var(--page-glow) 0%,
     transparent 70%
   );
   background-attachment: fixed;
@@ -104,7 +148,7 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 28%, white);
+  background: color-mix(in srgb, var(--accent) 28%, var(--background));
   color: var(--foreground);
 }
 
@@ -118,13 +162,24 @@ body {
   background-position: 0 100%;
   background-repeat: no-repeat;
   background-size: 0 1px;
-  transition: background-size 120ms ease;
+  transition: background-size var(--motion-quick) ease;
 }
 
 .link-rule:hover,
 .link-rule[aria-current="page"],
 .group:hover .link-rule {
   background-size: 100% 1px;
+}
+
+/* Tabs: a short fade when the selection changes, the same on every tab set.
+   In the base layer so a component's own transition utilities still win.
+   The reduced-motion rule below caps it at 0.01ms. */
+@layer base {
+  [role="tab"] {
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
 }
 
 /* Visible on keyboard focus, visually hidden otherwise. */
@@ -176,7 +231,7 @@ body {
 }
 .section-enter {
   animation-name: section-rise;
-  animation-duration: 0.7s;
+  animation-duration: var(--motion-journey);
   animation-timing-function: ease;
   animation-fill-mode: both;
 }
@@ -196,7 +251,7 @@ body {
 .avatar-frame:hover .crop-corner-br,
 .avatar-frame:focus-within .crop-corner-br { transform: translate(3px, 3px); }
 .editorial-panel:has(h3 a:focus-visible) { outline: 2px solid var(--ring); outline-offset: 3px; }
-.nudge-link { transition: transform 160ms ease; }
+.nudge-link { transition: transform var(--motion-select) ease; }
 .group:hover .nudge-link,
 .group:focus-visible .nudge-link,
 .group:focus-within .nudge-link { transform: translateX(0.2rem); }
@@ -426,4 +481,37 @@ summary:not(:has(svg, [aria-hidden="true"]))::after {
 }
 details[open] > summary:not(:has(svg, [aria-hidden="true"]))::after {
   transform: translateY(.1em) rotate(-135deg);
+}
+
+/* Celestial appearance control: a two-state switch, not a continuous slider. */
+.theme-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 62px;
+  height: 30px;
+  border: 1px solid var(--input);
+  border-radius: 999px;
+  background: var(--surface-dusk);
+  transition: background-color var(--motion-expressive) var(--motion-ease);
+}
+.theme-track svg { position: absolute; width: 15px; height: 15px; color: var(--foreground); z-index: 1; }
+.theme-sun { left: 7px; }
+.theme-moon { right: 7px; }
+.theme-thumb {
+  position: absolute; left: 3px; top: 3px; width: 22px; height: 22px;
+  border-radius: 50%; background: var(--card); border: 1px solid var(--input);
+  transition: transform var(--motion-expressive) var(--motion-ease), background-color var(--motion-standard) ease;
+}
+.theme-switch { touch-action: pan-y; cursor: grab; }
+.theme-switch[data-dragging="true"] { cursor: grabbing; }
+.theme-switch[aria-checked="true"] .theme-thumb { transform: translateX(32px); }
+.theme-switch[data-dragging="true"] .theme-thumb {
+  transform: translateX(var(--theme-drag-x));
+  transition: none;
+}
+.theme-track, .theme-track * { pointer-events: none; }
+.theme-switch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-track, .theme-thumb { transition: none !important; }
 }

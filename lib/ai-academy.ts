@@ -1,4 +1,4 @@
-import { lessonOrder } from "./academy/learning-paths.ts";
+import { topicOrder } from "./academy/topics.ts";
 import {
   mcpRestEditorial,
   readingCodeEditorial,
@@ -715,8 +715,8 @@ export const lessons: Lesson[] = [
     ]
   },
 ];
-// Keep source records stable while presenting the same sequence as learning paths.
-lessons.sort((a, b) => lessonOrder.indexOf(a.slug) - lessonOrder.indexOf(b.slug));
+// Keep source records stable while presenting the catalog grouped by topic.
+lessons.sort((a, b) => topicOrder.indexOf(a.slug) - topicOrder.indexOf(b.slug));
 export type Workflow = {title:string;category:"GTM"|"Research"|"Coding"|"Productivity";difficulty:"Beginner"|"Intermediate";tool:string;asset:string;summary:string;why:string;prompt:string;next:string};
 export const workflows: Workflow[]=[
 {title:"Account research",category:"GTM",difficulty:"Beginner",tool:"ChatGPT + Notion",asset:"Account research prompt",summary:"Public signals → sourced account brief → human review.",why:"Start with evidence and relevance before adding automation.",prompt:"Create a public-source account brief for [company]. Include verified signals with dated citations, ICP fit, potential pain hypotheses clearly labeled, and three discovery questions. Do not invent spending plans.",next:"Promote to a skill after repeated successful evaluations."},

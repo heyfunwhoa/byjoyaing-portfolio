@@ -16,7 +16,7 @@ test("About orbit is discoverable and keyboard selection reveals the matching ev
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { level: 2, name: "Beyond work", exact: true }),
+    page.getByRole("heading", { level: 2, name: "A life in progress.", exact: true }),
   ).toBeVisible();
   await expect(page.getByText("Career at a glance")).toBeVisible();
   await expect(
@@ -87,45 +87,58 @@ for (const width of [375, 640, 768, 1280]) {
       )).toBe(true);
       expect(await image.evaluate((element) => element.closest('[aria-hidden="true"]') !== null)).toBe(true);
 
-      const section = page.getByRole("region", { name: "Beyond work", exact: true });
-      const details = section.locator("details");
-      const summary = section.locator("summary");
+      const section = page.getByRole("region", { name: "A life in progress.", exact: true });
+      const cabinet = section.getByRole("region", { name: "Still exploring", exact: true });
+      const details = cabinet.locator("details");
+      const firstSummary = cabinet.locator("summary").first();
+      const secondSummary = cabinet.locator("summary").nth(1);
       await expect(section).toContainText("traveling");
-      await expect(details).not.toHaveAttribute("open");
-      await expect(section.locator("li")).toHaveCount(4);
-      await expect(section.locator("li").first()).not.toBeVisible();
-      // Both DOM order (assistive technology) and rendered order stay professional-first.
+      for (const title of ["Travel", "Electronic music", "Making and fixing things", "Creative exploration", "Learning to wrench", "Places & perspectives", "Learning by doing"]) {
+        await expect(section.getByRole("heading", { name: title, exact: true })).toBeVisible();
+      }
+      await expect(details).toHaveCount(2);
+      for (const item of await details.all()) await expect(item).not.toHaveAttribute("open");
       const work = page.getByRole("link", { name: "Professional Work", exact: true });
       await work.focus();
-      await page.keyboard.press("Tab"); // Playbooks and practical guides
-      await page.keyboard.press("Tab"); // Independent experiments
-      await page.keyboard.press("Tab"); // native interests disclosure
-      await expect(summary).toBeFocused();
-      expect(await summary.evaluate((element) => {
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Tab");
+      const workshop = section.getByRole("region", { name: "Learning by doing", exact: true });
+      for (const name of ["Inspect Suspension", "Inspect Engine", "Inspect Transmission", "Inspect Braking", "Suspension", "Engine", "Transmission", "Braking"]) {
+        await expect(workshop.getByRole("button", { name, exact: true })).toBeFocused();
+        await page.keyboard.press("Tab");
+      }
+      await expect(firstSummary).toBeFocused();
+      expect(await firstSummary.evaluate((element) => {
         const style = getComputedStyle(element);
         return style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
       })).toBe(true);
-      expect((await summary.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      expect((await firstSummary.boundingBox())!.height).toBeGreaterThanOrEqual(44);
       expect((await work.boundingBox())!.y).toBeLessThan((await section.boundingBox())!.y);
-
       await page.keyboard.press("Enter");
-      await expect(details).toHaveAttribute("open", "");
-      for (const item of await section.locator("li").all()) await expect(item).toBeVisible();
+      await expect(details.first()).toHaveAttribute("open", "");
+      await expect(cabinet.getByText("New practical skills and how everyday systems work.")).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      for (const element of [image, summary, section]) {
+      for (const element of [image, firstSummary, section]) {
         const bounds = (await element.boundingBox())!;
         expect(bounds.x).toBeGreaterThanOrEqual(0);
         expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
       }
-      // Decorative artwork and the disclosure should stay static under either preference.
       expect(await hero.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
       expect(await section.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
       await page.keyboard.press("Space");
-      await expect(details).not.toHaveAttribute("open");
+      await expect(details.first()).not.toHaveAttribute("open");
+      await page.keyboard.press("Tab");
+      await expect(secondSummary).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(details.nth(1)).toHaveAttribute("open", "");
+      await expect(cabinet.getByText("Discovering music, traveling and trying creative projects.")).toBeVisible();
+      await page.keyboard.press("Space");
+      await expect(details.nth(1)).not.toHaveAttribute("open");
       await page.keyboard.press("Tab");
       await expect(page.getByRole("link", { name: "Start a conversation", exact: true })).toBeFocused();
       await page.keyboard.press("Shift+Tab");
-      await expect(summary).toBeFocused();
+      await expect(secondSummary).toBeFocused();
     });
   }
 }
@@ -219,6 +232,7 @@ test("About in-page navigation reaches real sections with keyboard links", async
     ["Career & education", "career-progression"],
     ["Tools & systems", "technologies"],
     ["Work & writing", "work-and-writing"],
+    ["Beyond work", "beyond-work"],
   ] as const;
   for (const [label, id] of sections) {
     await nav.locator("summary").press("Enter");
