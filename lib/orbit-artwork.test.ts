@@ -112,6 +112,20 @@ test("public placement keeps only the orbit on About and the plate on the charco
   assert.doesNotMatch(artwork, /animate-|motion/);
 });
 
+test("collection illustrations have dark variants selected by the site theme", () => {
+  const component = read("components/orbit-study-illustration.tsx");
+  const css = read("app/globals.css");
+  assert.match(component, /page-art-light/);
+  assert.match(component, /page-art-dark/);
+  assert.match(css, /html\.dark \.page-art-light \{ display: none; \}/);
+  assert.match(css, /html\.dark \.page-art-dark \{ display: block; \}/);
+  for (const name of ["connected-nodes", "milestone-path", "open-book", "stacked-shapes", "branching-path"]) {
+    const svg = read(`public/brand/page-art/${name}-dark.svg`);
+    assert.match(svg, /viewBox="0 0 1024 1024"/);
+    assert.doesNotMatch(svg, /#232936|#8a6040|<script|foreignObject/i);
+  }
+});
+
 test("orbit artwork uses explicit theme and approved dark asset", () => {
   const artwork = read("components/orbit-artwork.tsx");
   const css = read("app/globals.css");
