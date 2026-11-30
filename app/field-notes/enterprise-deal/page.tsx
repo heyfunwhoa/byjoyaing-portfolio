@@ -2,7 +2,7 @@ import { completePageMetadata } from "@/lib/page-metadata";
 import { PageMain } from "@/components/page-main";
 import { EditorialArticle } from "@/components/editorial/editorial-article";
 import { SourceAndEvidencePanel } from "@/components/editorial/source-and-evidence-panel";
-import { RelatedWork } from "@/components/editorial/related-work";
+import { FieldNoteNextStep } from "@/components/field-notes/next-step";
 import { DealJourney } from "@/components/field-notes/deal-journey";
 import { fieldNoteBodies } from "@/lib/field-notes/bodies.ts";
 import Link from "next/link";
@@ -49,10 +49,9 @@ export default function EnterpriseDealPage() {
           limitations={note.limitations}
         />
       </EditorialArticle>
-      <RelatedWork items={[
-        { href: links["related-note"].href, title: links["related-note"].label, category: "Field Notes" },
-        { href: links["related-work"].href, title: links["related-work"].label, category: "Work" },
-      ]} />
+      <FieldNoteNextStep href="/work#enterprise-sales">
+        See how I run enterprise deals
+      </FieldNoteNextStep>
     </PageMain>
   );
 }

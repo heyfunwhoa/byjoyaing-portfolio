@@ -36,3 +36,29 @@ test("visitor can discover a documented project and reach Contact", async ({ pag
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   }
 });
+
+
+test("homepage evidence and Field Notes next steps open their destinations", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "site-desktop", "This journey checks each direct link once.");
+  for (const [label, id] of [
+    ["See how I coach sellers", "people-leadership"],
+    ["See how I run enterprise deals", "enterprise-sales"],
+    ["See how I build a GTM motion", "gtm-strategy"],
+  ]) {
+    await page.goto("/");
+    await page.getByRole("link", { name: new RegExp(label) }).press("Enter");
+    await expect(page.locator("#" + id + " button")).toHaveAttribute("aria-expanded", "true");
+  }
+  for (const [guide, target] of [
+    ["build-the-motion", "/work#gtm-strategy"],
+    ["enterprise-deal", "/work#enterprise-sales"],
+    ["multithreading", "/field-notes/playbooks#playbook-champion-development"],
+  ]) {
+    await page.goto("/field-notes/" + guide);
+    const nextStep = page.getByRole("complementary", { name: "Next step" }).getByRole("link");
+    await expect(nextStep).toHaveAttribute("href", target);
+    await nextStep.press("Enter");
+    await expect(page).toHaveURL((url) => url.pathname + url.hash === target);
+  }
+  await expect(page.getByRole("article", { name: "Champion development" }).locator("details")).toHaveAttribute("open", "");
+});

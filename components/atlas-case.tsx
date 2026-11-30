@@ -36,6 +36,7 @@ export function AtlasCase() {
 
       <CaseStudyContents
         sections={[
+          { id: "guided-example", label: "See the example" },
           { id: "comparison", label: "Compare coverage" },
           { id: "read-the-cell", label: "Read a cell" },
           { id: "attribution", label: "Sources and attribution" },

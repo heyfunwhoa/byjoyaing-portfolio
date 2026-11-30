@@ -1,7 +1,7 @@
 import { completePageMetadata } from "@/lib/page-metadata";
 import { FieldNoteBreadcrumb } from "@/components/collection-breadcrumb";
 import { SourceAndEvidencePanel } from "@/components/editorial/source-and-evidence-panel";
-import { RelatedWork } from "@/components/editorial/related-work";
+import { FieldNoteNextStep } from "@/components/field-notes/next-step";
 import { PageMain } from "@/components/page-main";
 import { StakeholderPlayground } from "@/components/field-notes/stakeholder-playground";
 import { fieldNoteBodies } from "@/lib/field-notes/bodies.ts";
@@ -121,20 +121,9 @@ export default function MultithreadingPage() {
         status="illustrative"
         limitations={note.limitations}
       />
-      <RelatedWork
-        items={[
-          {
-            href: links["related-note"].href,
-            title: links["related-note"].label,
-            category: "Field Notes",
-          },
-          {
-            href: links["related-work"].href,
-            title: links["related-work"].label,
-            category: "Work",
-          },
-        ]}
-      />
+      <FieldNoteNextStep href="/field-notes/playbooks#playbook-champion-development">
+        Open the Champion Development playbook
+      </FieldNoteNextStep>
     </PageMain>
   );
 }

@@ -2,7 +2,7 @@ import { salesMotionPhases } from "@/lib/field-notes/sales-motion";
 import { completePageMetadata } from "@/lib/page-metadata";
 import { FieldNoteBreadcrumb } from "@/components/collection-breadcrumb";
 import { SourceAndEvidencePanel } from "@/components/editorial/source-and-evidence-panel";
-import { RelatedWork } from "@/components/editorial/related-work";
+import { FieldNoteNextStep } from "@/components/field-notes/next-step";
 import { PageMain } from "@/components/page-main";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -122,20 +122,9 @@ export default function BuildTheMotionPage() {
         status="illustrative"
         limitations="A proposed operating approach; timelines flex with stage, market and existing pipeline. Verified selling outcomes are in Work."
       />
-      <RelatedWork
-        items={[
-          {
-            href: "/field-notes/enterprise-deal",
-            title: "Enterprise deal anatomy",
-            category: "Field Notes",
-          },
-          {
-            href: "/work",
-            title: "Enterprise sales and team leadership",
-            category: "Work",
-          },
-        ]}
-      />
+      <FieldNoteNextStep href="/work#gtm-strategy">
+        See how I built playbooks and channel programs
+      </FieldNoteNextStep>
     </PageMain>
   );
 }
