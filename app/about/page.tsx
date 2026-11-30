@@ -1,3 +1,4 @@
+import { WorkshopExplorer } from "@/components/workshop-explorer";
 import { completePageMetadata } from "@/lib/page-metadata";
 import { KeepPhrases } from "@/components/keep-phrases";
 import { ArrowUpRight } from "@/components/icons/arrow-up-right";
@@ -294,6 +295,7 @@ export default function AboutPage() {
               <li>Practicing troubleshooting and hands-on repair</li>
               <li>Knowing when to seek professional help</li>
             </ul>
+            <WorkshopExplorer />
           </section>
           <section aria-labelledby="curiosity-heading" className="rounded-xl border border-border bg-card p-6">
             <p className="editorial-eyebrow text-accent">Curiosity cabinet</p>
