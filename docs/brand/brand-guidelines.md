@@ -1,6 +1,6 @@
 # joy. — Portfolio brand guidelines
 
-> **Status:** Canonical working brand reference (October 2026). Brand foundations are established; homepage layout, information architecture implementation, imagery, and case studies are still under review.
+> **Status:** Canonical working brand reference (November 2026 revision; palette rollout subject to review). Brand foundations are established; homepage layout, information architecture implementation, imagery, and case studies are still under review.
 >
 > **Scope:** Personal portfolio at https://www.kristenaing.com/ — not a separate product/company called Joy. The private Joy Index is not part of the public site.
 
@@ -36,6 +36,20 @@ Empowerment is the aspiration; clarity, learning, coaching and useful systems ar
 **Content marketing:** a supporting capability within the revenue and GTM practice. Audience understanding, clear messaging, buyer education, practical guides, and field feedback connect People, Strategy, and Systems. Show public or approved examples, distinguish illustrative work from professional outcomes, and describe ownership accurately.
 
 **Important boundary:** This is a revenue and GTM leader who builds, not a software engineer persona with sales appended. Do not claim an unheld Head of Sales title, exaggerate engineering ownership, or obscure individual versus team contributions.
+
+### Personal values and supporting principles
+
+Core values remain **Curiosity, Authenticity, Connection, Growth and Independence**. Exploration with purpose connects personal interests and professional work without requiring every hobby to demonstrate achievement.
+
+| Supporting principle | Practice |
+| --- | --- |
+| Integrity | Evidence over unsupported claims; disclose uncertainty, limitations and individual contribution. |
+| Responsibility | Privacy, accessibility, security and responsible AI use; assess risks before publishing or automating. |
+| Empowerment | Help others develop confidence, understanding and independent capabilities. |
+| Humility | Acknowledge unknowns, seek feedback and revise conclusions. |
+| Intentionality | Start from a meaningful problem or experience; avoid unnecessary complexity and decorative interaction. |
+
+These are operating commitments, not replacements for the five personal values. Curiosity informs exploration; authenticity informs original stories; connection informs relationships and accessible design; growth informs reflection; independence informs self-directed learning. Preserve the existing people-first philosophy and commercial positioning.
 
 ## 2. Audience and tasks
 
@@ -75,19 +89,47 @@ The brand expression “Curious by nature. Builder by instinct.” remains appro
 
 ## 4. Visual identity
 
-### Colors (implemented in `app/globals.css` on `main`)
+### Colors: warm celestial editorial
+
+The November palette evolution retains warm ivory and restrained celestial geometry while introducing midnight ink and antique bronze. It is a refinement of joy., not a second brand. The palette is intended to feel independently editorial rather than imitate a vendor.
 
 | Token | Hex | Use |
 | --- | --- | --- |
 | Background / warm ivory | `#F3EFE6` | Main canvas |
-| Foreground / charcoal | `#1B211D` | Headlines, body, primary control |
-| Muted | `#4A504B` | Secondary text |
-| Accent / copper | `#8A4B2A` | Small accents, interactive emphasis |
-| Accent foreground | `#FBF8F2` | Text on copper |
-| Card | `#FBF8F2` | Inset surfaces |
-| Border | `#CFC3B3` | Dividers and outlines |
+| Foreground / midnight ink | `#232936` | Headlines, body, dark panels |
+| Muted / moonstone | `#5F6472` | Secondary text |
+| Accent / antique bronze | `#8A6040` | Links, primary controls, focus on light surfaces |
+| Accent foreground / soft moonlight | `#FBF8F2` | Text on bronze |
+| Card / soft moonlight | `#FBF8F2` | Inset surfaces |
+| Border / stardust | `#CFC3B3` | Decorative rules and outlines |
+| Input boundary | `#8B8176` | Stronger functional control boundary |
+| Quiet surface (legacy surface-sage and secondary tokens) | `#E5E4E9` | Neutral cool-gray fill; retain token compatibility |
+| Surface mist | `#DCE6ED` | Quiet blue tint |
+| Surface clay | `#EADCD0` | Warm paper tint |
+| Surface dusk | `#E8E0E8` | Selective lavender-tinted personal/editorial panels |
+| Celestial accent | `#B4A4B9` | Decorative lavender; not small text on light backgrounds |
+| Dark-surface accent | `#D6B99D` | Light bronze for text/interactive accents on midnight |
 
-Colors above describe the **existing implementation**, not guaranteed accessibility in every combination. Validate actual contrast pairs against WCAG 2.2 AA. Avoid broad copper fills, unrelated bright palettes, and decorative color without purpose.
+Do not recolor third-party logos, employer artwork, or semantic status indicators to match the personal palette. Color is never the only state cue. Validate actual foreground/background, focus and control boundaries against WCAG 2.2 AA; use light bronze on dark surfaces. Existing hardcoded artwork and component colors require a separate inventory and browser review before declaring a complete rollout.
+
+### Section usage
+
+| Area | Direction |
+| --- | --- |
+| Home | Ivory canvas, midnight headlines, restrained bronze orbit cues |
+| Work | Evidence-first; midnight and ivory, minimal decoration |
+| About | Warm editorial panels and selected orbit illustrations |
+| Field Notes | Readable editorial typography, restrained bronze links |
+| Projects and Side Quests | Clear functional states, neutral cards and accurate diagrams |
+| Builder Academy | Quiet surfaces and purposeful state feedback |
+| Beyond Work | Original photography, warm paper and occasional dusk panels |
+| Personal Atlas | Cartographic linework, ivory map canvas, midnight labels; visited bronze, wish-list outlined lavender with dark outline, revisit distinct double-ring symbol; text legend and equivalent destination list |
+
+### Beyond Work / Personal Atlas experience
+
+Retain the About entry point and link to a deeper experience only when warranted. Lead with A Life in Progress, a current chapter, an interest grid, Personal Atlas, Workshop, Curiosity Cabinet, milestones and selected photography as approved content becomes available. Reuse existing editorial cards, Radix Sheet, tabs, Embla and native CSS transitions; evaluate React Simple Maps or native SVG only after checking rights, compatibility and accessibility. No new animation dependency by default.
+
+Atlas prototype composition: warm ivory map, fine stardust geographic boundaries, midnight place labels, bronze solid visited markers, outlined wish-list markers and double-ring revisit markers. Provide textual status and list navigation, keyboard selection and touch-friendly details in an existing Sheet. Use only explicitly approved destinations and photographs; empty states are preferable to invented travel history. Keep private records in Joy Index; do not import private data into the public app or bundle. Manual curated publication only. This is a design specification, not an implemented map or authentication system.
 
 ### Typography
 
@@ -113,7 +155,7 @@ Home retains its approved portrait at `/brand/avatar/home-portrait.webp`. About 
 Celestial geometry is a supporting line language. It is not a space theme, a game, or a second brand.
 
 - Use a few static orbital lines, nodes, and simple connectors. They may frame the homepage portrait, sit on the Work tile, or connect projects on `/experience`. They do not replace headlines, evidence, or the bento.
-- Draw them in ivory `#F3EFE6`, charcoal `#1B211D`, copper `#8A4B2A`, or the border `#CFC3B3`. On a charcoal surface, a line may use the same warm copper highlight as the “Curious Builder.” italic. Do not introduce a green, star field, or planet palette for these marks.
+- Draw them in ivory `#F3EFE6`, midnight ink `#232936`, antique bronze `#8A6040`, or the border `#CFC3B3`. On a midnight surface, a line may use the light bronze highlight as the “Curious Builder.” italic. Do not introduce a green, star field, or planet palette for these marks.
 - Rings do not spin. Nodes do not encode data. If a drawing shows a relationship, a visible sentence and a keyboard link say the same thing.
 - `/brand/avatar/home-portrait.webp` is the approved homepage portrait. The shared `/brand/avatar/illustrated-portrait.png` remains available for approved personal and connection-card placements. About uses transparent orbit artwork without a portrait. Work is text first; other collection headers use the geometric illustrations in the [component inventory](../design/component-inventory.md). Geometry around a portrait does not change the face. Portrait rules stay in [avatar-system.md](./avatar-system.md).
 
@@ -122,7 +164,7 @@ Celestial geometry is a supporting line language. It is not a space theme, a gam
 
 - **Signature mark:** the open-orbit replacement for the square `Mark` is owned by draft PR #165. Do not copy or independently redefine it on individual pages. Until that PR passes review and merges, the production header/footer continue using their existing shared component.
 - **Existing compositions:** the homepage `CelestialFrame` frames the portrait; About uses `OrbitArtwork` without a portrait and retains `CapabilityOrbit`; Experience has `CareerRail` and `ProjectConstellation`. Preserve their explanatory text and links. No additional hero rings or diagram nodes are justified simply to achieve consistency.
-- **Section cue:** a small static, flat, open circular stroke in `.orbital-section-label` is reserved for occasional editorial section labels. The CSS pseudo-element is decorative and contributes no readable text or meaning. Current proposed locations: About philosophy / approach; Work selected evidence; Side Quests featured builds; Field Notes introductory label. It inherits the copper token; no image, JS, animation or package is added.
+- **Section cue:** a small static, flat, open circular stroke in `.orbital-section-label` is reserved for occasional editorial section labels. The CSS pseudo-element is decorative and contributes no readable text or meaning. Current proposed locations: About philosophy / approach; Work selected evidence; Side Quests featured builds; Field Notes introductory label. It inherits the bronze token; no image, JS, animation or package is added.
 - **Intentional exceptions:** plain professional cards, screenshots, portrait crops, project-status pills, form controls, active navigation, progress indicators and Builder Academy lesson controls retain their functional shapes. Do not turn them into orbit symbols. Side Quests categories and Experience chronology continue to rely on words, structure and links rather than unlabeled geometry.
 - **Responsive/contrast gates:** verify at 320, 375, 768, 1024, and 1440 CSS pixels, at 200% zoom, light and any supported dark context; inspect 44px targets, keyboard/focus, screen-reader reading order and no horizontal overflow. The decorative cue never encodes information; CSS adds no motion. These checks remain pending until run and recorded in the PR.
 - **Sequence:** review PR #165 before shipping shared-mark changes; reconcile proposed brand-system PR #160 and related brand-toolkit PR #161 before finalizing documentation; do not merge a conflicting definition of the mark.
