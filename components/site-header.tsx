@@ -190,7 +190,7 @@ export function SiteHeader() {
         ref={headerRef}
         data-site-chrome
         data-tucked={tucked ? "true" : undefined}
-        className={`site-header-motion sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm ${scrolled ? "shadow-[0_5px_20px_-16px_#1B211D]" : ""} ${tucked ? "-translate-y-full" : ""}`}
+        className={`site-header-motion sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm ${scrolled ? "shadow-[0_5px_20px_-16px_var(--foreground)]" : ""} ${tucked ? "-translate-y-full" : ""}`}
       >
         <nav className={`relative mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-5 sm:gap-4 sm:px-8 ${scrolled ? "py-1.5 sm:py-2" : "py-2.5 sm:py-4"}`} aria-label="Primary">
           <Link
