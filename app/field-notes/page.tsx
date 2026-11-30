@@ -1,3 +1,4 @@
+import { RevenueCapacity, AutomationEconomics } from "@/components/interactive-planning";
 import { completePageMetadata } from "@/lib/page-metadata";
 import { riseIndex } from "@/lib/motion";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
@@ -139,6 +140,11 @@ export default function FieldNotesPage() {
         </p>
         <PlaybookOutlines playbooks={featuredMarketing} />
         <CompactPlaybooks title="More marketing playbooks" playbooks={moreMarketing} />
+      </section>
+      <section id="interactive-planning" aria-labelledby="interactive-planning-heading" className="scroll-mt-24 border-b border-border py-12">
+        <h2 id="interactive-planning-heading" className="font-display text-3xl">Explore planning assumptions</h2>
+        <p className="mt-3 text-sm leading-6 text-muted">Illustrative calculators for evaluating capacity and operational value, not reported results.</p>
+        <div className="mt-5 grid gap-4 md:grid-cols-2"><RevenueCapacity /><AutomationEconomics /></div>
       </section>
       <section id="coming-later" className="scroll-mt-24 border-b border-border py-12">
         <h2 className="font-display text-3xl tracking-tight">Notes still in outline</h2>
