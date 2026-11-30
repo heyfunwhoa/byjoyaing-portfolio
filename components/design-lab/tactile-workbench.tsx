@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { TactileExtras } from "./tactile-extras";
+import { TactileAdvanced } from "./tactile-advanced";
 
 const lenses = ["Learn", "Do", "Explore", "Enjoy"] as const;
 const milestones = ["Discover", "Research", "Try", "Reflect"] as const;
@@ -77,6 +78,7 @@ export function TactileWorkbench() {
         </article>
       </div>
       <TactileExtras />
+      <TactileAdvanced />
     </section>
   );
 }
