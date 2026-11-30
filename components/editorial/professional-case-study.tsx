@@ -11,6 +11,7 @@ export function ProfessionalCaseStudy({
   context,
   scope,
   collaboration,
+  example,
   role,
   execution,
   evidence,
@@ -24,6 +25,7 @@ export function ProfessionalCaseStudy({
   context: ReactNode;
   scope?: ReactNode;
   collaboration?: ReactNode;
+  example?: ReactNode;
   role: ReactNode;
   execution: ReactNode;
   evidence: ReactNode;
@@ -49,6 +51,7 @@ export function ProfessionalCaseStudy({
         {scope ? <div><dt className="font-semibold">My role</dt><dd className="mt-1 leading-6 text-muted">{scope}</dd></div> : null}
         {collaboration ? <div><dt className="font-semibold">Who the work involved</dt><dd className="mt-1 leading-6 text-muted">{collaboration}</dd></div> : null}
       </dl> : null}
+      {example}
       <CaseBandSteps
         steps={sections}
         title={title}

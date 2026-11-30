@@ -1,4 +1,5 @@
 import { completePageMetadata } from "@/lib/page-metadata";
+import { EnterpriseStakeholderMap } from "@/components/editorial/enterprise-stakeholder-map";
 import { ProfessionalCaseStudy } from "@/components/editorial/professional-case-study";
 import { WorkExplorer } from "@/components/work-explorer";
 import type { Metadata } from "next";
@@ -51,6 +52,7 @@ export default function WorkPage() {
               scope={story.scope}
               collaboration={story.collaboration}
               role={story.contribution}
+              example={story.id === "enterprise-selling" ? <EnterpriseStakeholderMap /> : undefined}
               execution={
                 <>
                   <p>{story.execution}</p>

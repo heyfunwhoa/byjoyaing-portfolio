@@ -13,6 +13,10 @@ test("Work cards open, switch and close evidence with focus return", async ({ pa
   await page.keyboard.press("Enter");
   const salesStory = page.getByRole("region", { name: "Enterprise Sales evidence", exact: true });
   await expect(salesStory).toBeVisible();
+  const map = salesStory.locator("figure");
+  await expect(map.getByRole("heading", { name: "Who needs to say yes?" })).toBeVisible();
+  await expect(map.locator("dt")).toHaveText(["Security team", "Engineering team", "Executive sponsor"]);
+  await expect(map.getByRole("link", { name: "Try the stakeholder mapping exercise" })).toHaveAttribute("href", "/field-notes/multithreading");
   await expect(salesStory.getByText("My role", { exact: true })).toBeVisible();
   await expect(salesStory.getByText("What changed", { exact: true })).toBeVisible();
   await expect(salesStory.getByText("Execution and decisions", { exact: true })).toBeVisible();
