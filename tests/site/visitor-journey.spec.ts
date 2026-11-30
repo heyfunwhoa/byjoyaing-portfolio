@@ -62,3 +62,27 @@ test("homepage evidence and Field Notes next steps open their destinations", asy
   }
   await expect(page.getByRole("article", { name: "Champion development" }).locator("details")).toHaveAttribute("open", "");
 });
+
+
+test("multithreading guides a mobile reader from the access gap to a next conversation", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "site-desktop", "Run the mobile exercise once.");
+  await page.setViewportSize({ width: 375, height: 900 });
+  await page.goto("/field-notes/multithreading");
+  await page.getByRole("link", { name: "Explore the example", exact: true }).press("Enter");
+  const exercise = page.getByRole("region", { name: "Illustrative stakeholder mapping exercise" });
+  await expect(exercise.getByText("Step 1 of 3")).toBeVisible();
+  await exercise.getByRole("button", { name: "Next: Find the gap" }).press("Enter");
+  await expect(exercise.getByRole("heading", { name: "Find the gap" })).toBeFocused();
+  await expect(exercise.getByText(/Access to the economic buyer is developing/)).toBeVisible();
+  await exercise.getByRole("button", { name: "Sales leader view" }).press("Enter");
+  await expect(exercise.getByText("Leader coaching question")).toBeVisible();
+  await exercise.getByRole("button", { name: "Next: Plan the conversation" }).press("Enter");
+  await expect(exercise.getByRole("heading", { name: "Plan the conversation" })).toBeFocused();
+  await exercise.getByRole("button", { name: "Seller view" }).press("Enter");
+  await expect(exercise.getByText("Suggested wording to adapt")).toBeVisible();
+  await exercise.getByRole("link", { name: "Read the coaching takeaway" }).press("Enter");
+  await expect(page).toHaveURL(/#coaching$/);
+  await exercise.getByRole("button", { name: "Reset example" }).press("Enter");
+  await expect(exercise.getByText("Step 1 of 3")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
