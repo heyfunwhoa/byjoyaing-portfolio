@@ -15,7 +15,7 @@ const nodes = [-90, 150, 30].map((degrees) => {
 
 const sourceLabel: Record<EvidenceSource, string> = {
   employer: "Employer work",
-  independent: "Independent · Side Quest",
+  independent: "Personal build · Side Quest",
 };
 
 type OrbitSelection = "center" | number;

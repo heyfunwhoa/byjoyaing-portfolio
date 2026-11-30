@@ -49,7 +49,7 @@ const publicIdentity = {
   name: "Kristen Aing",
   url: `${publicSiteOrigin}/`,
   description:
-    "Enterprise cybersecurity seller, revenue and GTM leader, and independent builder.",
+    "Enterprise cybersecurity seller, revenue and GTM leader, and curious builder.",
   knowsAbout: [
     "Enterprise cybersecurity sales",
     "Go-to-market strategy",
