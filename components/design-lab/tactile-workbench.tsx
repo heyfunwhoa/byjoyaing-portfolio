@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { TactileExtras } from "./tactile-extras";
 
 const lenses = ["Learn", "Do", "Explore", "Enjoy"] as const;
 const milestones = ["Discover", "Research", "Try", "Reflect"] as const;
@@ -75,6 +76,7 @@ export function TactileWorkbench() {
           <p className="mt-3 text-sm">{["Relationships and shared understanding.","Decisions and evidence.","Repeatable processes and tools."][connection]}</p>
         </article>
       </div>
+      <TactileExtras />
     </section>
   );
 }
