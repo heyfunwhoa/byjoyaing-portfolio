@@ -174,7 +174,7 @@ export function InquiryForm({
         </span>
       </button>
       <p className="text-xs leading-5 text-muted">
-        Work-example requests are reviewed individually. Submitting this form does not unlock private files.
+        I review requests for work examples individually.
       </p>
       <div
         role="status"

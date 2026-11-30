@@ -257,7 +257,7 @@ test("Workshop page holds the automotive explorer and returns to About", async (
   await page.goto("/about/workshop");
   await expect(page.getByRole("heading", { level: 1, name: "Learning by doing." })).toBeVisible();
   await expect(page.getByRole("link", { name: "About", exact: true }).first()).toHaveAttribute("aria-current", /page|true/);
-  const inspect = page.getByRole("button", { name: "Inspect Engine", exact: true });
+  const inspect = page.getByRole("button", { name: "2: Inspect Engine", exact: true });
   await inspect.focus();
   await page.keyboard.press("Enter");
   await expect(inspect).toHaveAttribute("aria-pressed", "true");

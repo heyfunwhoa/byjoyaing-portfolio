@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("readers can inspect field work, independent research and the supporting sources", async ({
+test("readers can inspect field work, personal research and the supporting sources", async ({
   page,
 }) => {
   await page.goto("/work/account-intelligence#workflow");
@@ -26,7 +26,7 @@ test("readers can inspect field work, independent research and the supporting so
   await workflow.getByRole("button", { name: "LimaCharlie" }).focus();
   await page.keyboard.press("Enter");
   await expect(
-    workflow.getByText("Independent research", { exact: true }),
+    workflow.getByText("Personal research", { exact: true }),
   ).toBeVisible();
   await workflow
     .getByRole("link", { name: "Read the saved research brief" })
