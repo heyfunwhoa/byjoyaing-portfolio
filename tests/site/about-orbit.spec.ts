@@ -103,6 +103,11 @@ for (const width of [375, 640, 768, 1280]) {
       await page.keyboard.press("Tab");
       await page.keyboard.press("Tab");
       await page.keyboard.press("Tab");
+      const workshop = section.getByRole("region", { name: "Learning by doing", exact: true });
+      for (const name of ["Inspect Suspension", "Inspect Engine", "Inspect Transmission", "Inspect Braking", "Suspension", "Engine", "Transmission", "Braking"]) {
+        await expect(workshop.getByRole("button", { name, exact: true })).toBeFocused();
+        await page.keyboard.press("Tab");
+      }
       await expect(firstSummary).toBeFocused();
       expect(await firstSummary.evaluate((element) => {
         const style = getComputedStyle(element);

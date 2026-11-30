@@ -262,3 +262,33 @@ Sources checked November 6, 2026 (America/Chicago): [MDN aria-invalid](https://d
 **Catalog stop rule:** there is now enough coverage for a first implementation cycle. Add another entry only for a demonstrated task not served by existing summaries, disclosure, context, feedback, selection, progress or data patterns. Prefer implementing and validating a small candidate before increasing inventory. Defer magnetic cursors, tilt on data cards, animated financial numbers, repeated shimmer and decorative background loops.
 
 Suggested first consumer slice: discovery validation plus confirmed copy feedback. Keep loading feedback tied to an existing request; keep workflow traces in learning/demos. Candidate status is not proof of implementation or accessibility. The visual count expectation is updated to 30; browser execution remains separate.
+
+
+## Tactile & exploratory interactions (November 30, 2026)
+
+Local prototype branch; not public or approved for production. `components/design-lab/tactile-workbench.tsx` adds native range-based comparison, sliding segmented controls, modeled automation economics, timeline scrubbing, button-driven gallery fixtures and selectable systems connections. Use existing semantic tokens in both themes and honor reduced motion. No new dependencies or private records.
+
+| Pattern / upstream reference | Intended destination | Status / gate |
+| --- | --- | --- |
+| [Aceternity Compare](https://ui.aceternity.com/components/compare) | Projects, Workshop, Design Lab | Native comparison prototype; use approved images and accessible textual differences; no hover-only controls |
+| [Aceternity Tabs](https://ui.aceternity.com/components/tabs), [React Bits](https://reactbits.dev/) Pill Nav | Field Notes, Projects, Beyond Work | Local sliding selection prototype; validate keyboard, overflow, selected state |
+| [shadcn Slider](https://ui.shadcn.com/docs/components/slider) | GTM scenarios and Academy | Native range prototype; units, bounds, formula and assumptions required |
+| [Magic UI](https://magicui.design/docs/components) Scroll Progress | Long Field Notes and lessons | Candidate; use existing chapter nav and native scroll position first; no mastery claim |
+| Aceternity Timeline | Experience and personal milestones | Synthetic range scrubber prototype; do not replace chronological text |
+| React Bits Stack, Folder, Accordion Gallery | Beyond Work | Text gallery fixture only; reuse existing Embla for actual drag and approved images |
+| Magic UI Animated Beam, [React Flow](https://reactflow.dev/) | Systems and architecture | Selectable native SVG prototype; no invented connections or constant animation |
+| Magic UI Dotted Map, [React Simple Maps](https://www.react-simple-maps.io/) | Personal Atlas | Candidate; approved public destinations, licensed geometry, equivalent destination list |
+| React Bits Circular Gallery, Option Wheel, Spotlight Card, Staggered Menu | Optional experiential experiments | Candidate only; compare against native controls, avoid replacing primary navigation without evidence |
+| Aceternity Expandable Cards, Sticky Scroll Reveal; Magic UI Lens | Work, Projects, architecture stories | Candidate; reuse existing disclosures and media first; never hide essential content on scroll |
+
+No copied third-party code in this pass. References are design candidates; exact source/license and dependency checks precede adoption. Tests: keyboard range increments, comparison endpoints, selection state, calculation, scrubber, gallery navigation, connections, responsive containment, both themes and reduced motion. Use Storybook and existing browser suites; passing build alone is not usability evidence. Private Joy Index remains isolated from the public portfolio.
+
+### Expanded tactile workbench
+
+Nine additional local examples in `components/design-lab/tactile-extras.tsx`: Embla draggable gallery (synthetic slides), range window with constrained minimum/maximum, adjustable split panes, magnification lens, accessible reorder buttons, curiosity folders, radial topic selection, actual scroll-position progress, and Radix expandable story dialogs. Together with the initial six, this yields 15 demonstrations (some compare variants of the same task). Reorder is intentionally button-based, not a drag-and-drop implementation. Range window uses two native inputs rather than a multi-thumb track. Split and zoom use explicit sliders, not unrestricted drag or pinch. Radial selection uses buttons, not a rotating wheel. No claims of copied upstream source.
+
+References to compare: React Bits circular gallery, folder, stack and option wheel; Magic UI Lens, Scroll Progress and Animated Beam; Aceternity expandable cards and compare; shadcn slider, resizable, accordion and dialog; existing Embla and Radix. Reuse current primitives before dependency evaluation. Do not add redundant decorative motion. No actual map, photographs, drag-reordering, production adoption or external-source license clearance in this slice. Verify keyboard, touch, reduced motion, contrast, focus return, small-width containment and scroll bounds before release. 
+
+### Advanced tactile patterns
+
+16 further demo entries, 31 total including earlier variants. Includes Radix multi-thumb range, physical pointer split divider, HTML desktop drag sorting and lane movement (button alternative for touch), swipe stack, circular selector and option wheel variants, pointer pan and pinch/zoom, native SVG hotspots and fictional atlas fixture, manual workflow trace, explicit chapter selection, local searchable dialog, branching decision and adjustable timing/easing. Each advanced demo has Preview, Usage, Evaluation and Source inspection views. Circular gallery and option wheel share a prototype; atlas is not actual geography; chapter selection is not scroll-driven, trace is manual, command search does not navigate, and no production data is connected. References are inspiration, not copied packages. Storybook and scoped Playwright regression cases added; execution pending. Preserve prior production gate and review exact source rights before adopting external components.
