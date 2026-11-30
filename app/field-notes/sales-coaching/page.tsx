@@ -9,6 +9,12 @@ const evidence = [
   ["Decision", "Maya agreed to involve the audit lead. The team has yet to agree on evaluation criteria, resources, or a purchase timeline."],
   ["Mutual next step", "Eli sends an agenda on March 3. Maya brings the audit lead on March 4. Together they will map the last request."],
 ];
+// Scorecard and coaching note adapted from #386 to Maya and Eli's call. Only details already on this page.
+const scorecard = [
+  ["Implicate the pain", "Learns where the audit evidence lives, then asks about a demo.", "Asks who had to stop what they were doing during the last request."],
+  ["Metrics", "No baseline yet.", "Plays Maya's answer back and notes what is still unknown: how often it happens and how many hours it takes."],
+  ["Decision process", "The next step is a demo link.", "Agrees a mutual next step: Eli sends an agenda and Maya brings the audit lead."],
+];
 const checkpoints = [
   ["Day 30", "Role-play the call. Ask the rep to distinguish a buyer statement from a working hypothesis."],
   ["Day 60", "Listen to two authorized call samples. Find the impact question, the buyer’s answer and the agreed next step in each."],
@@ -46,9 +52,20 @@ export default function SalesCoachingPage() {
           <article className="rounded-xl border border-border bg-surface-clay p-5">
             <h3 className="font-display text-xl">Coached retry</h3>
             <blockquote className="mt-3 text-lg">“Walk me through the last request. Who had to stop what they were doing?”</blockquote>
-            <p className="mt-3 leading-7 text-muted">Maya describes pulling two engineers off planned work. Ask Eli to play that answer back and invite a correction before proposing another meeting.</p>
+            <p className="mt-3 leading-7">Maya describes pulling two engineers off planned work. Ask Eli to play that answer back and invite a correction before proposing another meeting.</p>
           </article>
         </div>
+      </section>
+      <section className="border-b border-border py-8" aria-labelledby="scorecard">
+        <h2 id="scorecard" className="editorial-section-title">Coaching scorecard</h2>
+        <p className="mt-3 max-w-2xl leading-7 text-muted">Rate each behavior once: not observed, prompted, or demonstrated independently.</p>
+        <ul className="mt-5 grid gap-4 md:grid-cols-3">{scorecard.map(([skill, first, retry]) => (
+          <li key={skill} className="rounded-xl border border-border p-4 leading-7">
+            <h3 className="font-semibold">{skill}</h3>
+            <p className="mt-2"><strong>First attempt:</strong> {first}</p>
+            <p className="mt-2"><strong>Coached retry:</strong> {retry}</p>
+          </li>
+        ))}</ul>
       </section>
       <section className="border-b border-border py-8" aria-labelledby="stage-call">
         <h2 id="stage-call" className="editorial-section-title">Make the stage call</h2>
@@ -62,6 +79,13 @@ export default function SalesCoachingPage() {
             </div>
           ))}</dl>
         </details>
+      </section>
+      <section className="border-b border-border py-8" aria-labelledby="coaching-note">
+        <div className="rounded-xl border border-border bg-surface-sage p-5">
+          <h2 id="coaching-note" className="font-display text-xl">Sample coaching note</h2>
+          <p className="mt-3 max-w-2xl leading-7">“You learned where Maya keeps the evidence. Next time, ask who had to stop work before offering a demo. Let’s practice it once now. Then we’ll listen to your next two authorized calls together for an impact question and a next step the buyer agreed to. If either is missing, we’ll replay that part.”</p>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">This note shows the target behavior. It records no buyer answers or seller performance.</p>
+        </div>
       </section>
       <section className="py-8" aria-labelledby="ramp">
         <h2 id="ramp" className="editorial-section-title">Carry the practice into onboarding</h2>
