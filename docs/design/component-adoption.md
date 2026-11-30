@@ -1,5 +1,27 @@
 # Component adoption
 
+## Portfolio navigation and feedback cues (proposed)
+
+Side Quests pairs Lucide file, play and external-link icons with destination-specific actions. Interactive cards jump to the existing guided example disclosure. Academy reuses its path order, named lesson navigation and session review state. The practice mission uses a check for its existing passed-check result. Experience reuses its timeline rail and applies role, company and dates in the same order. Contact keeps its existing live status region and pairs the written result with a success or error icon. All status and action icons are supplementary to visible text.
+
+## Work story cues (proposed)
+
+Work reuses its three Radix disclosure cards and existing Lucide symbols. Each card uses one evidence label. The expanded story uses the existing responsibility text under My role and the existing evidence under What changed. The section remains in the same reading order and uses the existing evidence panel. Card labels wrap on phones, and the keyboard disclosure and return focus use the existing controls. Verification and preview are recorded in the adopting PR.
+
+## Field Notes and the Playbook Library (November 29, 2026, proposed)
+
+The Field Notes hub keeps three guide cards, two reading links and the walkthrough request. Its two collection links lead to one library. The library reuses the shared breadcrumb, sticky section navigation and native outline disclosure. Each of the 15 original records supplies its own title, purpose, steps and public work references. Its fragment link opens the outline directly. Old hub bookmarks forward to the library and expose an ordinary link when scripting is disabled. These changes supersede the earlier compact/full split and the sticky menu on the Field Notes hub.
+
+The guide cards pair existing Lucide outline icons with visible task labels. The library derives collection counts from the playbook records and shows the active section in the shared sticky navigation, including the collapsed mobile menu. Expanded native disclosures use a copper border and present Before, During and After in an ordered vertical sequence.
+
+## Portfolio usability and keyboard access (November 29, 2026, proposed)
+
+- Work keeps the Radix disclosure and its full-card click area. A heading now introduces each story, and a single named button announces its action. Featured Field Notes cards use a heading link with a stretched click area.
+- Field Notes and About reuse `OnThisPage`. Below 640px a native disclosure lists the section links. Enter activates the anchor and moves focus to the destination. Escape returns focus to the disclosure. Wider layouts keep the sticky link row. Case studies keep their existing navigation.
+- Builder Academy places the tab-panel role on a wrapper around the named lesson article. Contact shows its existing limits and keeps validation feedback next to the field, using the same validation rules as the endpoint.
+- The changes use existing portfolio tokens, interactions and dependencies. Browser checks cover responsive layouts, keyboard focus and reduced motion. Native screen-reader speech remains a separate manual check.
+
+
 ## Sales and marketing outlines in Field Notes (November 2026, proposed)
 
 - Owner: portfolio maintainer. Destinations: `/field-notes#sales-playbooks` and `/field-notes#marketing-playbooks`.

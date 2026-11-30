@@ -179,11 +179,12 @@ export function CompetitiveIntelligenceCase() {
 
       <CaseStudyContents
         sections={[
+          { id: "guided-example", label: "See the example" },
+          { id: "outcomes-title", label: "Proposed measures" },
           { id: "problem-title", label: "Problem" },
           { id: "workflow", label: "Workflow" },
           { id: "architecture", label: "Architecture" },
           { id: "design-decisions", label: "Decisions" },
-          { id: "outcomes-title", label: "Outcomes" },
         ]}
       />
 

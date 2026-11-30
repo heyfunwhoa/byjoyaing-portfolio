@@ -23,6 +23,7 @@ const facts: Record<
   "team-enablement": {
     area: "People & Leadership",
     related: [
+      { label: "Worked discovery coaching example", href: "/field-notes/sales-coaching", category: "Field Notes" },
       { label: "Career timeline", href: "/experience", category: "Work" },
       { label: "Truffle Camp — independent curriculum design", href: "/work/truffle-camp", category: "Side Quests" },
     ],

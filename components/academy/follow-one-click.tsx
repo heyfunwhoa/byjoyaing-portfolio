@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CircleCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AcademyBreadcrumb } from "@/components/academy-breadcrumb";
 import { MissionLayout } from "@/components/academy/mission-layout";
@@ -501,7 +502,10 @@ export function FollowOneClick({
                   role="status"
                   className="rounded-xl border border-accent bg-background p-5"
                 >
-                  <strong>✓ Both checks passed</strong>
+                  <p className="flex items-center gap-2 font-semibold">
+                    <CircleCheck size={18} className="shrink-0 text-accent" aria-hidden="true" />
+                    Both checks passed
+                  </p>
                   <p className="mt-2 text-sm leading-6">
                     You distinguished access refusal from missing evidence, and
                     hiding from protection. This records this activity’s checks;

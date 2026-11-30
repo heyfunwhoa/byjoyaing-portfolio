@@ -19,7 +19,9 @@ test("project stories keep one contribution and reveal legacy status links", asy
 
       const headings = await main.locator("#problem h2, #contribution h2, #example h2").allTextContents();
       expect(headings).toEqual(["The problem", "My contribution", "One example"]);
-      await main.getByRole("link", { name: "How it works", exact: true }).click();
+      const contents = main.getByRole("navigation", { name: "Case study contents" });
+      if (width < 640) await contents.locator("summary").press("Enter");
+      await contents.getByRole("link", { name: "How it works", exact: true }).click();
       await expect(status).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 
@@ -89,4 +91,34 @@ test("side quests offers one academy entry, one revenue system, and no status pi
   await expect(card.getByText(/Recorded stage:/)).toBeVisible();
   await expect(card.getByText(/does not save a scenario/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
+
+
+test("featured Side Quests distinguish interactive examples, case studies, and source links", async ({ page }) => {
+  await page.goto("/side-quests");
+  const links = page.getByRole("list", { name: "Featured builds", exact: true });
+  const examples = links.getByRole("link", { name: /^Try the interactive example for / });
+  await expect(examples).toHaveCount(2);
+  const destinations = ["/work/account-intelligence#guided-example", "/work/detector-coverage-atlas#guided-example"];
+  for (const [index, href] of destinations.entries()) {
+    await expect(examples.nth(index)).toHaveAttribute("href", href);
+    await examples.nth(index).press("Enter");
+    await expect(page.locator("#guided-example")).toHaveAttribute("open", "");
+    await page.goBack();
+  }
+  await expect(links.getByRole("link", { name: /^Read the case study for / })).toHaveAttribute("href", "/work/a-keys-day");
+  await expect(page.getByRole("link", { name: /View Security Market Map source on GitHub/ })).toHaveAttribute("target", "_blank");
+});
+
+
+test("case-study contents open the example and distinguish proposed measures", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "site-desktop", "This journey checks the mobile menu once.");
+  await page.setViewportSize({ width: 375, height: 900 });
+  await page.goto("/work/customer-feedback-intelligence");
+  const contents = page.getByRole("navigation", { name: "Case study contents" });
+  await contents.locator("summary").press("Enter");
+  await expect(contents.getByRole("link", { name: "Proposed measures" })).toHaveAttribute("href", "#outcomes-title");
+  await contents.getByRole("link", { name: "See the example" }).press("Enter");
+  await expect(page.locator("#guided-example")).toHaveAttribute("open", "");
+  await expect(contents.locator("details")).not.toHaveAttribute("open", "");
 });

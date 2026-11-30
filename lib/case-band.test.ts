@@ -11,7 +11,7 @@ test("source guard: Work case studies keep the five fields in order, with no inv
     "Context",
     "My contribution",
     "Execution and decisions",
-    "Evidence and limitations",
+    "What changed",
     "What I learned",
   ];
   const positions = headings.map((heading) =>

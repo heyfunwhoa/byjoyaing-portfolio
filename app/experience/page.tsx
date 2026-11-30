@@ -51,7 +51,7 @@ export default function ExperiencePage() {
             Selling technical security, and teaching the story.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-            Hands-on enterprise selling, coaching newer sellers and translating field knowledge into reusable guidance. Each role shows the contribution first; related independent projects are labeled separately.
+            Hands-on enterprise selling, coaching newer sellers and translating field knowledge into reusable guidance. Browse roles by company and dates, with contributions and related examples below each entry.
           </p>
         </div>
         <div className="mx-auto w-full max-w-[12rem]">

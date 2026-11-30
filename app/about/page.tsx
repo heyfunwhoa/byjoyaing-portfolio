@@ -63,6 +63,7 @@ export default function AboutPage() {
       </section>
 
       <OnThisPage
+        compact
         items={[
           { id: "philosophy", label: "Philosophy" },
           { id: "how-i-work", label: "How I work" },

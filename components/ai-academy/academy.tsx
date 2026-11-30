@@ -2,6 +2,7 @@
 import { CollectionBreadcrumb } from "@/components/collection-breadcrumb";
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight, BookOpen, Check } from "lucide-react";
 import {
   getLessonGuidance,
   availabilityLabels,
@@ -197,11 +198,15 @@ export function Academy({ resources }: { resources?: ReactNode }) {
                         <button
                           type="button"
                           aria-current={active === slug ? "step" : undefined}
-                          aria-label={item.title}
                           className={`min-h-11 w-full rounded-lg border px-3 py-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${active === slug ? "border-accent bg-background font-semibold" : "border-border"}`}
                           onClick={() => selectLesson(slug, true)}
                         >
-                          {index + 1}. {item.title}
+                          <span aria-hidden="true">{index + 1}. </span>{item.title}
+                          {reviewed.includes(slug) && (
+                            <span className="mt-1 flex items-center gap-1 text-xs font-normal text-muted">
+                              <Check size={14} aria-hidden="true" /> Reviewed this session
+                            </span>
+                          )}
                         </button>
                       </li>
                     );
@@ -230,13 +235,14 @@ export function Academy({ resources }: { resources?: ReactNode }) {
               />
             )}
           </aside>
-          <article
+          <div
             id="academy-panel"
             role="tabpanel"
             aria-labelledby="academy-tab-learn academy-lesson-heading"
             tabIndex={0}
             className="min-w-0 rounded-xl border border-border bg-card p-5 sm:p-9"
           >
+            <article aria-labelledby="academy-lesson-heading">
             <p className="text-xs font-semibold tracking-widest text-accent uppercase">
               {lesson.level} · {lesson.track} · {lesson.minutes} minutes
             </p>
@@ -254,6 +260,12 @@ export function Academy({ resources }: { resources?: ReactNode }) {
             >
               {lesson.title}
             </h2>
+            {selectedPath && position >= 0 && (
+              <p className="mt-3 inline-flex max-w-full items-center gap-2 rounded-md border border-border bg-background px-3 py-1.5 text-sm font-medium text-accent">
+                <BookOpen size={16} className="shrink-0" aria-hidden="true" />
+                Lesson {position + 1} of {sequence.length}
+              </p>
+            )}
             <p className="mt-4 leading-7 text-muted">{lesson.summary}</p>
             <LessonOutline />
             <section
@@ -389,12 +401,12 @@ export function Academy({ resources }: { resources?: ReactNode }) {
             </fieldset>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
-                className="min-h-11 rounded-lg border border-border px-4 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-4 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 aria-pressed={reviewed.includes(lesson.slug)}
                 onClick={markReviewed}
               >
                 {reviewed.includes(lesson.slug)
-                  ? "Reviewed this session"
+                  ? <><Check size={16} className="shrink-0 text-accent" aria-hidden="true" /> Reviewed this session</>
                   : "Mark as reviewed"}
               </button>
               <span className="text-xs leading-5 text-muted">
@@ -467,7 +479,7 @@ export function Academy({ resources }: { resources?: ReactNode }) {
                 {position > 0 ? (
                   <button
                     type="button"
-                    className={`${button} min-h-11 text-left`}
+                    className={`${button} inline-flex min-h-11 min-w-0 items-center gap-2 text-left`}
                     onClick={() =>
                       selectLesson(
                         sequence[position - 1].slug,
@@ -475,13 +487,14 @@ export function Academy({ resources }: { resources?: ReactNode }) {
                       )
                     }
                   >
-                    ← Previous: {sequence[position - 1].title}
+                    <ArrowLeft size={16} className="shrink-0" aria-hidden="true" />
+                    <span>Previous: {sequence[position - 1].title}</span>
                   </button>
                 ) : null}
                 {position >= 0 && position < sequence.length - 1 ? (
                   <button
                     type="button"
-                    className={`${button} min-h-11 bg-accent text-left text-accent-foreground`}
+                    className={`${button} inline-flex min-h-11 min-w-0 items-center gap-2 bg-accent text-left text-accent-foreground`}
                     onClick={() =>
                       selectLesson(
                         sequence[position + 1].slug,
@@ -489,7 +502,8 @@ export function Academy({ resources }: { resources?: ReactNode }) {
                       )
                     }
                   >
-                    Next: {sequence[position + 1].title} →
+                    <span>Next: {sequence[position + 1].title}</span>
+                    <ArrowRight size={16} className="shrink-0" aria-hidden="true" />
                   </button>
                 ) : (
                   <p className="text-sm leading-6">
@@ -505,7 +519,8 @@ export function Academy({ resources }: { resources?: ReactNode }) {
                 Explore practice labs
               </Link>
             </nav>
-          </article>
+            </article>
+          </div>
         </div>
       )}
       {tab === "apply" && (

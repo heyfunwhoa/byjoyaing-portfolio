@@ -2,7 +2,7 @@ import { salesMotionPhases } from "@/lib/field-notes/sales-motion";
 import { completePageMetadata } from "@/lib/page-metadata";
 import { FieldNoteBreadcrumb } from "@/components/collection-breadcrumb";
 import { SourceAndEvidencePanel } from "@/components/editorial/source-and-evidence-panel";
-import { RelatedWork } from "@/components/editorial/related-work";
+import { FieldNoteNextStep } from "@/components/field-notes/next-step";
 import { PageMain } from "@/components/page-main";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -43,6 +43,7 @@ export default function BuildTheMotionPage() {
           <strong>Use this when:</strong> an early team needs its first
           repeatable sales motion and a plan for the team that will run it.
         </p>
+        <a href="#first-90-days" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">See the worked 90-day plan</a>
       </header>
       <section
         id="phases"
@@ -74,6 +75,17 @@ export default function BuildTheMotionPage() {
             </li>
           ))}
         </ol>
+      </section>
+      <section id="first-90-days" className="scroll-mt-24 border-t border-border py-10" aria-labelledby="ninety-days-title">
+        <p className="text-sm font-medium text-accent">Fictional startup scenario</p>
+        <h2 id="ninety-days-title" className="mt-1 font-display text-2xl">The first 90 days with a founding AE</h2>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">A founder has a few customers for a developer-security product, helps run evaluations, and is hiring their first enterprise AE. I’d start with the buyer and problem the founder can already describe from experience.</p>
+        <ol className="mt-5 grid gap-4 md:grid-cols-3">
+          <li className="rounded-xl border border-border bg-card p-5 text-sm leading-6"><h3 className="font-semibold">Days 1–30 · Test one segment</h3><p className="mt-2">Review founder-led wins and losses, choose one buyer and use case, and run discovery. Track which conversations produce buyer-confirmed pain and a next step.</p></li>
+          <li className="rounded-xl border border-border bg-card p-5 text-sm leading-6"><h3 className="font-semibold">Days 31–60 · Test the evaluation</h3><p className="mt-2">Run bounded evaluations only where buyers agree on criteria. Review MEDDPICC evidence weekly: what buyers confirmed, what is still inferred, and who owns each next conversation.</p></li>
+          <li className="rounded-xl border border-border bg-card p-5 text-sm leading-6"><h3 className="font-semibold">Days 61–90 · Decide what to repeat</h3><p className="mt-2">Compare deals and losses with the founder. Document the outreach, discovery, and evaluation that others can repeat. Defer hiring if the segment or conversion is still unproven.</p></li>
+        </ol>
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-muted"><strong>Weekly review:</strong> compare qualified next steps, lost or deferred deals, and evaluation wait time. Add an AE if qualified work exceeds selling capacity, an SE if agreed tests queue up, or outbound support when a proven segment needs more conversations.</p>
       </section>
       <section
         id="first-hire"
@@ -122,20 +134,9 @@ export default function BuildTheMotionPage() {
         status="illustrative"
         limitations="A proposed operating approach; timelines flex with stage, market and existing pipeline. Verified selling outcomes are in Work."
       />
-      <RelatedWork
-        items={[
-          {
-            href: "/field-notes/enterprise-deal",
-            title: "Enterprise deal anatomy",
-            category: "Field Notes",
-          },
-          {
-            href: "/work",
-            title: "Enterprise sales and team leadership",
-            category: "Work",
-          },
-        ]}
-      />
+      <FieldNoteNextStep href="/work#gtm-strategy">
+        See how I built playbooks and channel programs
+      </FieldNoteNextStep>
     </PageMain>
   );
 }
