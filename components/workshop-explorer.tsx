@@ -25,7 +25,7 @@ export function WorkshopExplorer() {
           </g>
           {systems.map((item,i)=><circle key={item.name} cx={item.x} cy={item.y} r={active===i?14:9} fill="var(--accent)" opacity={active===i?.35:.15}/>)}
         </svg>
-        {systems.map((item,i)=><button key={item.name} type="button" aria-label={"Inspect "+item.name} aria-pressed={active===i} onClick={()=>setActive(i)} className="absolute grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-input bg-card text-xs font-semibold aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-foreground" style={{left:item.x/320*100+"%",top:item.y/180*100+"%"}}>{i+1}</button>)}
+        {systems.map((item,i)=><button key={item.name} type="button" aria-label={`${i+1}: Inspect ${item.name}`} aria-pressed={active===i} onClick={()=>setActive(i)} className="absolute grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-input bg-card text-xs font-semibold aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-foreground" style={{left:item.x/320*100+"%",top:item.y/180*100+"%"}}>{i+1}</button>)}
       </div>
       <div role="group" aria-label="Automotive learning topics" className="mt-2 grid grid-cols-2 gap-2">
         {systems.map((item,i)=><button key={item.name} type="button" aria-pressed={active===i} onClick={()=>setActive(i)} className="min-h-11 break-words rounded-md border border-input px-2 py-2 text-sm font-medium aria-pressed:border-accent aria-pressed:bg-surface-dusk">{item.name}</button>)}
