@@ -13,8 +13,8 @@
 
 - Geist Sans: headlines, body, navigation, chapter labels, and pull quotes. Hierarchy comes from size and weight. The copper line may be italic.
 - Geist Mono: technical metadata only, such as hashes.
-- Core: ivory #F3EFE6, charcoal #1B211D, copper #8A4B2A, warm card #FBF8F2.
-- Proposed support: sage #DDE3D7 (learning/systems), mist #DCE6ED (research), clay #EAD5C7 (Field Notes/personal).
+- Core: ivory #F3EFE6, midnight ink #232936, antique bronze #8a6040, warm card #FBF8F2.
+- Proposed support: quiet neutral #e5e4e9 (learning/systems), mist #DCE6ED (research), clay #eadcd0 (Field Notes/personal).
 - Dark-charcoal sections emphasize chapter breaks and visual rhythm, not every button and card.
 - Do not use color as the only signifier of meaning. Confirm AA contrast across actual text and control combinations before releasing.
 

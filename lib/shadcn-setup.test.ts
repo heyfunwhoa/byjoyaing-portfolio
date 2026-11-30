@@ -46,12 +46,12 @@ test("brand tokens stay ivory, charcoal, and copper", () => {
   const css = read("app/globals.css");
   for (const token of [
     "--background: #f3efe6",
-    "--foreground: #1b211d",
-    "--muted: #4a504b",
-    "--accent: #8a4b2a",
+    "--foreground: #232936",
+    "--muted: #5f6472",
+    "--accent: #8a6040",
     "--card: #fbf8f2",
     "--border: #cfc3b3",
-    "--ring: #8a4b2a",
+    "--ring: #8a6040",
     "--font-sans: var(--font-geist-sans)",
     "--font-mono: var(--font-geist-mono)",
     "--font-display: var(--font-geist-sans)",

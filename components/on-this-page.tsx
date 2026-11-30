@@ -7,7 +7,7 @@ export type OnThisPageItem = { id: string; label: string };
 /**
  * Sticky in-page navigation for long pages (KRU-311).
  * Sits under the site header via --site-header-offset (set by SiteHeader), highlights the
- * section in the middle of the viewport, and slides one copper underline to it.
+ * section in the middle of the viewport, and slides one bronze underline to it.
  * Without JavaScript it is a plain list of anchor links.
  */
 export function OnThisPage({
@@ -75,7 +75,7 @@ export function OnThisPage({
     <nav
       aria-label={label}
       data-on-this-page
-      className={`section-nav-motion sticky top-[var(--site-header-offset,4rem)] z-30 border-y border-border bg-background/95 backdrop-blur-sm ${className}`}
+      className={`section-nav-motion sticky top-[var(--site-header-offset,4rem)] z-30 border-y border-border bg-background ${className}`}
     >
       <div className="flex items-center gap-3">
         <p className="editorial-eyebrow hidden shrink-0 text-muted sm:block">{heading}</p>
@@ -92,7 +92,7 @@ export function OnThisPage({
                     href={`#${item.id}`}
                     aria-current={current ? "location" : undefined}
                     onClick={() => setActive(item.id)}
-                    className={`inline-flex min-h-12 items-center whitespace-nowrap rounded-md px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent ${current ? "font-semibold text-accent" : "font-medium text-muted hover:text-foreground"}`}
+                    className={`inline-flex min-h-12 items-center whitespace-nowrap rounded-md px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent ${current ? "font-semibold text-foreground" : "font-medium text-muted hover:text-foreground"}`}
                   >
                     {item.label}
                   </a>
