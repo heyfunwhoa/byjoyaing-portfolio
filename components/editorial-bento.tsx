@@ -56,7 +56,7 @@ export function EditorialBento() {
           <p className="editorial-eyebrow">Side Quests</p>
           <h3 className="mt-4 font-display text-3xl leading-tight">What I build.</h3>
           <p className="mt-3 max-w-sm text-sm leading-6">
-            Independent projects and learning experiences.
+            Projects and learning experiences.
           </p>
           <span className="editorial-link mt-auto inline-flex min-h-11 items-center pt-5 text-sm font-semibold underline">
             See Side Quests <ArrowRight size={16} className="nudge-link ml-2 inline-block size-4" />

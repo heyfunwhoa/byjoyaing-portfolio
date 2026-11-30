@@ -93,7 +93,7 @@ for (const width of [375, 640, 768, 1280]) {
       const firstSummary = cabinet.locator("summary").first();
       const secondSummary = cabinet.locator("summary").nth(1);
       await expect(section).toContainText("traveling");
-      for (const title of ["Travel", "Electronic music", "Making and fixing things", "Creative exploration", "Learning to wrench", "Places & perspectives", "Learning by doing"]) {
+      for (const title of ["Travel", "Electronic music", "Making and fixing things", "Creative exploration", "Learning by doing"]) {
         await expect(section.getByRole("heading", { name: title, exact: true })).toBeVisible();
       }
       await expect(details).toHaveCount(2);
@@ -104,10 +104,11 @@ for (const width of [375, 640, 768, 1280]) {
       await page.keyboard.press("Tab");
       await page.keyboard.press("Tab");
       const workshop = section.getByRole("region", { name: "Learning by doing", exact: true });
-      for (const name of ["Inspect Suspension", "Inspect Engine", "Inspect Transmission", "Inspect Braking", "Suspension", "Engine", "Transmission", "Braking"]) {
-        await expect(workshop.getByRole("button", { name, exact: true })).toBeFocused();
-        await page.keyboard.press("Tab");
-      }
+      const workshopLink = workshop.getByRole("link", { name: "See what I'm learning in the workshop →", exact: true });
+      await expect(workshopLink).toHaveAttribute("href", "/about/workshop");
+      await expect(workshopLink).toBeFocused();
+      await expect(workshop.getByRole("button")).toHaveCount(0);
+      await page.keyboard.press("Tab");
       await expect(firstSummary).toBeFocused();
       expect(await firstSummary.evaluate((element) => {
         const style = getComputedStyle(element);
@@ -249,4 +250,17 @@ test("About in-page navigation reaches real sections with keyboard links", async
     await expect(destination).toBeInViewport();
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("Workshop page holds the automotive explorer and returns to About", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "site-desktop", "Run once.");
+  await page.goto("/about/workshop");
+  await expect(page.getByRole("heading", { level: 1, name: "Learning by doing." })).toBeVisible();
+  await expect(page.getByRole("link", { name: "About", exact: true }).first()).toHaveAttribute("aria-current", /page|true/);
+  const inspect = page.getByRole("button", { name: "Inspect Engine", exact: true });
+  await inspect.focus();
+  await page.keyboard.press("Enter");
+  await expect(inspect).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("Understanding lubrication, cooling and preventive maintenance.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "← Back to About", exact: true })).toHaveAttribute("href", "/about#beyond-work");
 });
