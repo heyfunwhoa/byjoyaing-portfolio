@@ -15,7 +15,6 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [openOnPath, setOpenOnPath] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [tucked, setTucked] = useState(false);
   const open = openOnPath === pathname;
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -25,38 +24,9 @@ export function SiteHeader() {
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const [underline, setUnderline] = useState<{ left: number; width: number } | null>(null);
-  const openRef = useRef(open);
+  // Keep primary navigation visible; only compact its spacing on scroll.
   useEffect(() => {
-    openRef.current = open;
-  }, [open]);
-
-  // Slim after a little scroll; tuck away on scroll down and return on scroll up.
-  // Never tucks while the menu is open, focus is inside the header, or motion is reduced.
-  useEffect(() => {
-    // Distances are accumulated per direction so the small scroll adjustment the browser
-    // makes when the header slims (scroll anchoring) never reads as "scrolling up".
-    let lastY = window.scrollY;
-    let upTravel = 0;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateScroll = () => {
-      const y = window.scrollY;
-      const delta = y - lastY;
-      lastY = y;
-      setScrolled(y > 8);
-      const focusInside = headerRef.current?.contains(document.activeElement) ?? false;
-      if (reduce.matches || openRef.current || focusInside || y < 120) {
-        upTravel = 0;
-        setTucked(false);
-        return;
-      }
-      if (delta > 0) {
-        upTravel = 0;
-        if (delta > 6) setTucked(true);
-      } else if (delta < 0) {
-        upTravel -= delta;
-        if (upTravel >= 40) setTucked(false);
-      }
-    };
+    const updateScroll = () => setScrolled(window.scrollY > 8);
     updateScroll();
     window.addEventListener("scroll", updateScroll, { passive: true });
     return () => window.removeEventListener("scroll", updateScroll);
@@ -67,14 +37,14 @@ export function SiteHeader() {
     const header = headerRef.current;
     if (!header) return;
     const publish = () => {
-      const height = tucked ? 0 : header.getBoundingClientRect().height;
+      const height = header.getBoundingClientRect().height;
       document.documentElement.style.setProperty("--site-header-offset", `${Math.round(height)}px`);
     };
     publish();
     const observer = new ResizeObserver(publish);
     observer.observe(header);
     return () => observer.disconnect();
-  }, [tucked]);
+  }, []);
 
   const currentIndex = primaryNav.findIndex((link) => navCurrent(pathname, link.href) !== undefined);
   const underlineIndex = hoverIndex ?? (currentIndex >= 0 ? currentIndex : null);
@@ -189,8 +159,7 @@ export function SiteHeader() {
       <header
         ref={headerRef}
         data-site-chrome
-        data-tucked={tucked ? "true" : undefined}
-        className={`site-header-motion sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm ${scrolled ? "shadow-[0_5px_20px_-16px_#1B211D]" : ""} ${tucked ? "-translate-y-full" : ""}`}
+        className={`site-header-motion sticky top-0 z-40 border-b border-border bg-background ${scrolled ? "shadow-[0_5px_20px_-16px_var(--foreground)]" : ""}`}
       >
         <nav className={`relative mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-5 sm:gap-4 sm:px-8 ${scrolled ? "py-1.5 sm:py-2" : "py-2.5 sm:py-4"}`} aria-label="Primary">
           <Link
@@ -207,7 +176,7 @@ export function SiteHeader() {
           <button
             ref={menuButtonRef}
             type="button"
-            className="min-h-11 min-w-11 shrink-0 rounded-md border border-border px-3 py-2 text-sm font-medium transition-colors duration-200 hover:border-accent hover:bg-card lg:hidden"
+            className="min-h-11 min-w-11 shrink-0 rounded-md border border-input px-3 py-2 text-sm font-medium transition-colors duration-200 hover:border-accent hover:bg-card lg:hidden"
             aria-expanded={open}
             aria-controls="primary-menu"
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
@@ -240,7 +209,7 @@ export function SiteHeader() {
                       onFocus={() => setHoverIndex(index)}
                       onBlur={() => setHoverIndex(null)}
                       aria-current={current}
-                      className={`nav-interactive relative flex min-h-12 items-center rounded-md px-3 py-2 lg:px-2 xl:px-3 transition-colors duration-200 lg:inline-flex lg:min-h-11 ${current ? "bg-accent/10 font-semibold text-accent lg:bg-transparent" : "text-muted hover:bg-background hover:text-foreground lg:hover:bg-transparent"}`}
+                      className={`relative flex min-h-12 items-center rounded-md px-3 py-2 lg:px-2 xl:px-3 transition-colors duration-200 lg:inline-flex lg:min-h-11 ${current ? "bg-surface-dusk font-semibold text-foreground lg:bg-transparent" : "text-muted hover:bg-background hover:text-foreground lg:hover:bg-transparent"}`}
                     >
                       {link.label}
                     </Link>
