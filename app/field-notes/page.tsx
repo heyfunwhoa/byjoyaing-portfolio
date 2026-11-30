@@ -18,6 +18,7 @@ const guides = [
     title: "How I'd Build a Motion at Your Stage",
     href: "/field-notes/build-the-motion",
     task: "Build a sales motion",
+    format: "Planning guide",
     icon: Route,
     when: "Start here when you’re deciding what the first seller should prove and who to hire next.",
   },
@@ -25,6 +26,7 @@ const guides = [
     title: "Strategic Enterprise Deal Anatomy",
     href: "/field-notes/enterprise-deal",
     task: "Run an enterprise deal",
+    format: "Deal walkthrough",
     icon: Handshake,
     when: "Use this when a technical evaluation is moving forward but the buying decision is still unclear.",
   },
@@ -32,6 +34,7 @@ const guides = [
     title: "Multithreading & Stakeholder Mapping",
     href: "/field-notes/multithreading",
     task: "Coach a seller",
+    format: "Interactive exercise",
     icon: Users,
     when: "Use this to coach a seller whose deal depends on one contact.",
   },
@@ -48,6 +51,10 @@ export default function FieldNotesPage() {
           <p className="mt-4 max-w-2xl leading-7 text-muted">
             Practical thinking and useful frameworks for building a sales motion, running an enterprise deal and coaching the people doing the work.
           </p>
+          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-1">
+            <a href="#featured" className={textLink}>Explore featured guides</a>
+            <Link href="/field-notes/playbooks" className={textLink}>Browse playbooks</Link>
+          </div>
         </div>
         <div className="hidden md:block"><OrbitStudyIllustration variant="field-notes" /></div>
       </header>
@@ -55,7 +62,7 @@ export default function FieldNotesPage() {
       <section id="featured" aria-labelledby="featured-heading" className="scroll-mt-24 border-b border-border py-8">
         <h2 id="featured-heading" className="font-display text-3xl tracking-tight">Start with these three</h2>
         <div className="mt-5 grid gap-3 md:grid-cols-3">
-          {guides.map(({ icon: Icon, task, title, href, when }) => (
+          {guides.map(({ icon: Icon, task, title, href, when, format }) => (
             <article key={href} className="card-lift relative min-w-0 rounded-xl border border-border bg-surface-clay p-5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring">
               <p className="flex items-center gap-2 text-sm font-medium text-accent">
                 <Icon size={16} className="shrink-0" aria-hidden="true" focusable="false" />
@@ -65,17 +72,10 @@ export default function FieldNotesPage() {
                 <Link href={href} className="underline decoration-current/40 underline-offset-4 after:absolute after:inset-0 after:rounded-xl">{title}</Link>
               </h3>
               <p className="mt-3 text-sm leading-6 text-muted">{when}</p>
+              <p className="mt-3 text-xs font-medium text-muted">{format}</p>
             </article>
           ))}
         </div>
-      </section>
-
-      <section aria-labelledby="more-reading" className="border-b border-border py-6">
-        <h2 id="more-reading" className="font-display text-2xl tracking-tight">More published reading</h2>
-        <ul className="mt-2">
-          <li><Link className={textLink} href="https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/docs/enterprise-evaluation/case-study.md">From Technical Evaluation to Buying Decision (GitHub)</Link></li>
-          <li><Link className={textLink} href="/field-notes/developer-workstations">The Developer Workstation Is the New Soft Target</Link></li>
-        </ul>
       </section>
 
       <section id="coming-later" aria-labelledby="library-heading" className="scroll-mt-24 border-b border-border py-8">
@@ -87,6 +87,17 @@ export default function FieldNotesPage() {
         </nav>
         <MovedPlaybookLinks />
       </section>
+      <section aria-labelledby="more-reading" className="border-b border-border py-6">
+        <h2 id="more-reading" className="font-display text-2xl tracking-tight">More published reading</h2>
+        <ul className="mt-2">
+          <li>
+            <Link className={textLink} href="https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/docs/enterprise-evaluation/case-study.md">From Technical Evaluation to Buying Decision (GitHub)</Link>
+            <p className="max-w-2xl text-sm leading-6 text-muted">Inspect an illustrative decision packet with an executive brief, scorecard, and mutual action plan.</p>
+          </li>
+          <li><Link className={textLink} href="/field-notes/developer-workstations">The Developer Workstation Is the New Soft Target</Link></li>
+        </ul>
+      </section>
+
       <section id="private" aria-labelledby="work-heading" className="scroll-mt-24 py-6">
         <h2 id="work-heading" className="font-display text-2xl tracking-tight">See the work behind the ideas</h2>
         <ul className="mt-2 flex flex-wrap gap-x-6">

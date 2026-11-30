@@ -176,6 +176,16 @@ test("outlines remain useful with JavaScript disabled", async ({ browser, baseUR
 test("the three selected guides lead to sales leadership, execution and coaching", async ({ page }) => {
   await page.goto("/field-notes");
   const guides = page.locator("#featured");
+  await expect(page.getByRole("link", { name: "Explore featured guides", exact: true })).toHaveAttribute("href", "#featured");
+  await page.getByRole("link", { name: "Browse playbooks", exact: true }).press("Enter");
+  await expect(page).toHaveURL(/\/field-notes\/playbooks$/);
+  await page.getByRole("link", { name: "Back to Field Notes" }).click();
+  for (const format of ["Planning guide", "Deal walkthrough", "Interactive exercise"]) {
+    await expect(guides.getByText(format, { exact: true })).toBeVisible();
+  }
+  expect(await page.locator("main section > h2").allTextContents()).toEqual([
+    "Start with these three", "Playbook Library", "More published reading", "See the work behind the ideas",
+  ]);
   const links = guides.locator("a");
   await expect(links).toHaveCount(3);
   for (const task of ["Build a sales motion", "Run an enterprise deal", "Coach a seller"]) {
