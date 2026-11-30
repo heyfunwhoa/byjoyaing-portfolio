@@ -14,6 +14,7 @@
   --popover: #fbf8f2;
   --popover-foreground: #232936;
   --primary: #8a6040;
+  --primary-hover: #795133;
   --primary-foreground: #fbf8f2;
   --secondary: #e5e4e9;
   --secondary-foreground: #232936;
@@ -45,6 +46,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
