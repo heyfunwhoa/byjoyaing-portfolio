@@ -124,6 +124,22 @@ export function AccountIntelligenceCase() {
         <h2 id="connected-title" className="font-display text-2xl">
           Related work
         </h2>
+        <p className="mt-3 max-w-2xl leading-7 text-muted">These are complementary projects and learning resources, not live integrations. Private research and operating data stay in their owning systems.</p>
+        <div className="my-5 grid gap-3 sm:grid-cols-2">
+          {[
+            ["Security Market Map", "Market categories and competitive context", "https://github.com/heyfunwhoa/security-market-map"],
+            ["Account Signal Engine", "Research and evidence review (private project; represented here)", "#commercial-workflow"],
+            ["GTM Revenue OS", "Capacity, commercial planning and resource allocation", "/work/gtm-operating-plan"],
+            ["Field Notes", "Discovery, qualification and enterprise execution", "/field-notes"],
+            ["Builder Academy", "Technical learning and responsible AI practice", "/builder-academy"],
+            ["Technical Docs Platform", "Documentation, governance and quality standards (private project)", null],
+          ].map(([name, description, href]) => (
+            <div key={name} className="rounded-xl border border-border bg-card p-4">
+              {href ? <a className="font-medium text-accent underline underline-offset-4" href={href}>{name}</a> : <p className="font-medium">{name}</p>}
+              <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
+            </div>
+          ))}
+        </div>
         <RelatedWork slug="account-intelligence" />
       </section>
     </PageMain>
