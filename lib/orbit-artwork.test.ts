@@ -99,7 +99,9 @@ test("public placement keeps only the orbit on About and the plate on the charco
   assert.doesNotMatch(about, /OrbitPortrait|BrandAvatar/);
   assert.doesNotMatch(about, /treatment="charcoal"/);
   assert.match(orbit, /treatment="charcoal"[\s\S]*?surface="charcoal"/);
-  assert.match(orbit, /bg-foreground/);
+  // The plate is transparent now, so the card must stay dark in both themes.
+  assert.match(orbit, /bg-surface-dark /);
+  assert.doesNotMatch(orbit, /rounded-2xl bg-foreground/);
   assert.doesNotMatch(orbit, /orbit-filled-nodes|treatment="transparent"/);
   assert.doesNotMatch(home, /OrbitPortrait|OrbitArtwork|brand\/orbits/);
   assert.match(lab, /OrbitPortrait surface="ivory"/);

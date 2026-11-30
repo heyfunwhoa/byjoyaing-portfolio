@@ -306,10 +306,10 @@ export default function DesignLabPage() {
                 <OrbitPortrait surface="ivory" decorative />
               </div>
             </figure>
-            <figure className="min-w-0 rounded-2xl bg-foreground p-5 text-background">
+            <figure className="min-w-0 rounded-2xl bg-surface-dark p-5 text-surface-dark-ink">
               <figcaption className="text-sm font-semibold">Charcoal plate · decoration only</figcaption>
               <p className="mt-1 text-sm leading-6 text-[#D4CEC4]">
-                This plate is <code className="font-mono text-xs">rgb(30, 34, 31)</code>, a few steps from charcoal <code className="font-mono text-xs">#1B211D</code>. It is not placed on ivory.
+                The plate has a transparent background, so it takes the color of the dark card. Its light lines need a dark surface, so it is not placed on ivory.
               </p>
               <OrbitArtwork treatment="charcoal" surface="charcoal" sizes="(min-width: 1024px) 24rem, 90vw" className="mx-auto mt-4 max-w-sm" />
             </figure>
