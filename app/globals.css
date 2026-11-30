@@ -127,6 +127,17 @@ body {
   background-size: 100% 1px;
 }
 
+/* Tabs: a short fade when the selection changes, the same on every tab set.
+   In the base layer so a component's own transition utilities still win.
+   The reduced-motion rule below caps it at 0.01ms. */
+@layer base {
+  [role="tab"] {
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
+}
+
 /* Visible on keyboard focus, visually hidden otherwise. */
 .skip-link {
   position: fixed;
