@@ -372,7 +372,7 @@ export const projects: Project[] = [
       job: "Answer a detector-coverage question with provenance, confidence, and a path to the source.",
     },
     evidence:
-      "Independent research built from public TruffleHog OSS source. The live catalog links detector and analyzer facts to a pinned commit and exposes an ingestion-health record. Uncertainty remains visible in a review queue. This is an unofficial project, with no live credential checks.",
+      "Personal research built from public TruffleHog OSS source. The live catalog links detector and analyzer facts to a pinned commit and exposes an ingestion-health record. Uncertainty remains visible in a review queue. This is an unofficial project, with no live credential checks.",
     goals: [
       "Preserve source names and pin every import to a commit SHA.",
       "Normalize to canonical secret types without deleting source terminology.",
