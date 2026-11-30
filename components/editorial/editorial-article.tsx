@@ -1,3 +1,4 @@
+import { ReadingPosition } from "./reading-position";
 import { FieldNoteBreadcrumb } from "@/components/collection-breadcrumb";
 import type { EvidenceStatus } from "@/components/editorial/source-and-evidence-panel";
 import type { ReactNode } from "react";
@@ -38,6 +39,7 @@ export function EditorialArticle({
           {updatedAt ? <span>Updated <time dateTime={updatedAt}>{updatedAt}</time></span> : null}
         </div>
       </header>
+      <ReadingPosition />
       <div className="min-w-0 py-8 sm:py-12">{children}</div>
     </article>
   );
