@@ -103,6 +103,7 @@ The November palette evolution retains warm ivory and restrained celestial geome
 | Foreground / midnight ink | `#232936` | Headlines, body, dark panels |
 | Muted / moonstone | `#5F6472` | Secondary text |
 | Accent / antique bronze | `#8A6040` | Links, primary controls, focus on light surfaces |
+| Primary hover | `#795133` | Opaque darker bronze for readable hover states |
 | Accent foreground / soft moonlight | `#FBF8F2` | Text on bronze |
 | Card / soft moonlight | `#FBF8F2` | Inset surfaces |
 | Border / stardust | `#CFC3B3` | Decorative rules and outlines |
