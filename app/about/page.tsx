@@ -262,12 +262,55 @@ export default function AboutPage() {
             );
           })}
         </div>
-        <div className="mt-8 border-t border-border pt-6">
-          <h3 className="font-display text-2xl">Places &amp; perspectives</h3>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-            A place for travel memories and destinations I would love to explore.
-          </p>
-          <p className="mt-3 text-sm text-muted">Travel stories will appear here as I choose to share them.</p>
+        <div className="mt-8 grid gap-6 border-t border-border pt-8 lg:grid-cols-2">
+          <section aria-labelledby="atlas-heading" className="rounded-xl border border-border bg-card p-6 lg:col-span-2">
+            <p className="editorial-eyebrow text-accent">Personal atlas</p>
+            <h3 id="atlas-heading" className="mt-2 font-display text-2xl">Places &amp; perspectives</h3>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+              A collection of travel memories and places I would love to explore.
+            </p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              {[
+                ["Places I've been", "Past experiences and memories."],
+                ["Where to next?", "Destinations I am curious about."],
+                ["Places to revisit", "Experiences worth returning to."],
+              ].map(([title, description]) => (
+                <div key={title} className="rounded-lg border border-border bg-background p-4">
+                  <h4 className="font-semibold">{title}</h4>
+                  <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-5 text-sm leading-6 text-muted">
+              Travel stories and locations will appear here as I choose to share them.
+            </p>
+          </section>
+          <section aria-labelledby="workshop-heading" className="rounded-xl border border-border bg-card p-6">
+            <p className="editorial-eyebrow text-accent">The workshop</p>
+            <h3 id="workshop-heading" className="mt-2 font-display text-2xl">Learning by doing</h3>
+            <p className="mt-3 text-sm leading-6 text-muted">Learning how things work through automotive maintenance, DIY and creative projects.</p>
+            <ul className="mt-4 space-y-2 text-sm leading-6">
+              <li>Understanding mechanical systems and tools</li>
+              <li>Practicing troubleshooting and hands-on repair</li>
+              <li>Knowing when to seek professional help</li>
+            </ul>
+          </section>
+          <section aria-labelledby="curiosity-heading" className="rounded-xl border border-border bg-card p-6">
+            <p className="editorial-eyebrow text-accent">Curiosity cabinet</p>
+            <h3 id="curiosity-heading" className="mt-2 font-display text-2xl">Still exploring</h3>
+            <p className="mt-3 text-sm leading-6 text-muted">Not every interest needs to become a project or an accomplishment.</p>
+            <div className="mt-4 space-y-2">
+              {[
+                ["Things I want to learn", "New practical skills and how everyday systems work."],
+                ["Things I enjoy", "Discovering music, traveling and trying creative projects."],
+              ].map(([title, description]) => (
+                <details key={title} className="rounded-lg border border-border bg-background px-4">
+                  <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">{title}</summary>
+                  <p className="pb-4 text-sm leading-6 text-muted">{description}</p>
+                </details>
+              ))}
+            </div>
+          </section>
         </div>
         <p className="mt-8 text-sm leading-6 text-muted">
           <span className="font-medium text-foreground">{aboutPage.valuesLabel}:</span>{" "}
