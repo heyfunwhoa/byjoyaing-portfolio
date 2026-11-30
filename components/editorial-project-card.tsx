@@ -13,7 +13,7 @@ export function EditorialProjectCard({ project }: { project: LabProject }) {
     <article
       className={`group editorial-panel relative flex h-full min-w-0 flex-col p-5 transition-[background-color,border-color] focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-ring sm:p-6 ${
         featured
-          ? "bg-foreground text-background hover:bg-[#303A32]"
+          ? "bg-surface-dark text-surface-dark-ink hover:bg-surface-dark-hover"
           : "bg-card hover:border-accent"
       }`}
     >
