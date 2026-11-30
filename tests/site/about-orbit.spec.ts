@@ -75,10 +75,10 @@ for (const width of [375, 640, 768, 1280]) {
     test(`About hero and interests at ${width}px with motion ${reducedMotion}`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== "site-desktop", "Explicit viewport matrix runs once.");
       await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ reducedMotion });
+      await page.emulateMedia({ reducedMotion, colorScheme: "light" });
       await page.goto("/about");
       const hero = page.locator("main > section").first();
-      const image = hero.locator("img");
+      const image = hero.locator("img:visible");
       await expect(image).toHaveCount(1);
       await expect(image).toHaveAttribute("alt", "");
       await expect(image).toHaveAttribute("src", /orbit-filled-nodes/);
@@ -263,4 +263,22 @@ test("Workshop page holds the automotive explorer and returns to About", async (
   await expect(inspect).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("Understanding lubrication, cooling and preventive maintenance.")).toBeVisible();
   await expect(page.getByRole("link", { name: "← Back to About", exact: true })).toHaveAttribute("href", "/about#beyond-work");
+});
+
+test("About orbit switches artwork with the explicit theme", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/about");
+  const hero = page.locator("main > section").first();
+  await expect(hero.locator("img:visible")).toHaveCount(1);
+  await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-filled-nodes/);
+  const themeSwitch = page.getByRole("switch", { name: "Dark appearance" });
+  await themeSwitch.click();
+  await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+  await expect(hero.locator("img:visible")).toHaveCount(1);
+  await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-outlined-nodes-on-charcoal/);
+  await hero.locator("img:visible").scrollIntoViewIfNeeded();
+  await expect.poll(() => hero.locator("img:visible").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0), { timeout: 20_000 }).toBe(true);
+  await themeSwitch.click();
+  await expect(page.locator("html")).not.toHaveClass(/\bdark\b/);
+  await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-filled-nodes/);
 });

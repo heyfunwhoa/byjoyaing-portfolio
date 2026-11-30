@@ -517,3 +517,8 @@ details[open] > summary:not(:has(svg, [aria-hidden="true"]))::after {
 @media (prefers-reduced-motion: reduce) {
   .theme-track, .theme-thumb { transition: none !important; }
 }
+
+/* Orbit illustrations follow the explicit site theme, not OS preference. */
+.orbit-art-dark { display: none; }
+html.dark .orbit-art-light { display: none; }
+html.dark .orbit-art-dark { display: block; }
