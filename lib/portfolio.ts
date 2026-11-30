@@ -257,8 +257,7 @@ export const roles = [
     points: [
       "Full-cycle enterprise sales for developer-first secrets detection, across security, engineering, and executive buyers.",
       "Created product training for new hires. Coached newer sellers and helped onboard teammates across sales, solutions architecture, and customer success.",
-      "Created discovery templates and co-wrote setup guides with solution architects.",
-      "The sales team adopted my discovery, ICP, competitive and POC resources. I brought field feedback to Product and Marketing.",
+      "The sales team adopted my discovery, ICP, competitive and POC resources, and I co-wrote setup guides with solution architects. I brought field feedback to Product and Marketing.",
     ],
   },
   {
@@ -268,8 +267,7 @@ export const roles = [
     category: "Threat intelligence and network / AI security",
     points: [
       "Greenfield territory, and a coach for newer sellers on discovery, competitive positioning, and value-based selling.",
-      "Created product training for new hires. Built industry training and onboarding resources that shortened new-rep ramp.",
-      "Created discovery templates for sellers and wrote setup guides with solution architects.",
+      "Built product and industry training and onboarding resources that shortened new-rep ramp.",
     ],
   },
   {

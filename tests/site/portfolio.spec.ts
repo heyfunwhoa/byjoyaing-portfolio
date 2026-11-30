@@ -133,7 +133,7 @@ test("contact rejects empty and invalid-email submissions without calling the AP
   expect(submissions).toBe(0);
   await expect(page.locator("form")).toHaveCount(1);
   await expect(page.getByRole("combobox")).toHaveCount(0);
-  await expect(page.getByText(/Submitting this form does not unlock private files/)).toBeVisible();
+  await expect(page.getByText(/I review requests for work examples individually/)).toBeVisible();
 });
 
 test("legacy About redirect and unknown-page status remain correct", async ({
