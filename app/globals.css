@@ -2,6 +2,13 @@
 @import "shadcn/tailwind.css";
 
 :root {
+  --motion-quick: 120ms;
+  --motion-select: 160ms;
+  --motion-standard: 240ms;
+  --motion-expressive: 400ms;
+  --motion-journey: 700ms;
+  --motion-ease: cubic-bezier(.2,.7,.2,1);
+  --page-glow: #e8dfd0;
   --background: #f3efe6;
   --foreground: #232936;
   /* Muted stays the secondary text color. Quiet fills use editorial surface tokens. */
@@ -58,6 +65,7 @@
   --color-surface-mist: var(--surface-mist);
   --color-surface-clay: var(--surface-clay);
   --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-ink: var(--surface-dark-ink);
   --color-surface-dusk: var(--surface-dusk);
   --color-celestial-accent: var(--celestial-accent);
   --color-surface-dark-accent: var(--surface-dark-accent);
@@ -92,12 +100,40 @@
   }
 }
 
+html.dark {
+  color-scheme: dark;
+  --background: #1b202b;
+  --foreground: #f3efe6;
+  --muted: #b9bfca;
+  --muted-foreground: #b9bfca;
+  --accent: #d6b99d;
+  --accent-foreground: #232936;
+  --card: #252b38;
+  --card-foreground: #f3efe6;
+  --popover: #252b38;
+  --popover-foreground: #f3efe6;
+  --primary: #d6b99d;
+  --primary-hover: #e7cdb1;
+  --primary-foreground: #232936;
+  --secondary: #343a49;
+  --secondary-foreground: #f3efe6;
+  --destructive: #f2b8b5;
+  --border: #505664;
+  --input: #81899a;
+  --ring: #d6b99d;
+  --surface-sage: #343a49;
+  --surface-mist: #283e50;
+  --surface-clay: #42352f;
+  --surface-dusk: #3d3447;
+  --celestial-accent: #c8b7d2;
+  --page-glow: #303243;
+}
 html {
   color-scheme: light;
   background-color: var(--background);
   background-image: radial-gradient(
     ellipse 90% 55% at 50% -10%,
-    #e8dfd0 0%,
+    var(--page-glow) 0%,
     transparent 70%
   );
   background-attachment: fixed;
@@ -112,7 +148,7 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 28%, white);
+  background: color-mix(in srgb, var(--accent) 28%, var(--background));
   color: var(--foreground);
 }
 
@@ -126,7 +162,7 @@ body {
   background-position: 0 100%;
   background-repeat: no-repeat;
   background-size: 0 1px;
-  transition: background-size 120ms ease;
+  transition: background-size var(--motion-quick) ease;
 }
 
 .link-rule:hover,
@@ -195,7 +231,7 @@ body {
 }
 .section-enter {
   animation-name: section-rise;
-  animation-duration: 0.7s;
+  animation-duration: var(--motion-journey);
   animation-timing-function: ease;
   animation-fill-mode: both;
 }
@@ -215,7 +251,7 @@ body {
 .avatar-frame:hover .crop-corner-br,
 .avatar-frame:focus-within .crop-corner-br { transform: translate(3px, 3px); }
 .editorial-panel:has(h3 a:focus-visible) { outline: 2px solid var(--ring); outline-offset: 3px; }
-.nudge-link { transition: transform 160ms ease; }
+.nudge-link { transition: transform var(--motion-select) ease; }
 .group:hover .nudge-link,
 .group:focus-visible .nudge-link,
 .group:focus-within .nudge-link { transform: translateX(0.2rem); }
@@ -445,4 +481,37 @@ summary:not(:has(svg, [aria-hidden="true"]))::after {
 }
 details[open] > summary:not(:has(svg, [aria-hidden="true"]))::after {
   transform: translateY(.1em) rotate(-135deg);
+}
+
+/* Celestial appearance control: a two-state switch, not a continuous slider. */
+.theme-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 62px;
+  height: 30px;
+  border: 1px solid var(--input);
+  border-radius: 999px;
+  background: var(--surface-dusk);
+  transition: background-color var(--motion-expressive) var(--motion-ease);
+}
+.theme-track svg { position: absolute; width: 15px; height: 15px; color: var(--foreground); z-index: 1; }
+.theme-sun { left: 7px; }
+.theme-moon { right: 7px; }
+.theme-thumb {
+  position: absolute; left: 3px; top: 3px; width: 22px; height: 22px;
+  border-radius: 50%; background: var(--card); border: 1px solid var(--input);
+  transition: transform var(--motion-expressive) var(--motion-ease), background-color var(--motion-standard) ease;
+}
+.theme-switch { touch-action: pan-y; cursor: grab; }
+.theme-switch[data-dragging="true"] { cursor: grabbing; }
+.theme-switch[aria-checked="true"] .theme-thumb { transform: translateX(32px); }
+.theme-switch[data-dragging="true"] .theme-thumb {
+  transform: translateX(var(--theme-drag-x));
+  transition: none;
+}
+.theme-track, .theme-track * { pointer-events: none; }
+.theme-switch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-track, .theme-thumb { transition: none !important; }
 }

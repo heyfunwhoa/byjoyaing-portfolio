@@ -91,7 +91,7 @@ test("installed primitives are present and public adoption stays explicitly scop
   assert.match(layout, /Geist,/);
   assert.equal(layout.includes("Instrument_Serif"), false);
   assert.equal(layout.includes('from "geist"'), false);
-  assert.equal(layout.includes("ThemeProvider"), false);
+  assert.match(layout, /<ThemeProvider attribute="class"/);
 
   // Public adoption is reviewed per component and page rather than globally banned.
   // FeaturedWorkCarousel wraps ui/carousel. Stakeholder map pilot adopts only
