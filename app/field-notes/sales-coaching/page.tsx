@@ -58,7 +58,7 @@ export default function SalesCoachingPage() {
       </section>
       <section className="border-b border-border py-8" aria-labelledby="scorecard">
         <h2 id="scorecard" className="editorial-section-title">Coaching scorecard</h2>
-        <p className="mt-3 max-w-2xl leading-7 text-muted">Rate each behavior once: not observed, prompted, or demonstrated independently.</p>
+        <p className="mt-3 max-w-2xl leading-7 text-muted">Three MEDDPICC behaviors that matter on a first discovery call. Rate each once: not observed, prompted, or demonstrated independently.</p>
         <ul className="mt-5 grid gap-4 md:grid-cols-3">{scorecard.map(([skill, first, retry]) => (
           <li key={skill} className="rounded-xl border border-border p-4 leading-7">
             <h3 className="font-semibold">{skill}</h3>
