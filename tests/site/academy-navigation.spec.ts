@@ -120,3 +120,20 @@ test("library and lesson controls reflow at phone, tablet and desktop widths", a
     }
   }
 });
+
+test("opened topics stay open after a reload in the same session", async ({
+  page,
+}) => {
+  await page.goto("/builder-academy");
+  const library = page.getByRole("region", { name: "Lesson library" });
+  const topic = library.locator("details", { hasText: "Enterprise deal cycle" });
+  await expect(topic).not.toHaveAttribute("open", "");
+  await topic.locator("summary").click();
+  await expect(topic).toHaveAttribute("open", "");
+  await page.reload();
+  await expect(topic).toHaveAttribute("open", "");
+  // The open lesson's topic keeps its default.
+  await expect(
+    library.locator("details", { hasText: "How software gets built" }),
+  ).toHaveAttribute("open", "");
+});
