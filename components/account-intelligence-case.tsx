@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { AccountIntelligenceWorkflow } from "@/components/account-intelligence-workflow";
 import { CaseStudyContents } from "@/components/case-study-contents";
 import { DisclosureSection } from "@/components/disclosure-section";
@@ -37,19 +36,13 @@ export function AccountIntelligenceCase() {
           >
             Read the field examples
           </a>
-          <Link
-            className="inline-flex min-h-11 items-center text-accent underline"
-            href="/account-signal"
-          >
-            Open my LimaCharlie research brief
-          </Link>
         </div>
       </header>
       <CaseStudyContents
         sections={[
           { id: "guided-example", label: "See the example" },
           { id: "workflow", label: "Field examples" },
-          { id: "architecture", label: "How the brief works" },
+          { id: "architecture", label: "How evidence review works" },
           { id: "connected-title", label: "Related work" },
         ]}
       />
@@ -65,40 +58,30 @@ export function AccountIntelligenceCase() {
           The work behind the examples
         </h2>
         <p className="mt-3 mb-5 max-w-2xl text-base leading-7 text-muted">
-          Rapid7 and Truffle were my employers. LimaCharlie is an independent
-          research subject. The company links give product context. The career
-          entries and published brief document my contribution.
+          Rapid7 and Truffle Security were my employers. The company links give product context, while my career entries describe my contribution.
         </p>
         <AccountIntelligenceWorkflow />
       </section>
       <PortfolioExample example={portfolioExamples["account-intelligence"]} />
       <DisclosureSection
         id="architecture"
-        title="How the LimaCharlie brief works"
+        title="How evidence review works"
         className="my-6"
       >
         <h2 id="architecture-title" className="font-display text-2xl">
-          A dated copy a reader can check
+          A source a reader can check
         </h2>
         <div
           id="design-decisions"
           className="mt-3 max-w-2xl space-y-3 text-base leading-7"
         >
           <p id="decisions-title">
-            The brief uses a saved copy of the October 10 product overview. Each
-            factual line comes from that copy. The brief records its address,
-            capture date and content hash so a reader can trace it back.
+            A research workflow should preserve the source address, capture date and content hash, and distinguish documented facts from interpretation.
           </p>
           <p id="outcomes-title">
             If the same address returns different text, the research workflow
             flags the change for review and keeps the earlier copy.
           </p>
-          <Link
-            href="/account-signal"
-            className="inline-flex min-h-11 items-center text-accent underline"
-          >
-            Inspect the source, interpretation and open questions
-          </Link>
         </div>
       </DisclosureSection>
       <ProjectTechnologyStack slug="account-intelligence" />
