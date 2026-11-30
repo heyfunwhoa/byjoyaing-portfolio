@@ -22,3 +22,10 @@ test("the fictional coaching handoff preserves the seller’s open notebook", as
   await expect(coaching.getByRole("heading", { name: "Worked example" })).toBeVisible();
   await expect(page.getByLabel("Internal evidence gap")).toHaveValue("Private practice note");
 });
+
+test("coaching page includes the scorecard and a sample coaching note", async ({ page }) => {
+  await page.goto("/field-notes/sales-coaching");
+  const scorecard = page.getByRole("region", { name: "Coaching scorecard" });
+  await expect(scorecard.getByRole("heading", { level: 3 })).toHaveText(["Implicate the pain", "Metrics", "Decision process"]);
+  await expect(page.getByRole("region", { name: "Sample coaching note" })).toContainText("Maya");
+});
