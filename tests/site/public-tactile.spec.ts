@@ -3,11 +3,11 @@ import { expect, test } from "@playwright/test";
 test("workshop topics and illustration remain synchronized", async ({ page }) => {
   await page.goto("/about/workshop");
   const workshop = page.getByRole("region", { name: "What I'm practicing" });
-  await workshop.getByRole("button", { name: "Inspect Engine", exact: true }).click();
+  await workshop.getByRole("button", { name: "2: Inspect Engine", exact: true }).click();
   await expect(workshop.getByRole("button", { name: "Engine", exact: true })).toHaveAttribute("aria-pressed", "true");
   await workshop.getByRole("button", { name: "Braking", exact: true }).focus();
   await page.keyboard.press("Enter");
-  await expect(workshop.getByRole("button", { name: "Inspect Braking" })).toHaveAttribute("aria-pressed", "true");
+  await expect(workshop.getByRole("button", { name: "4: Inspect Braking", exact: true })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("deal scrubber and decision selection share state", async ({ page }) => {
