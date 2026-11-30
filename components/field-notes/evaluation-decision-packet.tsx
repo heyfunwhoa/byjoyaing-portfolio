@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const qualification = [
-  ["Metrics", "Supported in the sample", "Median triage fell from 12 to 7 minutes across 20 synthetic cases. Ask the buyer to confirm the real baseline and evaluation target."],
+  ["Metrics", "Supported in the sample", "Ask the buyer to confirm the real baseline and evaluation target."],
   ["Economic buyer", "Unknown", "Confirm who controls budget and can approve the spend."],
   ["Decision criteria", "Partially met", "Coverage and accepted ownership fell short. Agree on what must pass in a retest."],
   ["Decision process", "Unconfirmed", "Identify who reviews the retest, who accepts risk, and when they will decide."],
@@ -14,13 +14,26 @@ const qualification = [
 export function EvaluationDecisionPacket() {
   return (
     <section id="decision-packet" className="scroll-mt-24 border-b border-border py-8" aria-labelledby="packet-title">
-      <p className="text-sm font-medium text-accent">Fictional Alderworks evaluation</p>
+      <p className="text-sm font-medium text-accent">Separate worked example · Alderworks</p>
       <h2 id="packet-title" className="mt-1 font-display text-3xl">The buying decision packet</h2>
       <p className="mt-3 max-w-2xl leading-7 text-muted">Alderworks is testing whether a secrets-detection workflow can reduce manual triage and clarify who fixes findings before a migration. The test uses synthetic repositories.</p>
       <div className="mt-5 rounded-xl border border-border bg-surface-sage p-5">
         <h3 className="font-semibold">Recommendation: Defer the purchase</h3>
-        <p className="mt-2 text-sm leading-6">Triage passed in the sample. Coverage reached 9 of 10 repositories, and only 8 of 10 findings had an accepted owner. Ask for a bounded retest if access can be resolved safely. Proceed to purchase review only once the buyer accepts the results and confirms funding and approvals. Stop and verify cleanup if the missing access cannot be resolved safely.</p>
+        <p className="mt-2 text-sm leading-6">Ask for a bounded retest if access can be resolved safely. Proceed to purchase review once the buyer accepts the results and confirms funding and approvals. Stop and verify cleanup if access cannot be resolved safely.</p>
       </div>
+      <h3 className="mt-6 font-display text-xl">What the test showed</h3>
+      <dl className="mt-3 grid gap-3 sm:grid-cols-3">
+        {[
+          ["Triage time", "Passed on the sample", "Median fell from 12 to 7 minutes across 20 synthetic cases."],
+          ["Repository coverage", "Fell short", "9 of 10 repositories scanned. One was blocked by access."],
+          ["Remediation ownership", "Fell short", "8 of 10 findings had an accepted owner."],
+        ].map(([label, result, evidence]) => (
+          <div key={label} className="rounded-xl border border-border bg-card p-4 text-sm leading-6">
+            <dt className="font-semibold">{label}</dt>
+            <dd><p className="font-medium text-accent">{result}</p><p className="mt-1 text-muted">{evidence}</p></dd>
+          </div>
+        ))}
+      </dl>
       <h3 className="mt-6 font-display text-xl">MEDDPICC evidence review</h3>
       <dl className="mt-3 grid gap-3 sm:grid-cols-2">
         {qualification.map(([label, state, next]) => (

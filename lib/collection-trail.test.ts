@@ -38,7 +38,7 @@ test("source guard: case templates and Field Notes guides mount the breadcrumb",
     "components/field-asset-case.tsx": "WorkCaseBreadcrumb",
     "components/editorial/editorial-article.tsx": "FieldNoteBreadcrumb",
     "app/field-notes/multithreading/page.tsx": "FieldNoteBreadcrumb",
-    "app/field-notes/enterprise-deal/page.tsx": "EditorialArticle",
+    "app/field-notes/enterprise-deal/page.tsx": "FieldNoteBreadcrumb",
     "app/field-notes/build-the-motion/page.tsx": "FieldNoteBreadcrumb",
     "app/field-notes/developer-workstations/page.tsx": "FieldNoteBreadcrumb",
   };

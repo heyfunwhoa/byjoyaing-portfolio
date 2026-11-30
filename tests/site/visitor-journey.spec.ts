@@ -86,3 +86,27 @@ test("multithreading guides a mobile reader from the access gap to a next conver
   await expect(exercise.getByText("Step 1 of 3")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test("enterprise deal guide leads from the walkthrough to the separate decision packet", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "site-desktop", "Run the phone and desktop matrix once.");
+  for (const width of [375, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/field-notes/enterprise-deal");
+    await page.getByRole("link", { name: "Start the walkthrough" }).press("Enter");
+    await expect(page).toHaveURL(/#deal-walkthrough$/);
+
+    const journey = page.getByRole("region", { name: "Interactive enterprise deal journey" });
+    for (let index = 2; index <= 6; index++) {
+      await journey.getByRole("button", { name: /^Next:/ }).press("Enter");
+      await expect(journey.getByText(`Decision ${index} of 6`)).toBeVisible();
+      await expect(journey.getByRole("heading", { level: 3 })).toBeFocused();
+    }
+    await journey.getByRole("link", { name: "See the worked decision packet" }).press("Enter");
+    await expect(page).toHaveURL(/#decision-packet$/);
+    const packet = page.getByRole("region", { name: "The buying decision packet" });
+    await expect(packet.getByText("Separate worked example · Alderworks")).toBeVisible();
+    await expect(packet.getByRole("heading", { name: "Recommendation: Defer the purchase" })).toBeVisible();
+    await expect(packet.getByRole("heading", { name: "MEDDPICC evidence review" })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
