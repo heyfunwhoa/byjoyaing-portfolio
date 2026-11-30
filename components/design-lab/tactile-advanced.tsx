@@ -116,7 +116,7 @@ function MotionPreview() {
   return <><div className="relative h-20 rounded-lg border border-border bg-background"><span className="absolute left-2 top-5 size-9 rounded-full bg-accent motion-safe:transition-transform" style={{transform:offset?"translateX(60px)":"translateX(0)",transitionDuration:duration+"ms",transitionTimingFunction:ease}}/></div><label className="mt-3 block text-sm">Duration: {duration} ms<input className={range} type="range" min={100} max={700} step={20} value={duration} onChange={e=>setDuration(Number(e.target.value))}/></label><label className="block text-sm">Easing<select value={ease} onChange={e=>setEase(e.target.value)} className="ml-2 min-h-11 rounded-md border border-input bg-card px-2">{["linear","ease-out","ease-in-out"].map(x=><option key={x}>{x}</option>)}</select></label><button className={btn+" mt-3"} onClick={()=>setOffset(x=>!x)}>Play transition</button></>;
 }
 
-export function TactileAdvanced() {
+export function TactileAdvanced({ visible }: { visible: ReadonlySet<string> }) {
   const demos:[string,ReactNode,string,string][]=[
     ["Multi-thumb range",<MultiThumb key="multi-thumb-range"/>,"Bound a numeric interval.","Radix Slider"],
     ["Physical split divider",<SplitDivider key="physical-split-divider"/>,"Resize evidence beside analysis.","shadcn Resizable inspiration"],
@@ -135,5 +135,5 @@ export function TactileAdvanced() {
     ["Decision tree",<Decision key="decision-tree"/>,"Branch on an explicit decision.","React Flow reference; local state"],
     ["Motion configuration",<MotionPreview key="motion-configuration"/>,"Compare transition timing and easing.","Existing CSS motion system"]
   ];
-  return <section aria-labelledby="advanced-tactile-title" className="mt-8"><h3 id="advanced-tactile-title" className="font-display text-xl">Advanced tactile patterns</h3><p className="mt-2 text-sm text-muted">Synthetic local prototypes. Inspect usage, evaluation and source notes for each pattern.</p><div className="mt-4 grid gap-4 md:grid-cols-2">{demos.map(([title,example,usage,source])=><Demo key={title} title={title} usage={usage} source={source}>{example}</Demo>)}</div></section>;
+  return <section aria-labelledby="advanced-tactile-title" className="mt-8" hidden={!demos.some(([title])=>visible.has(title))}><h3 id="advanced-tactile-title" className="font-display text-xl">Advanced tactile patterns</h3><p className="mt-2 text-sm text-muted">Synthetic local prototypes. Inspect usage, evaluation and source notes for each pattern.</p><div className="mt-4 grid gap-4 md:grid-cols-2">{demos.filter(([title])=>visible.has(title)).map(([title,example,usage,source])=><Demo key={title} title={title} usage={usage} source={source}>{example}</Demo>)}</div></section>;
 }
