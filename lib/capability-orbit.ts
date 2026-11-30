@@ -73,7 +73,7 @@ export const orbitPillars: readonly OrbitPillar[] = [
         source: "employer",
       },
       {
-        text: "On my own: independent builds and research live in Side Quests. They are not employer deployments.",
+        text: "On my own: personal builds and research live in Side Quests. They are not employer deployments.",
         source: "independent",
       },
     ],

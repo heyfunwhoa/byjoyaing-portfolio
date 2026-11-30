@@ -2,7 +2,7 @@
 export const limaCharlieRecord = {
   id: "limacharlie",
   company: "LimaCharlie",
-  kind: "Independent research",
+  kind: "Personal research",
   title: "Building a brief a reader can check",
   context:
     "On October 10, 2026, I saved LimaCharlie’s public product overview. It describes open APIs, centralized telemetry, and detection and response.",
