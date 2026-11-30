@@ -604,3 +604,7 @@ Follow-up: theme bars now act as 44px review buttons opening the existing decisi
 The homepage adapts the Build the Motion guide’s ordered phases into a static sequence and highlights the first hiring decision. Both pages use `lib/field-notes/sales-motion.ts`. The homepage link continues to the full Field Note. The stages stack on phones and sit side by side from the small breakpoint.
 
 A Key’s Day uses the existing `ProjectEvidence` and `ProjectPreview` slots. The preview paraphrases the public case study’s fictional Detect and Verify steps in selectable text. It needs no image download, external lesson access or interaction. Builder Academy uses the existing lesson anchor with a decorative down arrow. The source material, verification results and release state are recorded in the implementation PR.
+
+## Field Notes discovery and coaching
+
+The discovery notebook pairs a numbered contents list with keyboard-operable tabs and a ruled writing area. A native disclosure holds the index on phones. The accepted Field Notes notebook uses its original local stylesheet and embedded-font licenses. The coaching page uses the portfolio breadcrumb, page shell, editorial headings and native disclosure. Both entries use the same fictional buyer. The coaching handoff opens a separate tab and uses a fixed public address. Call text stays in the open document until the visitor copies or downloads it.
