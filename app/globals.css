@@ -503,7 +503,14 @@ details[open] > summary:not(:has(svg, [aria-hidden="true"]))::after {
   border-radius: 50%; background: var(--card); border: 1px solid var(--input);
   transition: transform var(--motion-expressive) var(--motion-ease), background-color var(--motion-standard) ease;
 }
+.theme-switch { touch-action: pan-y; cursor: grab; }
+.theme-switch[data-dragging="true"] { cursor: grabbing; }
 .theme-switch[aria-checked="true"] .theme-thumb { transform: translateX(32px); }
+.theme-switch[data-dragging="true"] .theme-thumb {
+  transform: translateX(var(--theme-drag-x));
+  transition: none;
+}
+.theme-track, .theme-track * { pointer-events: none; }
 .theme-switch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .theme-track, .theme-thumb { transition: none !important; }
