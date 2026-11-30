@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 test("workshop topics and illustration remain synchronized", async ({ page }) => {
-  await page.goto("/about#beyond-work");
-  const workshop = page.getByRole("region", { name: "Learning by doing" });
+  await page.goto("/about/workshop");
+  const workshop = page.getByRole("region", { name: "What I'm practicing" });
   await workshop.getByRole("button", { name: "Inspect Engine", exact: true }).click();
   await expect(workshop.getByRole("button", { name: "Engine", exact: true })).toHaveAttribute("aria-pressed", "true");
   await workshop.getByRole("button", { name: "Braking", exact: true }).focus();
