@@ -1,4 +1,5 @@
-import { ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { featuredPathIds, learningPaths } from "@/lib/academy/learning-paths";
 import { lessons } from "@/lib/ai-academy";
 
@@ -47,6 +48,7 @@ export function LearningPathPicker({
 }: {
   onStart: (id: string) => void;
 }) {
+  const [showMore, setShowMore] = useState(false);
   const recommended = learningPaths[0];
   const featured = learningPaths.filter((path) =>
     featuredPathIds.includes(path.id),
@@ -94,17 +96,30 @@ export function LearningPathPicker({
           </p>
           <PathCards paths={featured} onStart={onStart} twoUp />
           {more.length > 0 && (
-            <details className="mt-4 rounded-lg border border-border px-4">
-              <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
-                More paths ({more.length})
-              </summary>
-              <p className="text-sm leading-6 text-muted">
-                Each of these follows one topic in the lesson library.
-              </p>
-              <div className="pb-4">
+            <div className="mt-4">
+              <button
+                type="button"
+                aria-expanded={showMore}
+                aria-controls="more-learning-paths"
+                onClick={() => setShowMore((open) => !open)}
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {showMore
+                  ? `Hide ${more.length} more paths`
+                  : `Show ${more.length} more paths`}
+                <ChevronDown
+                  size={15}
+                  aria-hidden="true"
+                  className={showMore ? "rotate-180" : undefined}
+                />
+              </button>
+              <div id="more-learning-paths" hidden={!showMore}>
+                <p className="mt-2 text-sm leading-6 text-muted">
+                  Each of these follows one topic in the lesson library.
+                </p>
                 <PathCards paths={more} onStart={onStart} />
               </div>
-            </details>
+            </div>
           )}
         </div>
       </details>

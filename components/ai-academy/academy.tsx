@@ -2,6 +2,7 @@
 import { CollectionBreadcrumb } from "@/components/collection-breadcrumb";
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { Check } from "lucide-react";
 import {
   getLessonGuidance,
   availabilityLabels,
@@ -186,8 +187,24 @@ export function Academy() {
                 className="rounded-xl border border-border bg-card p-4"
               >
                 <p className="text-sm font-semibold">{selectedPath.title}</p>
+                {/* Step indicator (USWDS pattern): one segment per lesson.
+                    Reviewed lessons fill, the open lesson is outlined. The
+                    list below carries the same state for assistive tech. */}
+                <ol aria-hidden="true" className="mt-3 flex gap-1">
+                  {selectedPath.slugs.map((slug) => (
+                    <li
+                      key={slug}
+                      className={`h-2 flex-1 rounded-full border ${reviewed.includes(slug) ? "border-accent bg-accent" : active === slug ? "border-accent bg-background" : "border-border bg-background"}`}
+                    />
+                  ))}
+                </ol>
                 <p className="mt-2 text-xs text-muted">
-                  Lesson {position + 1} of {sequence.length}
+                  Lesson {position + 1} of {sequence.length} ·{" "}
+                  {
+                    selectedPath.slugs.filter((slug) => reviewed.includes(slug))
+                      .length
+                  }{" "}
+                  reviewed
                 </p>
                 <ol className="mt-3 max-h-[min(55vh,28rem)] space-y-2 overflow-y-auto overscroll-contain p-1">
                   {selectedPath.slugs.map((slug, index) => {
@@ -198,10 +215,25 @@ export function Academy() {
                           type="button"
                           aria-current={active === slug ? "step" : undefined}
                           aria-label={item.title}
-                          className={`min-h-11 w-full rounded-lg border px-3 py-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${active === slug ? "border-accent bg-background font-semibold" : "border-border"}`}
+                          aria-describedby={
+                            reviewed.includes(slug)
+                              ? `path-step-${slug}-reviewed`
+                              : undefined
+                          }
+                          className={`flex min-h-11 w-full items-start justify-between gap-2 rounded-lg border px-3 py-2 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${active === slug ? "border-accent bg-background font-semibold" : "border-border"}`}
                           onClick={() => selectLesson(slug, true)}
                         >
-                          {index + 1}. {item.title}
+                          <span>
+                            {index + 1}. {item.title}
+                          </span>
+                          {reviewed.includes(slug) && (
+                            <span
+                              id={`path-step-${slug}-reviewed`}
+                              className="mt-0.5 inline-flex shrink-0 items-center gap-1 text-xs font-normal text-muted"
+                            >
+                              <Check size={12} aria-hidden="true" /> Reviewed
+                            </span>
+                          )}
                         </button>
                       </li>
                     );

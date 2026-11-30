@@ -5,7 +5,7 @@ test("verification keeps its source, keyboard navigation and independent review/
 }) => {
   await page.goto("/builder-academy");
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
-  await page.getByText(/^More paths \(\d+\)$/).click();
+  await page.getByRole("button", { name: /^Show \d+ more paths$/ }).click();
   const start = page.getByRole("button", {
     name: "Start this path: Verify an AI output",
     exact: true,
@@ -83,7 +83,7 @@ test("pre-migration mission storage survives Academy reading and reload", async 
   };
   await page.goto("/builder-academy");
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
-  await page.getByText(/^More paths \(\d+\)$/).click();
+  await page.getByRole("button", { name: /^Show \d+ more paths$/ }).click();
   await page.evaluate(
     ({ key, fixture }) => localStorage.setItem(key, JSON.stringify(fixture)),
     { key, fixture },

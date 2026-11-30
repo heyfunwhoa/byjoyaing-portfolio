@@ -5,7 +5,7 @@ test("review is independent of checks and practice, and does not gate navigation
 }) => {
   await page.goto("/builder-academy");
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
-  await page.getByText(/^More paths \(\d+\)$/).click();
+  await page.getByRole("button", { name: /^Show \d+ more paths$/ }).click();
   await page
     .getByRole("button", {
       name: "Start this path: Start with AI basics",
@@ -52,7 +52,7 @@ test("builder paths, prerequisites and planned resources remain independently re
 }) => {
   await page.goto("/builder-academy");
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
-  await page.getByText(/^More paths \(\d+\)$/).click();
+  await page.getByRole("button", { name: /^Show \d+ more paths$/ }).click();
   await page
     .getByRole("button", {
       name: "Start this path: Understand the frontend",
@@ -105,7 +105,7 @@ test("path switching clears stale answers and links to existing practice", async
 }) => {
   await page.goto("/builder-academy");
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
-  await page.getByText(/^More paths \(\d+\)$/).click();
+  await page.getByRole("button", { name: /^Show \d+ more paths$/ }).click();
   await page
     .getByRole("button", {
       name: "Start this path: Start with AI basics",
@@ -154,7 +154,7 @@ test("path switching clears stale answers and links to existing practice", async
 test("lesson sequence supports keyboard next and previous without completing a quiz", async ({ page }) => {
   await page.goto("/builder-academy");
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
-  await page.getByText(/^More paths \(\d+\)$/).click();
+  await page.getByRole("button", { name: /^Show \d+ more paths$/ }).click();
   await page.getByRole("button", { name: "Start this path: Start with AI basics", exact: true }).click();
   await expect(page.getByRole("heading", { name: "AI, models and assistants", exact: true })).toBeFocused();
   const sequence = page.getByRole("navigation", { name: "Lesson sequence" });
@@ -168,7 +168,7 @@ test("lesson sequence supports keyboard next and previous without completing a q
 test("systems path reaches the recovery lesson and its written practice", async ({ page }) => {
   await page.goto("/builder-academy");
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
-  await page.getByText(/^More paths \(\d+\)$/).click();
+  await page.getByRole("button", { name: /^Show \d+ more paths$/ }).click();
   await page.getByRole("button", { name: "Start this path: Connect systems and recover failures", exact: true }).click();
   await page.getByRole("navigation", { name: "Selected learning path" }).getByRole("button", { name: "What happens when a background job fails?", exact: true }).click();
   await expect(page.getByRole("heading", { name: "What happens when a background job fails?", exact: true })).toBeFocused();
@@ -191,7 +191,7 @@ test("SDLC orientation is the first recommended lesson and navigates to privacy"
   await page.getByRole("button", { name: "Start this path: Start here: Build software from idea to release", exact: true }).click();
   await expect(page.getByRole("heading", { name: "From idea to verified release", exact: true })).toBeFocused();
   const path = page.getByRole("navigation", { name: "Selected learning path" });
-  await expect(path.locator("li").first()).toContainText("From idea to verified release");
+  await expect(path.getByRole("listitem").first()).toContainText("From idea to verified release");
   await page.getByRole("navigation", { name: "Lesson sequence" }).getByRole("button", { name: /^Next:/ }).click();
   await expect(page.getByRole("heading", { name: "Privacy, security and human oversight", exact: true })).toBeFocused();
 });
