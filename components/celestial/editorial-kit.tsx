@@ -86,7 +86,7 @@ export function MidnightPanel({
   return (
     <section
       aria-labelledby={labelledBy}
-      className="editorial-dark relative isolate overflow-hidden rounded-2xl px-6 py-8 sm:px-10 sm:py-10"
+      className="editorial-dark relative isolate overflow-hidden rounded-2xl border border-surface-dark-accent/30 px-6 py-8 sm:px-10 sm:py-10"
     >
       <svg
         aria-hidden="true"
