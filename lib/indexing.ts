@@ -17,6 +17,7 @@ export const indexableStaticPaths = [
   "/capabilities",
   "/field-notes",
   "/field-notes/playbooks",
+  "/field-notes/sales-coaching",
   "/field-notes/enterprise-deal",
   "/field-notes/multithreading",
   "/field-notes/build-the-motion",

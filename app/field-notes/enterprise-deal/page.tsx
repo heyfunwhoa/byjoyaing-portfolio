@@ -1,3 +1,4 @@
+import { EvaluationDecisionPacket } from "@/components/field-notes/evaluation-decision-packet";
 import { completePageMetadata } from "@/lib/page-metadata";
 import { PageMain } from "@/components/page-main";
 import { EditorialArticle } from "@/components/editorial/editorial-article";
@@ -31,9 +32,11 @@ export default function EnterpriseDealPage() {
         <p className="mb-3 text-sm leading-6 text-muted">{section.orientation.body}</p>
         <Link href={links.experience.href} className="mb-4 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">{links.experience.label}</Link>
         <p className="mb-6 text-sm leading-7 text-muted">{section.disclaimer.body}</p>
+        <a href="#decision-packet" className="mb-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">Jump to the MEDDPICC decision packet</a>
         <section aria-label="Illustrative deal walkthrough" className="min-w-0 border-y border-border py-8">
           <DealJourney />
         </section>
+        <EvaluationDecisionPacket />
         <section className="mt-10">
           <h2 className="font-display text-3xl">{section.learning.heading}</h2>
           <p className="mt-3 text-base leading-7 text-muted">

@@ -202,7 +202,8 @@ export const salesPlaybooks = [
     measures: "Observed task performance, repeated application and learner feedback. Course attendance or reading completion does not establish readiness.",
     advanceEvidence: "The learner demonstrates the agreed task and can explain the reasoning and next action.",
     pauseWhen: "The evidence does not identify a skill gap, prerequisites are missing or the rubric rewards activity instead of the intended behavior.",
-    next: "Build a fictional discovery coaching session with a first attempt, feedback and a second attempt.",
+    next: "Use the worked discovery session to compare attempts, then coach one observable behavior.",
+    guide: { href: "/field-notes/sales-coaching", label: "Open the discovery coaching example" },
     connections: [
       { sourceId: "gtm-revenue-os", contribution: "Use the existing sales-process reference to choose the task and its evidence criteria." },
       { sourceId: "truffle-camp", contribution: "Explore a security-training example of practice and feedback; adapt the learning pattern for sales." },
