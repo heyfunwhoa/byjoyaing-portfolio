@@ -3,31 +3,35 @@
 
 :root {
   --background: #f3efe6;
-  --foreground: #1b211d;
-  /* Muted stays the secondary text color. Quiet fills use --surface-sage. */
-  --muted: #4a504b;
-  --muted-foreground: #4a504b;
-  --accent: #8a4b2a;
+  --foreground: #232936;
+  /* Muted stays the secondary text color. Quiet fills use editorial surface tokens. */
+  --muted: #5f6472;
+  --muted-foreground: #5f6472;
+  --accent: #8a6040;
   --accent-foreground: #fbf8f2;
   --card: #fbf8f2;
-  --card-foreground: #1b211d;
+  --card-foreground: #232936;
   --popover: #fbf8f2;
-  --popover-foreground: #1b211d;
-  --primary: #8a4b2a;
+  --popover-foreground: #232936;
+  --primary: #8a6040;
+  --primary-hover: #795133;
   --primary-foreground: #fbf8f2;
-  --secondary: #dde3d7;
-  --secondary-foreground: #1b211d;
+  --secondary: #e5e4e9;
+  --secondary-foreground: #232936;
   /* No brand error red. Destructive actions use charcoal until the guide adds one. */
-  --destructive: #1b211d;
+  --destructive: #232936;
   --border: #cfc3b3;
-  --input: #cfc3b3;
-  --ring: #8a4b2a;
+  --input: #8b8176;
+  --ring: #8a6040;
   /* Editorial surfaces extend, rather than replace, the foundation palette. */
-  --surface-sage: #dde3d7;
+  --surface-sage: #e5e4e9;
   --surface-mist: #dce6ed;
-  --surface-clay: #ead5c7;
-  --surface-dark: #1b211d;
+  --surface-clay: #eadcd0;
+  --surface-dark: #232936;
   --surface-dark-ink: #f3efe6;
+  --surface-dusk: #e8e0e8;
+  --celestial-accent: #b4a4b9;
+  --surface-dark-accent: #d6b99d;
 }
 
 @theme inline {
@@ -42,6 +46,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -53,6 +58,9 @@
   --color-surface-mist: var(--surface-mist);
   --color-surface-clay: var(--surface-clay);
   --color-surface-dark: var(--surface-dark);
+  --color-surface-dusk: var(--surface-dusk);
+  --color-celestial-accent: var(--celestial-accent);
+  --color-surface-dark-accent: var(--surface-dark-accent);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
