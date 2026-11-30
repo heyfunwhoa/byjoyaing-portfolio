@@ -62,7 +62,7 @@ export default function ExperiencePage() {
       <ExperienceTimeline related={related} />
       <details className="my-6 rounded-2xl border border-border bg-card p-5">
         <summary className="cursor-pointer py-1 text-lg font-semibold">
-          Explore related independent systems
+          Explore related builds
         </summary>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
           These links are portfolio evidence. They are not employer deployments. Revenue Planning, Revenue Intelligence, and the GTM Operating Plan run in gtm-revenue-os on a fictional book. A POC tracker is not in this portfolio.

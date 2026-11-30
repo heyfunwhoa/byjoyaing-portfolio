@@ -227,7 +227,7 @@ export default function AboutPage() {
               href="/side-quests"
               className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
             >
-              Independent experiments
+              Builds and experiments
             </Link>
           </li>
         </ul>
