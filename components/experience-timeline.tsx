@@ -2,7 +2,6 @@ import { roles } from "@/lib/portfolio";
 import Link from "next/link";
 import { TimelineTrack } from "@/components/timeline-track";
 import { riseIndex } from "@/lib/motion";
-import { Item, ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item";
 
 type RelatedLink = { href: string; label: string };
 
@@ -79,47 +78,43 @@ export function ExperienceTimeline({
             className="timeline-dot absolute top-2 -left-[0.3125rem] size-2.5 rounded-full border border-accent bg-background data-[reached=true]:bg-accent"
           />
           <h3 className="editorial-eyebrow text-muted">Earlier career</h3>
-          <ol className="mt-4 grid gap-3">
+          <ol className="mt-3 max-w-3xl border-b border-border">
             {earlier.map((role, index) => {
               const links = related[role.company] ?? [];
               return (
-                <Item
+                <li
                   key={role.company}
-                  asChild
-                  variant="outline"
                   style={riseIndex(index)}
-                  className="rise-in items-start rounded-xl bg-card p-4"
+                  className="rise-in grid gap-x-6 gap-y-1 border-t border-border py-5 sm:grid-cols-[6.5rem_minmax(0,1fr)]"
                 >
-                  <li>
-                    <ItemContent className="min-w-0">
-                      <ItemTitle className="flex-wrap gap-x-2 text-base">
-                        <span className="font-semibold">{role.company}</span>
-                        {"years" in role && role.years ? (
-                          <span className="font-normal text-muted">{role.years}</span>
+                  {"years" in role && role.years ? (
+                    <p className="text-sm font-medium tabular-nums text-accent sm:pt-0.5">{role.years}</p>
+                  ) : (
+                    <span aria-hidden="true" />
+                  )}
+                  <div className="min-w-0">
+                    <p className="text-base font-semibold">
+                      {role.company}
+                      <span className="font-normal text-muted">, {role.title}</span>
+                    </p>
+                    <p className="mt-1 max-w-2xl text-sm leading-6 text-pretty text-muted">{role.points[0]}</p>
+                    {role.points.length > 1 || links.length ? (
+                      <details className="mt-1">
+                        <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-sm text-sm font-semibold text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                          More about {role.company}
+                        </summary>
+                        {role.points.length > 1 ? (
+                          <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6 text-muted">
+                            {role.points.slice(1).map((point) => (
+                              <li key={point}>{point}</li>
+                            ))}
+                          </ul>
                         ) : null}
-                      </ItemTitle>
-                      <p className="text-sm font-medium">{role.title}</p>
-                      <ItemDescription className="line-clamp-none max-w-2xl text-pretty text-muted">
-                        {role.points[0]}
-                      </ItemDescription>
-                      {role.points.length > 1 || links.length ? (
-                        <details className="mt-1">
-                          <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-sm text-sm font-semibold text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-                            More about {role.company}
-                          </summary>
-                          {role.points.length > 1 ? (
-                            <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6 text-muted">
-                              {role.points.slice(1).map((point) => (
-                                <li key={point}>{point}</li>
-                              ))}
-                            </ul>
-                          ) : null}
-                          {links.length ? <RelatedLinks company={role.company} links={links} /> : null}
-                        </details>
-                      ) : null}
-                    </ItemContent>
-                  </li>
-                </Item>
+                        {links.length ? <RelatedLinks company={role.company} links={links} /> : null}
+                      </details>
+                    ) : null}
+                  </div>
+                </li>
               );
             })}
           </ol>
