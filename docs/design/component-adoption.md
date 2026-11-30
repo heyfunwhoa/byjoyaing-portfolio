@@ -618,3 +618,9 @@ A Key’s Day uses the existing `ProjectEvidence` and `ProjectPreview` slots. Th
 ## Field Notes discovery and coaching
 
 The discovery notebook pairs a numbered contents list with keyboard-operable tabs and a ruled writing area. A native disclosure holds the index on phones. The accepted Field Notes notebook uses its original local stylesheet and embedded-font licenses. The coaching page uses the portfolio breadcrumb, page shell, editorial headings and native disclosure. Both entries use the same fictional buyer. The coaching handoff opens a separate tab and uses a fixed public address. Call text stays in the open document until the visitor copies or downloads it.
+
+## Field Notes index and Playbook Library
+
+The index starts with the seller’s notebook and the manager’s coaching exercise for the same fictional call. Three task-based guide cards follow. The Playbook Library holds the sales and marketing outlines and both planning calculators. More published reading and professional work follow the library links on the index.
+
+Adapted the Field Notes portion of PR #386 for the current notebook and coaching routes. The index uses the collection illustration, existing color tokens, a paired mobile-first panel and native links. The library uses the existing section menu and native disclosures. Each outline has a shareable fragment. Legacy fragments on the index forward to the library and expose ordinary links without JavaScript. The calculator inputs and calculations are unchanged.

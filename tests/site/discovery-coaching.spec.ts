@@ -3,8 +3,8 @@ import { expect, test } from "@playwright/test";
 test("the fictional coaching handoff preserves the seller’s open notebook", async ({ page, context }) => {
   await page.goto("/field-notes");
   const practice = page.locator("#discovery-practice");
-  await expect(practice.getByRole("link", { name: /Sales coaching and onboarding/ })).toHaveAttribute("href", "/field-notes/sales-coaching");
-  await practice.getByRole("link", { name: /Enterprise discovery notebook/ }).click();
+  await expect(practice.getByRole("link", { name: "Coach this call" })).toHaveAttribute("href", "/field-notes/sales-coaching");
+  await practice.getByRole("link", { name: "Open the notebook" }).click();
   await page.getByRole("tab", { name: "Prepare" }).press("ArrowRight");
   await page.getByLabel("Problem in the buyer’s words").fill("The team rebuilds the evidence list.");
   await page.getByRole("tab", { name: "Review" }).click();
