@@ -20,7 +20,7 @@ export default function Icon() {
           style={{
             width: 18,
             height: 18,
-            border: "2px solid #8a4b2a",
+            border: "2px solid #8a6040",
           }}
         />
       </div>
