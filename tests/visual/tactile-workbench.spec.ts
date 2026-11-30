@@ -32,3 +32,18 @@ test("component inspection and containment",async({page})=>{
   await expect(card.getByRole("slider",{name:"Lower threshold"})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test("catalog search, category filters and reset", async ({page})=>{
+  const search=page.getByRole("searchbox",{name:"Find an interaction"});
+  await expect(page.getByText("31 of 31 demonstrations",{exact:true})).toBeVisible();
+  await search.fill("multi-thumb");
+  await expect(page.getByText("1 of 31 demonstrations",{exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Multi-thumb range",exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Before and after",exact:true})).toBeHidden();
+  await page.getByRole("group",{name:"Interaction category"}).getByRole("button",{name:"Motion",exact:true}).click();
+  await expect(page.getByText("0 of 31 demonstrations",{exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Clear filters"}).click();
+  await expect(page.getByText("31 of 31 demonstrations",{exact:true})).toBeVisible();
+  await page.getByRole("group",{name:"Preview width"}).getByRole("button",{name:"Phone",exact:true}).click();
+  expect((await page.locator("[data-tactile-canvas]").boundingBox())!.width).toBeLessThanOrEqual(390);
+});
