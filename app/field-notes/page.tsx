@@ -44,6 +44,7 @@ export default function FieldNotesPage() {
         </p>
         <nav aria-label="Field Notes sections" className="mt-7 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
           <a className="inline-flex min-h-11 items-center text-accent underline underline-offset-4" href="#featured">Published guides</a>
+          <a className="inline-flex min-h-11 items-center text-accent underline underline-offset-4" href="#discovery-practice">Discovery practice</a>
           <a className="inline-flex min-h-11 items-center text-accent underline underline-offset-4" href="#sales-playbooks">Sales playbooks</a>
           <a className="inline-flex min-h-11 items-center text-accent underline underline-offset-4" href="#marketing-playbooks">Marketing playbooks</a>
           <a className="inline-flex min-h-11 items-center text-accent underline underline-offset-4" href="#private">Private work</a>
@@ -102,6 +103,20 @@ export default function FieldNotesPage() {
             </Link>
             </Fragment>
           ))}
+        </div>
+      </section>
+      <section id="discovery-practice" aria-labelledby="discovery-practice-heading" className="border-b border-border py-10">
+        <h2 id="discovery-practice-heading" className="editorial-section-title">Run a discovery call. Coach the next one.</h2>
+        <p className="mt-3 max-w-2xl leading-7 text-muted">Follow the same fictional buyer from a first conversation to a new seller’s coaching session.</p>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          <a href="/field-notes/discovery-notebook" className="card-lift block rounded-xl border border-border bg-surface-clay p-5 hover:border-accent">
+            <h3 className="font-display text-xl">Enterprise discovery notebook</h3>
+            <p className="mt-2 leading-7 text-muted">Write down the buyer’s words, read back the impact and draft a follow-up.</p>
+          </a>
+          <Link href="/field-notes/sales-coaching" className="card-lift block rounded-xl border border-border bg-card p-5 hover:border-accent">
+            <h3 className="font-display text-xl">Sales coaching and onboarding</h3>
+            <p className="mt-2 leading-7 text-muted">Replay one question with a new AE and decide what would justify advancing the deal.</p>
+          </Link>
         </div>
       </section>
       <section id="sales-playbooks" aria-labelledby="sales-playbooks-heading" className="scroll-mt-24 border-b border-border py-12">
