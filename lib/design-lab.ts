@@ -22,7 +22,7 @@ export const labFilters = [
   {
     id: "work",
     label: "Professional Work",
-    description: "Classified as work. This is field practice, not an independent build.",
+    description: "Classified as work. This is field practice, not a personal build.",
   },
   {
     id: "side-quest",

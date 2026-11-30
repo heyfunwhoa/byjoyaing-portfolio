@@ -22,7 +22,7 @@ export default function CapabilitiesPage() {
           Commercial judgment. Practical systems.
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-          Explore how I approach enterprise selling, people development and repeatable GTM work. Each area connects professional experience with clearly labeled independent examples.
+          Explore how I approach enterprise selling, people development and repeatable GTM work. Each area connects professional experience with clearly labeled personal builds, made outside employer work.
         </p>
       </section>
       <ul className="grid gap-4 py-12 md:grid-cols-2">

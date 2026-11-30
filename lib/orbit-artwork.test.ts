@@ -125,3 +125,13 @@ test("collection illustrations have dark variants selected by the site theme", (
     assert.doesNotMatch(svg, /#232936|#8a6040|<script|foreignObject/i);
   }
 });
+
+test("orbit artwork uses explicit theme and approved dark asset", () => {
+  const artwork = read("components/orbit-artwork.tsx");
+  const css = read("app/globals.css");
+  assert.match(artwork, /orbitArtFor\("charcoal", "charcoal"\)/);
+  assert.match(artwork, /orbit-art-light/);
+  assert.match(artwork, /orbit-art-dark/);
+  assert.match(css, /html\.dark \.orbit-art-light \{ display: none; \}/);
+  assert.match(css, /html\.dark \.orbit-art-dark \{ display: block; \}/);
+});

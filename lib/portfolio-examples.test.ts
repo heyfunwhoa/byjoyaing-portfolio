@@ -41,7 +41,7 @@ test("guided examples retain fixture provenance and do not invent real observati
 });
 
 test("the account examples distinguish employer work from independent research and link both kinds of evidence", () => {
-  assert.deepEqual(accountRecords.map((item) => item.kind), ["Field work", "Field work", "Independent research"]);
+  assert.deepEqual(accountRecords.map((item) => item.kind), ["Field work", "Field work", "Personal research"]);
   for (const record of accountRecords) {
     assert.match(record.source.href, /^https:/);
     assert.match(record.artifact.href, /^\//);
