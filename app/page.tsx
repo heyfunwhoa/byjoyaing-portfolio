@@ -197,7 +197,7 @@ export default function Home() {
               {sideQuest.title}
             </h2>
             <p className="mt-4 max-w-xl text-base leading-7">{sideQuest.summary}</p>
-            <Marginalia>A side project. See the walkthrough for its scope and limitations.</Marginalia>
+            <Marginalia>A personal build, not employer work. See the walkthrough for its scope and limitations.</Marginalia>
           </div>
           <div className="min-w-0">
             <dl className="grid max-w-xl gap-4 border-l-2 border-border pl-5">
