@@ -80,5 +80,5 @@ export function featuredSideQuestSlides(): FeaturedSlide[] {
 
 export const featuredSourceLabel: Record<FeaturedSource, string> = {
   employer: "Employer work",
-  independent: "Independent · Side Quest",
+  independent: "Personal build · Side Quest",
 };
