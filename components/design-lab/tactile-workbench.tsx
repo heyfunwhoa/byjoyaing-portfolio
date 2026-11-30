@@ -11,6 +11,7 @@ const scenes = ["Workshop", "Atlas", "Music", "Creative projects"] as const;
 const panel = "min-w-0 rounded-xl border border-border bg-card p-5";
 const control = "min-h-11 w-full cursor-pointer accent-[var(--accent)]";
 export function TactileWorkbench() {
+  const [previewWidth, setPreviewWidth] = useState("Full");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<TactileCategory>("All");
   const visible = matchingTactileTitles(query, category);
@@ -31,9 +32,12 @@ export function TactileWorkbench() {
         <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Interaction category">{tactileCategories.map(kind=><button key={kind} type="button" aria-pressed={category===kind} onClick={()=>setCategory(kind)} className="min-h-11 rounded-md border border-input px-3 text-sm aria-pressed:bg-surface-dusk">{kind}</button>)}</div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2"><p role="status" className="text-sm text-muted">{visible.size} of {tactileCatalog.length} demonstrations</p><button type="button" onClick={()=>{setQuery("");setCategory("All");}} className="min-h-11 rounded-md border border-input px-3 text-sm">Clear filters</button></div>
         {visible.size===0&&<p className="text-sm">No matches. Try a different term or clear the filters.</p>}
+        <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Preview width"><span className="text-sm font-medium">Canvas width</span>{["Full","Tablet","Phone"].map(width=><button key={width} type="button" aria-pressed={previewWidth===width} onClick={()=>setPreviewWidth(width)} className="min-h-11 rounded-md border border-input px-3 text-sm aria-pressed:bg-surface-dusk">{width}</button>)}</div>
+        <p className="mt-2 text-xs text-muted">Canvas width limits the preview container; it does not emulate a browser viewport or touch device.</p>
         <p className="mt-2 text-xs text-muted">Prototype catalog. Destination tags indicate possible applications, not verified deployments.</p>
       </div>
-      <div className="mt-5 grid gap-4 md:grid-cols-2">
+      <div data-tactile-canvas className="mx-auto min-w-0 w-full" style={{maxWidth:previewWidth==="Phone"?390:previewWidth==="Tablet"?768:undefined}}>
+      <div className="mt-5 grid gap-4" style={{gridTemplateColumns:previewWidth==="Phone"?"minmax(0,1fr)":undefined}}>
         <article className={panel} hidden={!visible.has("Before and after")}>
           <h3 className="font-semibold">Before and after</h3>
           <div className="relative mt-4 aspect-video overflow-hidden rounded-lg border border-border bg-surface-dusk p-4">
@@ -91,6 +95,7 @@ export function TactileWorkbench() {
       </div>
       <TactileExtras visible={visible} />
       <TactileAdvanced visible={visible} />
+      </div>
     </section>
   );
 }
