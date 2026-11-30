@@ -90,8 +90,8 @@ const sources: DirectorySource[] = [
   {
     slug: "account-intelligence",
     categories: ["Account & Market Intelligence"],
-    role: "I wrote field playbooks and published a source-linked company research brief.",
-    scope: "Rapid7 and Truffle Security field work, plus independent research on LimaCharlie.",
+    role: "I wrote field playbooks and built discovery and evaluation resources.",
+    scope: "Rapid7 and Truffle Security field work, plus a fictional research walkthrough.",
     sampleNote: null,
     technologies: "Next.js walkthrough on this page.",
     featuredOrder: 1,
