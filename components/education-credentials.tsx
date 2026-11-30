@@ -20,6 +20,7 @@ type Mark = {
 
 // Match the institution or credential name rather than the editable list's order.
 // Items without a known mark keep their text and simply render without media.
+// Marks sit on a fixed ivory tile in both themes: third-party logos are not recolored.
 const schoolMarks: Mark[] = [
   {
     name: "The University of Texas at Austin",
@@ -120,7 +121,7 @@ export function EducationCredentials({
                 {credential.mark ? (
                   <ItemMedia
                     aria-hidden="true"
-                    className="h-16 w-28 rounded-lg border border-border bg-card px-3 sm:w-32"
+                    className="h-16 w-28 rounded-lg border border-border bg-surface-dark-ink px-3 sm:w-32"
                   >
                     <Image
                       src={credential.mark.src}
