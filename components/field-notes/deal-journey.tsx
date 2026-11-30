@@ -30,7 +30,13 @@ export function DealJourney() {
           account, customer conversation, completed evaluation, or result.
         </p>
       </div>
-      <div className="mt-6 grid grid-cols-2 gap-2 md:grid-cols-3" role="group" aria-label="Choose deal decision">
+      <div className="mt-6 rounded-xl border border-border bg-card p-4">
+        <label className="block text-sm font-medium" htmlFor="deal-decision-scrubber">Explore the deal journey: {selected + 1} of {dealStages.length}</label>
+        <input id="deal-decision-scrubber" type="range" min={0} max={dealStages.length - 1} step={1} value={selected} aria-valuetext={stage.name} onChange={(event) => setSelected(Number(event.target.value))} className="min-h-11 w-full cursor-pointer accent-[var(--accent)]" />
+        <div className="flex justify-between gap-2 text-xs text-muted"><span>{dealStages[0].name}</span><span className="text-right">{dealStages[dealStages.length - 1].name}</span></div>
+        <p className="mt-2 text-xs leading-5 text-muted">Drag, use arrow keys, or select a decision below. This shows your position in the illustrative journey, not deal readiness.</p>
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-3" role="group" aria-label="Choose deal decision">
         {dealStages.map((item, index) => (
           <button
             key={item.name}
