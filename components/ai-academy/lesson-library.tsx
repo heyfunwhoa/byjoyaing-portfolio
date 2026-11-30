@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { Search, ArrowDown, Check } from "lucide-react";
+import { Search, ArrowDown, Check, ChevronDown } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import type { Lesson } from "@/lib/ai-academy";
 import {
   academyResources,
   availabilityLabels,
+  getLessonGuidance,
 } from "@/lib/academy/lesson-guidance";
 import { getLessonTopic, lessonTopics } from "@/lib/academy/topics";
 
@@ -41,6 +43,14 @@ export function LessonLibrary({
     ),
   );
   const activeTopic = getLessonTopic(active)?.id;
+  const titleOf = (slug: string) =>
+    lessons.find((lesson) => lesson.slug === slug)?.title ?? slug;
+  /** Prerequisites from other topics; same-topic ones are the rows above. */
+  const crossTopicPrerequisites = (slug: string) =>
+    (getLessonGuidance(slug)?.prerequisites ?? []).filter(
+      (prerequisite) =>
+        getLessonTopic(prerequisite)?.id !== getLessonTopic(slug)?.id,
+    );
   const groups = lessonTopics
     .map((topic) => {
       const all = lessons.filter(
@@ -136,24 +146,31 @@ export function LessonLibrary({
                   if (next !== open)
                     setToggled((current) => ({ ...current, [group.id]: next }));
                 }}
-                className="rounded-lg border border-border bg-background px-3 open:border-accent"
+                className="group rounded-lg border border-border bg-background px-3 open:border-accent"
               >
-                <summary className="min-h-11 cursor-pointer rounded-sm py-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-                  <span className="text-sm font-semibold">{group.title}</span>
-                  <span className="mt-0.5 block text-xs text-muted">
-                    {group.all.length}{" "}
-                    {group.all.length === 1 ? "lesson" : "lessons"} ·{" "}
-                    {group.minutes} min
-                    {group.done > 0 && (
-                      <>
-                        {" "}
-                        · {group.done} of {group.all.length} reviewed
-                      </>
-                    )}
+                <summary className="flex min-h-11 cursor-pointer items-start justify-between gap-3 rounded-sm py-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                  <span>
+                    <span className="text-sm font-semibold">{group.title}</span>
+                    <span className="mt-0.5 block text-xs text-muted">
+                      {group.all.length}{" "}
+                      {group.all.length === 1 ? "lesson" : "lessons"} ·{" "}
+                      {group.minutes} min
+                      {group.done > 0 && (
+                        <>
+                          {" "}
+                          · {group.done} of {group.all.length} reviewed
+                        </>
+                      )}
+                    </span>
                   </span>
+                  <ChevronDown
+                    size={16}
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 text-muted transition-transform group-open:rotate-180"
+                  />
                 </summary>
                 <ul className="space-y-1 pb-3">
-                  {group.shown.map((lesson) => (
+                  {group.shown.map((lesson, index) => (
                     <li key={lesson.slug}>
                       <button
                         type="button"
@@ -163,18 +180,43 @@ export function LessonLibrary({
                         }
                         className={`min-h-11 w-full rounded-lg border p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${active === lesson.slug ? "border-accent bg-card" : "border-transparent hover:border-border hover:bg-card"}`}
                       >
-                        <span className="text-xs text-muted">
-                          {lesson.level} · {lesson.minutes} min
-                        </span>
-                        <span className="mt-1 block text-sm leading-6 font-semibold">
-                          {lesson.title}
-                        </span>
-                        {reviewed.includes(lesson.slug) && (
-                          <span className="mt-1 flex items-center gap-1 text-xs text-muted">
-                            <Check size={12} aria-hidden="true" /> Reviewed this
-                            session
+                        <span className="flex items-start justify-between gap-2">
+                          <span className="min-w-0">
+                            <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+                              <span>
+                                {lesson.level} · {lesson.minutes} min
+                              </span>
+                              {!searching && index === 0 && (
+                                <Badge variant="outline">Start here</Badge>
+                              )}
+                              {getLessonGuidance(lesson.slug)?.practice && (
+                                <Badge variant="outline">
+                                  Hands-on practice
+                                </Badge>
+                              )}
+                            </span>
+                            <span className="mt-1 block text-sm leading-6 font-semibold">
+                              {lesson.title}
+                            </span>
+                            {(() => {
+                              const before = crossTopicPrerequisites(
+                                lesson.slug,
+                              );
+                              return before.length ? (
+                                <span className="mt-1 block text-xs leading-5 text-muted">
+                                  After: {titleOf(before[0])}
+                                  {before.length > 1 &&
+                                    ` and ${before.length - 1} more`}
+                                </span>
+                              ) : null;
+                            })()}
                           </span>
-                        )}
+                          {reviewed.includes(lesson.slug) && (
+                            <Badge variant="secondary" className="mt-0.5">
+                              <Check aria-hidden="true" /> Reviewed
+                            </Badge>
+                          )}
+                        </span>
                       </button>
                     </li>
                   ))}

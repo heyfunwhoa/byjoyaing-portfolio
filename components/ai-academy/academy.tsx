@@ -402,6 +402,27 @@ export function Academy() {
                 are separate; neither is marked passed by this button.
               </span>
             </div>
+            <div aria-live="polite">
+              {reviewed.includes(lesson.slug) &&
+                position >= 0 &&
+                position < sequence.length - 1 && (
+                  <p className="mt-3 text-sm leading-6">
+                    <span className="text-muted">Up next: </span>
+                    <button
+                      type="button"
+                      className="min-h-11 text-left font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      onClick={() =>
+                        selectLesson(
+                          sequence[position + 1].slug,
+                          Boolean(selectedPath),
+                        )
+                      }
+                    >
+                      {sequence[position + 1].title}
+                    </button>
+                  </p>
+                )}
+            </div>
             {!lesson.companion && guidance?.guide ? (
               <a
                 href={guidance.guide.href}
