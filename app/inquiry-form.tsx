@@ -11,7 +11,7 @@ import {
 type Status = "idle" | "sending" | "sent" | "error";
 
 const fieldClass =
-  "h-11 rounded-md border border-border bg-background px-3 text-base text-foreground outline-none focus:border-accent";
+  "h-11 rounded-md border border-input bg-background px-3 text-base text-foreground outline-none focus:border-accent";
 
 export function InquiryForm({
   selectedPlaybook,
@@ -105,14 +105,14 @@ export function InquiryForm({
           defaultValue={selectedPlaybook ? `I'd like to learn more about ${selectedPlaybook}. ` : ""}
           placeholder="What would you like to discuss?"
           rows={5}
-          className="rounded-md border border-border bg-background px-3 py-2 text-base text-foreground outline-none focus:border-accent"
+          className="rounded-md border border-input bg-background px-3 py-2 text-base text-foreground outline-none focus:border-accent"
         />
       </label>
       <button
         type="submit"
         aria-disabled={status === "sending"}
         aria-busy={status === "sending"}
-        className="inline-flex h-11 items-center justify-center rounded-md bg-accent px-5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90 aria-disabled:cursor-wait aria-disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none"
+        className="inline-flex h-11 items-center justify-center rounded-md bg-accent px-5 text-sm font-medium text-accent-foreground transition-colors hover:bg-[#795133] aria-disabled:cursor-wait aria-disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none"
       >
         <span className="sr-only">Send message</span>
         <span aria-hidden="true">
