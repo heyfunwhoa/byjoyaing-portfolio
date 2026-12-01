@@ -276,7 +276,7 @@ export const roles = [
     title: "Enterprise Account Executive, Strategic",
     category: "Threat intelligence, cloud, and application security",
     points: [
-      "Full-cycle strategic sales across complex enterprise accounts, including significant threat-intelligence opportunities.",
+      "Full-cycle strategic sales across complex enterprise accounts, including threat-intelligence opportunities.",
       "Wrote threat-intelligence playbooks the portfolio team used, and served as the field resource for that motion.",
     ],
   },
