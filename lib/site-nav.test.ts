@@ -112,7 +112,7 @@ test("contact offers one form with editable work-example context", () => {
   assert.equal((form.match(/<form\b/g) ?? []).length, 1);
   assert.doesNotMatch(form, /sampleFocus|chooseMode|Contact type/);
   assert.match(form, /defaultValue=\{selectedPlaybook/);
-  assert.match(form, /does not unlock private files/);
+  assert.match(form, /I review requests for work examples individually/);
   assert.match(form, /id="access"/);
   assert.match(form, /id="write"/);
 });

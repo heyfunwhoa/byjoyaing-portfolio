@@ -15,7 +15,7 @@ const nodes = [-90, 150, 30].map((degrees) => {
 
 const sourceLabel: Record<EvidenceSource, string> = {
   employer: "Employer work",
-  independent: "Independent · Side Quest",
+  independent: "Personal build · Side Quest",
 };
 
 type OrbitSelection = "center" | number;
@@ -55,7 +55,7 @@ export function CapabilityOrbit({ artwork = true }: { artwork?: boolean }) {
 
   return (
     <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start">
-      <div className="relative overflow-hidden rounded-2xl bg-foreground p-6 text-background [--ring:var(--surface-dark-accent)] sm:p-8">
+      <div className="relative overflow-hidden rounded-2xl bg-surface-dark p-6 text-surface-dark-ink [--ring:var(--surface-dark-accent)] sm:p-8">
         {artwork ? null : <GeometricMotif className="inset-0" />}
         <div className="relative mx-auto aspect-square w-full max-w-[21rem]">
           {artwork ? (
@@ -64,8 +64,8 @@ export function CapabilityOrbit({ artwork = true }: { artwork?: boolean }) {
           <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
             {artwork ? null : (
               <>
-                <circle cx="50" cy="50" r={RADIUS} fill="none" stroke="var(--background)" strokeWidth="0.35" opacity="0.55" />
-                <circle cx="50" cy="50" r="27" fill="none" stroke="var(--background)" strokeWidth="0.25" strokeDasharray="0.8 1.8" opacity="0.4" />
+                <circle cx="50" cy="50" r={RADIUS} fill="none" stroke="var(--surface-dark-ink)" strokeWidth="0.35" opacity="0.55" />
+                <circle cx="50" cy="50" r="27" fill="none" stroke="var(--surface-dark-ink)" strokeWidth="0.25" strokeDasharray="0.8 1.8" opacity="0.4" />
               </>
             )}
             {nodes.map((node, index) => (
@@ -78,7 +78,7 @@ export function CapabilityOrbit({ artwork = true }: { artwork?: boolean }) {
                 strokeWidth={pillarIndex === index ? 0.6 : 0.3}
                 pathLength={1}
                 className={pillarIndex === index ? styles.connection : undefined}
-                stroke={pillarIndex === index ? "var(--surface-dark-accent)" : "var(--background)"}
+                stroke={pillarIndex === index ? "var(--surface-dark-accent)" : "var(--surface-dark-ink)"}
                 opacity={pillarIndex === index ? 1 : 0.3}
               />
             ))}
@@ -91,8 +91,8 @@ export function CapabilityOrbit({ artwork = true }: { artwork?: boolean }) {
             onClick={() => setSelected("center")}
             className={`${styles.node} absolute top-1/2 left-1/2 z-10 flex aspect-square w-[30%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border p-2 text-center text-sm leading-tight font-semibold sm:w-[34%] ${
               selected === "center"
-                ? "border-surface-dark-accent bg-background text-foreground"
-                : "border-background/50 bg-background text-foreground hover:border-surface-dark-accent"
+                ? "border-surface-dark-accent bg-surface-dark-ink text-surface-dark"
+                : "border-surface-dark-ink/50 bg-surface-dark-ink text-surface-dark hover:border-surface-dark-accent"
             }`}
           >
             {orbitCenter.label}
@@ -117,13 +117,13 @@ export function CapabilityOrbit({ artwork = true }: { artwork?: boolean }) {
                   style={{ left: `${nodes[index].x}%`, top: `${nodes[index].y}%` }}
                   className={`${styles.node} absolute z-10 inline-flex min-h-11 -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border px-2 text-xs font-semibold whitespace-nowrap sm:px-4 sm:text-sm transition-colors duration-200 ${
                     active
-                      ? "border-surface-dark-accent bg-background text-foreground"
-                      : "border-background/50 bg-foreground text-background hover:border-surface-dark-accent"
+                      ? "border-surface-dark-accent bg-surface-dark-ink text-surface-dark"
+                      : "border-surface-dark-ink/50 bg-surface-dark text-surface-dark-ink hover:border-surface-dark-accent"
                   }`}
                 >
                   <span
                     aria-hidden="true"
-                    className={`size-2 rounded-full transition-colors duration-200 ${active ? "bg-accent" : "bg-background/70"}`}
+                    className={`size-2 rounded-full transition-colors duration-200 ${active ? "bg-accent" : "bg-surface-dark-ink/70"}`}
                   />
                   {pillar.label}
                 </button>
@@ -131,7 +131,7 @@ export function CapabilityOrbit({ artwork = true }: { artwork?: boolean }) {
             })}
           </div>
         </div>
-        <p className="relative mt-6 text-sm leading-6 text-background">
+        <p className="relative mt-6 text-sm leading-6 text-surface-dark-ink">
           Select the center or a pillar to see the evidence around it.
         </p>
       </div>
