@@ -267,7 +267,7 @@ export const roles = [
     category: "Threat intelligence and network / AI security",
     points: [
       "Greenfield territory, and a coach for newer sellers on discovery, competitive positioning, and value-based selling.",
-      "Built product and industry training and onboarding resources that shortened new-rep ramp.",
+      "Built product and industry training and onboarding resources for new reps.",
     ],
   },
   {

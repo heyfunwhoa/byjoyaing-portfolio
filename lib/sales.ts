@@ -158,16 +158,16 @@ const salesProfiles: Array<Omit<SalesProfile, keyof CapabilityFacts>> = [
     decision:
       "Whether this person can talk to a Head of AppSec without overclaiming coverage.",
     myRole:
-      "I have already done the field version of this work: discovery frameworks and a self-serve onboarding resource at Truffle, industry training at Darktrace, discovery templates at Forcepoint, threat-intelligence playbooks at Rapid7, and ramp resources at Websense. Truffle Camp is the product I designed on top of that pattern. It is not those assets.",
+      "I have already done the field version of this work: discovery frameworks and product training for new hires at Truffle, industry training at Darktrace, discovery templates at Forcepoint, threat-intelligence playbooks at Rapid7, and ramp resources at Websense. Truffle Camp is the product I designed on top of that pattern. It is not those assets.",
     maturityDetail:
-      "A separate training app implements the camp map, Trailhead, one synthetic Dig Site mission, decision feedback, and browser-local progress. This page includes a sample module. The Darktrace ramp result belongs to the training I created there.",
+      "A separate training app implements the camp map, Trailhead, one synthetic Dig Site mission, decision feedback, and browser-local progress. This page includes a sample module.",
     fieldAsset:
       "Discovery frameworks, onboarding material, industry training, and playbooks that teams used.",
     proposedSoftware:
       "Verification Lab, Risk Room, Handoff Desk, and Field Brief are later camp days. Atlas integration is planned; source repository is private.",
     links: [],
     result: {
-      kind: "measured",
+      kind: "to-test",
       text: "The Darktrace training and the Truffle onboarding resource are field work. Camp is independent software built from that pattern; no learner outcome study has been completed.",
     },
     related: [

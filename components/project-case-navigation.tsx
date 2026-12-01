@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { CollectionBreadcrumb } from "@/components/breadcrumb-trail";
 import { categoryFromSlug, filterDirectoryProjects, lifecycleStages } from "@/lib/project-directory";
 import { sideQuestDirectoryLabel, type TrailItem } from "@/lib/collection-trail";
+import { kindForPathname } from "@/lib/portfolio-kind";
 
 function directoryFilters(params: { get: (key: string) => string | null } | null) {
   const filters = new URLSearchParams();
@@ -28,15 +29,18 @@ export function ProjectCaseBreadcrumb({ items }: { items: readonly TrailItem[] }
 
 export function ProjectReturnLink({ sidebar = false }: { sidebar?: boolean }) {
   const params = useSearchParams();
+  const pathname = usePathname();
   const filters = directoryFilters(params);
   const query = filters.toString();
-  const href = `/projects${query ? `?${query}` : ""}#directory`;
   const fromDirectory = params?.get("from") === "projects";
+  // Professional Work cases return to Work unless the reader arrived from the directory.
+  const work = kindForPathname(pathname ?? "") === "work" && !fromDirectory;
+  const href = work ? "/work" : `/projects${query ? `?${query}` : ""}#directory`;
   return (
     <Link href={href} className={sidebar
       ? "link-rule inline-flex min-h-11 w-fit items-center text-sm font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       : "inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"}>
-      {fromDirectory ? "Back to your project results" : sidebar ? "Browse all side quests" : "Back to all side quests"}
+      {fromDirectory ? "Back to your project results" : work ? "Back to Work" : sidebar ? "Browse all side quests" : "Back to all side quests"}
     </Link>
   );
 }
