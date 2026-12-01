@@ -17,7 +17,7 @@ const categories = [
     title: "Enterprise Sales",
     evidenceLabel: "Complex cybersecurity deals",
     description:
-      "Full-cycle enterprise selling at Truffle Security, Darktrace, Rapid7 and Forcepoint: new logos, expansion, greenfield territory and strategic threat-intelligence opportunities.",
+      "Hands-on, full-cycle enterprise selling at Truffle Security, Darktrace, Rapid7 and Forcepoint: new logos, expansion, greenfield territory and strategic threat-intelligence opportunities, with evidence for each stage of the sale.",
     Icon: Crosshair,
   },
   {

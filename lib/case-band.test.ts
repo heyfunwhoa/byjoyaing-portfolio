@@ -5,14 +5,16 @@ import test from "node:test";
 const read = (file: string) =>
   readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 
-test("source guard: Work case studies keep the five fields in order, with no invented outcome step", () => {
+test("source guard: Work case studies keep the seven-part structure in order, with outcomes limited to verified evidence", () => {
   const study = read("components/editorial/professional-case-study.tsx");
   const headings = [
-    "Context",
-    "My contribution",
-    "Execution and decisions",
-    "What changed",
-    "What I learned",
+    "Business and customer context",
+    "Sales challenge",
+    "My responsibility",
+    "How I approached it",
+    "Key decisions and actions",
+    "Outcome, when verified",
+    "What it demonstrates",
   ];
   const positions = headings.map((heading) =>
     study.indexOf(`heading: "${heading}"`),

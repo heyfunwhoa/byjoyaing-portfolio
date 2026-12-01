@@ -1,5 +1,5 @@
 import { completePageMetadata } from "@/lib/page-metadata";
-import { EnterpriseStakeholderMap } from "@/components/editorial/enterprise-stakeholder-map";
+import { EnterpriseSellingEvidence } from "@/components/editorial/enterprise-selling-evidence";
 import { ProfessionalCaseStudy } from "@/components/editorial/professional-case-study";
 import { WorkExplorer } from "@/components/work-explorer";
 import type { Metadata } from "next";
@@ -50,19 +50,13 @@ export default function WorkPage() {
               key={story.id}
               title={story.title}
               context={story.context}
+              challenge={story.challenge}
               scope={story.scope}
               collaboration={story.collaboration}
               role={story.contribution}
-              example={story.id === "enterprise-selling" ? <EnterpriseStakeholderMap /> : undefined}
-              execution={
-                <>
-                  <p>{story.execution}</p>
-                  <p className="mt-3">
-                    <strong>Judgment behind the approach:</strong>{" "}
-                    {story.decision}
-                  </p>
-                </>
-              }
+              example={story.id === "enterprise-selling" ? <EnterpriseSellingEvidence /> : undefined}
+              execution={story.execution}
+              decisions={story.decision}
               evidence={story.evidence}
               reflection={story.takeaway}
               relatedItems={story.related}

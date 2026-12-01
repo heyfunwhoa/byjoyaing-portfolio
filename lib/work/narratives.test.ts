@@ -42,6 +42,7 @@ test("malformed Work narratives and missing required fields fail closed", () => 
     { reviewDue: "2026-02-30" },
     { lastReviewed: "yesterday" },
     { evidence: "" },
+    { challenge: " " },
   ])
     assert.throws(() => readWorkNarrative("enterprise-selling", { ...clone(), ...change }));
 

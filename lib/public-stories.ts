@@ -17,6 +17,8 @@ const facts: Record<
     related: [
       { label: "Experience and career history", href: "/experience", category: "Work" },
       { label: "Deal anatomy illustration", href: "/field-notes/enterprise-deal", category: "Field Notes" },
+      { label: "MEDDPICC decision packet (illustrative)", href: "/field-notes/enterprise-deal#decision-packet", category: "Field Notes" },
+      { label: "Discovery practice", href: "/field-notes#discovery-practice", category: "Field Notes" },
       { label: "Stakeholder mapping exercise", href: "/field-notes/multithreading", category: "Field Notes" },
     ],
   },
