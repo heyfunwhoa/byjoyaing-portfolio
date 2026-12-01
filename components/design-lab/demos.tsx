@@ -82,7 +82,7 @@ const surfaces = [
     href: "/side-quests",
     cta: "Open Side Quests",
     description:
-      "Independent research systems and software experiments, with their build stage visible.",
+      "Research builds and software experiments, with their build stage visible.",
     Icon: Compass,
     wash: "bg-surface-clay",
   },

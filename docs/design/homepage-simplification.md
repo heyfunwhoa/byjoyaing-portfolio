@@ -16,7 +16,7 @@ Positioning stays **Revenue & GTM Leader · Curious Builder**. The philosophy is
 | Home | Introduce Kristen and point visitors toward the strongest work | Who is Kristen, and which work should I open first? | Explore Work. About, Field Notes, Side Quests, or Contact when that is the question. |
 | About | Explain background, approach, values, and interests | What shaped the approach, and what matters besides the résumé? | Relevant professional work or writing, then a conversation. |
 | Work | Show professional contributions in selling, coaching, and GTM | What has Kristen done in the field? | A project page, Experience, or Contact. |
-| Field Notes | Share practical thinking and useful frameworks | How does she approach a selling or coaching problem? | One guide, then the related Work or Contact. |
+| Field Notes | Share practical thinking and useful frameworks | How does she approach a selling or coaching problem? | Practice the discovery call or coach it, read a sales guide, or browse the Playbook Library. Related reading and links to Work and Contact close the index. |
 | Side Quests | Introduce independent projects and learning experiences | What has she built or studied on her own? | One project, or Builder Academy for the deeper lesson. |
 | Project pages | Explain a problem, show the contribution, and offer one useful example | What was hard, what did she do, and what can I try? | The example, then a related note or Contact. |
 | Builder Academy | Hold the deeper learning experience, reached through Side Quests | Where do I practice the idea? | A lesson or lab, then back to Side Quests. |

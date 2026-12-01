@@ -15,13 +15,18 @@ export function OnThisPage({
   label = "On this page",
   heading = "On this page",
   className = "",
+  compact = false,
+  showCurrentSection = false,
 }: {
   items: OnThisPageItem[];
   label?: string;
   heading?: string;
   className?: string;
+  compact?: boolean;
+  showCurrentSection?: boolean;
 }) {
   const [active, setActive] = useState<string | null>(null);
+  const currentSection = showCurrentSection ? items.find(({ id }) => id === active) : undefined;
   const [bar, setBar] = useState<{ left: number; width: number } | null>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -77,7 +82,52 @@ export function OnThisPage({
       data-on-this-page
       className={`section-nav-motion sticky top-[var(--site-header-offset,4rem)] z-30 border-y border-border bg-background ${className}`}
     >
-      <div className="flex items-center gap-3">
+      {compact && (
+        <details
+          className="relative sm:hidden"
+          onKeyDown={(event) => {
+            if (event.key !== "Escape" || !event.currentTarget.open) return;
+            event.currentTarget.open = false;
+            event.currentTarget.querySelector("summary")?.focus();
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+          }}
+        >
+          <summary className="min-h-12 cursor-pointer content-center rounded-md px-3 text-sm font-semibold text-accent focus-visible:outline-2 focus-visible:-outline-offset-2">
+            {heading}
+            {currentSection && (
+              <span className="ml-2 text-xs underline decoration-2 underline-offset-4">
+                <span className="sr-only">. Current section: </span>{currentSection.label}
+              </span>
+            )}
+          </summary>
+          <ul className="absolute inset-x-0 top-full max-h-[50dvh] overflow-y-auto rounded-b-lg border border-border bg-card p-1 shadow-md">
+            {items.map(({ id, label: itemLabel }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  aria-current={active === id ? "location" : undefined}
+                  className="flex min-h-11 items-center rounded-md px-3 text-sm hover:bg-background focus-visible:outline-2 focus-visible:-outline-offset-2 aria-current:font-semibold"
+                  onClick={(event) => {
+                    const disclosure = event.currentTarget.closest("details");
+                    if (disclosure) disclosure.open = false;
+                    const target = document.getElementById(id);
+                    if (target) {
+                      target.tabIndex = -1;
+                      target.focus({ preventScroll: true });
+                    }
+                    setActive(id);
+                  }}
+                >
+                  {itemLabel}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      <div className={`${compact ? "hidden sm:flex" : "flex"} items-center gap-3`}>
         <p className="editorial-eyebrow hidden shrink-0 text-muted sm:block">{heading}</p>
         <div ref={scrollerRef} className="min-w-0 overflow-x-auto [scrollbar-width:none]">
           <ul ref={listRef} className="relative flex w-max gap-x-1">

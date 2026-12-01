@@ -45,8 +45,8 @@ test("project pages lead with the problem, the contribution, and one example", (
 test("collection openers state their jobs", () => {
   assert.match(source("components/editorial-bento.tsx"), /selling, coaching, and GTM/);
   assert.match(source("components/editorial-bento.tsx"), /Practical thinking and useful frameworks/);
-  assert.match(source("components/editorial-bento.tsx"), /Independent projects and learning experiences/);
+  assert.match(source("components/editorial-bento.tsx"), /Projects and learning experiences/);
   assert.match(source("app/work/page.tsx"), /selling, coaching, and GTM/);
-  assert.match(source("app/field-notes/page.tsx"), /Practical thinking and useful frameworks/);
+  assert.match(source("app/field-notes/page.tsx"), /A working notebook on how I sell and coach/);
   assert.match(source("app/contact/page.tsx"), /talk about the work/);
 });

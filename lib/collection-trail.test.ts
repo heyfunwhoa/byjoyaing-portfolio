@@ -38,7 +38,7 @@ test("source guard: case templates and Field Notes guides mount the breadcrumb",
     "components/field-asset-case.tsx": "WorkCaseBreadcrumb",
     "components/editorial/editorial-article.tsx": "FieldNoteBreadcrumb",
     "app/field-notes/multithreading/page.tsx": "FieldNoteBreadcrumb",
-    "app/field-notes/enterprise-deal/page.tsx": "EditorialArticle",
+    "app/field-notes/enterprise-deal/page.tsx": "FieldNoteBreadcrumb",
     "app/field-notes/build-the-motion/page.tsx": "FieldNoteBreadcrumb",
     "app/field-notes/developer-workstations/page.tsx": "FieldNoteBreadcrumb",
   };
@@ -60,7 +60,7 @@ test("homepage does not retell the Work field practice; Field Notes does not fak
   assert.match(home, /A side quest/);
   const notes = readFileSync(new URL("../app/field-notes/page.tsx", import.meta.url), "utf8");
   assert.match(notes, /id="featured"/);
-  assert.match(notes, /Exploring · Playbook outlines/);
+  assert.match(notes, /Playbook Library/);
   assert.doesNotMatch(notes, /Browse the collections/);
   assert.doesNotMatch(notes, /publicStories/);
   assert.doesNotMatch(notes, /href="\/field-notes\/strategic-account/);

@@ -52,12 +52,12 @@ export function FieldAssetCase({
       </section>
       <CaseStudyContents
         sections={[
-          { id: "problem", label: "The problem" },
-          { id: "contribution", label: "My contribution" },
-          { id: "example", label: "One example" },
+          { id: "contribution", label: "My role" },
+          { id: slug === "truffle-camp" ? "guided-example" : "example", label: "See the example" },
           { id: "used-in-field", label: "Field evidence" },
+          { id: "outcome", label: project.sales.result.kind === "measured" ? "What changed" : "Evidence and limits" },
+          { id: "problem", label: "The problem" },
           { id: "how-it-works", label: "How it works" },
-          { id: "outcome", label: "Outcome" },
         ]}
       />
       <section className="border-b border-border py-12">

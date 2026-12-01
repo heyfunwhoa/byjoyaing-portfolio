@@ -47,8 +47,8 @@ export function AccountIntelligenceCase() {
       </header>
       <CaseStudyContents
         sections={[
+          { id: "guided-example", label: "See the example" },
           { id: "workflow", label: "Field examples" },
-          { id: "guided-example", label: "Research example" },
           { id: "architecture", label: "How the brief works" },
           { id: "connected-title", label: "Related work" },
         ]}

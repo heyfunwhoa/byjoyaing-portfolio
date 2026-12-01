@@ -14,6 +14,7 @@ import {
 import { projectAction } from "@/lib/project-presentation";
 import { salesFor } from "@/lib/sales";
 import Link from "next/link";
+import { FileText, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 type QuestCard = {
@@ -141,7 +142,10 @@ export function FeaturedSideQuestStrip({
           className="mt-4 flex w-full min-w-0 max-w-full snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 focus-visible:outline-2 focus-visible:outline-ring motion-reduce:scroll-auto"
         >
           {visible.map((card) => {
-            const action = projectAction(card.slide.id)?.label ?? "Explore the project";
+            const hasExample = projectAction(card.slide.id)?.label === "Try the example";
+            const action = hasExample ? "Try the interactive example" : "Read the case study";
+            const ActionIcon = hasExample ? Play : FileText;
+            const href = hasExample ? `${card.slide.href}#guided-example` : card.slide.href;
             return (
               <li
                 key={card.slide.id}
@@ -179,12 +183,12 @@ export function FeaturedSideQuestStrip({
                   )}
                   <p className="mt-3 text-xs leading-5 text-muted">{card.technologies}</p>
                   <Link
-                    href={card.slide.href}
-                    aria-label={`${action}: ${card.slide.title}`}
-                    className="editorial-link mt-auto inline-flex min-h-11 items-end pt-5 text-sm font-semibold text-accent underline"
+                    href={href}
+                    aria-label={`${action} for ${card.slide.title}`}
+                    className="editorial-link mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-semibold text-accent underline underline-offset-4"
                   >
-                    {action}
-                    <ArrowRight size={16} className="nudge-link ml-2 inline-block size-4" />
+                    <ActionIcon size={16} className="shrink-0" aria-hidden="true" focusable="false" />
+                    <span>{action}</span>
                   </Link>
                 </article>
               </li>

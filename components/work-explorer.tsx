@@ -15,26 +15,23 @@ const categories = [
   {
     id: "enterprise-sales",
     title: "Enterprise Sales",
-    eyebrow: "01 / Revenue execution",
+    evidenceLabel: "Complex cybersecurity deals",
     description:
       "Full-cycle enterprise selling at Truffle Security, Darktrace, Rapid7 and Forcepoint: new logos, expansion, greenfield territory and strategic threat-intelligence opportunities.",
-    tags: ["Discovery", "Alignment", "Execution"],
     Icon: Crosshair,
   },
   {
     id: "people-leadership",
     title: "People & Leadership",
-    eyebrow: "02 / People",
+    evidenceLabel: "Seller coaching and onboarding",
     description: "I created product training for new hires at Darktrace and Truffle Security. At Truffle, I also coached newer sellers and built discovery guides the sales team adopted.",
-    tags: ["Coaching", "Onboarding"],
     Icon: Users,
   },
   {
     id: "gtm-strategy",
     title: "GTM Strategy",
-    eyebrow: "03 / Systems",
+    evidenceLabel: "Playbooks and channel programs",
     description: "Targeting playbooks at Quantcast, a global channel program at Das Keyboard, threat-intelligence playbooks at Rapid7, and field feedback to Product and Marketing at Truffle.",
-    tags: ["Playbooks", "Channel", "Positioning"],
     Icon: Layers,
   },
 ] as const;
@@ -61,7 +58,7 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
   return (
     <BentoGrid className="mt-7 auto-rows-auto items-start md:auto-rows-auto md:grid-cols-2 lg:grid-cols-3">
       {categories.map(
-        ({ id, title, eyebrow, description, tags, Icon }, index) => (
+        ({ id, title, evidenceLabel, description, Icon }, index) => (
           <Collapsible.Root
             key={id}
             open={active === id}
@@ -72,51 +69,42 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
               id={id}
               className={`min-w-0 scroll-mt-24 self-stretch ${index === 0 ? "md:col-span-2 lg:col-span-1" : ""}`}
             >
-              <Collapsible.Trigger asChild>
-                <button
-                  ref={(node) => {
-                    triggers.current[id] = node;
-                  }}
-                  type="button"
-                  aria-controls={`${id}-evidence`}
-                  className={`${styles.card} group flex h-full min-h-60 w-full flex-col rounded-2xl border p-5 text-left sm:min-h-72 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-7 ${index === 0 ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
+              <div
+                data-state={active === id ? "open" : "closed"}
+                className={`${styles.card} relative flex h-full min-h-60 w-full flex-col rounded-2xl border p-5 text-left sm:min-h-72 sm:p-7 ${index === 0 ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`${styles.symbol} mb-4 flex size-12 items-center justify-center sm:mb-6 sm:size-14 rounded-2xl border border-current/25`}
                 >
-                  <span className="flex w-full items-center justify-between gap-3 text-xs font-semibold tracking-wide">
-                    <span>{eyebrow}</span>
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className={`${styles.symbol} my-4 flex size-12 items-center justify-center sm:my-6 sm:size-14 rounded-2xl border border-current/25`}
+                  <Icon className="size-6 sm:size-7" />
+                </span>
+                <h3
+                  className={`font-display leading-tight ${index === 0 ? "text-3xl sm:text-4xl" : "text-2xl"}`}
+                >
+                  {title}
+                </h3>
+                <p className={`mt-2 text-sm font-semibold ${index === 0 ? "text-surface-clay" : "text-muted"}`}>
+                  {evidenceLabel}
+                </p>
+                <span className="mt-3 max-w-md text-sm leading-6">
+                  {description}
+                </span>
+                <Collapsible.Trigger asChild>
+                  <button
+                    ref={(node) => { triggers.current[id] = node; }}
+                    type="button"
+                    aria-controls={`${id}-evidence`}
+                    className="mt-auto flex min-h-11 w-full items-center justify-between gap-3 pt-6 text-left text-sm font-semibold after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
-                    <Icon className="size-6 sm:size-7" />
-                  </span>
-                  <span
-                    className={`font-display leading-tight ${index === 0 ? "text-3xl sm:text-4xl" : "text-2xl"}`}
-                  >
-                    {title}
-                  </span>
-                  <span className="mt-3 max-w-md text-sm leading-6">
-                    {description}
-                  </span>
-                  <span className="mt-5 flex flex-wrap gap-2">
-                    {tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-current/25 px-3 py-1 text-xs"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </span>
-                  <span className="mt-auto flex min-h-11 w-full items-center justify-between gap-3 pt-6 text-sm font-semibold">
-                    {active === id ? "Close story" : "Read story"}
+                    <span>{active === id ? "Close story" : "Read story"}<span className="sr-only"> for {title}</span></span>
                     <ChevronDown
                       aria-hidden="true"
-                      className={`${styles.chevron} size-5 ${active === id ? "rotate-180" : ""}`}
+                      className={`${styles.chevron} size-5 shrink-0 ${index === 0 ? "text-surface-clay" : "text-accent"} ${active === id ? "rotate-180" : ""}`}
                     />
-                  </span>
-                </button>
-              </Collapsible.Trigger>
+                  </button>
+                </Collapsible.Trigger>
+              </div>
             </div>
             <Collapsible.Content
               id={`${id}-evidence`}

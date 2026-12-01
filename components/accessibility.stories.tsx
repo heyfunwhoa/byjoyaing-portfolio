@@ -38,10 +38,11 @@ export const WorkDisclosures: Story = {
   render: () => (
     <main id="main-content" className="mx-auto max-w-5xl px-5 py-12">
       <h1 className="text-3xl font-semibold">Professional work</h1>
+      <h2 className="mt-8 text-2xl font-semibold">Selected work</h2>
       <WorkExplorer
         stories={["Enterprise Sales", "People & Leadership", "GTM Strategy"].map((label) => (
           <div key={label}>
-            <h2 className="text-xl font-semibold">{label} story details</h2>
+            <h3 className="text-xl font-semibold">{label} story details</h3>
             <p className="mt-3">Storybook interaction fixture for this disclosure.</p>
           </div>
         ))}

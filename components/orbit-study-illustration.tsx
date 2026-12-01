@@ -20,15 +20,19 @@ export function OrbitStudyIllustration({
   variant,
   className = "",
 }: OrbitStudyIllustrationProps) {
+  const src = orbitStudySources[variant];
   return (
+    <>
     <Image
-      src={orbitStudySources[variant]}
+      src={src}
       alt=""
       aria-hidden="true"
       width={1024}
       height={1024}
       unoptimized
-      className={`block h-auto w-full ${className}`}
+      className={`page-art-light h-auto w-full ${className}`}
     />
+    <Image src={src.replace(".svg", "-dark.svg")} alt="" aria-hidden="true" width={1024} height={1024} unoptimized className={`page-art-dark h-auto w-full ${className}`} />
+    </>
   );
 }

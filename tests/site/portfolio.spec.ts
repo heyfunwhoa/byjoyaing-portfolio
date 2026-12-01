@@ -133,7 +133,7 @@ test("contact rejects empty and invalid-email submissions without calling the AP
   expect(submissions).toBe(0);
   await expect(page.locator("form")).toHaveCount(1);
   await expect(page.getByRole("combobox")).toHaveCount(0);
-  await expect(page.getByText(/Submitting this form does not unlock private files/)).toBeVisible();
+  await expect(page.getByText(/I review requests for work examples individually/)).toBeVisible();
 });
 
 test("legacy About redirect and unknown-page status remain correct", async ({
@@ -158,7 +158,12 @@ for (const slug of [
     await expect(architecture).toHaveAttribute("open", "");
     await architecture.locator(":scope > summary").click();
     await expect(architecture).not.toHaveAttribute("open", "");
-    await page.locator('a[href="#architecture"]').first().click();
+    const contents = page.getByRole("navigation", { name: "Case study contents" });
+    const menu = contents.locator("summary");
+    if (await menu.isVisible()) await menu.press("Enter");
+    await contents.getByRole("link", { name: "Architecture", exact: false }).or(
+      contents.getByRole("link", { name: "How the brief works", exact: true }),
+    ).click();
     await expect(architecture).toHaveAttribute("open", "");
   });
 }
@@ -288,7 +293,7 @@ test("professional requests retain context without granting private access", asy
     exact: true,
   });
   await expect(
-    story.getByText("Scope of responsibility", { exact: true }),
+    story.getByText("My role", { exact: true }),
   ).toBeVisible();
   await expect(
     story.getByText(

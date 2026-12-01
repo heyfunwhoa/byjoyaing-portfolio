@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-export function ReadingPosition() {
+/** `stickyTop` offsets the bar when another sticky bar (a compact section nav) sits above it. */
+export function ReadingPosition({ stickyTop }: { stickyTop?: string } = {}) {
   const ref=useRef<HTMLDivElement>(null);
   const [position,setPosition]=useState(0);
   useEffect(()=>{
@@ -13,5 +14,5 @@ export function ReadingPosition() {
     window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule);schedule();
     return()=>{resize.disconnect();window.removeEventListener("scroll",schedule);window.removeEventListener("resize",schedule);cancelAnimationFrame(frame);};
   },[]);
-  return <div ref={ref} className="sticky top-[var(--site-header-offset,4rem)] z-20 border-b border-border bg-background py-2"><div className="flex items-center justify-between gap-2 text-xs text-muted"><span>Reading position</span><span>{position}%</span></div><progress aria-label="Article reading position" className="mt-1 block h-1.5 w-full accent-[var(--accent)]" max={100} value={position}/></div>;
+  return <div ref={ref} style={stickyTop ? { top: stickyTop } : undefined} className="sticky top-[var(--site-header-offset,4rem)] z-20 border-b border-border bg-background py-2"><div className="flex items-center justify-between gap-2 text-xs text-muted"><span>Reading position</span><span>{position}%</span></div><progress aria-label="Article reading position" className="mt-1 block h-1.5 w-full accent-[var(--accent)]" max={100} value={position}/></div>;
 }

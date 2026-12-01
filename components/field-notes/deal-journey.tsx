@@ -1,11 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { dealStages } from "@/lib/field-notes";
 
 export function DealJourney() {
   const [selected, setSelected] = useState(0);
   const stage = dealStages[selected];
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  function moveTo(index: number) {
+    setSelected(index);
+    requestAnimationFrame(() => headingRef.current?.focus());
+  }
   return (
     <section aria-label="Interactive enterprise deal journey">
       <h2 className="font-display text-3xl">Six decisions to navigate</h2>
@@ -30,23 +36,29 @@ export function DealJourney() {
           account, customer conversation, completed evaluation, or result.
         </p>
       </div>
-      <div className="mt-6 grid grid-cols-2 gap-2 md:grid-cols-3" role="group" aria-label="Choose deal decision">
+      <div className="mt-6 rounded-xl border border-border bg-card p-4">
+        <label className="block text-sm font-medium" htmlFor="deal-decision-scrubber">Explore the deal journey: {selected + 1} of {dealStages.length}</label>
+        <input id="deal-decision-scrubber" type="range" min={0} max={dealStages.length - 1} step={1} value={selected} aria-valuetext={stage.name} onChange={(event) => setSelected(Number(event.target.value))} className="min-h-11 w-full cursor-pointer accent-[var(--accent)]" />
+        <div className="flex justify-between gap-2 text-xs text-muted"><span>{dealStages[0].name}</span><span className="text-right">{dealStages[dealStages.length - 1].name}</span></div>
+        <p className="mt-2 text-xs leading-5 text-muted">Drag, use arrow keys, or select a decision below. This shows your position in the illustrative journey, not deal readiness.</p>
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-2 md:grid-cols-3" role="group" aria-label="Choose deal decision">
         {dealStages.map((item, index) => (
           <button
             key={item.name}
             type="button"
             aria-pressed={selected === index}
-            onClick={() => setSelected(index)}
+            onClick={() => moveTo(index)}
             className={`min-h-14 rounded-xl border px-3 py-3 text-left text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${selected === index ? "border-accent bg-accent text-accent-foreground" : "border-border bg-card text-foreground hover:border-accent"}`}
           >
-            <span className="block text-xs">0{index + 1}</span>
+            <span aria-hidden="true" className="block text-xs">{index + 1}</span>
             <span className="mt-1 block font-medium">{item.name}</span>
           </button>
         ))}
       </div>
       <div className="mt-4 rounded-2xl border border-border bg-card p-5 sm:p-7">
         <p className="text-xs font-medium uppercase tracking-wide text-muted">Decision {selected + 1} of {dealStages.length}</p>
-        <h3 className="mt-2 font-display text-2xl">{stage.name}</h3>
+        <h3 ref={headingRef} tabIndex={-1} className="mt-2 scroll-mt-36 font-display text-2xl focus-visible:outline-2 focus-visible:outline-offset-4">{stage.name}</h3>
         <div className="mt-5 grid gap-6 md:grid-cols-2">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-muted">Seller lens</p>
@@ -156,11 +168,17 @@ export function DealJourney() {
             </dl>
           </section>
         )}
-        <div className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-4">
-          <button type="button" disabled={selected === 0} onClick={() => setSelected((value) => Math.max(0, value - 1))}
-            className="min-h-11 rounded-md border border-border px-4 py-2 text-sm font-medium disabled:opacity-40">← Previous</button>
-          <button type="button" disabled={selected === dealStages.length - 1} onClick={() => setSelected((value) => Math.min(dealStages.length - 1, value + 1))}
-            className="min-h-11 rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground disabled:opacity-40">Next →</button>
+        <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-4">
+          {selected > 0 && (
+            <button type="button" onClick={() => moveTo(selected - 1)}
+              className="min-h-11 rounded-md border border-border px-4 py-2 text-sm font-medium">Previous: {dealStages[selected - 1].name}</button>
+          )}
+          {selected < dealStages.length - 1 ? (
+            <button type="button" onClick={() => moveTo(selected + 1)}
+              className="min-h-11 rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground">Next: {dealStages[selected + 1].name}</button>
+          ) : (
+            <a href="#decision-packet" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">See the worked decision packet</a>
+          )}
         </div>
       </div>
     </section>

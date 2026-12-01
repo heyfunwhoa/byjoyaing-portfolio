@@ -9,6 +9,7 @@ import { featuredSideQuestSlides } from "@/lib/featured-work";
 import { academyEntry } from "@/lib/project-presentation";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ExternalLink } from "lucide-react";
 
 export const metadata: Metadata = completePageMetadata(
   {
@@ -141,17 +142,19 @@ export default function SideQuestsPage() {
             href="https://github.com/heyfunwhoa/security-market-map"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center text-accent underline"
+            className="relative inline-flex min-h-11 items-center gap-2 text-accent underline underline-offset-4"
           >
-            Security Market Map (research repo) ↗
+            <span>View Security Market Map source on GitHub<span className="sr-only"> (opens in a new tab)</span></span>
+            <ExternalLink size={16} className="shrink-0" aria-hidden="true" focusable="false" />
           </a>
           <a
             href="https://github.com/heyfunwhoa/technical-docs-platform"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center text-accent underline"
+            className="relative inline-flex min-h-11 items-center gap-2 text-accent underline underline-offset-4"
           >
-            Technical Documentation Foundation (repo) ↗
+            <span>View Technical Documentation Foundation source on GitHub<span className="sr-only"> (opens in a new tab)</span></span>
+            <ExternalLink size={16} className="shrink-0" aria-hidden="true" focusable="false" />
           </a>
         </div>
       </section>

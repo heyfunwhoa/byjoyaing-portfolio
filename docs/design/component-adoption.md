@@ -1,5 +1,27 @@
 # Component adoption
 
+## Portfolio navigation and feedback cues (proposed)
+
+Side Quests pairs Lucide file, play and external-link icons with destination-specific actions. Interactive cards jump to the existing guided example disclosure. Academy reuses its path order, named lesson navigation and session review state. The practice mission uses a check for its existing passed-check result. Experience reuses its timeline rail and applies role, company and dates in the same order. Contact keeps its existing live status region and pairs the written result with a success or error icon. All status and action icons are supplementary to visible text.
+
+## Work story cues (proposed)
+
+Work reuses its three Radix disclosure cards and existing Lucide symbols. Each card uses one evidence label. The expanded story uses the existing responsibility text under My role and the existing evidence under What changed. The section remains in the same reading order and uses the existing evidence panel. Card labels wrap on phones, and the keyboard disclosure and return focus use the existing controls. Verification and preview are recorded in the adopting PR.
+
+## Field Notes and the Playbook Library (November 29, 2026, proposed)
+
+The Field Notes hub keeps three guide cards, two reading links and the walkthrough request. Its two collection links lead to one library. The library reuses the shared breadcrumb, sticky section navigation and native outline disclosure. Each of the 15 original records supplies its own title, purpose, steps and public work references. Its fragment link opens the outline directly. Old hub bookmarks forward to the library and expose an ordinary link when scripting is disabled. These changes supersede the earlier compact/full split and the sticky menu on the Field Notes hub.
+
+The guide cards pair existing Lucide outline icons with visible task labels. The library derives collection counts from the playbook records and shows the active section in the shared sticky navigation, including the collapsed mobile menu. Expanded native disclosures use a copper border and present Before, During and After in an ordered vertical sequence.
+
+## Portfolio usability and keyboard access (November 29, 2026, proposed)
+
+- Work keeps the Radix disclosure and its full-card click area. A heading now introduces each story, and a single named button announces its action. Featured Field Notes cards use a heading link with a stretched click area.
+- Field Notes and About reuse `OnThisPage`. Below 640px a native disclosure lists the section links. Enter activates the anchor and moves focus to the destination. Escape returns focus to the disclosure. Wider layouts keep the sticky link row. Case studies keep their existing navigation.
+- Builder Academy places the tab-panel role on a wrapper around the named lesson article. Contact shows its existing limits and keeps validation feedback next to the field, using the same validation rules as the endpoint.
+- The changes use existing portfolio tokens, interactions and dependencies. Browser checks cover responsive layouts, keyboard focus and reduced motion. Native screen-reader speech remains a separate manual check.
+
+
 ## Sales and marketing outlines in Field Notes (November 2026, proposed)
 
 - Owner: portfolio maintainer. Destinations: `/field-notes#sales-playbooks` and `/field-notes#marketing-playbooks`.
@@ -468,6 +490,16 @@ Phone retains stacked cards/select controls, tablet the existing two-column brea
 - **Verification:** `tests/site/academy-navigation.spec.ts` covers search, empty recovery, retained answers, refresh reset, keyboard section links, recommended-path progression, responsive selectors/targets/overflow and resource order. Existing Academy foundation, Frontend and editorial browser tests remain. Exact-head CI and observed preview results belong in the PR and KRU-178; this source note does not claim they passed. Real screen-reader, device and learner acceptance remain separate.
 - **Overlap / rollback:** Reconciled main through `4ff1167225ac12c75e13335b73b7815cbfef7aa8`. PR #267's separate IaC lab import/mount stays unmerged and must be rebased onto this Academy owner; no lab content was changed here. PR #234's learner-account work stays inactive. Revert this navigation slice to restore the prior Academy composition without changing lessons or paths. No brand-foundation change or Notion brand update is needed.
 
+### Academy lesson library by topic (2026-11-29, KRU-382 / PR #387; proposed)
+
+- **Task:** Find a lesson by subject, see what to read first, and reach the matching practice without scrolling past 39 rows. Supersedes the track filter, bounded desktop list, mobile/tablet lesson selector and bottom "Explore guides, labs and planned modules" section recorded above. Routes and lab pages are unchanged. The slot below the workspace now holds only "Practice AI economics and evidence decisions" from #398, kept as merged.
+- **Source / decision:** Adapt the bordered native disclosure from `components/tools-map.tsx` for one row per topic (`lib/academy/topics.ts`). Row status at the end of each lesson follows the [GOV.UK Task list](https://design-system.service.gov.uk/components/task-list/) layout (MIT); its completion gating is not adopted, because lessons never lock. [GOV.UK Accordion](https://design-system.service.gov.uk/components/accordion/) guidance was consulted: no nested accordions; its remembered-open behavior is not adopted yet. Cues use the existing shadcn Badge (MIT), registered in `lib/shadcn-setup.test.ts`. Lucide `ChevronDown` replaces the global summary marker so the arrow sits beside the title. No new dependency or token.
+- **Composition:** Search → status line → one disclosure per topic (title, lesson count, minutes, session review count) → lesson rows (level · minutes, Start here on the first lesson, Hands-on practice when lesson guidance links practice, After: when a prerequisite sits in another topic, Reviewed at the end) → Practice links for that topic's labs. Up next appears beside the review button once a lesson is marked reviewed. Topic order follows declared prerequisites; AI basics comes second.
+- **Responsive / accessibility:** The same disclosure list is used at every width. Summaries are native `<summary>` elements with 44px targets and the existing focus outline. Lab links use the lab title as their accessible name; availability and format sit outside the link. Search opens every matching topic and hides the rest; the clear action restores focus to search. Up next sits in a polite live region. No animation beyond the chevron rotation; global reduced-motion rules apply.
+- **States / boundaries:** Default (open lesson's topic expanded), reader-toggled topics, search with results, empty search, reviewed/unreviewed. Progress stays session-only; no persisted progress, account or completion gating.
+- **Verification:** `lib/academy/topics.test.ts` (every lesson and non-planned lab in exactly one topic; no lesson before its prerequisite). Site specs academy-navigation, academy-foundation, follow-one-click, frontend-lesson, keystatic-pilot and portfolio pass against `next dev`; screenshots at 1280px and 375px in the PR. Production build, 768px, 200% zoom, screen reader and real-device checks not yet run.
+- **Rollback:** Revert PR #387. No brand-foundation change.
+
 ## Page jobs (2026-11-07)
 
 - **Owner / destination:** portfolio maintainer. Home, Work, Field Notes, Side Quests, `/builder-academy`, and project pages at `/work/[slug]` plus `FieldAssetCase`.
@@ -605,3 +637,13 @@ Follow-up: theme bars now act as 44px review buttons opening the existing decisi
 The homepage adapts the Build the Motion guide’s ordered phases into a static sequence and highlights the first hiring decision. Both pages use `lib/field-notes/sales-motion.ts`. The homepage link continues to the full Field Note. The stages stack on phones and sit side by side from the small breakpoint.
 
 A Key’s Day uses the existing `ProjectEvidence` and `ProjectPreview` slots. The preview paraphrases the public case study’s fictional Detect and Verify steps in selectable text. It needs no image download, external lesson access or interaction. Builder Academy uses the existing lesson anchor with a decorative down arrow. The source material, verification results and release state are recorded in the implementation PR.
+
+## Field Notes discovery and coaching
+
+The discovery notebook pairs a numbered contents list with keyboard-operable tabs and a ruled writing area. A native disclosure holds the index on phones. The accepted Field Notes notebook uses its original local stylesheet and embedded-font licenses. The coaching page uses the portfolio breadcrumb, page shell, editorial headings and native disclosure. Both entries use the same fictional buyer. The coaching handoff opens a separate tab and uses a fixed public address. Call text stays in the open document until the visitor copies or downloads it.
+
+## Field Notes index and Playbook Library
+
+The index starts with the seller’s notebook and the manager’s coaching exercise for the same fictional call. Three task-based guide cards follow. The Playbook Library holds the sales and marketing outlines and both planning calculators. More published reading and professional work follow the library links on the index.
+
+Adapted the Field Notes portion of PR #386 for the current notebook and coaching routes. The index uses the collection illustration, existing color tokens, a paired mobile-first panel and native links. The library uses the existing section menu and native disclosures. Each outline has a shareable fragment. Legacy fragments on the index forward to the library and expose ordinary links without JavaScript. The calculator inputs and calculations are unchanged.
