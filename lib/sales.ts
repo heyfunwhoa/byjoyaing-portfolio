@@ -240,15 +240,15 @@ const salesProfiles: Array<Omit<SalesProfile, keyof CapabilityFacts>> = [
     useCase: "account",
     salesQuestion: "How have I used threat intelligence, buyer questions and public research in my work?",
     userMoment: "A sales leader looking for a field example or a research brief they can inspect.",
-    intake: "My public career record and a dated copy of LimaCharlie’s product documentation.",
-    produces: "Field examples from Rapid7 and Truffle Security and a published independent company brief.",
+    intake: "My public career record and a fictional research scenario.",
+    produces: "Field examples from Rapid7 and Truffle Security and a synthetic research walkthrough.",
     decision: "Which claims are supported by a publisher, and which depend on first-hand experience?",
-    myRole: "I wrote playbooks at Rapid7, built discovery and evaluation resources at Truffle Security, and published a separate research brief about LimaCharlie.",
-    maturityDetail: "The portfolio team used the Rapid7 playbooks. The Truffle sales team adopted the resources. The independent brief is available to read.",
+    myRole: "I wrote playbooks at Rapid7, built discovery and evaluation resources at Truffle Security.",
+    maturityDetail: "The portfolio team used the Rapid7 playbooks. The Truffle sales team adopted the resources.",
     fieldAsset: "Threat-intelligence playbooks and discovery and evaluation guides.",
     proposedSoftware: "The original product design includes a personal signal feed and assignment sync.",
-    links: [{ label: "Read the published research brief", href: "/account-signal" }],
-    result: { kind: "measured", text: "Team use is documented in my career account. The LimaCharlie brief can be inspected on this site." },
+    links: [],
+    result: { kind: "measured", text: "Team use is documented in my career account." },
     related: [
       "security-signal-intelligence",
       "gtm-campaign-lab",
@@ -465,9 +465,9 @@ const salesProfiles: Array<Omit<SalesProfile, keyof CapabilityFacts>> = [
 const capabilityFacts: Record<string, CapabilityFacts> = {
   "account-intelligence": {
     pipeline: "Dated public source, recorded product claims, labeled interpretation and open questions.",
-    workingToday: "The LimaCharlie research brief can be inspected alongside the source and capture date.",
+    workingToday: "Field examples and a fictional evidence-review walkthrough are available on this site.",
     plannedNext: "Live account assignment and event monitoring belong to the original product design.",
-    implementedTech: "Next.js renders the published research brief from a saved source.",
+    implementedTech: "Next.js renders field examples and an illustrative research walkthrough.",
   },
   "revenue-planning-simulator": {
     pipeline:

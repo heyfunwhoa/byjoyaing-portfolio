@@ -12,7 +12,7 @@ test("evidence-first comparison preserves project facts and authentic sample cap
   await expect(section.getByText(/Not shown:/)).toBeVisible();
 
   await section.getByRole("button", { name: "Account Intelligence" }).click();
-  await expect(section.getByText("Published account research")).toBeVisible();
+  await expect(section.getByText("Account intelligence examples")).toBeVisible();
   await expect(section.getByText(/company source supports the product description/i)).toBeVisible();
   await expect(section.getByRole("link", { name: /Open the current case study/ })).toHaveAttribute("href", "/work/account-intelligence");
 });

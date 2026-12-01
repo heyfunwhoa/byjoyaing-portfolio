@@ -121,8 +121,6 @@ export const lessons: Lesson[] = [
     url: "https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/docs/builder-academy/fde-ai-agent-engineering.md"
   },
   sources: [
-    {label: "LimaCharlie Grid documentation (vendor-described example)", url: "https://docs.limacharlie.io/9-ai-sessions/grid/"},
-    {label: "LimaCharlie AI Sessions architecture", url: "https://docs.limacharlie.io/9-ai-sessions/architecture/"},
     {label: "NIST AI risk management framework", url: "https://www.nist.gov/itl/ai-risk-management-framework"}
   ]
 },
