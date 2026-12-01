@@ -242,7 +242,7 @@ const salesProfiles: Array<Omit<SalesProfile, keyof CapabilityFacts>> = [
     userMoment: "A sales leader looking for a field example or a research brief they can inspect.",
     intake: "My public career record and a fictional research scenario.",
     produces: "Field examples from Rapid7 and Truffle Security and a synthetic research walkthrough.",
-    decision: "Which claims are supported by a publisher, and which depend on first-hand experience?",
+    decision: "Which claims a publisher supports, and which rest on first-hand experience.",
     myRole: "I wrote playbooks at Rapid7, built discovery and evaluation resources at Truffle Security.",
     maturityDetail: "The portfolio team used the Rapid7 playbooks. The Truffle sales team adopted the resources.",
     fieldAsset: "Threat-intelligence playbooks and discovery and evaluation guides.",
