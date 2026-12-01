@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { socialProfiles } from "@/lib/portfolio/external-links";
 
 const logos = {
@@ -26,7 +25,7 @@ export function SocialLinks({ placement }: { placement: Placement }) {
               title={profile.label}
               className="group/social inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border text-foreground transition-[border-color,background-color,transform,color] duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-card hover:text-accent"
             >
-              <Image src={logos[profile.id]} alt="" width={20} height={20} unoptimized className="size-5 object-contain" />
+              <span aria-hidden="true" className="size-5 shrink-0 bg-current" style={{ mask: `url(${logos[profile.id]}) center / contain no-repeat`, WebkitMask: `url(${logos[profile.id]}) center / contain no-repeat` }} />
             </a>
           </li>
         );

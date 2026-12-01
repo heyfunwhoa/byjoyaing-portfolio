@@ -99,7 +99,9 @@ test("public placement keeps only the orbit on About and the plate on the charco
   assert.doesNotMatch(about, /OrbitPortrait|BrandAvatar/);
   assert.doesNotMatch(about, /treatment="charcoal"/);
   assert.match(orbit, /treatment="charcoal"[\s\S]*?surface="charcoal"/);
-  assert.match(orbit, /bg-foreground/);
+  // The plate is transparent now, so the card must stay dark in both themes.
+  assert.match(orbit, /bg-surface-dark /);
+  assert.doesNotMatch(orbit, /rounded-2xl bg-foreground/);
   assert.doesNotMatch(orbit, /orbit-filled-nodes|treatment="transparent"/);
   assert.doesNotMatch(home, /OrbitPortrait|OrbitArtwork|brand\/orbits/);
   assert.match(lab, /OrbitPortrait surface="ivory"/);
@@ -108,4 +110,28 @@ test("public placement keeps only the orbit on About and the plate on the charco
   assert.match(lab, /treatment="charcoal"[\s\S]*?surface="charcoal"/);
   assert.match(artwork, /alt=""/);
   assert.doesNotMatch(artwork, /animate-|motion/);
+});
+
+test("collection illustrations have dark variants selected by the site theme", () => {
+  const component = read("components/orbit-study-illustration.tsx");
+  const css = read("app/globals.css");
+  assert.match(component, /page-art-light/);
+  assert.match(component, /page-art-dark/);
+  assert.match(css, /html\.dark \.page-art-light \{ display: none; \}/);
+  assert.match(css, /html\.dark \.page-art-dark \{ display: block; \}/);
+  for (const name of ["connected-nodes", "milestone-path", "open-book", "stacked-shapes", "branching-path"]) {
+    const svg = read(`public/brand/page-art/${name}-dark.svg`);
+    assert.match(svg, /viewBox="0 0 1024 1024"/);
+    assert.doesNotMatch(svg, /#232936|#8a6040|<script|foreignObject/i);
+  }
+});
+
+test("orbit artwork uses explicit theme and approved dark asset", () => {
+  const artwork = read("components/orbit-artwork.tsx");
+  const css = read("app/globals.css");
+  assert.match(artwork, /orbitArtFor\("charcoal", "charcoal"\)/);
+  assert.match(artwork, /orbit-art-light/);
+  assert.match(artwork, /orbit-art-dark/);
+  assert.match(css, /html\.dark \.orbit-art-light \{ display: none; \}/);
+  assert.match(css, /html\.dark \.orbit-art-dark \{ display: block; \}/);
 });

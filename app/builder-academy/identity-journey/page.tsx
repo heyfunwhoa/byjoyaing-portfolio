@@ -26,7 +26,7 @@ export default function IdentityJourneyPage() {
         <div className="mt-8"><IdentityJourneyLab /></div>
         <div className="mt-8 flex flex-wrap gap-4 text-sm">
           <Link className="text-accent underline underline-offset-4" href="/builder-academy/credential-risk">Credential-to-identity risk lab</Link>
-          <Link className="text-accent underline underline-offset-4" href="/projects">Explore independent projects</Link>
+          <Link className="text-accent underline underline-offset-4" href="/projects">Explore all projects</Link>
           <Link className="text-accent underline underline-offset-4" href="/about">About the Curious Builder</Link>
         </div>
         <p className="mt-6 max-w-2xl text-xs leading-5 text-muted">

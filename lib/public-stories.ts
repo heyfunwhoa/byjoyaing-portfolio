@@ -23,6 +23,7 @@ const facts: Record<
   "team-enablement": {
     area: "People & Leadership",
     related: [
+      { label: "Worked discovery coaching example", href: "/field-notes/sales-coaching", category: "Field Notes" },
       { label: "Career timeline", href: "/experience", category: "Work" },
       { label: "Truffle Camp — independent curriculum design", href: "/work/truffle-camp", category: "Side Quests" },
     ],
@@ -32,7 +33,7 @@ const facts: Record<
     related: [
       { label: "Competitive evidence field approach", href: "/work/competitive-intelligence-engine", category: "Work" },
       { label: "Career timeline", href: "/experience", category: "Work" },
-      { label: "Explore independent research systems", href: "/side-quests", category: "Side Quests" },
+      { label: "Explore personal research builds", href: "/side-quests", category: "Side Quests" },
     ],
   },
 };

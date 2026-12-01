@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise discovery notebook | Kristen Aing · Field Notes</title>
+<meta name="description" content="Kristen Aing’s field notebook for enterprise discovery. Prepare a question, capture the buyer’s words, and draft a follow-up.">
+<script>
+(function () {
+  let saved;
+  try { saved = localStorage.getItem('theme'); } catch {}
+  document.documentElement.classList.toggle('dark', saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches));
+})();
+</script>
+<link rel="stylesheet" href="/notebooks/discovery/notebook.css">
+<link rel="canonical" href="https://www.kristenaing.com/field-notes/discovery-notebook">
+<meta property="og:url" content="https://www.kristenaing.com/field-notes/discovery-notebook">
+<meta property="og:title" content="Enterprise discovery notebook | Kristen Aing">
+<meta property="og:description" content="Practice enterprise discovery and coach a fictional stage decision.">
+<meta property="og:image" content="https://www.kristenaing.com/opengraph-image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to notebook</a>
+<header class="mast"><div class="shell mastrow">
+<a class="signature" href="/"><span class="joy">joy.</span><span>Kristen Aing</span></a>
+<div class="masttools">
+<a href="/field-notes">Field Notes</a><button type="button" role="switch" aria-label="Dark appearance" aria-checked="false" id="theme" hidden><span class="theme-track" aria-hidden="true"><span class="sun">☀</span><span class="moon">☾</span><span class="thumb"></span></span></button>
+</div>
+</div></header>
+<main id="main" tabindex="-1" class="shell notebook-desk">
+<div class="journal">
+<aside class="left-leaf" aria-label="Notebook guide and contents">
+<div class="left-paper">
+<header class="book-title">
+<p class="imprint">Field Notes <span>/</span> Enterprise sales</p>
+<h1>Discovery <br>notebook<span class="title-dot">.</span>
+</h1>
+</header>
+<details id="index-drawer" class="index-drawer" open>
+<summary>Index &amp; call guide</summary>
+<div class="guide-interior">
+<nav class="contents" aria-label="Notebook index"><h2>Contents</h2>
+<a data-leaf="prepare" href="#prepare"><span>Before the call</span><span class="leaders"></span><span class="folio-num">01</span></a>
+<a data-leaf="capture" href="#capture"><span>Conversation notes</span><span class="leaders"></span><span class="folio-num">02</span></a>
+<a data-leaf="review" href="#review"><span>Review &amp; recap</span><span class="leaders"></span><span class="folio-num">03</span></a>
+<a data-leaf="blank-reference" href="#blank-reference"><span>Blank template</span><span class="leaders"></span><span class="folio-num">04</span></a>
+<a data-leaf="example" href="#example"><span>Worked example</span><span class="leaders"></span><span class="folio-num">05</span></a>
+</nav>
+<section class="pace" aria-labelledby="flow-title"><h2 id="flow-title">Call outline <span>30 min</span>
+</h2>
+<dl>
+<div>
+<dt>Open</dt>
+<dd>Agree on the question worth answering.</dd>
+</div>
+<div>
+<dt>Explore</dt>
+<dd>Trace one recent example to its impact.</dd>
+</div>
+<div>
+<dt>Last 5 min</dt>
+<dd>Read it back. Agree on owners and dates.</dd>
+</div>
+</dl>
+</section>
+<div class="margin-note">
+<span class="tape" aria-hidden="true"></span><p id="pencil-cue">What would make this conversation useful for you?</p>
+</div>
+<a class="doclink" id="word" download="enterprise-discovery-call-worksheet.docx" href="/notebooks/discovery/enterprise-discovery-worksheet.docx">Download Word worksheet (.docx)</a>
+</div></details>
+</div></aside>
+<div class="binding" aria-hidden="true">
+<i></i><i></i><i></i><i></i><i></i>
+</div>
+<div class="right-leaf">
+<div class="leaf-running">
+<span>Enterprise discovery</span><span id="folio">Page 01 / 05</span>
+</div>
+<noscript><p>Open the <a href="#blank-reference">blank call template</a> below or download the Word worksheet from the index. Enable JavaScript to write directly in this notebook.</p></noscript>
+<section id="template" aria-labelledby="sheet-title">
+<h2 class="sr" id="sheet-title">Call note</h2>
+
+<form class="notebook" id="worksheet" hidden autocomplete="off">
+<div class="steps" role="tablist" aria-label="Call note sections">
+<button type="button" role="tab" id="tab-prepare" data-show="prepare" aria-controls="prepare" aria-selected="true">Prepare</button>
+<button type="button" role="tab" id="tab-capture" data-show="capture" aria-controls="capture" aria-selected="false">Capture</button>
+<button type="button" role="tab" id="tab-review" data-show="review" aria-controls="review" aria-selected="false">Review</button>
+</div>
+<section class="sheet" role="tabpanel" id="prepare" aria-labelledby="tab-prepare">
+<h3 tabindex="-1" id="prepare-title">Before the call</h3>
+<p>What do you know about this account, and what might change your mind?</p>
+<div class="fields">
+<div class="field">
+<label for="f-account">Account</label><input type="text" id="f-account" name="account">
+</div>
+<div class="field">
+<label for="f-buyer">Buyer name</label><input type="text" id="f-buyer" name="buyer">
+</div>
+<div class="field">
+<label for="f-role">Buyer role</label><input type="text" id="f-role" name="role">
+</div>
+<div class="field">
+<label for="f-date">Call date</label><input type="date" id="f-date" name="date">
+</div>
+<div class="field wide">
+<label for="f-signal">What prompted the meeting?</label><span class="help" id="h-signal">Capture the source and date of the trigger.</span><textarea id="f-signal" name="signal" rows="2" aria-describedby="h-signal"></textarea>
+</div>
+<div class="field wide">
+<label for="f-hypothesis">Hypothesis to test</label><span class="help" id="h-hypothesis">What might be true? What answer would change your view?</span><textarea id="f-hypothesis" name="hypothesis" rows="2" aria-describedby="h-hypothesis"></textarea>
+</div>
+</div>
+
+</section>
+<section class="sheet" role="tabpanel" id="capture" aria-labelledby="tab-capture" hidden>
+<h3 tabindex="-1" id="capture-title">During the conversation</h3>
+<p>Start with “What would make this conversation useful for you?” Follow one recent example through to its consequence. Leave the last five minutes for a readback.</p>
+<div class="fields cornell" aria-label="Discovery prompts and buyer evidence">
+<div class="columnheads" aria-hidden="true">
+<span>Discovery prompt</span><span>Evidence and actions</span>
+</div>
+<div class="field cue-row">
+<div class="cue">
+<label for="f-problem">Problem in the buyer’s words</label><span class="help" id="h-problem">“Walk me through the last time this happened.” Record the workflow and where it broke down.</span>
+</div>
+<div class="writing"><textarea id="f-problem" name="problem" rows="2" aria-describedby="h-problem"></textarea></div>
+</div>
+<div class="field cue-row">
+<div class="cue">
+<label for="f-impact">Consequence the buyer confirmed</label><span class="help" id="h-impact">“Who had to stop what they were doing? What did it delay?” Record a baseline, unit and period if known.</span>
+</div>
+<div class="writing"><textarea id="f-impact" name="impact" rows="2" aria-describedby="h-impact"></textarea></div>
+</div>
+<div class="field cue-row">
+<div class="cue">
+<label for="f-outcome">Outcome the buyer wants</label><span class="help" id="h-outcome">“What would better look like, and how would you tell?”</span>
+</div>
+<div class="writing"><textarea id="f-outcome" name="outcome" rows="2" aria-describedby="h-outcome"></textarea></div>
+</div>
+<div class="field cue-row">
+<div class="cue">
+<label for="f-context">Buying group and alternatives</label><span class="help" id="h-context">Who owns the workflow, who approves spend, and what other options will they weigh?</span>
+</div>
+<div class="writing"><textarea id="f-context" name="context" rows="2" aria-describedby="h-context"></textarea></div>
+</div>
+<div class="field cue-row">
+<div class="cue">
+<label for="f-question">Open question for the buyer</label><span class="help" id="h-question">Which fact would change the decision? Use wording you would share with the buyer.</span>
+</div>
+<div class="writing"><textarea id="f-question" name="question" rows="2" aria-describedby="h-question"></textarea></div>
+</div>
+<div class="field cue-row">
+<div class="cue">
+<label for="f-buyer_action">Agreed buyer action</label><span class="help" id="h-buyer_action">Include the buyer owner. Enter an action only if they agreed.</span>
+</div>
+<div class="writing"><textarea id="f-buyer_action" name="buyer_action" rows="2" aria-describedby="h-buyer_action"></textarea></div>
+</div>
+<div class="field cue-row">
+<div class="cue">
+<label for="f-buyer_due">Buyer action date</label><span class="help" id="h-buyer_due">Use a date the buyer confirmed.</span>
+</div>
+<div class="writing"><input type="date" id="f-buyer_due" name="buyer_due" aria-describedby="h-buyer_due"></div>
+</div>
+<div class="field cue-row">
+<div class="cue">
+<label for="f-seller_action">Agreed seller action</label><span class="help" id="h-seller_action">Include the seller owner and deliverable.</span>
+</div>
+<div class="writing"><textarea id="f-seller_action" name="seller_action" rows="2" aria-describedby="h-seller_action"></textarea></div>
+</div>
+<div class="field cue-row">
+<div class="cue">
+<label for="f-seller_due">Seller action date</label><span class="help" id="h-seller_due">When did you agree to do it?</span>
+</div>
+<div class="writing"><input type="date" id="f-seller_due" name="seller_due" aria-describedby="h-seller_due"></div>
+</div>
+</div>
+<details class="readback"><summary>Read back to the buyer</summary><p>Check these points aloud in the last five minutes. Ask what you missed.</p>
+<dl id="readback-values"></dl></details>
+<details class="lens"><summary>If the buyer asks for a demo</summary><p>Ask what decision the demo would help them make. If they name a workflow and who will judge it, build around that. If the workflow is still unclear, walk through the last occurrence together.</p></details>
+
+</section>
+<section class="sheet" role="tabpanel" id="review" aria-labelledby="tab-review" hidden>
+<h3 tabindex="-1" id="review-title">After the call</h3>
+<p>Record what supports the next decision. Use the buyer’s statements for the recap and keep your own assessment in the internal note.</p>
+<div class="fields">
+<div class="field">
+<label for="f-evidence">Evidence source</label><span class="help" id="h-evidence">Who said it, when, and where can you find the call note?</span><textarea id="f-evidence" name="evidence" rows="2" aria-describedby="h-evidence"></textarea>
+</div>
+<div class="field">
+<label for="f-gap">Internal evidence gap</label><span class="help" id="h-gap">What remains hypothetical? Who will test it, and by when?</span><textarea id="f-gap" name="gap" rows="2" aria-describedby="h-gap"></textarea>
+</div>
+<div class="field">
+<label for="f-disposition">Disposition</label><span class="help" id="h-disposition">Select the action supported by the evidence.</span><select id="f-disposition" name="disposition" aria-describedby="h-disposition"><option value="">Choose a disposition</option>
+<option value="Advance">Advance</option>
+<option value="Continue discovery">Continue discovery</option>
+<option value="Pause or recycle">Pause or recycle</option>
+<option value="Disqualify">Disqualify</option></select>
+</div>
+<div class="field">
+<label for="f-stage">Sales stage</label><span class="help" id="h-stage">Use your team’s stage.</span><input type="text" id="f-stage" name="stage" aria-describedby="h-stage">
+</div>
+<div class="field wide">
+<label for="f-rationale">Decision rationale</label><span class="help" id="h-rationale">Why advance, stay in discovery, pause or disqualify? For a pause, record a revisit trigger.</span><textarea id="f-rationale" name="rationale" rows="2" aria-describedby="h-rationale"></textarea>
+</div>
+<div class="field">
+<label for="f-forecast">Forecast category and basis</label><span class="help" id="h-forecast">Record the category separately from the deal stage.</span><textarea id="f-forecast" name="forecast" rows="2" aria-describedby="h-forecast"></textarea>
+</div>
+<div class="field">
+<label for="f-validation">Evaluation, if warranted</label><span class="help" id="h-validation">Decision to support, scope, criterion, resources, owners and review date.</span><textarea id="f-validation" name="validation" rows="2" aria-describedby="h-validation"></textarea>
+</div>
+</div>
+<details class="lens"><summary>Use MEDDPICC to choose the next question</summary><p>Pick the gap that could change the deal. Put its owner, question and follow-up date in your internal note.</p>
+<dl class="facts">
+<div>
+<dt>Metrics</dt>
+<dd>What baseline and target will the buyer measure? Who verifies them?</dd>
+</div>
+<div>
+<dt>Economic buyer</dt>
+<dd>Who can approve this investment? How do we know?</dd>
+</div>
+<div>
+<dt>Decision criteria</dt>
+<dd>What technical and business requirements will the buying group compare?</dd>
+</div>
+<div>
+<dt>Decision process</dt>
+<dd>Who evaluates, who approves, and in what order?</dd>
+</div>
+<div>
+<dt>Paper process</dt>
+<dd>Which security, legal or purchasing steps stand between approval and signature?</dd>
+</div>
+<div>
+<dt>Implicate the pain</dt>
+<dd>What happens to an agreed business objective if the workflow stays as it is?</dd>
+</div>
+<div>
+<dt>Champion</dt>
+<dd>Who has influence, a reason to act, and evidence of advocating internally?</dd>
+</div>
+<div>
+<dt>Competition</dt>
+<dd>What else could win the time or budget, including an internal fix or doing nothing?</dd>
+</div>
+</dl>
+</details>
+<div class="recapbox">
+<h4>Buyer recap</h4>
+<p>Read this draft before copying. It uses the conversation fields, including the actions you marked as agreed.</p>
+<label class="sr" for="buyer-draft">Buyer recap draft</label><textarea id="buyer-draft" rows="8" readonly placeholder="Record a buyer-confirmed problem, impact, outcome, open question or agreed action to draft a recap."></textarea>
+<button type="button" class="secondary" id="copy-recap" disabled>Copy buyer recap</button>
+</div>
+<a href="/field-notes/sales-coaching" target="_blank" rel="noopener noreferrer" class="coach-link">Coach this call<span class="sr"> (opens in a new tab)</span></a><p>Open the Juniper Ferry coaching example in a new tab. Your call notes stay here.</p></section>
+<p class="keep-note">Your entries stay in this tab. Download your notes before closing or refreshing.</p>
+<div class="exportbar">
+<button type="button" class="copy" id="save-note" disabled>Download call note (.md)</button><button type="button" class="secondary" id="copy-note" disabled>Copy internal note</button>
+</div>
+</form>
+</section>
+<section class="reference" id="blank-reference" aria-labelledby="reference-title"><h2 id="reference-title" tabindex="-1">Blank template</h2>
+<p class="note">Copy this version to run the call in your own workspace.</p>
+<div>
+<details class="panel" open><summary>Before the call</summary><div class="body"><dl class="facts">
+<div>
+<dt>Account, people and date</dt>
+<dd>Account, buyer and role, seller, meeting date</dd>
+</div>
+<div>
+<dt>What brought us here</dt>
+<dd>Buyer’s reason for meeting, or an observed signal with its source and date</dd>
+</div>
+<div>
+<dt>What I want to test</dt>
+<dd>One hypothesis. What could the buyer tell me that would change my view?</dd>
+</div>
+</dl></div></details><details class="panel" open><summary>During the conversation</summary><div class="body">
+<p>Start with “What would make this conversation useful for you?” Choose the question that follows naturally from the answer. Reserve the last five minutes to read back what you heard.</p>
+<ol class="prompts">
+<li>
+<h4>Recent example</h4>
+<p class="ask">“Walk me through the last time this happened.”</p>
+<p class="capture">Workflow, owner, workaround, where it broke down.</p>
+</li>
+<li>
+<h4>Consequence</h4>
+<p class="ask">“Who had to stop what they were doing? What did that delay or put at risk?”</p>
+<p class="capture">Buyer’s words, affected team and business objective.</p>
+</li>
+<li>
+<h4>Value of changing</h4>
+<p class="ask">“What would better look like? How would you tell?”</p>
+<p class="capture">Baseline, unit, time period, desired result and who could verify it. Mark estimates.</p>
+</li>
+<li>
+<h4>Priority and decision</h4>
+<p class="ask">“What happens if you keep doing this? Who would weigh changing the process internally against buying something?”</p>
+<p class="capture">Alternatives, participants, criteria, funding path, buyer deadline and open questions.</p>
+</li>
+<li>
+<h4>Mutual next step</h4>
+<p class="ask">“What did I miss? What question is worth answering together?”</p>
+<p class="capture">Buyer action, owner and agreed date. Seller action and date. Decision the next meeting should enable, or agreed reason to pause.</p>
+</li>
+</ol>
+</div></details><details class="panel"><summary>After the conversation</summary><div class="body"><dl class="facts">
+<div>
+<dt>Buyer confirmed</dt>
+<dd>Claim, person or source, date</dd>
+</div>
+<div>
+<dt>Seller hypothesis</dt>
+<dd>Interpretation and how to test it</dd>
+</div>
+<div>
+<dt>Most important gap</dt>
+<dd>Missing or conflicting evidence, who can resolve it, next question and date</dd>
+</div>
+<div>
+<dt>Disposition and reason</dt>
+<dd>Advance if the evidence supports the next stage. Continue discovery if a named person can resolve the gap. Pause with a revisit trigger, or disqualify with a documented reason</dd>
+</div>
+<div>
+<dt>Opportunity record</dt>
+<dd>Stage and supporting evidence. Forecast category and separate rationale. Carry the material gap into the existing deal review</dd>
+</div>
+<div>
+<dt>Evaluation, if agreed</dt>
+<dd>Decision to support, scope, success criteria, buyer and seller owners, resources and review date</dd>
+</div>
+</dl></div></details><details class="panel"><summary>Buyer recap</summary><div class="body"><div class="letter">
+<p><strong>Subject</strong> [Workflow] follow-up for [date]</p>
+<p>Hi [name],</p>
+<p>You described [specific event] and its effect on [team or business objective]. You’d like to [desired outcome]. We still need to understand [open question].</p>
+<p>You’ll [buyer action] by [date], and I’ll [seller action] by [date]. When we meet, we’ll decide [decision]. What would you change or add?</p>
+<p>[Seller]</p>
+</div></div></details>
+</div>
+<button type="button" id="copy" class="secondary" hidden>Copy blank template</button><details class="manual" id="manual"><summary>Select blank template text manually</summary><label for="copy-source">Blank call note</label><textarea id="copy-source" rows="9" readonly spellcheck="false">## Call note
+**Account, people and date** [Account, buyer and role, seller, meeting date]
+
+**What brought us here** [Buyer’s reason for meeting, or an observed signal with its source and date]
+
+**What I want to test** [One hypothesis. What could the buyer tell me that would change my view?]
+
+### During the conversation
+
+Start with “What would make this conversation useful for you?” Choose the question that follows naturally from the answer. Reserve the last five minutes to read back what you heard.
+
+1. **Recent example.** “Walk me through the last time this happened.” [Workflow, owner, workaround, where it broke down.]
+2. **Consequence.** “Who had to stop what they were doing? What did that delay or put at risk?” [Buyer’s words, affected team and business objective.]
+3. **Value of changing.** “What would better look like? How would you tell?” [Baseline, unit, time period, desired result and who could verify it. Mark estimates.]
+4. **Priority and decision.** “What happens if you keep doing this? Who would weigh changing the process internally against buying something?” [Alternatives, participants, criteria, funding path, buyer deadline and open questions.]
+5. **Mutual next step.** “What did I miss? What question is worth answering together?” [Buyer action, owner and agreed date. Seller action and date. Decision the next meeting should enable, or agreed reason to pause.]
+
+### After the conversation
+
+- **Buyer confirmed** [Claim, person or source, date.]
+- **Seller hypothesis** [Interpretation and how to test it.]
+- **Most important gap** [Missing or conflicting evidence, who can resolve it, next question and date.]
+- **Disposition and reason** [Advance if the evidence supports the next stage. Continue discovery if a named person can resolve the gap. Pause with a revisit trigger, or disqualify with a documented reason.]
+- **Opportunity record** [Stage and supporting evidence. Forecast category and separate rationale. Carry the material gap into the existing deal review.]
+- **Evaluation, if agreed** [Decision to support, scope, success criteria, buyer and seller owners, resources and review date.]
+
+### Buyer recap
+
+**Subject** [Workflow] follow-up for [date]
+
+Hi [name],
+
+You described [specific event] and its effect on [team or business objective]. You’d like to [desired outcome]. We still need to understand [open question].
+
+You’ll [buyer action] by [date], and I’ll [seller action] by [date]. When we meet, we’ll decide [decision]. What would you change or add?
+
+[Seller]</textarea></details>
+</section>
+<div id="manual-copy" class="manual" hidden>
+<label id="manual-label" for="selected-text">Selected text</label><textarea id="selected-text" rows="7" readonly></textarea><button type="button" class="secondary" id="dismiss-manual">Close copy field</button>
+</div>
+
+<section id="example" class="example"><h2 id="example-title" tabindex="-1">Worked example</h2>
+<p class="note">Juniper Ferry is the fictional buyer. Maya, an audit analyst, takes a first call with Eli from Cedar Gauge on March 2, 2027.</p>
+<blockquote class="casequote">
+<p>“Audit evidence lives in three places.”</p>
+<cite>Maya, audit analyst at Juniper Ferry</cite>
+</blockquote>
+<p>Eli asks what happened on the last request. Maya describes pulling two engineers away from planned work to gather evidence.</p>
+<dl class="facts casefacts">
+<div>
+<dt>Buyer confirmed</dt>
+<dd>Two engineers stopped planned work on that request.</dd>
+</div>
+<div>
+<dt>Still unknown</dt>
+<dd>How often this happens, how much time it costs, and whether it delayed an audit. The audit lead can help establish a baseline.</dd>
+</div>
+<div>
+<dt>Agreed next step</dt>
+<dd>Eli sends an agenda on March 3. Maya brings the audit lead on March 4. They’ll map the last request and decide whether an evaluation would help.</dd>
+</div>
+</dl>
+<div class="practice" hidden>
+<fieldset>
+<legend>What would you do after this call?</legend>
+<label><input type="radio" name="case-decision" value="advance"> Advance to evaluation</label><label><input type="radio" name="case-decision" value="continue"> Continue discovery with the audit lead</label><label><input type="radio" name="case-decision" value="pause"> Pause the opportunity</label>
+</fieldset>
+<p role="status" aria-live="polite" id="case-feedback"></p>
+</div>
+<div class="decision">
+<h3>Why the deal stays in Discovery</h3>
+<p>The buyer agreed to investigate a disruption. The audit lead has yet to confirm evaluation criteria, a purchase timeline, or an amount. Eli records <strong>Discovery</strong> as the stage and <strong>Pipeline</strong> as the forecast category.</p>
+</div>
+<div class="coach">
+<h3>For the coaching 1:1</h3>
+<p>“Show me where the buyer described a consequence. What would you need to hear on Thursday to advance this deal?”</p>
+</div>
+<a href="/field-notes/sales-coaching" target="_blank" rel="noopener noreferrer" class="coach-link">Coach this call<span class="sr"> (opens in a new tab)</span></a><p>Open the Juniper Ferry coaching example in a new tab. Your call notes stay here.</p></section>
+<div class="page-turns" hidden>
+<button type="button" id="turn-back">← Previous page</button><button type="button" id="turn-forward">Next page →</button>
+</div>
+</div>
+</div>
+</main>
+
+<footer><div class="shell footrow">
+<div>
+<span class="joy">joy.</span> Kristen Aing <span aria-hidden="true">/</span> Field Notes</div>
+<a href="#main">Back to top ↑</a>
+</div>
+<div class="shell"><details class="credits"><summary>Notebook design references</summary><p>The page tabs draw on OneNote’s section navigation. The question and evidence columns adapt Cornell’s cue-and-notes format for a buyer conversation.</p>
+<a href="https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/rearrange-section-tabs-and-page-tabs-in-onenote-for-windows">OneNote section tabs</a> · <a href="https://lsc.cornell.edu/how-to-study/taking-notes/cornell-note-taking-system/">Cornell notes</a></details></div>
+</footer>
+<script src="/notebooks/discovery/notebook.js"></script>
+</body>
+</html>

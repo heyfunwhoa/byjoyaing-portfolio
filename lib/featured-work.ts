@@ -71,7 +71,7 @@ export function featuredSideQuestSlides(): FeaturedSlide[] {
         href: entry.href,
         collection: "Side Quests" as const,
         source: "independent" as const,
-        area: "Independent build",
+        area: "Build",
         status: entry.status,
       },
     ];
@@ -80,5 +80,5 @@ export function featuredSideQuestSlides(): FeaturedSlide[] {
 
 export const featuredSourceLabel: Record<FeaturedSource, string> = {
   employer: "Employer work",
-  independent: "Independent · Side Quest",
+  independent: "Personal build · Side Quest",
 };

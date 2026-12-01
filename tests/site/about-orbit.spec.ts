@@ -16,7 +16,7 @@ test("About orbit is discoverable and keyboard selection reveals the matching ev
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { level: 2, name: "Beyond work", exact: true }),
+    page.getByRole("heading", { level: 2, name: "A life in progress.", exact: true }),
   ).toBeVisible();
   await expect(page.getByText("Career at a glance")).toBeVisible();
   await expect(
@@ -75,10 +75,10 @@ for (const width of [375, 640, 768, 1280]) {
     test(`About hero and interests at ${width}px with motion ${reducedMotion}`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== "site-desktop", "Explicit viewport matrix runs once.");
       await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ reducedMotion });
+      await page.emulateMedia({ reducedMotion, colorScheme: "light" });
       await page.goto("/about");
       const hero = page.locator("main > section").first();
-      const image = hero.locator("img");
+      const image = hero.locator("img:visible");
       await expect(image).toHaveCount(1);
       await expect(image).toHaveAttribute("alt", "");
       await expect(image).toHaveAttribute("src", /orbit-filled-nodes/);
@@ -87,45 +87,59 @@ for (const width of [375, 640, 768, 1280]) {
       )).toBe(true);
       expect(await image.evaluate((element) => element.closest('[aria-hidden="true"]') !== null)).toBe(true);
 
-      const section = page.getByRole("region", { name: "Beyond work", exact: true });
-      const details = section.locator("details");
-      const summary = section.locator("summary");
+      const section = page.getByRole("region", { name: "A life in progress.", exact: true });
+      const cabinet = section.getByRole("region", { name: "Still exploring", exact: true });
+      const details = cabinet.locator("details");
+      const firstSummary = cabinet.locator("summary").first();
+      const secondSummary = cabinet.locator("summary").nth(1);
       await expect(section).toContainText("traveling");
-      await expect(details).not.toHaveAttribute("open");
-      await expect(section.locator("li")).toHaveCount(4);
-      await expect(section.locator("li").first()).not.toBeVisible();
-      // Both DOM order (assistive technology) and rendered order stay professional-first.
+      for (const title of ["Travel", "Electronic music", "Making and fixing things", "Creative exploration", "Learning by doing"]) {
+        await expect(section.getByRole("heading", { name: title, exact: true })).toBeVisible();
+      }
+      await expect(details).toHaveCount(2);
+      for (const item of await details.all()) await expect(item).not.toHaveAttribute("open");
       const work = page.getByRole("link", { name: "Professional Work", exact: true });
       await work.focus();
-      await page.keyboard.press("Tab"); // Playbooks and practical guides
-      await page.keyboard.press("Tab"); // Independent experiments
-      await page.keyboard.press("Tab"); // native interests disclosure
-      await expect(summary).toBeFocused();
-      expect(await summary.evaluate((element) => {
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Tab");
+      const workshop = section.getByRole("region", { name: "Learning by doing", exact: true });
+      const workshopLink = workshop.getByRole("link", { name: "See what I'm learning in the workshop →", exact: true });
+      await expect(workshopLink).toHaveAttribute("href", "/about/workshop");
+      await expect(workshopLink).toBeFocused();
+      await expect(workshop.getByRole("button")).toHaveCount(0);
+      await page.keyboard.press("Tab");
+      await expect(firstSummary).toBeFocused();
+      expect(await firstSummary.evaluate((element) => {
         const style = getComputedStyle(element);
         return style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
       })).toBe(true);
-      expect((await summary.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      expect((await firstSummary.boundingBox())!.height).toBeGreaterThanOrEqual(44);
       expect((await work.boundingBox())!.y).toBeLessThan((await section.boundingBox())!.y);
-
       await page.keyboard.press("Enter");
-      await expect(details).toHaveAttribute("open", "");
-      for (const item of await section.locator("li").all()) await expect(item).toBeVisible();
+      await expect(details.first()).toHaveAttribute("open", "");
+      await expect(cabinet.getByText("New practical skills and how everyday systems work.")).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      for (const element of [image, summary, section]) {
+      for (const element of [image, firstSummary, section]) {
         const bounds = (await element.boundingBox())!;
         expect(bounds.x).toBeGreaterThanOrEqual(0);
         expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
       }
-      // Decorative artwork and the disclosure should stay static under either preference.
       expect(await hero.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
       expect(await section.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
       await page.keyboard.press("Space");
-      await expect(details).not.toHaveAttribute("open");
+      await expect(details.first()).not.toHaveAttribute("open");
+      await page.keyboard.press("Tab");
+      await expect(secondSummary).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(details.nth(1)).toHaveAttribute("open", "");
+      await expect(cabinet.getByText("Discovering music, traveling and trying creative projects.")).toBeVisible();
+      await page.keyboard.press("Space");
+      await expect(details.nth(1)).not.toHaveAttribute("open");
       await page.keyboard.press("Tab");
       await expect(page.getByRole("link", { name: "Start a conversation", exact: true })).toBeFocused();
       await page.keyboard.press("Shift+Tab");
-      await expect(summary).toBeFocused();
+      await expect(secondSummary).toBeFocused();
     });
   }
 }
@@ -219,8 +233,10 @@ test("About in-page navigation reaches real sections with keyboard links", async
     ["Career & education", "career-progression"],
     ["Tools & systems", "technologies"],
     ["Work & writing", "work-and-writing"],
+    ["Beyond work", "beyond-work"],
   ] as const;
   for (const [label, id] of sections) {
+    await nav.locator("summary").press("Enter");
     const link = nav.getByRole("link", { name: label, exact: true });
     await expect(link).toHaveAttribute("href", `#${id}`);
     await link.focus();
@@ -228,8 +244,41 @@ test("About in-page navigation reaches real sections with keyboard links", async
     await link.press("Enter");
     await expect(page).toHaveURL(new RegExp(`#${id}$`));
     const destination = page.locator(`#${id}`);
+    await expect(destination).toBeFocused();
+    await expect(nav.locator("details")).not.toHaveAttribute("open", "");
     await expect(destination).toHaveCount(1);
     await expect(destination).toBeInViewport();
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("Workshop page holds the automotive explorer and returns to About", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "site-desktop", "Run once.");
+  await page.goto("/about/workshop");
+  await expect(page.getByRole("heading", { level: 1, name: "Learning by doing." })).toBeVisible();
+  await expect(page.getByRole("link", { name: "About", exact: true }).first()).toHaveAttribute("aria-current", /page|true/);
+  const inspect = page.getByRole("button", { name: "2: Inspect Engine", exact: true });
+  await inspect.focus();
+  await page.keyboard.press("Enter");
+  await expect(inspect).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("Understanding lubrication, cooling and preventive maintenance.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "← Back to About", exact: true })).toHaveAttribute("href", "/about#beyond-work");
+});
+
+test("About orbit switches artwork with the explicit theme", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/about");
+  const hero = page.locator("main > section").first();
+  await expect(hero.locator("img:visible")).toHaveCount(1);
+  await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-filled-nodes/);
+  const themeSwitch = page.getByRole("switch", { name: "Dark appearance" });
+  await themeSwitch.click();
+  await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+  await expect(hero.locator("img:visible")).toHaveCount(1);
+  await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-outlined-nodes-on-charcoal/);
+  await hero.locator("img:visible").scrollIntoViewIfNeeded();
+  await expect.poll(() => hero.locator("img:visible").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0), { timeout: 20_000 }).toBe(true);
+  await themeSwitch.click();
+  await expect(page.locator("html")).not.toHaveClass(/\bdark\b/);
+  await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-filled-nodes/);
 });

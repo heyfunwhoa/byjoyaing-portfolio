@@ -27,9 +27,16 @@ export function OrbitArtwork({
   surface,
 }: OrbitArtworkProps) {
   const art = orbitArtFor(treatment as OrbitTreatment, surface);
+  const darkArt = treatment === "transparent" ? orbitArtFor("charcoal", "charcoal") : null;
   const imageClass = fill
     ? `object-contain ${className}`
     : `h-auto w-full ${className}`;
+
+  const renderArt = (asset: typeof art, visibility: string) => fill ? (
+    <Image src={asset.src} alt="" fill sizes={sizes} className={`${imageClass} ${visibility}`} />
+  ) : (
+    <Image src={asset.src} alt="" width={asset.width} height={asset.height} sizes={sizes} className={`${imageClass} ${visibility}`} />
+  );
 
   return (
     <span
@@ -40,18 +47,8 @@ export function OrbitArtwork({
           : "pointer-events-none block"
       }
     >
-      {fill ? (
-        <Image src={art.src} alt="" fill sizes={sizes} className={imageClass} />
-      ) : (
-        <Image
-          src={art.src}
-          alt=""
-          width={art.width}
-          height={art.height}
-          sizes={sizes}
-          className={imageClass}
-        />
-      )}
+      {renderArt(surface === "charcoal" && darkArt ? darkArt : art, darkArt && surface === "ivory" ? "orbit-art-light" : "")}
+      {darkArt && surface === "ivory" ? renderArt(darkArt, "orbit-art-dark") : null}
     </span>
   );
 }

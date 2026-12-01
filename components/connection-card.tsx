@@ -31,7 +31,7 @@ export function ConnectionCard({
             width={230}
             height={32}
             unoptimized
-            className="h-auto w-52"
+            className="h-auto w-52 rounded-md bg-white px-2 py-1"
           />
         ) : null}
         <div className="w-24 sm:w-28">

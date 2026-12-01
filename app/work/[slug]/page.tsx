@@ -142,10 +142,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
           <CaseStudyContents
             sections={[
+              { id: "contribution", label: "My role" },
+              { id: "example", label: "See the example" },
+              { id: "outcome", label: sales.result.kind === "measured" ? "What changed" : "Evidence" },
               { id: "problem", label: "The problem" },
-              { id: "contribution", label: "My contribution" },
-              { id: "example", label: "One example" },
-              { id: "outcome", label: "Evidence" },
               { id: "links", label: "Sources and links" },
               { id: "how-it-works", label: "How it works" },
             ]}

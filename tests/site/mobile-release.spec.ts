@@ -78,10 +78,13 @@ test("About career disclosure and Work cards adapt to phone widths", async ({ pa
   await expect(summary.locator("..")).toHaveAttribute("open", "");
 
   await page.goto("/work");
-  const card = page.locator("#enterprise-sales button").first();
-  await expect(card).toHaveCSS("min-height", "240px");
-  await expect(card).toBeVisible();
-  await card.click();
+  const card = page.locator("#enterprise-sales");
+  const trigger = card.getByRole("button", { name: "Read story for Enterprise Sales" });
+  const cardBounds = await card.boundingBox();
+  expect(cardBounds?.height).toBeGreaterThanOrEqual(240);
+  await expect(trigger).toBeVisible();
+  // The full card is still clickable above the separate, named action.
+  await card.click({ position: { x: 24, y: 24 } });
   await expect(page.getByRole("region", { name: "Enterprise Sales evidence" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

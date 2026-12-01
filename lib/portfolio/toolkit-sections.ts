@@ -87,15 +87,15 @@ const definitions = [
     mobileLabel: "Building & automation",
     summary: "Turn recurring problems into practical experiments.",
     example:
-      "This portfolio is a live independent build. My Side Quests explore research, account and enablement workflows, with each project's stage labeled.",
+      "This portfolio is a live build. My Side Quests explore research, account and enablement workflows, with each project's stage labeled.",
     steps: [
       "Define the problem",
       "Build a small example",
       "Review and iterate",
     ],
-    status: "Independent building",
+    status: "Personal build",
     evidence: {
-      label: "Explore independent Side Quests",
+      label: "Explore Side Quests",
       href: "/side-quests",
     },
     ids: ["next", "github", "vercel", "cursor", "aws"],

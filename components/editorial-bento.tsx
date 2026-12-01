@@ -19,7 +19,7 @@ export function EditorialBento() {
       <div className="mt-8 grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2 lg:gap-4">
         <Link
           href="/work"
-          className="card-lift group editorial-panel relative flex min-h-72 min-w-0 flex-col overflow-hidden bg-foreground p-6 text-background transition-colors hover:bg-[#303A32] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:col-span-2 sm:min-h-80 sm:p-8 lg:col-span-7 lg:row-span-2 lg:min-h-[28rem]"
+          className="card-lift group editorial-panel relative flex min-h-72 min-w-0 flex-col overflow-hidden bg-surface-dark p-6 text-surface-dark-ink transition-colors hover:bg-surface-dark-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:col-span-2 sm:min-h-80 sm:p-8 lg:col-span-7 lg:row-span-2 lg:min-h-[28rem]"
         >
           <p className="editorial-eyebrow text-[#D6C8B6]">Work</p>
           <span aria-hidden="true" className="mt-4 block h-px w-12 bg-[#E6B59A]" />
@@ -39,12 +39,12 @@ export function EditorialBento() {
           href="/field-notes"
           className="card-lift group editorial-panel flex min-w-0 flex-col bg-surface-clay p-6 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-7 lg:col-span-5"
         >
-          <p className="editorial-eyebrow text-accent">Field Notes</p>
+          <p className="editorial-eyebrow">Field Notes</p>
           <h3 className="mt-4 font-display text-3xl leading-tight">How I think.</h3>
-          <p className="mt-3 max-w-sm text-sm leading-6 text-muted">
+          <p className="mt-3 max-w-sm text-sm leading-6">
             Practical thinking and useful frameworks.
           </p>
-          <span className="editorial-link mt-auto inline-flex min-h-11 items-center pt-5 text-sm font-semibold text-accent underline">
+          <span className="editorial-link mt-auto inline-flex min-h-11 items-center pt-5 text-sm font-semibold underline">
             Read Field Notes <ArrowRight size={16} className="nudge-link ml-2 inline-block size-4" />
           </span>
         </Link>
@@ -56,7 +56,7 @@ export function EditorialBento() {
           <p className="editorial-eyebrow">Side Quests</p>
           <h3 className="mt-4 font-display text-3xl leading-tight">What I build.</h3>
           <p className="mt-3 max-w-sm text-sm leading-6">
-            Independent projects and learning experiences.
+            Projects and learning experiences.
           </p>
           <span className="editorial-link mt-auto inline-flex min-h-11 items-center pt-5 text-sm font-semibold underline">
             See Side Quests <ArrowRight size={16} className="nudge-link ml-2 inline-block size-4" />

@@ -12,6 +12,6 @@ export function CaseStudyContents({
   sections: CaseStudySection[];
 }) {
   return (
-    <OnThisPage items={sections} label="Case study contents" heading="In this case study" className="my-6" />
+    <OnThisPage compact items={sections} label="Case study contents" heading="In this case study" className="my-6" />
   );
 }

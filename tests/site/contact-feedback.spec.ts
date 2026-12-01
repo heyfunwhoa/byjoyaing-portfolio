@@ -57,3 +57,28 @@ test("contact network failure preserves the draft and exposes recovery", async (
   await expect(message).toHaveValue("Synthetic network failure check.");
   await expect(page.getByRole("link", { name: "Message me on LinkedIn" })).toBeVisible();
 });
+
+test("contact explains limits and focuses the first field needing correction", async ({ page }) => {
+  let requests = 0;
+  await page.route("**/api/contact", (route) => { requests++; return route.abort(); });
+  await page.goto("/contact");
+  const name = page.getByRole("textbox", { name: "Name", exact: true });
+  const email = page.getByRole("textbox", { name: "Email", exact: true });
+  const message = page.getByRole("textbox", { name: "Message", exact: true });
+  const send = page.getByRole("button", { name: "Send message", exact: true });
+  await expect(page.getByText("All fields are required.")).toBeVisible();
+  await expect(message).toHaveAccessibleDescription("8 to 2,000 characters.");
+  await message.fill(" short ");
+  await send.click();
+  await expect(name).toBeFocused();
+  await expect(name).toHaveAttribute("aria-invalid", "true");
+  await expect(message).toHaveAccessibleDescription(/Write a message between/);
+  await name.fill("Synthetic QA");
+  await send.click();
+  await expect(email).toBeFocused();
+  await email.fill("qa@example.com");
+  await send.click();
+  await expect(message).toBeFocused();
+  await expect(message).toHaveValue(" short ");
+  expect(requests).toBe(0);
+});

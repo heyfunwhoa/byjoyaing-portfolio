@@ -45,14 +45,14 @@ export default function Home() {
       detail:
         "Created discovery templates and co-wrote setup guides with solution architects.",
       href: "/work#people-leadership",
-      action: "Coaching and enablement",
+      action: "See how I coach sellers",
     },
     {
       role: earlier[0],
       label: "Strategic enterprise",
       detail: "Wrote threat-intelligence playbooks the portfolio team used.",
       href: "/work#enterprise-sales",
-      action: "Enterprise deal execution",
+      action: "See how I run enterprise deals",
     },
     {
       role: earlier[1],
@@ -79,10 +79,10 @@ export default function Home() {
         className="editorial-dark -mx-5 grid min-w-0 items-center gap-8 px-5 py-12 sm:-mx-8 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1.45fr)_minmax(13rem,0.55fr)] lg:gap-12 lg:py-20"
       >
         <div className="min-w-0">
-          <p className="editorial-eyebrow text-[#DFC1A9]">{homePage.eyebrow}</p>
+          <p className="editorial-eyebrow text-surface-dark-accent">{homePage.eyebrow}</p>
           <h1 id="home-title" className="editorial-title mt-5 max-w-[15ch]">
             {homePage.headline}
-            <span className="mt-2 block italic text-[#E6B59A]">{homePage.headlineAccent}</span>
+            <span className="mt-2 block italic text-surface-dark-accent">{homePage.headlineAccent}</span>
           </h1>
           <p className="mt-5 max-w-[38rem] text-base font-medium leading-7 sm:text-lg sm:leading-8">
             <KeepPhrases text={homePage.philosophy} />
@@ -100,7 +100,7 @@ export default function Home() {
             </Link>
             <Link
               href="/about"
-              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#D4CEC4] px-5 py-3 text-center text-sm font-semibold text-[#F3EFE6] hover:bg-[#4A504B]"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#D4CEC4] px-5 py-3 text-center text-sm font-semibold text-[#F3EFE6] hover:bg-white/10"
             >
               About Me {" "}
               <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
@@ -156,8 +156,8 @@ export default function Home() {
           Earlier, I co-created an agency-targeting and outreach playbook as an early
           member of Quantcast’s Austin sales team, and helped stand up a global
           channel program with executive leadership at Das Keyboard.
-          {" "}<Link href="/experience#career-details" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
-            Explore the early GTM work →
+          {" "}<Link href="/work#gtm-strategy" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
+            See how I build a GTM motion →
           </Link>
         </p>
         <aside aria-label="Sales leadership approach" className="mt-6 rounded-xl border border-border bg-card p-5 sm:p-6">
@@ -197,7 +197,7 @@ export default function Home() {
               {sideQuest.title}
             </h2>
             <p className="mt-4 max-w-xl text-base leading-7">{sideQuest.summary}</p>
-            <Marginalia>An independent project. See the walkthrough for its scope and limitations.</Marginalia>
+            <Marginalia>A personal build, not employer work. See the walkthrough for its scope and limitations.</Marginalia>
           </div>
           <div className="min-w-0">
             <dl className="grid max-w-xl gap-4 border-l-2 border-border pl-5">

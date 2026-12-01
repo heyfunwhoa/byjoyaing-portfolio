@@ -3,9 +3,10 @@
 import { systemLayers, directoryProjects } from "@/lib/project-directory";
 import { salesFor } from "@/lib/sales";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 
 export function ProjectsSystems() {
+  const [split, setSplit] = useState(60);
   const [slug, setSlug] = useState<string>(systemLayers[0].slugs[0]);
   const project = directoryProjects.find((item) => item.slug === slug) ?? directoryProjects[0];
   const sales = salesFor(project.slug);
@@ -15,7 +16,16 @@ export function ProjectsSystems() {
   });
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)]">
+    <div className="min-w-0">
+      <div className="mb-4 hidden rounded-xl border border-border bg-card p-3 lg:block">
+        <label htmlFor="systems-layout-width" className="block text-sm font-medium">System map width: {split}%</label>
+        <div className="flex items-center gap-3">
+          <input id="systems-layout-width" type="range" min={40} max={65} value={split} onChange={(event) => setSplit(Number(event.target.value))} className="min-h-11 min-w-0 flex-1 accent-[var(--accent)]" />
+          <button type="button" onClick={() => setSplit(60)} className="min-h-11 rounded-md border border-input px-3 text-sm">Reset layout</button>
+        </div>
+        <p className="text-xs text-muted">Adjust the space for the map and selected project details.</p>
+      </div>
+      <div className="grid gap-6 lg:[grid-template-columns:minmax(0,var(--map-width))_minmax(0,1fr)]" style={{ "--map-width": `calc(${split}% - 0.75rem)` } as CSSProperties}>
       <div className="flex flex-col gap-3">
         {systemLayers.map((layer, index) => (
           <div key={layer.title}>
@@ -84,6 +94,7 @@ export function ProjectsSystems() {
           View case study
         </Link>
       </aside>
+      </div>
     </div>
   );
 }

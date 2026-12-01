@@ -5,83 +5,77 @@ export function PlaybookOutlines({ playbooks }: { playbooks: readonly PlaybookOu
   return (
     <div className="mt-6 grid items-start gap-4 md:grid-cols-2">
       {playbooks.map((playbook) => (
-        <article key={playbook.id} aria-labelledby={`playbook-${playbook.id}`} className="min-w-0 rounded-2xl border border-border bg-card p-6">
-          <h3 id={`playbook-${playbook.id}`} className="font-display text-2xl tracking-tight">{playbook.title}</h3>
+        <article key={playbook.id} aria-labelledby={`title-${playbook.id}`} className="relative min-w-0 rounded-2xl border border-border bg-card p-6 has-[details[open]]:border-accent has-[[data-playbook-bookmark]:focus-visible]:outline-2 has-[[data-playbook-bookmark]:focus-visible]:outline-ring">
+          <h3 id={`title-${playbook.id}`} className="font-display text-2xl tracking-tight">{playbook.title}</h3>
           <p className="mt-3 text-sm leading-6 text-muted">{playbook.purpose}</p>
-          <div className="mt-4 border-t border-border pt-4">
-            <p className="text-xs font-medium text-muted">Connected work</p>
-            <ul className="mt-2 space-y-3 text-sm leading-6">
-              {resolvePlaybookConnections(playbook).map((connection) => (
-                <li key={connection.href}>
-                  <p className="font-medium">{connection.source}</p>
-                  <p className="text-muted">{connection.contribution}</p>
-                  <Link href={connection.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
-                    {connection.label} →
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
           <details className="mt-3">
             <summary className="min-h-11 cursor-pointer content-center rounded-sm py-3 text-sm font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
               View outline
               <span className="sr-only"> for {playbook.title}</span>
             </summary>
-            <dl className="mt-3 space-y-4 text-sm leading-6">
-              {[
-                ["When to use it", playbook.when],
-                ["Before", playbook.before],
-                ["During", playbook.during],
-                ["After", playbook.after],
-                ["Starter kit", playbook.artifacts],
-                ["Measures to define", playbook.measures],
-                ...(playbook.advanceEvidence ? [["Evidence to move forward", playbook.advanceEvidence]] : []),
-                ...(playbook.pauseWhen ? [["When to pause or walk away", playbook.pauseWhen]] : []),
-                ["Next to build", playbook.next],
-              ].map(([label, text]) => (
-                <div key={label}>
-                  <dt className="font-medium">{label}</dt>
-                  <dd className="mt-1 text-muted">{text}</dd>
+            {/* Nest the fragment inside details to open it natively, but scroll to the card title. */}
+            <span id={`playbook-${playbook.id}`} data-playbook-bookmark tabIndex={-1} className="pointer-events-none absolute inset-x-0 top-0 h-px outline-none!">
+              <span className="sr-only">{playbook.title} outline</span>
+            </span>
+            <div role="group" aria-labelledby={`title-${playbook.id}`}>
+              <a href={`#playbook-${playbook.id}`} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">
+                Link to this playbook<span className="sr-only">: {playbook.title}</span>
+              </a>
+              <dl className="mt-3 space-y-4 text-sm leading-6">
+                <div>
+                  <dt className="font-medium">When to use it</dt>
+                  <dd className="mt-1 text-muted">{playbook.when}</dd>
                 </div>
-              ))}
-            </dl>
-            {playbook.guide && (
-              <Link href={playbook.guide.href} className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">
-                {playbook.guide.label} →
-              </Link>
-            )}
+              </dl>
+              <ol aria-label="Playbook stages" className="mt-4 space-y-3 text-sm leading-6" role="list">
+                {[
+                  ["Before", playbook.before],
+                  ["During", playbook.during],
+                  ["After", playbook.after],
+                ].map(([stage, instruction]) => (
+                  <li key={stage} className="border-s-2 border-accent ps-3">
+                    <h4 className="font-semibold text-foreground">{stage}</h4>
+                    <p className="mt-1 text-muted">{instruction}</p>
+                  </li>
+                ))}
+              </ol>
+              <dl className="mt-4 space-y-4 text-sm leading-6">
+                {[
+                  ["Starter kit", playbook.artifacts],
+                  ["Measures to define", playbook.measures],
+                  ...(playbook.advanceEvidence ? [["Evidence to move forward", playbook.advanceEvidence]] : []),
+                  ...(playbook.pauseWhen ? [["When to pause or walk away", playbook.pauseWhen]] : []),
+                  ["Next to build", playbook.next],
+                ].map(([label, text]) => (
+                  <div key={label}>
+                    <dt className="font-medium">{label}</dt>
+                    <dd className="mt-1 text-muted">{text}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-4 border-t border-border pt-4">
+                <p className="text-xs font-medium text-muted">Connected work</p>
+                <ul className="mt-2 space-y-3 text-sm leading-6">
+                  {resolvePlaybookConnections(playbook).map((connection) => (
+                    <li key={connection.href}>
+                      <p className="font-medium">{connection.source}</p>
+                      <p className="text-muted">{connection.contribution}</p>
+                      <Link href={connection.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+                        {connection.label} →
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {playbook.guide && (
+                <Link href={playbook.guide.href} className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">
+                  {playbook.guide.label} →
+                </Link>
+              )}
+            </div>
           </details>
         </article>
       ))}
-    </div>
-  );
-}
-
-/** Shorter listing for supporting playbooks: purpose and connected work, no outline. */
-export function CompactPlaybooks({ title, playbooks }: { title: string; playbooks: readonly PlaybookOutline[] }) {
-  const headingId = `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-heading`;
-  return (
-    <div className="mt-8" data-compact-playbooks>
-      <h3 id={headingId} className="font-display text-xl tracking-tight">{title}</h3>
-      <ul aria-labelledby={headingId} className="mt-3 divide-y divide-border rounded-2xl border border-border bg-card">
-        {playbooks.map((playbook) => (
-          <li key={playbook.id} id={`playbook-${playbook.id}`} className="min-w-0 px-5 py-4 sm:flex sm:items-start sm:justify-between sm:gap-6">
-            <div className="min-w-0">
-              <p className="font-medium">{playbook.title}</p>
-              <p className="mt-1 text-sm leading-6 text-muted">{playbook.purpose}</p>
-            </div>
-            <ul className="mt-1 shrink-0 sm:mt-0 sm:text-right">
-              {resolvePlaybookConnections(playbook).map((connection) => (
-                <li key={connection.href}>
-                  <Link href={connection.href} className="inline-flex min-h-11 items-center text-sm text-accent underline underline-offset-4">
-                    {connection.label} →
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

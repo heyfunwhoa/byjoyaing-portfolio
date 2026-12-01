@@ -1,45 +1,101 @@
-import { useRef, useState } from "react";
-import { Search, ArrowDown, Check } from "lucide-react";
-import type { Lesson, Track } from "@/lib/ai-academy";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { Search, ArrowDown, Check, ChevronDown } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import type { Lesson } from "@/lib/ai-academy";
+import {
+  academyResources,
+  availabilityLabels,
+  getLessonGuidance,
+} from "@/lib/academy/lesson-guidance";
+import { getLessonTopic, lessonTopics } from "@/lib/academy/topics";
 
-const tracks = [
-  "All",
-  "Foundations",
-  "Prompting",
-  "Responsible AI",
-  "GTM",
-  "Builder",
-] as const;
+/** GOV.UK Accordion pattern: remember open topics for this browser session. */
+const openTopicsKey = "academy-open-topics";
+
 const control =
   "min-h-11 w-full rounded-lg border border-border bg-card px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-/** A bounded catalog. Searching never changes the open lesson or its answer. */
+/**
+ * Lessons grouped into collapsible topics. Each topic shows its size, time and
+ * this session's review progress; practice labs sit under their topic.
+ * Searching never changes the open lesson or its answer.
+ */
 export function LessonLibrary({
   lessons,
   active,
-  track,
   reviewed,
-  onTrackChange,
   onSelect,
 }: {
   lessons: Lesson[];
   active: string;
-  track: Track | "All";
   reviewed: string[];
-  onTrackChange: (track: Track | "All") => void;
   onSelect: (slug: string) => void;
 }) {
   const [query, setQuery] = useState("");
+  // Topics the reader has opened or closed; unset topics follow the default.
+  const [toggled, setToggled] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(openTopicsKey);
+      // Restore after hydration so server and first client render match.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (saved) setToggled(JSON.parse(saved));
+    } catch {
+      // Storage can be unavailable (privacy mode); topics fall back to defaults.
+    }
+  }, []);
+  function toggleTopic(id: string, open: boolean) {
+    setToggled((current) => {
+      const next = { ...current, [id]: open };
+      try {
+        sessionStorage.setItem(openTopicsKey, JSON.stringify(next));
+      } catch {
+        // Ignore unavailable storage.
+      }
+      return next;
+    });
+  }
   const searchRef = useRef<HTMLInputElement>(null);
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const searching = terms.length > 0;
   const matches = lessons.filter((lesson) =>
     terms.every((term) =>
-      `${lesson.title} ${lesson.summary} ${lesson.track}`
+      `${lesson.title} ${lesson.summary} ${lesson.track} ${getLessonTopic(lesson.slug)?.title ?? ""}`
         .toLowerCase()
         .includes(term),
     ),
   );
-  const selectedInResults = matches.some((lesson) => lesson.slug === active);
+  const activeTopic = getLessonTopic(active)?.id;
+  const titleOf = (slug: string) =>
+    lessons.find((lesson) => lesson.slug === slug)?.title ?? slug;
+  /** Prerequisites from other topics; same-topic ones are the rows above. */
+  const crossTopicPrerequisites = (slug: string) =>
+    (getLessonGuidance(slug)?.prerequisites ?? []).filter(
+      (prerequisite) =>
+        getLessonTopic(prerequisite)?.id !== getLessonTopic(slug)?.id,
+    );
+  const groups = lessonTopics
+    .map((topic) => {
+      const all = lessons.filter(
+        (lesson) => getLessonTopic(lesson.slug)?.id === topic.id,
+      );
+      return {
+        ...topic,
+        all,
+        shown: searching
+          ? matches.filter(
+              (lesson) => getLessonTopic(lesson.slug)?.id === topic.id,
+            )
+          : all,
+        minutes: all.reduce((sum, lesson) => sum + lesson.minutes, 0),
+        done: all.filter((lesson) => reviewed.includes(lesson.slug)).length,
+        labs: topic.labs
+          .map((id) => academyResources.find((item) => item.id === id))
+          .filter((item) => item !== undefined),
+      };
+    })
+    .filter((group) => !searching || group.shown.length > 0);
 
   return (
     <section
@@ -77,31 +133,16 @@ export function LessonLibrary({
           aria-describedby="lesson-results"
         />
       </div>
-      <label htmlFor="track" className="mt-4 mb-2 block text-sm font-medium">
-        Learning track
-      </label>
-      <select
-        id="track"
-        value={track}
-        onChange={(event) => {
-          setQuery("");
-          onTrackChange(event.target.value as Track | "All");
-        }}
-        className={control}
-      >
-        {tracks.map((item) => (
-          <option key={item}>{item}</option>
-        ))}
-      </select>
       <p
         id="lesson-results"
         role="status"
         className="mt-3 text-xs leading-5 text-muted"
       >
-        {matches.length} {matches.length === 1 ? "lesson" : "lessons"}
-        {query.trim() ? " found" : " in this view"}
+        {searching
+          ? `${matches.length} ${matches.length === 1 ? "lesson" : "lessons"} found`
+          : `${lessons.length} lessons in ${lessonTopics.length} topics`}
       </p>
-      {query && (
+      {searching && (
         <button
           type="button"
           className="min-h-11 text-sm text-accent underline underline-offset-4"
@@ -113,56 +154,123 @@ export function LessonLibrary({
           Clear lesson search
         </button>
       )}
-      {matches.length ? (
-        <>
-          <div className="mt-3 flex flex-col gap-2 text-sm font-medium lg:hidden">
-            <label htmlFor="lesson-choice">Choose a lesson</label>
-            <select
-              id="lesson-choice"
-              className={control}
-              value={selectedInResults ? active : ""}
-              onChange={(event) => onSelect(event.target.value)}
-            >
-              {!selectedInResults && (
-                <option value="" disabled>
-                  Choose from the results
-                </option>
-              )}
-              {matches.map((lesson) => (
-                <option key={lesson.slug} value={lesson.slug}>
-                  {lesson.title}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="mt-3 hidden max-h-[min(55vh,28rem)] overflow-y-auto overscroll-contain p-1 lg:block">
-            <ul className="space-y-2">
-              {matches.map((lesson) => (
-                <li key={lesson.slug}>
-                  <button
-                    type="button"
-                    onClick={() => onSelect(lesson.slug)}
-                    aria-current={active === lesson.slug ? "true" : undefined}
-                    className={`min-h-11 w-full rounded-lg border p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${active === lesson.slug ? "border-accent bg-background" : "border-transparent hover:border-border hover:bg-background"}`}
-                  >
-                    <span className="text-xs text-muted">
-                      {lesson.track} · {lesson.minutes} min
+      {groups.length ? (
+        <div className="mt-3 space-y-2">
+          {groups.map((group) => {
+            const open = searching
+              ? true
+              : (toggled[group.id] ?? group.id === activeTopic);
+            return (
+              <details
+                key={group.id}
+                open={open}
+                onToggle={(event) => {
+                  if (searching) return;
+                  const next = event.currentTarget.open;
+                  if (next !== open) toggleTopic(group.id, next);
+                }}
+                className="group rounded-lg border border-border bg-background px-3 open:border-accent"
+              >
+                <summary className="flex min-h-11 cursor-pointer items-start justify-between gap-3 rounded-sm py-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                  <span>
+                    <span className="text-sm font-semibold">{group.title}</span>
+                    <span className="mt-0.5 block text-xs text-muted">
+                      {group.all.length}{" "}
+                      {group.all.length === 1 ? "lesson" : "lessons"} ·{" "}
+                      {group.minutes} min
+                      {group.done > 0 && (
+                        <>
+                          {" "}
+                          · {group.done} of {group.all.length} reviewed
+                        </>
+                      )}
                     </span>
-                    <span className="mt-1 block text-sm leading-6 font-semibold">
-                      {lesson.title}
-                    </span>
-                    {reviewed.includes(lesson.slug) && (
-                      <span className="mt-1 flex items-center gap-1 text-xs text-muted">
-                        <Check size={12} aria-hidden="true" /> Reviewed this
-                        session
-                      </span>
-                    )}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </>
+                  </span>
+                  <ChevronDown
+                    size={16}
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 text-muted transition-transform group-open:rotate-180"
+                  />
+                </summary>
+                <ul className="space-y-1 pb-3">
+                  {group.shown.map((lesson, index) => (
+                    <li key={lesson.slug}>
+                      <button
+                        type="button"
+                        onClick={() => onSelect(lesson.slug)}
+                        aria-current={
+                          active === lesson.slug ? "true" : undefined
+                        }
+                        className={`min-h-11 w-full rounded-lg border p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${active === lesson.slug ? "border-accent bg-card" : "border-transparent hover:border-border hover:bg-card"}`}
+                      >
+                        <span className="flex items-start justify-between gap-2">
+                          <span className="min-w-0">
+                            <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+                              <span>
+                                {lesson.level} · {lesson.minutes} min
+                              </span>
+                              {!searching && index === 0 && (
+                                <Badge variant="outline">Start here</Badge>
+                              )}
+                              {getLessonGuidance(lesson.slug)?.practice && (
+                                <Badge variant="outline">
+                                  Hands-on practice
+                                </Badge>
+                              )}
+                            </span>
+                            <span className="mt-1 block text-sm leading-6 font-semibold">
+                              {lesson.title}
+                            </span>
+                            {(() => {
+                              const before = crossTopicPrerequisites(
+                                lesson.slug,
+                              );
+                              return before.length ? (
+                                <span className="mt-1 block text-xs leading-5 text-muted">
+                                  After: {titleOf(before[0])}
+                                  {before.length > 1 &&
+                                    ` and ${before.length - 1} more`}
+                                </span>
+                              ) : null;
+                            })()}
+                          </span>
+                          {reviewed.includes(lesson.slug) && (
+                            <Badge variant="secondary" className="mt-0.5">
+                              <Check aria-hidden="true" /> Reviewed
+                            </Badge>
+                          )}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                {!searching && group.labs.length > 0 && (
+                  <div className="border-t border-border pt-3 pb-3">
+                    <p className="px-3 text-xs font-semibold tracking-wide text-muted uppercase">
+                      Practice
+                    </p>
+                    <ul className="mt-1 space-y-1">
+                      {group.labs.map((lab) => (
+                        <li key={lab.id} className="px-3 py-1">
+                          <span className="block text-xs text-muted">
+                            {availabilityLabels[lab.availability]} ·{" "}
+                            {lab.format}
+                          </span>
+                          <Link
+                            href={lab.href}
+                            className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          >
+                            {lab.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </details>
+            );
+          })}
+        </div>
       ) : (
         <div className="mt-3 rounded-lg border border-dashed border-border p-4 text-sm leading-6">
           <p className="font-semibold">No lessons found</p>

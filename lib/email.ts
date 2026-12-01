@@ -1,12 +1,6 @@
 import { Resend } from "resend";
 
-export const EMAIL_MAX = {
-  name: 80,
-  email: 120,
-  company: 120,
-  message: 2000,
-  note: 1000,
-};
+export { EMAIL_MAX, isEmail } from "./contact-fields.ts";
 
 export function escapeHtml(value: string) {
   return value
@@ -14,10 +8,6 @@ export function escapeHtml(value: string) {
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-}
-
-export function isEmail(value: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
 function isConfiguredApiKey(value: string | undefined) {
