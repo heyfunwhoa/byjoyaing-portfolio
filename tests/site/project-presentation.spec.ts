@@ -99,13 +99,14 @@ test("featured Side Quests distinguish interactive examples, case studies, and s
   const links = page.getByRole("list", { name: "Featured builds", exact: true });
   const examples = links.getByRole("link", { name: /^Try the interactive example for / });
   await expect(examples).toHaveCount(2);
-  const destinations = ["/work/account-intelligence#guided-example", "/work/detector-coverage-atlas#guided-example"];
-  for (const [index, href] of destinations.entries()) {
-    await expect(examples.nth(index)).toHaveAttribute("href", href);
-    await examples.nth(index).press("Enter");
-    await expect(page.locator("#guided-example")).toHaveAttribute("open", "");
-    await page.goBack();
-  }
+  await expect(examples.nth(0)).toHaveAttribute("href", "/work/account-intelligence#commercial-workflow");
+  await examples.nth(0).press("Enter");
+  await expect(page.locator("#commercial-workflow")).toBeVisible();
+  await page.goBack();
+  await expect(examples.nth(1)).toHaveAttribute("href", "/work/detector-coverage-atlas#guided-example");
+  await examples.nth(1).press("Enter");
+  await expect(page.locator("#guided-example")).toHaveAttribute("open", "");
+  await page.goBack();
   await expect(links.getByRole("link", { name: /^Read the case study for / })).toHaveAttribute("href", "/work/a-keys-day");
   await expect(page.getByRole("link", { name: /View Security Market Map source on GitHub/ })).toHaveAttribute("target", "_blank");
 });
