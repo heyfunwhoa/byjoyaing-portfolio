@@ -78,6 +78,18 @@ const enterpriseSellingStages: readonly EvidenceItem[] = [
     method: { label: "Multithreading & Stakeholder Mapping", href: "/field-notes/multithreading", category: "Field Notes" },
   },
   {
+    id: "security-and-engineering",
+    title: "Bridging security and engineering",
+    need: "Security tools fail when developers see them as friction. Security teams need findings that the people who build the product will actually fix.",
+    record: [
+      { company: "Truffle Security", text: "Sell developer-first secrets detection to security and engineering buyers together." },
+      { company: "Truffle Security", text: "Co-wrote setup guides with solution architects so evaluations fit how engineering teams work." },
+    ],
+    withWhom: "AppSec and product security, engineering and R&D, and solution architects.",
+    relevance: "The developers make the magic; security keeps it safe. A deal moves when both sides agree on a way to find and fix exposed secrets without slowing delivery.",
+    method: { label: "The developer workstation is the new soft target", href: "/field-notes/developer-workstations", category: "Field Notes" },
+  },
+  {
     id: "evaluation",
     title: "Technical evaluation and proof of value",
     record: [
@@ -87,9 +99,11 @@ const enterpriseSellingStages: readonly EvidenceItem[] = [
     method: { label: "MEDDPICC decision packet", href: "/field-notes/enterprise-deal#decision-packet", category: "Field Notes" },
   },
   {
-    id: "business-case",
-    title: "Business case and value",
+    id: "business-impact",
+    title: "Translating technical proof into business impact",
     record: [
+      { company: "Truffle Security", text: "Carry one technical evaluation to security, engineering and executive buyers, each with a reason that fits their role." },
+      { company: "Truffle Security", text: "Anonymized manufacturing deal: AppSec, product security, R&D and engineering agreed on one decision; won, then expanded." },
       { company: "Darktrace", text: "Coached newer sellers on value-based selling." },
     ],
     method: { label: "Strategic Enterprise Deal Anatomy", href: "/field-notes/enterprise-deal#apply-the-approach", category: "Field Notes" },

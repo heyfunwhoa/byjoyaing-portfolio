@@ -27,7 +27,7 @@
   "leadershipApproach": "I lead through the work: sharing account strategy, coaching teammates and making useful knowledge easier to apply. I pair clear expectations with thoughtful feedback and room for people to develop their own strengths.",
   "approachEyebrow": "The approach behind the work",
   "approachHeading": "How I work",
-  "approachIntro": "Enterprise selling is the starting point. I use buyer questions and field experience to shape messaging, playbooks and learning resources, then share that context with product and marketing. The aim is to help the team approach the next opportunity with better questions and a clearer plan.",
+  "approachIntro": "Enterprise selling is the starting point. I use buyer questions and field experience to shape messaging, playbooks and learning resources, then share that context with product and marketing. The aim is to help the team approach the next opportunity with better questions and a clearer plan. In developer security, that means helping the developers who make the magic and the security teams who protect it agree on how to build securely without slowing down.",
   "careerHeading": "Career progression",
   "careerIntro": "The roles and experiences that shaped how I sell, lead, and build.",
   "educationHeading": "Education and continued learning",
@@ -81,7 +81,7 @@
   "contactHeading": "Let's build something useful.",
   "owner": "Kristen Aing",
   "reviewer": "Pending Kristen Aing review of enterprise sales, GTM ownership and leadership copy",
-  "contentVersion": 8,
+  "contentVersion": 9,
   "reviewDue": "2026-12-07",
   "classification": "public",
   "publicationStatus": "review"

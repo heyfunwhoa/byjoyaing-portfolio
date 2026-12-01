@@ -1,6 +1,7 @@
 import { completePageMetadata } from "@/lib/page-metadata";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { ExperienceTimeline } from "@/components/experience-timeline";
+import { domainsAndBuyers, industriesSold } from "@/lib/work/domains";
 import { MaterialsInvitation } from "@/components/materials-invitation";
 import { PageMain } from "@/components/page-main";
 import type { Metadata } from "next";
@@ -54,6 +55,27 @@ export default function ExperiencePage() {
           <OrbitStudyIllustration variant="experience" />
           <p className="editorial-eyebrow mt-3 text-center text-muted">Leader / Experience</p>
         </div>
+      </section>
+      <section aria-labelledby="domains-title" className="border-b border-border py-10">
+        <h2 id="domains-title" className="font-display text-2xl">Domains and buyers</h2>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+          The security domains I have sold and the people I sold to, most recent first.
+          Industries I have sold into: {industriesSold.join(", ")}.
+        </p>
+        <ul className="mt-5 grid gap-3 md:grid-cols-2">
+          {domainsAndBuyers.map((row) => (
+            <li key={row.company} className="min-w-0 rounded-xl border border-border bg-card p-4">
+              <p className="flex flex-wrap items-baseline gap-x-3 text-sm">
+                <span className="font-semibold">{row.company}</span>
+                <span className="tabular-nums text-accent">{row.years}</span>
+              </p>
+              <dl className="mt-2 grid gap-1 text-sm leading-6">
+                <div><dt className="sr-only">Domain</dt><dd>{row.domain}</dd></div>
+                <div><dt className="inline font-medium text-muted">Buyers: </dt><dd className="inline text-muted">{row.buyers}</dd></div>
+              </dl>
+            </li>
+          ))}
+        </ul>
       </section>
       <ExperienceTimeline related={related} />
       <nav aria-labelledby="experience-next-title" className="my-6 rounded-2xl border border-border bg-card p-5 sm:p-6">

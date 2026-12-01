@@ -96,3 +96,15 @@ test("the late-stage guide is labeled methodology and makes no deal claims", asy
   assert.match(page, /Methodology/);
   assert.match(page, /not a record of specific deals/);
 });
+
+test("domains and buyers cover the four security roles and match the career record", async () => {
+  const { domainsAndBuyers, industriesSold } = await import("./domains.ts");
+  assert.deepEqual(domainsAndBuyers.map((row) => row.company), ["Truffle Security", "Darktrace", "Rapid7", "Forcepoint"]);
+  for (const row of domainsAndBuyers) {
+    const role = roles.find((r) => r.company === row.company);
+    assert.ok(role, row.company);
+    assert.equal(row.years, role.years);
+  }
+  assert.ok(industriesSold.length >= 1);
+  assert.match(read("app/experience/page.tsx"), /Domains and buyers/);
+});

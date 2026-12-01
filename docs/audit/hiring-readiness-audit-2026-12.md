@@ -137,3 +137,9 @@ Remaining gaps: attainment or awards (optional), and negotiation, procurement an
 ## Anonymized deal, 2026-12-01
 
 Owner-supplied and published on Work (Enterprise Sales, `#anonymized-deal`) and in the multithreading and expansion stages: Truffle Security; manufacturing; buying group of application security, product security, R&D and engineering; 3 to 6 months from first meeting to signature; won as a new customer, then expanded. No name, amount, terms or approach narrative added.
+
+## Domains, buyers and the security–engineering bridge, 2026-12-01
+
+Owner-supplied buyers: Rapid7 (CISO, SOC, threat intelligence), Darktrace (CISO, SOC, IT and network), Forcepoint (CISO, IT and network, data protection and compliance). Truffle buyers combine the career record (security, engineering, executive) with the anonymized deal (AppSec, product security, R&D, engineering). Industries: manufacturing, financial services, technology and SaaS.
+
+Published: a "Domains and buyers" summary on Experience; "Translating technical proof into business impact" replaces the thin "Business case and value" stage on Work; a new "Bridging security and engineering" stage; one sentence in About's "How I work" intro.
