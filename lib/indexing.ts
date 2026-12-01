@@ -31,6 +31,7 @@ export const indexableStaticPaths = [
 ] as const;
 
 export const noindexPaths = [
+  "/about/workshop/automotive",
   "/builder-academy/journeys/follow-one-click",
   "/builder-academy/programming",
   "/builder-academy/playground",
