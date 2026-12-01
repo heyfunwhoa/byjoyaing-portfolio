@@ -29,15 +29,15 @@ Shipped tokens in `app/globals.css`:
 | Token | Hex | Role |
 | --- | --- | --- |
 | Background | `#F3EFE6` | Warm ivory canvas |
-| Foreground | `#1B211D` | Charcoal text |
-| Muted | `#4A504B` | Secondary text |
-| Accent | `#8A4B2A` | Copper |
+| Foreground | `#232936` | Midnight ink text |
+| Muted | `#5f6472` | Secondary text |
+| Accent | `#8a6040` | Antique bronze |
 | Accent foreground | `#FBF8F2` | Text on copper |
 | Card | `#FBF8F2` | Inset surface |
 | Border | `#CFC3B3` | Rules |
-| Sage | `#DDE3D7` | Editorial surface |
+| Sage | `#e5e4e9` | Editorial surface |
 | Mist | `#DCE6ED` | Editorial surface |
-| Clay | `#EAD5C7` | Editorial surface |
+| Clay | `#eadcd0` | Editorial surface |
 
 These pairs were calculated in an earlier review and are **not** a new audit: foreground on ivory is about 14.3:1, muted on ivory about 7.2:1, copper on ivory about 5.9:1, accent foreground on copper about 6.4:1. Recheck any new combination. Badges at 10–11px are a size risk even when the ratio passes.
 

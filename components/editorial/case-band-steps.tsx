@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-type Step = { heading: string; content: ReactNode };
+type Step = { heading: string; content: ReactNode; emphasis?: boolean };
 
 /** A Work card already controls disclosure. Its complete story reads in one place. */
 export function CaseBandSteps({
@@ -19,7 +19,7 @@ export function CaseBandSteps({
           <div
             key={step.heading}
             className={
-              step.heading === "Evidence and limitations"
+              step.emphasis
                 ? "min-w-0 rounded-xl border border-border bg-surface-sage p-4 sm:col-span-2"
                 : "min-w-0"
             }

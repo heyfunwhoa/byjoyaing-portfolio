@@ -62,12 +62,14 @@ export default function AboutPage() {
       </section>
 
       <OnThisPage
+        compact
         items={[
           { id: "philosophy", label: "Philosophy" },
           { id: "how-i-work", label: "How I work" },
           { id: "career-progression", label: "Career & education" },
           { id: "technologies", label: "Tools & systems" },
           { id: "work-and-writing", label: "Work & writing" },
+          { id: "beyond-work", label: "Beyond work" },
         ]}
       />
 
@@ -224,55 +226,68 @@ export default function AboutPage() {
               href="/side-quests"
               className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
             >
-              Independent experiments
+              Builds and experiments
             </Link>
           </li>
         </ul>
       </section>
 
       <section
+        id="beyond-work"
         aria-labelledby="beyond-work-heading"
-        className="border-b border-border py-8"
+        className="scroll-mt-24 border-b border-border py-12 sm:py-16"
       >
-        <h2 id="beyond-work-heading" className="text-lg font-semibold">
-          {aboutPage.beyondLabel}
+        <p className="editorial-eyebrow text-accent">{aboutPage.beyondLabel}</p>
+        <h2 id="beyond-work-heading" className="mt-3 font-display text-3xl sm:text-4xl">
+          A life in progress.
         </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          {aboutPage.beyondIntro}
+        <p className="mt-3 max-w-2xl text-base leading-7 text-muted">{aboutPage.beyondIntro}</p>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {aboutPage.interests.map((interest) => {
+            const InterestIcon = interestIcons.get(interest.id);
+            return (
+              <article key={interest.id} className="rounded-xl border border-border bg-card p-5">
+                {InterestIcon ? <InterestIcon aria-hidden="true" className="size-6 text-accent" /> : null}
+                <h3 className="mt-3 text-lg font-semibold">{interest.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{interest.detail}</p>
+                <p className="mt-3 text-sm leading-6">{interest.connection}</p>
+              </article>
+            );
+          })}
+        </div>
+        <div className="mt-8 grid gap-6 border-t border-border pt-8 lg:grid-cols-2">
+          <section aria-labelledby="workshop-heading" className="rounded-xl border border-border bg-card p-6">
+            <p className="editorial-eyebrow text-accent">The workshop</p>
+            <h3 id="workshop-heading" className="mt-2 font-display text-2xl">Learning by doing</h3>
+            <p className="mt-3 text-sm leading-6 text-muted">Learning how things work through automotive maintenance, DIY and creative projects.</p>
+            <Link
+              href="/about/workshop"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
+            >
+              See what I&apos;m learning in the workshop →
+            </Link>
+          </section>
+          <section aria-labelledby="curiosity-heading" className="rounded-xl border border-border bg-card p-6">
+            <p className="editorial-eyebrow text-accent">Curiosity cabinet</p>
+            <h3 id="curiosity-heading" className="mt-2 font-display text-2xl">Still exploring</h3>
+            <p className="mt-3 text-sm leading-6 text-muted">Not every interest needs to become a project or an accomplishment.</p>
+            <div className="mt-4 space-y-2">
+              {[
+                ["Things I want to learn", "New practical skills and how everyday systems work."],
+                ["Things I enjoy", "Discovering music, traveling and trying creative projects."],
+              ].map(([title, description]) => (
+                <details key={title} className="rounded-lg border border-border bg-background px-4">
+                  <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">{title}</summary>
+                  <p className="pb-4 text-sm leading-6 text-muted">{description}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        </div>
+        <p className="mt-8 text-sm leading-6 text-muted">
+          <span className="font-medium text-foreground">{aboutPage.valuesLabel}:</span>{" "}
+          {aboutPage.values.join(" · ")}
         </p>
-        <details className="mt-2 max-w-2xl text-sm text-muted">
-          <summary className="min-h-11 cursor-pointer py-3 font-medium">
-            {aboutPage.beyondHeading}
-          </summary>
-          <div className="mt-2 rounded-xl bg-surface-clay p-4">
-            <ul className="space-y-3 leading-6">
-              {aboutPage.interests.map((interest) => {
-                const InterestIcon = interestIcons.get(interest.id);
-                return (
-                  <li key={interest.id} className="flex items-start gap-3">
-                    {InterestIcon ? (
-                      <InterestIcon
-                        aria-hidden="true"
-                        focusable="false"
-                        className="mt-0.5 size-5 shrink-0 text-muted"
-                      />
-                    ) : null}
-                    <span className="min-w-0">
-                      <span className="font-medium text-foreground">
-                        {interest.title}.
-                      </span>{" "}
-                      {interest.detail}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-            <p className="mt-4 leading-6">
-              <span className="font-medium">{aboutPage.valuesLabel}:</span>{" "}
-              {aboutPage.values.join(" · ")}
-            </p>
-          </div>
-        </details>
       </section>
 
       <section className="py-12">

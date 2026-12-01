@@ -46,12 +46,12 @@ test("brand tokens stay ivory, charcoal, and copper", () => {
   const css = read("app/globals.css");
   for (const token of [
     "--background: #f3efe6",
-    "--foreground: #1b211d",
-    "--muted: #4a504b",
-    "--accent: #8a4b2a",
+    "--foreground: #232936",
+    "--muted: #5f6472",
+    "--accent: #8a6040",
     "--card: #fbf8f2",
     "--border: #cfc3b3",
-    "--ring: #8a4b2a",
+    "--ring: #8a6040",
     "--font-sans: var(--font-geist-sans)",
     "--font-mono: var(--font-geist-mono)",
     "--font-display: var(--font-geist-sans)",
@@ -91,7 +91,7 @@ test("installed primitives are present and public adoption stays explicitly scop
   assert.match(layout, /Geist,/);
   assert.equal(layout.includes("Instrument_Serif"), false);
   assert.equal(layout.includes('from "geist"'), false);
-  assert.equal(layout.includes("ThemeProvider"), false);
+  assert.match(layout, /<ThemeProvider attribute="class"/);
 
   // Public adoption is reviewed per component and page rather than globally banned.
   // FeaturedWorkCarousel wraps ui/carousel. Stakeholder map pilot adopts only
@@ -106,6 +106,8 @@ test("installed primitives are present and public adoption stays explicitly scop
     // About education list: shadcn Item + Badge (MIT), scoped to this one wrapper.
     "components/education-credentials.tsx": ["@/components/ui/badge", "@/components/ui/item"],
     "components/experience-timeline.tsx": ["@/components/ui/item"],
+    // Academy lesson library: Badge for Start here / practice / Reviewed cues (KRU-382).
+    "components/ai-academy/lesson-library.tsx": ["@/components/ui/badge"],
     "app/capabilities/[slug]/page.tsx": ["@/components/ui/item"],
   };
   const offenders: string[] = [];

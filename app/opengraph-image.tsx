@@ -15,7 +15,7 @@ export default function OpenGraphImage() {
         flexDirection: "column",
         justifyContent: "space-between",
         backgroundColor: "#f3efe6",
-        color: "#1b211d",
+        color: "#232936",
         padding: "72px",
       }}
     >
@@ -27,14 +27,14 @@ export default function OpenGraphImage() {
           fontSize: 22,
           letterSpacing: "0.18em",
           textTransform: "uppercase",
-          color: "#8a4b2a",
+          color: "#8a6040",
         }}
       >
         <div
           style={{
             width: 14,
             height: 14,
-            border: "1.5px solid #8a4b2a",
+            border: "1.5px solid #8a6040",
           }}
         />
         {homePage.eyebrow}
@@ -43,7 +43,7 @@ export default function OpenGraphImage() {
         <div style={{ fontSize: 56, lineHeight: 1.1, maxWidth: 980 }}>
           {`${homePage.headline} ${homePage.headlineAccent}`}
         </div>
-        <div style={{ fontSize: 28, color: "#4a504b" }}>Kristen Aing</div>
+        <div style={{ fontSize: 28, color: "#5f6472" }}>Kristen Aing</div>
       </div>
     </div>,
     size,

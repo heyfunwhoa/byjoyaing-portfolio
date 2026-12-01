@@ -80,10 +80,11 @@ test("builder paths, prerequisites and planned resources remain independently re
   await expect(
     page.getByRole("navigation", { name: "Selected learning path" }),
   ).toHaveCount(0);
-  await expect(page.locator("#track")).toHaveValue("All");
-  await page
-    .getByText("Explore guides, labs and planned modules", { exact: true })
-    .click();
+  const library = page.getByRole("region", { name: "Lesson library" });
+  // The open lesson's topic is expanded; other topics open on demand.
+  await expect(library.locator("details", { hasText: "Frontend and content" })).toHaveAttribute("open", "");
+  await library.locator("summary", { hasText: "How software gets built" }).click();
+  await library.locator("summary", { hasText: "APIs, data and integrations" }).click();
   await expect(
     page.getByText("Partly available · guided tutorials", { exact: true }),
   ).toBeVisible();
@@ -154,8 +155,13 @@ test("lesson sequence supports keyboard next and previous without completing a q
   await expect(page.getByRole("heading", { name: "AI, models and assistants", exact: true })).toBeFocused();
   const sequence = page.getByRole("navigation", { name: "Lesson sequence" });
   await expect(sequence.getByRole("button", { name: /Previous:/ })).toHaveCount(0);
-  await sequence.getByRole("button", { name: /^Next:/ }).press("Enter");
+  await expect(page.getByRole("article").getByText(/^Lesson 1 of /)).toBeVisible();
+  await sequence.getByRole("button", { name: "Next: From rules to AI agents", exact: true }).press("Enter");
   await expect(page.getByRole("heading", { name: "From rules to AI agents", exact: true })).toBeFocused();
+  await expect(page.getByRole("article").getByText(/^Lesson 2 of /)).toBeVisible();
+  await page.getByRole("button", { name: "Mark as reviewed", exact: true }).press("Enter");
+  const path = page.getByRole("navigation", { name: "Selected learning path" });
+  await expect(path.getByRole("button", { name: /From rules to AI agents Reviewed this session/ })).toBeVisible();
   await sequence.getByRole("button", { name: /Previous:/ }).press("Enter");
   await expect(page.getByRole("heading", { name: "AI, models and assistants", exact: true })).toBeFocused();
 });

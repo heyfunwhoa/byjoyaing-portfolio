@@ -87,7 +87,7 @@ export const portfolioExamples: Record<string, PortfolioExample> = {
   "account-intelligence": {
     title: "How I read LimaCharlie’s product overview",
     label: "Published research brief",
-    limitation: "This independent research is based on the public product overview saved on October 10, 2026.",
+    limitation: "This personal research, done outside employer work, is based on the public product overview saved on October 10, 2026.",
     steps: [
       { title: "Start with the source", body: limaCharlieRecord.context, source: limaCharlieRecord.source },
       { title: "Record the capabilities", body: "The overview describes how teams can bring telemetry together, write detection rules and automate responses. I recorded those as LimaCharlie’s description of its product." },

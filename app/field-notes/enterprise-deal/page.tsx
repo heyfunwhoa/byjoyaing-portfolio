@@ -1,9 +1,12 @@
+import { EvaluationDecisionPacket } from "@/components/field-notes/evaluation-decision-packet";
 import { completePageMetadata } from "@/lib/page-metadata";
 import { PageMain } from "@/components/page-main";
-import { EditorialArticle } from "@/components/editorial/editorial-article";
+import { FieldNoteBreadcrumb } from "@/components/collection-breadcrumb";
+import { OnThisPage } from "@/components/on-this-page";
 import { SourceAndEvidencePanel } from "@/components/editorial/source-and-evidence-panel";
-import { RelatedWork } from "@/components/editorial/related-work";
+import { FieldNoteNextStep } from "@/components/field-notes/next-step";
 import { DealJourney } from "@/components/field-notes/deal-journey";
+import { ReadingPosition } from "@/components/editorial/reading-position";
 import { fieldNoteBodies } from "@/lib/field-notes/bodies.ts";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -21,38 +24,46 @@ export const metadata: Metadata = completePageMetadata({
 export default function EnterpriseDealPage() {
   return (
     <PageMain>
-      <EditorialArticle
-        eyebrow={note.eyebrow}
-        title={note.title}
-        description={note.standfirst}
-        status="illustrative"
-      >
-        <p className="mb-3 text-base leading-7"><strong>Use this when:</strong> {section["use-when"].body}</p>
-        <p className="mb-3 text-sm leading-6 text-muted">{section.orientation.body}</p>
-        <Link href={links.experience.href} className="mb-4 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">{links.experience.label}</Link>
-        <p className="mb-6 text-sm leading-7 text-muted">{section.disclaimer.body}</p>
-        <section aria-label="Illustrative deal walkthrough" className="min-w-0 border-y border-border py-8">
-          <DealJourney />
-        </section>
-        <section className="mt-10">
-          <h2 className="font-display text-3xl">{section.learning.heading}</h2>
-          <p className="mt-3 text-base leading-7 text-muted">
-            {section.learning.body}
-          </p>
-          <Link href={links.playbook.href} className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">
-            {links.playbook.label}
-          </Link>
-        </section>
-        <Link href={links.request.href} className="mt-5 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">{links.request.label}</Link>
-        <SourceAndEvidencePanel
-          status="illustrative"
-          limitations={note.limitations}
-        />
-      </EditorialArticle>
-      <RelatedWork items={[
-        { href: links["related-note"].href, title: links["related-note"].label, category: "Field Notes" },
-        { href: links["related-work"].href, title: links["related-work"].label, category: "Work" },
+      <article className="min-w-0">
+      <header className="border-b border-border py-8 sm:py-12">
+        <FieldNoteBreadcrumb title={note.title} />
+        <p className="mt-5 text-sm font-medium text-accent">Illustrative walkthrough</p>
+        <h1 className="editorial-title mt-2">{note.title}</h1>
+        <p className="mt-4 max-w-2xl leading-7 text-muted">
+          Follow a fictional security evaluation from early discovery to a buying decision. See what evidence you’d need before moving forward.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <a href="#deal-walkthrough" className="inline-flex min-h-11 items-center rounded-lg bg-accent px-4 text-sm font-semibold text-accent-foreground">Start the walkthrough</a>
+          <a href="#decision-packet" className="inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-semibold text-accent">Jump to the MEDDPICC decision packet</a>
+        </div>
+      </header>
+      <OnThisPage compact items={[
+        { id: "deal-walkthrough", label: "Walkthrough" },
+        { id: "decision-packet", label: "Decision packet" },
+        { id: "apply-the-approach", label: "Apply the approach" },
       ]} />
+      {/* Sits under the compact section nav (about 50px tall), which shares the same sticky top. */}
+      <ReadingPosition stickyTop="calc(var(--site-header-offset, 4rem) + 3.125rem)" />
+      <section id="deal-walkthrough" aria-label="Illustrative deal walkthrough" className="min-w-0 scroll-mt-32 border-b border-border py-8">
+        <DealJourney />
+      </section>
+      <EvaluationDecisionPacket />
+      <section id="apply-the-approach" aria-labelledby="apply-title" className="scroll-mt-32 border-b border-border py-8">
+        <h2 id="apply-title" className="font-display text-3xl">{section.learning.heading}</h2>
+        <p className="mt-3 max-w-2xl text-base leading-7 text-muted">{section.learning.body}</p>
+        <div className="mt-4 flex flex-wrap gap-x-6">
+          <Link href={links.playbook.href} className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">{links.playbook.label}</Link>
+          <Link href={links.request.href} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">{links.request.label}</Link>
+        </div>
+      </section>
+      <SourceAndEvidencePanel
+        status="illustrative"
+        limitations="Both examples are fictional. The walkthrough ends with a pending decision. The packet uses synthetic test results and offers a recommendation without recording any actual purchase or approval."
+      />
+      <FieldNoteNextStep href="/work#enterprise-sales">
+        See how I run enterprise deals
+      </FieldNoteNextStep>
+      </article>
     </PageMain>
   );
 }

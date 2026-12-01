@@ -120,7 +120,7 @@ export function EducationCredentials({
                 {credential.mark ? (
                   <ItemMedia
                     aria-hidden="true"
-                    className="h-14 w-24 rounded-lg border border-border bg-background px-2.5 sm:w-28"
+                    className="h-14 w-24 rounded-lg border border-border bg-white px-2.5 sm:w-28"
                   >
                     <Image
                       src={credential.mark.src}

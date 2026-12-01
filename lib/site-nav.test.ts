@@ -54,6 +54,7 @@ test("a closed mobile menu is hidden and an open menu hangs from the header", ()
   assert.equal(open.includes("fixed"), false);
   assert.equal(open.includes("hidden"), false);
   assert.equal(open.includes("4.75rem"), false);
+  assert.match(open, /--site-header-offset/);
   assert.match(open, /\blg:static\b/);
   assert.match(open, /lg:flex/);
 });
@@ -111,7 +112,7 @@ test("contact offers one form with editable work-example context", () => {
   assert.equal((form.match(/<form\b/g) ?? []).length, 1);
   assert.doesNotMatch(form, /sampleFocus|chooseMode|Contact type/);
   assert.match(form, /defaultValue=\{selectedPlaybook/);
-  assert.match(form, /does not unlock private files/);
+  assert.match(form, /I review requests for work examples individually/);
   assert.match(form, /id="access"/);
   assert.match(form, /id="write"/);
 });
@@ -120,13 +121,14 @@ test("nav motion does not replace the mobile menu's focus, Escape, or current-pa
   const nav = readFileSync(new URL("../components/site-header.tsx", import.meta.url), "utf8");
   assert.match(nav, /<SocialLinks placement="header"/);
   assert.match(nav, /nav-panel-enter/);
-  assert.match(nav, /nav-interactive/);
+  assert.match(nav, /data-nav-underline/);
+  assert.doesNotMatch(nav, /nav-interactive|data-tucked/);
   assert.match(nav, /navCurrent\(pathname, link\.href\)/);
   assert.match(nav, /closeFromKeyboard/);
   assert.match(nav, /setAttribute\("inert"/);
   assert.match(nav, /aria-expanded=\{open\}/);
   const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
-  assert.match(css, /\.nav-interactive\[aria-current\]::after/);
+  assert.match(css, /\.nav-underline/);
   assert.match(css, /prefers-reduced-motion: reduce/);
 });
 

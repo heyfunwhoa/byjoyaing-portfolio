@@ -11,14 +11,16 @@ async function waitForHeader(page: Page) {
 test.describe("with motion allowed", () => {
   test.use({ reducedMotion: "no-preference" });
 
-  test("header tucks away on scroll down and returns on scroll up", async ({ page }) => {
+  test("header stays visible while scrolling in either direction", async ({ page }) => {
     await page.goto("/about");
     await waitForHeader(page);
     const header = page.locator("header[data-site-chrome]");
     await page.evaluate(() => window.scrollTo(0, 400));
     await page.evaluate(() => window.scrollTo(0, 900));
-    await expect(header).toHaveAttribute("data-tucked", "true");
+    await expect(header).toBeInViewport();
+    await expect(header).not.toHaveAttribute("data-tucked", "true");
     await page.evaluate(() => window.scrollTo(0, 600));
+    await expect(header).toBeInViewport();
     await expect(header).not.toHaveAttribute("data-tucked", "true");
   });
 
@@ -46,7 +48,7 @@ test.describe("with motion allowed", () => {
 });
 
 test.describe("with reduced motion", () => {
-  test("header never tucks and the timeline shows complete", async ({ page }) => {
+  test("header stays visible and the timeline shows complete", async ({ page }) => {
     await page.goto("/experience");
     await waitForHeader(page);
     const header = page.locator("header[data-site-chrome]");
@@ -65,6 +67,8 @@ test("About section menu stays in view and marks the section being read", async 
   const nav = page.getByRole("navigation", { name: "On this page", exact: true });
   await page.evaluate(() => document.getElementById("career-progression")?.scrollIntoView({ block: "start" }));
   await expect(nav).toBeInViewport();
+  const menu = nav.locator("summary");
+  if (await menu.isVisible()) await menu.press("Enter");
   await expect(nav.getByRole("link", { name: "Career & education", exact: true })).toHaveAttribute("aria-current", "location");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
