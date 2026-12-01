@@ -1,0 +1,78 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { kindBySlug } from "../portfolio-kind.ts";
+import { roles } from "../portfolio.ts";
+import { evidencePanels, leadershipLevels, unpublishedAreas } from "./evidence.ts";
+import { workNarrativeIds } from "./narratives.ts";
+
+const companies = new Set(roles.map((role) => role.company));
+const read = (file: string) => readFileSync(new URL(`../../${file}`, import.meta.url), "utf8");
+const items = Object.values(evidencePanels).flatMap((panel) => panel.items);
+const sideQuestSlugs = Object.entries(kindBySlug)
+  .filter(([, kind]) => kind === "side-quest")
+  .map(([slug]) => slug);
+
+test("each Work story has one evidence panel and every line cites an employer in the career record", () => {
+  assert.deepEqual(Object.keys(evidencePanels).sort(), [...workNarrativeIds].sort());
+  assert.ok(evidencePanels["enterprise-selling"].items.length >= 8);
+  const ids = new Set<string>();
+  for (const item of items) {
+    assert.ok(!ids.has(item.id), `duplicate item ${item.id}`);
+    ids.add(item.id);
+    assert.ok(item.record.length > 0, `${item.title} has no evidence; omit it instead`);
+    for (const line of item.record) {
+      assert.ok(companies.has(line.company), `${line.company} is not in roles`);
+      assert.ok(line.text.trim().length > 10);
+    }
+  }
+});
+
+test("areas without verified evidence are not published, and no figures or management claims are invented", () => {
+  const titles = items.map((item) => item.title.toLowerCase());
+  for (const missing of unpublishedAreas)
+    assert.ok(!titles.some((title) => title.includes(missing.toLowerCase())), missing);
+  assert.ok(!titles.some((title) => /negotiat|procurement|handoff|co-lead/.test(title)));
+  const blob = JSON.stringify({ items, leadershipLevels });
+  assert.doesNotMatch(blob, /\$|%|quota attainment|president'?s club|largest|shortened|direct reports? (to|of) me|managed a team|head of sales/i);
+});
+
+test("method links stay internal and Work links never point at a Side Quest", () => {
+  for (const item of items) {
+    if (!item.method) continue;
+    assert.ok(item.method.href.startsWith("/"));
+    if (item.method.category === "Field Notes") assert.ok(item.method.href.startsWith("/field-notes"));
+    if (item.method.category === "Work") {
+      assert.ok(item.method.href.startsWith("/work/"));
+      assert.ok(!sideQuestSlugs.some((slug) => item.method?.href === `/work/${slug}`));
+    }
+  }
+  const page = read("app/work/page.tsx");
+  assert.match(page, /<EvidencePanel panel=\{evidencePanels\[story\.id\]\} \/>/);
+  assert.match(page, /<LeadershipLevels \/>/);
+  assert.doesNotMatch(page, /EnterpriseStakeholderMap/);
+});
+
+test("leadership levels keep past, influence, method and future separate", () => {
+  assert.deepEqual(leadershipLevels.map((level) => level.id), ["held", "influence", "method", "next"]);
+  const held = leadershipLevels[0];
+  assert.match(held.note ?? "", /does not include direct reports, ownership of a team forecast or hiring a sales team/);
+  for (const item of held.items) {
+    const company = item.text.split(",")[0];
+    assert.ok(companies.has(company) || companies.has(item.text.split(":")[0]), item.text);
+  }
+  const method = leadershipLevels.find((level) => level.id === "method");
+  assert.ok(method?.items.every((item) => item.href?.startsWith("/field-notes/")));
+  const next = leadershipLevels.find((level) => level.id === "next");
+  assert.match(next?.label ?? "", /not past titles/);
+  assert.ok(next?.items.every((item) => !item.href));
+});
+
+test("the sales-motion note adapts to three company stages and stays illustrative", () => {
+  const source = read("lib/field-notes/sales-motion.ts");
+  for (const stage of ["Founder-led sales", "Early repeatability", "Scaling established demand"]) assert.match(source, new RegExp(stage));
+  const page = read("app/field-notes/build-the-motion/page.tsx");
+  assert.match(page, /id="your-stage"/);
+  assert.match(page, /status="illustrative"/);
+  assert.match(page, /not a record of past roles/);
+});

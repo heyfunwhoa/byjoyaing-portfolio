@@ -291,7 +291,7 @@ test("professional requests retain context without granting private access", asy
 }) => {
   await page.goto("/work#people-leadership");
   const story = page.getByRole("article", {
-    name: "Turning field knowledge into resources teammates use",
+    name: "Player-coach: coaching sellers while carrying a number",
     exact: true,
   });
   await expect(
@@ -299,7 +299,7 @@ test("professional requests retain context without granting private access", asy
   ).toBeVisible();
   await expect(
     story.getByText(
-      "Peer coaching, onboarding and resource creation alongside my own enterprise selling, across my security roles.",
+      "Peer coaching, onboarding and enablement alongside my own quota at Websense, Darktrace and Truffle Security, plus field leadership for discovery and account strategy at Forcepoint.",
       { exact: true },
     ),
   ).toBeVisible();

@@ -1,5 +1,7 @@
 import { completePageMetadata } from "@/lib/page-metadata";
-import { EnterpriseSellingEvidence } from "@/components/editorial/enterprise-selling-evidence";
+import { EvidencePanel } from "@/components/editorial/evidence-panel";
+import { LeadershipLevels } from "@/components/editorial/leadership-levels";
+import { evidencePanels } from "@/lib/work/evidence";
 import { ProfessionalCaseStudy } from "@/components/editorial/professional-case-study";
 import { WorkExplorer } from "@/components/work-explorer";
 import type { Metadata } from "next";
@@ -54,7 +56,7 @@ export default function WorkPage() {
               scope={story.scope}
               collaboration={story.collaboration}
               role={story.contribution}
-              example={story.id === "enterprise-selling" ? <EnterpriseSellingEvidence /> : undefined}
+              example={evidencePanels[story.id] ? <EvidencePanel panel={evidencePanels[story.id]} /> : undefined}
               execution={story.execution}
               decisions={story.decision}
               evidence={story.evidence}
@@ -69,6 +71,7 @@ export default function WorkPage() {
           <Link href="/field-notes/build-the-motion" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">How I&apos;d build a motion at your stage →</Link>
         </div>
       </section>
+      <LeadershipLevels />
       <section className="section-enter border-b border-border py-12" aria-label="Related professional work">
         <h2 className="font-display text-2xl">Related field systems</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-2">

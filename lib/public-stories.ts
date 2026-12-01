@@ -26,6 +26,8 @@ const facts: Record<
     area: "People & Leadership",
     related: [
       { label: "Worked discovery coaching example", href: "/field-notes/sales-coaching", category: "Field Notes" },
+      { label: "How I'd build a motion and choose the first hires", href: "/field-notes/build-the-motion#first-hire", category: "Field Notes" },
+      { label: "Player-coach summary", href: "/work#player-coach", category: "Work" },
       { label: "Career timeline", href: "/experience", category: "Work" },
       { label: "Truffle Camp — independent curriculum design", href: "/work/truffle-camp", category: "Side Quests" },
     ],
@@ -34,6 +36,8 @@ const facts: Record<
     area: "GTM Strategy",
     related: [
       { label: "Competitive evidence field approach", href: "/work/competitive-intelligence-engine", category: "Work" },
+      { label: "How I'd build a motion at your stage", href: "/field-notes/build-the-motion#your-stage", category: "Field Notes" },
+      { label: "Sales playbooks", href: "/field-notes/playbooks#sales-playbooks", category: "Field Notes" },
       { label: "Career timeline", href: "/experience", category: "Work" },
       { label: "Explore personal research builds", href: "/side-quests", category: "Side Quests" },
     ],

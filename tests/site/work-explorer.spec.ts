@@ -38,7 +38,16 @@ test("Work cards open, switch and close evidence with focus return", async ({ pa
   await expect(salesStory.locator("details, summary")).toHaveCount(0);
   await people.click();
   await expect(sales).toHaveAttribute("aria-expanded", "false");
-  await expect(page.getByRole("region", { name: "People & Leadership evidence", exact: true })).toBeVisible();
+  const peopleStory = page.getByRole("region", { name: "People & Leadership evidence", exact: true });
+  await expect(peopleStory).toBeVisible();
+  const areas = peopleStory.getByRole("region", { name: "Coaching and enablement, area by area" });
+  await expect(areas.locator("h5")).toHaveText([
+    "Coaching and developing sellers",
+    "Onboarding and enablement",
+    "Improving discovery and qualification",
+    "Working with technical teams",
+  ]);
+  await expect(areas.getByText(/co-lead/i)).toHaveCount(0);
   await page.getByRole("button", { name: "Close story: People & Leadership" }).click();
   await expect(people).toBeFocused();
   await expect(people).toHaveAttribute("aria-expanded", "false");
@@ -58,3 +67,19 @@ for (const width of [375, 768, 1280]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 }
+
+test("Work separates leadership already held from future responsibilities", async ({ page }) => {
+  await page.goto("/work#player-coach");
+  const section = page.getByRole("region", { name: "How I lead today, and what I'm ready for next" });
+  await expect(section).toBeVisible();
+  await expect(section.locator("h3")).toHaveText([
+    "Responsibilities I have held",
+    "Leadership through influence and coaching",
+    "Capability shown through methodology",
+    "What I'm ready to take on next",
+  ]);
+  await expect(section.getByText("Future responsibilities, not past titles")).toBeVisible();
+  await expect(section.getByText(/does not include direct reports/)).toBeVisible();
+  await expect(section.getByRole("link", { name: /How I'd build a motion at your stage/ })).toHaveAttribute("href", "/field-notes/build-the-motion");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
