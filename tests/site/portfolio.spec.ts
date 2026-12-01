@@ -299,7 +299,7 @@ test("professional requests retain context without granting private access", asy
   ).toBeVisible();
   await expect(
     story.getByText(
-      "Peer coaching, onboarding and enablement alongside my own quota at Websense, Darktrace and Truffle Security, plus field leadership for discovery and account strategy at Forcepoint.",
+      "Co-leading the Truffle Security sales team (hiring input and onboarding), team lead coaching at Forcepoint, and peer coaching and enablement at Websense and Darktrace, all alongside my own quota.",
       { exact: true },
     ),
   ).toBeVisible();

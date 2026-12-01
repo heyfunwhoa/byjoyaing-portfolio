@@ -24,7 +24,7 @@ const categories = [
     id: "people-leadership",
     title: "People & Leadership",
     evidenceLabel: "Seller coaching and onboarding",
-    description: "Player-coach work alongside my own quota: product training for new hires at Darktrace and Truffle Security, coaching newer sellers, and discovery and POC resources the Truffle sales team adopted.",
+    description: "Player-coach work alongside my own quota: co-leading the Truffle Security sales team with hiring input and onboarding, coaching SDRs, AEs and solution architects, and team lead 1:1s at Forcepoint.",
     Icon: Users,
   },
   {

@@ -42,12 +42,13 @@ test("Work cards open, switch and close evidence with focus return", async ({ pa
   await expect(peopleStory).toBeVisible();
   const areas = peopleStory.getByRole("region", { name: "Coaching and enablement, area by area" });
   await expect(areas.locator("h5")).toHaveText([
+    "Co-leading the sales team",
     "Coaching and developing sellers",
     "Onboarding and enablement",
     "Improving discovery and qualification",
     "Working with technical teams",
   ]);
-  await expect(areas.getByText(/co-lead/i)).toHaveCount(0);
+  await expect(areas.getByText(/hiring input and onboarding/).first()).toBeVisible();
   await page.getByRole("button", { name: "Close story: People & Leadership" }).click();
   await expect(people).toBeFocused();
   await expect(people).toHaveAttribute("aria-expanded", "false");
@@ -79,7 +80,7 @@ test("Work separates leadership already held from future responsibilities", asyn
     "What I'm ready to take on next",
   ]);
   await expect(section.getByText("Future responsibilities, not past titles")).toBeVisible();
-  await expect(section.getByText(/does not include direct reports/)).toBeVisible();
+  await expect(section.getByText(/No direct reports or ownership of a team forecast/)).toBeVisible();
   await expect(section.getByRole("link", { name: /How I'd build a motion at your stage/ })).toHaveAttribute("href", "/field-notes/build-the-motion");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

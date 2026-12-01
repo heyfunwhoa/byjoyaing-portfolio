@@ -47,9 +47,9 @@ const storyLinks: Record<string, { anchor: string; action: string }> = {
  * Do not add outcomes, metrics or titles here that the record does not hold.
  */
 const coaching = [
+  "Co-led the Truffle Security sales team, with hiring input and onboarding for new hires.",
+  "Coach SDRs, newer AEs and solution architects at Truffle Security; held coaching 1:1s with AEs as team lead at Forcepoint.",
   "Product training for new hires at Darktrace and Truffle Security.",
-  "Coached newer sellers on discovery, competitive positioning and value-based selling.",
-  "Helped onboard teammates across sales, solutions architecture and customer success at Truffle Security.",
   "Built discovery, ICP, competitive and POC resources the Truffle Security sales team adopted.",
 ];
 
@@ -135,6 +135,7 @@ export default function Home() {
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
           Four security companies since 2018, each an enterprise selling role. I own the
           opportunity myself, from discovery and technical evaluation to the commercial decision.
+          At Truffle Security, my deals range from $50K to $600K ARR.
         </p>
         <ol aria-label="Recent security roles, most recent first" className="mt-7 grid min-w-0 gap-3 sm:grid-cols-2 lg:gap-4">
           {securityRoles.map(({ role, label }, index) => (

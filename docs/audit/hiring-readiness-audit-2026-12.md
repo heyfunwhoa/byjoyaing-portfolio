@@ -118,3 +118,18 @@ The gaps above are not merge blockers: the site makes no claim it cannot support
 | Product Release Intelligence | Present it as an independent design; remove Truffle, PRD and Gainsight references | "At Truffle I designed..." becomes "I designed the operating model on my own time"; vendor and PRD references are generalized. |
 | `/connect/truffle` | Replace with an employer-neutral card to reuse at a new job | New `/connect/work` (noindex), blank until `lib/connect/employer.ts` names a company. `/connect/truffle` and its QR image redirect there. Truffle brand assets removed. |
 | Tenure wording | "10+ years in enterprise sales, specialized in cybersecurity" | Hero and meta description name the domains from the career record: application, cloud, data, network and developer security, and threat intelligence. |
+
+## Owner facts confirmed, 2026-12-01 (round 2)
+
+| Item | Owner answer | Published as |
+| --- | --- | --- |
+| Co-led sales team | Truffle Security: hiring input and onboarding. Keep it general. | "Co-led the sales team, with hiring input and onboarding for new hires across sales, solutions architecture and customer success." No team size or hire counts. |
+| Forcepoint "Lead" | Coaching and 1:1s with AEs, and SDR training | "As team lead, held coaching 1:1s with AEs and helped train SDRs." |
+| Das Keyboard "Manager" | Not answered | Unchanged. |
+| Proof of size | Truffle deal sizes $50K to $600K ARR, average $125K | Experience (Truffle role), Enterprise Sales story outcome, the Closing stage, and the homepage Experience intro (range only). |
+| Darktrace ramp | No measure | Stays as "onboarding resources for new reps". |
+| Coaching at Truffle | SDRs, newer AEs and solution architects | Experience, People & Leadership story, coaching panel, homepage. |
+
+The Player-coach note now reads: "No direct reports or ownership of a team forecast. Hiring input is not the same as owning hiring decisions." Tests allow only these approved dollar figures and still block attainment, rankings and management claims.
+
+Remaining gaps: an anonymized deal story, attainment or awards (optional), Das Keyboard "Manager" scope, and negotiation, procurement and handoff examples.

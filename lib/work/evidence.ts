@@ -7,7 +7,8 @@
  * Areas with no verified evidence are omitted, not shown empty. They stay off the public
  * site until the owner supplies shareable evidence:
  * - enterprise selling: negotiation, procurement and legal review, customer handoff
- * - leadership: co-leading sales teams
+ * Co-leading the Truffle Security sales team (hiring input, onboarding) and deal sizes were
+ * confirmed by the owner on 2026-12-01 and are now published.
  */
 export type EvidenceLine = { company: string; text: string };
 
@@ -35,7 +36,6 @@ export const unpublishedAreas = [
   "Negotiation",
   "Procurement and legal",
   "Customer handoff",
-  "Co-leading sales teams",
 ] as const;
 
 const enterpriseSellingStages: readonly EvidenceItem[] = [
@@ -107,7 +107,7 @@ const enterpriseSellingStages: readonly EvidenceItem[] = [
     title: "Closing",
     record: [
       { company: "Forcepoint", text: "Closed strategic web-security opportunities." },
-      { company: "Truffle Security", text: "Full-cycle enterprise sales, from first conversation to the commercial decision." },
+      { company: "Truffle Security", text: "Full-cycle enterprise sales, from first conversation to the commercial decision, on deals from $50K to $600K ARR (about $125K on average)." },
     ],
   },
   {
@@ -121,14 +121,27 @@ const enterpriseSellingStages: readonly EvidenceItem[] = [
 
 const peopleLeadershipAreas: readonly EvidenceItem[] = [
   {
+    id: "co-leading",
+    title: "Co-leading the sales team",
+    need: "A growing sales team needs someone close to the deals to help choose who joins and get them productive.",
+    record: [
+      { company: "Truffle Security", text: "Co-led the sales team, with hiring input and onboarding for new hires across sales, solutions architecture and customer success." },
+      { company: "Forcepoint", text: "As team lead, held coaching 1:1s with AEs and helped train SDRs." },
+    ],
+    withWhom: "Sales leadership, new hires, AEs and SDRs.",
+    relevance: "Hiring input and onboarding are the first leadership responsibilities in an early sales team, and I have done both while carrying a quota.",
+    method: { label: "How I'd choose the first hires", href: "/field-notes/build-the-motion#first-hire", category: "Field Notes" },
+  },
+  {
     id: "coaching",
     title: "Coaching and developing sellers",
     need: "Newer sellers need help running discovery, positioning against competitors and talking about value, from someone who is still in live deals.",
     record: [
       { company: "Darktrace", text: "Coached newer sellers on discovery, competitive positioning and value-based selling." },
-      { company: "Truffle Security", text: "Coach newer sellers while carrying my own quota." },
+      { company: "Truffle Security", text: "Coach SDRs, newer AEs and solution architects while carrying my own quota." },
+      { company: "Forcepoint", text: "Held coaching 1:1s with AEs as team lead." },
     ],
-    withWhom: "Newer account executives on the same team.",
+    withWhom: "SDRs, newer AEs and solution architects.",
     relevance: "Coaching from inside live deals is the core of a player-coach role: the advice comes from what is working this quarter.",
     method: { label: "Sales coaching exercise", href: "/field-notes/sales-coaching", category: "Field Notes" },
   },
@@ -233,7 +246,7 @@ export const evidencePanels: Record<string, EvidencePanelData> = {
     id: "people-areas",
     eyebrow: "Professional experience",
     title: "Coaching and enablement, area by area",
-    intro: "Each area names the need, what my career record shows, who I worked with and why it matters for leading a team. This is peer coaching and enablement alongside my own quota, not direct management.",
+    intro: "Each area names the need, what my career record shows, who I worked with and why it matters for leading a team. All of it alongside my own quota, without direct reports.",
     items: peopleLeadershipAreas,
   },
   "competitive-evidence": {
@@ -267,18 +280,19 @@ export const leadershipLevels: readonly LeadershipLevel[] = [
     title: "Responsibilities I have held",
     label: "From my career record",
     items: [
-      { text: "Forcepoint, Senior Account Executive, Lead: field lead for discovery and account strategy." },
+      { text: "Truffle Security: co-led the sales team, with hiring input and onboarding for new hires." },
+      { text: "Forcepoint, Senior Account Executive, Lead: coaching 1:1s with AEs, SDR training, and field lead for discovery and account strategy." },
       { text: "Das Keyboard (Metadot), Manager, Global Accounts & Channel: helped stand up a global channel program with executive leadership." },
       { text: "Rapid7: field resource for the threat-intelligence motion." },
     ],
-    note: "This record does not include direct reports, ownership of a team forecast or hiring a sales team.",
+    note: "No direct reports or ownership of a team forecast. Hiring input is not the same as owning hiring decisions.",
   },
   {
     id: "influence",
     title: "Leadership through influence and coaching",
     label: "From my career record",
     items: [
-      { text: "Coached newer sellers at Darktrace and Truffle Security." },
+      { text: "Coached SDRs, newer AEs and solution architects at Truffle Security, and newer sellers at Darktrace." },
       { text: "Created product training for new hires at Darktrace and Truffle Security." },
       { text: "Built resources the Truffle Security sales team adopted, and playbooks Rapid7's portfolio team used." },
       { text: "Did all of this while carrying my own quota." },

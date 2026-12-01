@@ -32,9 +32,10 @@ test("areas without verified evidence are not published, and no figures or manag
   const titles = items.map((item) => item.title.toLowerCase());
   for (const missing of unpublishedAreas)
     assert.ok(!titles.some((title) => title.includes(missing.toLowerCase())), missing);
-  assert.ok(!titles.some((title) => /negotiat|procurement|handoff|co-lead/.test(title)));
+  assert.ok(!titles.some((title) => /negotiat|procurement|handoff/.test(title)));
   const blob = JSON.stringify({ items, leadershipLevels });
-  assert.doesNotMatch(blob, /\$|%|quota attainment|president'?s club|largest|shortened|direct reports? (to|of) me|managed a team|head of sales/i);
+  // The only dollar figures are the owner-approved Truffle deal range (2026-12-01).
+  assert.doesNotMatch(blob.replace(/\$50K to \$600K ARR \(about \$125K on average\)/g, ""), /\$|%|quota attainment|president'?s club|largest|shortened|direct reports? (to|of) me|managed a team|head of sales/i);
 });
 
 test("method links stay internal and Work links never point at a Side Quest", () => {
@@ -56,7 +57,8 @@ test("method links stay internal and Work links never point at a Side Quest", ()
 test("leadership levels keep past, influence, method and future separate", () => {
   assert.deepEqual(leadershipLevels.map((level) => level.id), ["held", "influence", "method", "next"]);
   const held = leadershipLevels[0];
-  assert.match(held.note ?? "", /does not include direct reports, ownership of a team forecast or hiring a sales team/);
+  assert.match(held.note ?? "", /No direct reports or ownership of a team forecast/);
+  assert.match(held.note ?? "", /Hiring input is not the same as owning hiring decisions/);
   for (const item of held.items) {
     const company = item.text.split(",")[0];
     assert.ok(companies.has(company) || companies.has(item.text.split(":")[0]), item.text);
