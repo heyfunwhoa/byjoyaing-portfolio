@@ -2,7 +2,6 @@ import { completePageMetadata } from "@/lib/page-metadata";
 import { riseIndex } from "@/lib/motion";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { FeaturedSideQuestStrip } from "@/components/featured-side-quest-strip";
-import { GtmRevenueSystem } from "@/components/gtm-revenue-system";
 import { BuildNotes } from "@/components/tools-map";
 import { PageMain } from "@/components/page-main";
 import { featuredSideQuestSlides } from "@/lib/featured-work";
@@ -15,9 +14,9 @@ export const metadata: Metadata = completePageMetadata(
   {
   alternates: { canonical: "/side-quests" },
   openGraph: { url: "/side-quests" },
-  title: "Side Quests",
+  title: "Side Quests: Independent Projects",
   description:
-    "Projects and learning experiences, including Builder Academy. Each one leads with the problem, the contribution, and a next step. Projects are not employer deployments.",
+    "Independent projects and learning experiences Kristen Aing built on her own time, including Builder Academy. Each one leads with the problem, the contribution and a next step. None are employer deployments.",
 },
   "/side-quests",
 );
@@ -53,9 +52,11 @@ export default function SideQuestsPage() {
             Curiosity, put to work.
           </h1>
           <p className="mt-4 max-w-2xl leading-7 text-muted">
-            Projects and learning experiences from cybersecurity and go-to-market work.
-            These are not employer deployments. Builder Academy holds the deeper lessons.
-            Start with an example, then open the project for the decision behind it.
+            Independent projects and learning experiences, built on my own time around
+            cybersecurity and go-to-market problems. None of them are employer deployments;
+            professional contributions are in{" "}
+            <Link href="/work" className="font-semibold text-accent underline underline-offset-4">Work</Link>.
+            Builder Academy holds the deeper lessons.
           </p>
         </div>
       </section>
@@ -71,10 +72,6 @@ export default function SideQuestsPage() {
         </p>
         <FeaturedSideQuestStrip slides={featuredSideQuestSlides()} />
       </section>
-
-      <div className="border-b border-border py-12">
-        <GtmRevenueSystem />
-      </div>
 
       <section aria-labelledby="academy-entry-title" className="border-b border-border py-12">
         <p className="editorial-eyebrow text-accent">Learning experiences</p>
@@ -108,7 +105,7 @@ export default function SideQuestsPage() {
         className="scroll-mt-24 py-12"
       >
         <h2 id="look-closer-title" className="font-display text-3xl">
-          All projects
+          All side quests
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
           The directory lists every project with its status, sample,
@@ -136,7 +133,13 @@ export default function SideQuestsPage() {
             href="/projects#directory"
             className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
           >
-            Explore the project directory →
+            Explore the full directory →
+          </Link>
+          <Link
+            href="/capabilities"
+            className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
+          >
+            Browse side quests by skill →
           </Link>
           <a
             href="https://github.com/heyfunwhoa/security-market-map"

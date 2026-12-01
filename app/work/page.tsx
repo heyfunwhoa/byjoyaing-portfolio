@@ -16,9 +16,9 @@ export const metadata: Metadata = completePageMetadata(
   {
     alternates: { canonical: "/work" },
     openGraph: { url: "/work" },
-    title: "Work",
+    title: "Work: Enterprise Sales, Coaching & GTM",
     description:
-      "Enterprise cybersecurity sales, revenue leadership, coaching and evidence-led GTM work.",
+      "Kristen Aing's verified professional work: hands-on enterprise cybersecurity selling, coaching and enablement alongside a personal quota, and GTM playbooks and channel programs.",
   },
   "/work",
 );
@@ -28,15 +28,16 @@ export default function WorkPage() {
     <PageMain>
       <section className="border-b border-border py-12 sm:py-16">
         <p className="text-sm font-medium text-muted">
-          Work / Professional experience
+          Work · People, Strategy, Systems
         </p>
         <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[1.16] tracking-normal sm:text-5xl">
-          People. Strategy. Systems.
+          Enterprise selling, coaching and GTM work.
         </h1>
         <p className="mt-4 max-w-2xl leading-7 text-muted">
-          Professional contributions in selling, coaching, and GTM. Explore how I
-          own enterprise opportunities, develop field playbooks and help teammates
-          build their skills.
+          Verified professional contributions: how I own enterprise opportunities,
+          coach and onboard sellers, and build field playbooks. For employers,
+          titles and dates, see{" "}
+          <Link href="/experience" className="font-semibold text-accent underline underline-offset-4">Experience</Link>.
         </p>
       </section>
       <section
@@ -73,7 +74,7 @@ export default function WorkPage() {
       </section>
       <LeadershipLevels />
       <section className="section-enter border-b border-border py-12" aria-label="Related professional work">
-        <h2 className="font-display text-2xl">Related field systems</h2>
+        <h2 className="font-display text-2xl">More professional evidence</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-2">
           {work.map((item, index) => (
             <article
@@ -123,12 +124,19 @@ export default function WorkPage() {
       </section>
       <section className="section-enter py-12 sm:py-16" aria-labelledby="independent-builds-heading">
         <h2 id="independent-builds-heading" className="font-display text-2xl">
-          Builds
+          Next steps
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-          Projects I built on my own time, separate from my employer work, live
-          in Side Quests.
+          Want to talk about a role or the team you are building? Get in touch.
+          Projects I built on my own time, separate from employer work, live in
+          Side Quests.
         </p>
+        <Link
+          href="/contact"
+          className="mt-4 mr-6 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          Get in touch →
+        </Link>
         <Link
           href="/side-quests"
           className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

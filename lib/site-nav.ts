@@ -1,8 +1,12 @@
 import { kindForPathname } from "./portfolio-kind.ts";
 
+/**
+ * Six destinations. Home is the name link in the header, so Experience takes its slot:
+ * recruiters and hiring managers reach the career timeline in one click.
+ */
 export const primaryNav = [
-  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/experience", label: "Experience" },
   { href: "/work", label: "Work" },
   { href: "/field-notes", label: "Field Notes" },
   { href: "/side-quests", label: "Side Quests" },
@@ -14,7 +18,7 @@ export function isActive(pathname: string, href: string) {
   // /work/[slug] serves both collections. Highlight the registry kind, not the prefix.
   const kind = kindForPathname(pathname);
   if (href === "/work") {
-    if (pathname === "/work" || pathname === "/experience" || pathname === "/work/storytelling-guide" || pathname.startsWith("/capabilities")) return true;
+    if (pathname === "/work" || pathname === "/work/storytelling-guide") return true;
     return kind === "work";
   }
   if (href === "/side-quests") {
@@ -22,6 +26,7 @@ export function isActive(pathname: string, href: string) {
       pathname === "/side-quests" ||
       pathname === "/projects" ||
       pathname === "/account-signal" ||
+      pathname.startsWith("/capabilities") ||
       pathname.startsWith("/builder-academy")
     ) {
       return true;

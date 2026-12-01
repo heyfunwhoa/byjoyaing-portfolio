@@ -97,10 +97,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               >
                 {[
                   ["/about", "About"],
-                  ["/work", "Work"],
                   ["/experience", "Experience"],
+                  ["/work", "Work"],
                   ["/field-notes", "Field Notes"],
                   ["/side-quests", "Side Quests"],
+                  ["/builder-academy", "Builder Academy"],
                   ["/contact", "Contact"],
                 ].map(([href, label]) => (
                   <Link
