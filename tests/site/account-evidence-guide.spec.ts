@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("readers can inspect field work, independent research and the supporting sources", async ({
+test("readers can inspect field work and the supporting sources", async ({
   page,
 }) => {
   await page.goto("/work/account-intelligence#workflow");
@@ -23,18 +23,12 @@ test("readers can inspect field work, independent research and the supporting so
   await expect(
     workflow.getByRole("link", { name: "My enablement work" }),
   ).toHaveAttribute("href", "/work#people-leadership");
-  await workflow.getByRole("button", { name: "LimaCharlie" }).focus();
-  await page.keyboard.press("Enter");
-  await expect(
-    workflow.getByText("Independent research", { exact: true }),
-  ).toBeVisible();
-  await workflow
-    .getByRole("link", { name: "Read the saved research brief" })
-    .click();
-  await expect(page).toHaveURL(/\/account-signal$/);
-  await expect(
-    page.getByRole("heading", { name: "Verified from the source" }),
-  ).toBeVisible();
+  await expect(workflow.getByRole("button", { name: "LimaCharlie" })).toHaveCount(0);
+});
+
+test("the retired research route returns to the case study", async ({ page }) => {
+  await page.goto("/account-signal");
+  await expect(page).toHaveURL(/\/work\/account-intelligence$/);
 });
 
 test("personal notes stay with their source and the career account stays intact", async ({
@@ -47,10 +41,10 @@ test("personal notes stay with their source and the career account stays intact"
   const rapid7 = workflow.getByLabel("Your note for Rapid7");
   await expect(rapid7).toHaveValue(/playbooks/);
   await rapid7.fill("My question for the author");
-  await workflow.getByRole("button", { name: "LimaCharlie" }).click();
+  await workflow.getByRole("button", { name: "Truffle Security" }).click();
   await edit.click();
-  await expect(workflow.getByLabel("Your note for LimaCharlie")).toHaveValue(
-    /LimaCharlie/,
+  await expect(workflow.getByLabel("Your note for Truffle Security")).toHaveValue(
+    /discovery templates/,
   );
   await workflow.getByRole("button", { name: "Rapid7" }).click();
   await edit.click();

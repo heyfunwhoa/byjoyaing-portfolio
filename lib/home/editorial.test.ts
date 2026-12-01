@@ -61,3 +61,11 @@ test("malformed Home content and missing required fields fail closed", () => {
   assert.equal(philosophy, record.philosophy);
   assert.throws(() => readHomeEditorial(missingPhilosophy));
 });
+
+test("dark editorial cards hover to navy, not the old green, in both themes", () => {
+  for (const file of ["components/editorial-bento.tsx", "components/editorial-project-card.tsx"]) {
+    const src = readFileSync(new URL(`../../${file}`, import.meta.url), "utf8");
+    assert.doesNotMatch(src, /303A32/i, file);
+    assert.match(src, /bg-surface-dark [^"]*text-surface-dark-ink [^"]*hover:bg-surface-dark-hover/, file);
+  }
+});

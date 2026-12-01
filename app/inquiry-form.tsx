@@ -1,7 +1,6 @@
 "use client";
 
 import { contactFieldError, contactFields, EMAIL_MAX, minMessageLength, minNameLength, type ContactField } from "@/lib/contact-fields";
-import Image from "next/image";
 import { CircleAlert, CircleCheck, Mail } from "lucide-react";
 import { linkedinProfile } from "@/lib/portfolio/external-links";
 import {
@@ -174,7 +173,7 @@ export function InquiryForm({
         </span>
       </button>
       <p className="text-xs leading-5 text-muted">
-        Work-example requests are reviewed individually. Submitting this form does not unlock private files.
+        I review requests for work examples individually.
       </p>
       <div
         role="status"
@@ -197,7 +196,7 @@ export function InquiryForm({
         href={linkedinProfile.href}
         className="inline-flex min-h-11 items-center gap-2 self-start rounded-sm text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
-        <Image src="/logos/social/linkedin.svg" width={18} height={18} alt="" unoptimized className="shrink-0" />
+        <span aria-hidden="true" className="size-[18px] shrink-0 bg-current" style={{ mask: "url(/logos/social/linkedin.svg) center / contain no-repeat", WebkitMask: "url(/logos/social/linkedin.svg) center / contain no-repeat" }} />
         Message me on LinkedIn
       </a>
     </form>

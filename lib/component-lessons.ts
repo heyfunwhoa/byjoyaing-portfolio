@@ -786,7 +786,7 @@ const components: ComponentLesson[] = [
     why: "A cover can introduce one project well. The same size for every project makes the page a wall of equal panels.",
     useCases: [
       "The one Side Quest on the homepage",
-      "A selected independent build",
+      "A selected build",
       "A professional story that needs more than a title",
     ],
     when: "One project should lead, and the reader should see the problem before the implementation.",
