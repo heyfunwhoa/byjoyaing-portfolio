@@ -39,6 +39,15 @@ export default function CloseToHandoffPage() {
           <strong>Use this when:</strong> the technology fits, a champion wants to
           buy, and the path to a signed, live customer is still unclear.
         </p>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+          <strong>Where I&apos;ve done this:</strong> security reviews, procurement and
+          legal, negotiation and handoff at Truffle Security and Forcepoint. The
+          close plan template and handoff brief are ones I built and use.{" "}
+          <Link href="/work#enterprise-sales" className="font-semibold text-accent underline underline-offset-4">
+            See the record in Work
+          </Link>
+          .
+        </p>
         <a
           href="#repeatable"
           className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
@@ -115,7 +124,7 @@ export default function CloseToHandoffPage() {
 
       <SourceAndEvidencePanel
         status="illustrative"
-        limitations="Methodology: how I approach these stages, not a record of specific deals, terms or outcomes. Customer and employer details stay private. Verified selling experience is in Work."
+        limitations="Methodology: how I approach these stages, not a record of specific deals, terms or outcomes. Customer details stay private. Where I have done this work is listed in Work."
       />
       <FieldNoteNextStep href="/work#enterprise-sales">
         See the enterprise selling work behind this approach

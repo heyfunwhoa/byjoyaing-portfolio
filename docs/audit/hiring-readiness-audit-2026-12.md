@@ -143,3 +143,20 @@ Owner-supplied and published on Work (Enterprise Sales, `#anonymized-deal`) and 
 Owner-supplied buyers: Rapid7 (CISO, SOC, threat intelligence), Darktrace (CISO, SOC, IT and network), Forcepoint (CISO, IT and network, data protection and compliance). Truffle buyers combine the career record (security, engineering, executive) with the anonymized deal (AppSec, product security, R&D, engineering). Industries: manufacturing, financial services, technology and SaaS.
 
 Published: a "Domains and buyers" summary on Experience; "Translating technical proof into business impact" replaces the thin "Business case and value" stage on Work; a new "Bridging security and engineering" stage; one sentence in About's "How I work" intro.
+
+## Late-stage selling and AI-assisted workflows, 2026-12-01
+
+Owner confirmed:
+
+- Security reviews, procurement and legal, negotiation and customer handoff, at Truffle Security and Forcepoint. Gap 8 above is closed.
+- Built a mutual close plan template and a handoff brief.
+- Uses AI at Truffle Security for account research and call prep, call notes to recaps and follow-ups, competitive research, and enablement drafts.
+
+Changes:
+
+- Work, Enterprise Sales: three new stage rows (Security review; Procurement, legal and negotiation; Customer handoff), each linking to its step in the close-to-handoff guide. `unpublishedAreas` is now empty.
+- Work, GTM Strategy: new "AI-assisted selling workflows" row, credited to Truffle Security.
+- Field Notes: new guide, AI in the Sales Cycle (`/field-notes/ai-in-the-sales-cycle`), labeled methodology. Four workflows, each with what AI does, what a person checks and what never goes in, plus team standards. Added to the Field Notes guides, sitemap and tests.
+- Close-to-handoff guide: names where the work was done and links back to Work.
+
+No outcomes, figures or customer details were added. Tool names are not published.

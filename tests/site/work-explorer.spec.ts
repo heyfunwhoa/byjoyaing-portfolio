@@ -26,9 +26,10 @@ test("Work cards open, switch and close evidence with focus return", async ({ pa
   const stages = salesStory.getByRole("region", { name: "Enterprise selling, stage by stage" });
   await expect(stages).toBeVisible();
   await expect(stages.locator("h5").first()).toHaveText("Strategic account planning");
-  for (const missing of ["Negotiation", "Procurement and legal", "Customer handoff"]) {
-    await expect(stages.getByRole("heading", { name: missing })).toHaveCount(0);
+  for (const stage of ["Security review", "Procurement, legal and negotiation", "Customer handoff"]) {
+    await expect(stages.getByRole("heading", { name: stage, exact: true })).toBeVisible();
   }
+  await expect(stages.getByRole("link", { name: /Customer handoff step/ })).toHaveAttribute("href", "/field-notes/close-to-handoff#handoff");
   await expect(stages.getByRole("link", { name: /Discovery practice/ })).toHaveAttribute("href", "/field-notes#discovery-practice");
   const deal = salesStory.getByRole("region", { name: "One deal, start to finish" });
   await expect(deal).toBeVisible();

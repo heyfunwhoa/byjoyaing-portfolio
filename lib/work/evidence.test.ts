@@ -32,7 +32,8 @@ test("areas without verified evidence are not published, and no figures or manag
   const titles = items.map((item) => item.title.toLowerCase());
   for (const missing of unpublishedAreas)
     assert.ok(!titles.some((title) => title.includes(missing.toLowerCase())), missing);
-  assert.ok(!titles.some((title) => /negotiat|procurement|handoff/.test(title)));
+  for (const id of ["security-review", "procurement-negotiation", "customer-handoff", "ai-assisted-selling"])
+    assert.ok(items.some((item) => item.id === id), id);
   const blob = JSON.stringify({ items, leadershipLevels });
   // The only dollar figures are the owner-approved Truffle deal range (2026-12-01).
   assert.doesNotMatch(blob.replace(/\$50K to \$600K ARR \(about \$125K on average\)/g, ""), /\$|%|quota attainment|president'?s club|largest|shortened|direct reports? (to|of) me|managed a team|head of sales/i);
@@ -93,6 +94,16 @@ test("the late-stage guide is labeled methodology and makes no deal claims", asy
   const blob = JSON.stringify({ lateStageSteps, repeatableStandards });
   assert.doesNotMatch(blob, /\$|%|Truffle|Rapid7|Darktrace|Forcepoint|customer name|we closed|I closed/i);
   const page = read("app/field-notes/close-to-handoff/page.tsx");
+  assert.match(page, /Methodology/);
+  assert.match(page, /not a record of specific deals/);
+});
+
+test("the AI guide is labeled methodology, keeps a person in the loop and makes no deal claims", async () => {
+  const { aiWorkflows, aiTeamStandards } = await import("../field-notes/ai-workflows.ts");
+  assert.deepEqual(aiWorkflows.map((w) => w.id), ["account-research", "notes-follow-ups", "competitive-research", "enablement-drafts"]);
+  for (const w of aiWorkflows) assert.ok(w.iCheck.length > 20 && w.neverIn.length > 10, w.id);
+  assert.doesNotMatch(JSON.stringify({ aiWorkflows, aiTeamStandards }), /\$|%|Rapid7|Darktrace|Forcepoint|we closed|I closed/i);
+  const page = read("app/field-notes/ai-in-the-sales-cycle/page.tsx");
   assert.match(page, /Methodology/);
   assert.match(page, /not a record of specific deals/);
 });

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Handshake, Route, Users } from "lucide-react";
+import { Handshake, Route, Sparkles, Users } from "lucide-react";
 import { MovedPlaybookLinks } from "@/components/field-notes/moved-playbook-links";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { PageMain } from "@/components/page-main";
@@ -45,6 +45,14 @@ const guides = [
     format: "Process guide",
     icon: Handshake,
     when: "Run security review, procurement, negotiation and handoff as one plan that a team can repeat.",
+  },
+  {
+    title: "AI in the Sales Cycle",
+    href: "/field-notes/ai-in-the-sales-cycle",
+    task: "Use AI in selling",
+    format: "Workflow guide",
+    icon: Sparkles,
+    when: "Use AI for research, notes, competitive work and enablement, with clear checks on what a person reviews.",
   },
 ];
 

@@ -187,12 +187,12 @@ test("the three selected guides lead to sales leadership, execution and coaching
     "Run a discovery call. Coach the next one.", "Sales strategy and deal guides", "Playbook Library", "More published reading", "See the work behind the ideas",
   ]);
   const links = guides.locator("a");
-  await expect(links).toHaveCount(4);
-  for (const task of ["Build a sales motion", "Run an enterprise deal", "Map a buying group", "Close and hand off"]) {
+  await expect(links).toHaveCount(5);
+  for (const task of ["Build a sales motion", "Run an enterprise deal", "Map a buying group", "Close and hand off", "Use AI in selling"]) {
     await expect(guides.getByText(task, { exact: true })).toBeVisible();
   }
-  await expect(guides.locator('svg[aria-hidden="true"][focusable="false"]')).toHaveCount(4);
-  const expected = ["/field-notes/build-the-motion", "/field-notes/enterprise-deal", "/field-notes/multithreading", "/field-notes/close-to-handoff"];
+  await expect(guides.locator('svg[aria-hidden="true"][focusable="false"]')).toHaveCount(5);
+  const expected = ["/field-notes/build-the-motion", "/field-notes/enterprise-deal", "/field-notes/multithreading", "/field-notes/close-to-handoff", "/field-notes/ai-in-the-sales-cycle"];
   for (let index = 0; index < expected.length; index++) {
     await expect(links.nth(index)).toHaveAttribute("href", expected[index]);
   }

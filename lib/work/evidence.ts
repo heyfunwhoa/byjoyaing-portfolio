@@ -4,9 +4,10 @@
  * Every record line restates lib/portfolio.ts `roles` or a Work story, and names the employer.
  * This is professional experience (Work). Method links point to Field Notes, which hold
  * methodology and illustrative examples, or to the one professional Work case study.
- * Areas with no verified evidence are omitted, not shown empty. They stay off the public
- * site until the owner supplies shareable evidence:
- * - enterprise selling: negotiation, procurement and legal review, customer handoff
+ * Areas with no verified evidence are omitted, not shown empty.
+ * Security review, procurement and legal, negotiation and customer handoff (Truffle Security
+ * and Forcepoint), the close plan template and handoff brief, and AI-assisted selling
+ * workflows (Truffle Security) were confirmed by the owner on 2026-12-01.
  * Co-leading the Truffle Security sales team (hiring input, onboarding) and deal sizes were
  * confirmed by the owner on 2026-12-01 and are now published.
  */
@@ -32,11 +33,8 @@ export type EvidencePanelData = {
   items: readonly EvidenceItem[];
 };
 
-export const unpublishedAreas = [
-  "Negotiation",
-  "Procurement and legal",
-  "Customer handoff",
-] as const;
+/** Areas still waiting on shareable evidence. Empty once the owner has confirmed each one. */
+export const unpublishedAreas: readonly string[] = [];
 
 const enterpriseSellingStages: readonly EvidenceItem[] = [
   {
@@ -125,6 +123,34 @@ const enterpriseSellingStages: readonly EvidenceItem[] = [
       { company: "Truffle Security", text: "Full-cycle enterprise sales, from first conversation to the commercial decision, on deals from $50K to $600K ARR (about $125K on average)." },
     ],
     method: { label: "From verbal yes to a live customer", href: "/field-notes/close-to-handoff", category: "Field Notes" },
+  },
+  {
+    id: "security-review",
+    title: "Security review",
+    record: [
+      { company: "Truffle Security", text: "Ran vendor security reviews with our security team: questionnaires, SOC 2 and penetration test requests." },
+      { company: "Forcepoint", text: "Ran vendor security reviews with our security team on enterprise deals." },
+    ],
+    method: { label: "Security review step", href: "/field-notes/close-to-handoff#security-review", category: "Field Notes" },
+  },
+  {
+    id: "procurement-negotiation",
+    title: "Procurement, legal and negotiation",
+    record: [
+      { company: "Truffle Security", text: "Kept MSA, DPA and order form redlines on a shared timeline with the buyer, and traded term, payment timing, scope or start date for pricing within approval limits." },
+      { company: "Forcepoint", text: "Worked buyers' procurement and legal processes and negotiated within approval limits." },
+      { company: "Truffle Security", text: "Built a mutual close plan template for the path from technical win to signature." },
+    ],
+    method: { label: "Procurement and negotiation steps", href: "/field-notes/close-to-handoff#procurement-legal", category: "Field Notes" },
+  },
+  {
+    id: "customer-handoff",
+    title: "Customer handoff",
+    record: [
+      { company: "Truffle Security", text: "Built a handoff brief, and brought customer success and solution architects in before signature." },
+      { company: "Forcepoint", text: "Brought the post-sale team in before signature." },
+    ],
+    method: { label: "Customer handoff step", href: "/field-notes/close-to-handoff#handoff", category: "Field Notes" },
   },
   {
     id: "expansion",
@@ -238,6 +264,19 @@ const gtmAreas: readonly EvidenceItem[] = [
     withWhom: "The early Austin sales team at Quantcast; executive leadership, distributors and resellers at Das Keyboard.",
     relevance: "Early-stage sales work is mostly this: choosing a target, writing the first playbook and opening the first channels.",
     method: { label: "How I'd build a motion at your stage", href: "/field-notes/build-the-motion", category: "Field Notes" },
+  },
+  {
+    id: "ai-assisted-selling",
+    title: "AI-assisted selling workflows",
+    need: "AI saves a seller hours on research, notes and drafts, but only if someone decides what it may draft and what a person checks.",
+    record: [
+      { company: "Truffle Security", text: "Use AI for account research and call prep." },
+      { company: "Truffle Security", text: "Use AI to turn call notes into recaps and follow-ups." },
+      { company: "Truffle Security", text: "Use AI for competitive research." },
+      { company: "Truffle Security", text: "Use AI to draft enablement and onboarding content for the team." },
+    ],
+    relevance: "A first sales leader sets how the team uses AI: what it drafts, what a person checks and what data never goes in.",
+    method: { label: "AI in the sales cycle", href: "/field-notes/ai-in-the-sales-cycle", category: "Field Notes" },
   },
   {
     id: "product-feedback",
