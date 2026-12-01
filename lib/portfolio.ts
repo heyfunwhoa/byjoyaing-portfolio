@@ -299,6 +299,7 @@ export const roles = [
     category: "Channel, partners, and new-category GTM",
     points: [
       "Helped stand up a global channel program with executive leadership, including national distributors.",
+      "Managed distributor and reseller relationships.",
     ],
   },
   {

@@ -216,9 +216,9 @@ const gtmAreas: readonly EvidenceItem[] = [
     need: "A new market or channel needs a target, an outreach approach and a partner path before there is a team to run it.",
     record: [
       { company: "Quantcast", text: "Early member of the Austin sales team. Co-created a GTM playbook for agency targeting and repeatable outreach." },
-      { company: "Das Keyboard (Metadot)", text: "Helped stand up a global channel program with executive leadership, including national distributors." },
+      { company: "Das Keyboard (Metadot)", text: "Helped stand up a global channel program with executive leadership, and managed distributor and reseller relationships." },
     ],
-    withWhom: "The early Austin sales team at Quantcast; executive leadership and national distributors at Das Keyboard.",
+    withWhom: "The early Austin sales team at Quantcast; executive leadership, distributors and resellers at Das Keyboard.",
     relevance: "Early-stage sales work is mostly this: choosing a target, writing the first playbook and opening the first channels.",
     method: { label: "How I'd build a motion at your stage", href: "/field-notes/build-the-motion", category: "Field Notes" },
   },
@@ -282,7 +282,7 @@ export const leadershipLevels: readonly LeadershipLevel[] = [
     items: [
       { text: "Truffle Security: co-led the sales team, with hiring input and onboarding for new hires." },
       { text: "Forcepoint, Senior Account Executive, Lead: coaching 1:1s with AEs, SDR training, and field lead for discovery and account strategy." },
-      { text: "Das Keyboard (Metadot), Manager, Global Accounts & Channel: helped stand up a global channel program with executive leadership." },
+      { text: "Das Keyboard (Metadot), Manager, Global Accounts & Channel: helped stand up a global channel program with executive leadership and managed distributors and resellers." },
       { text: "Rapid7: field resource for the threat-intelligence motion." },
     ],
     note: "No direct reports or ownership of a team forecast. Hiring input is not the same as owning hiring decisions.",
