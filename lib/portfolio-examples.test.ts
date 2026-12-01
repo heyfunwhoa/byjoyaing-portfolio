@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { portfolioExamples } from "./portfolio-examples.ts";
-import { accountRecords } from "./account-intelligence-records.ts";
+import { fieldExamples as accountRecords } from "./work/field-examples.ts";
 import { demoChange } from "./competitive-intelligence-demo.ts";
 import { feedbackRecords } from "./customer-feedback-demo.ts";
 import { learningPaths } from "./academy/learning-paths.ts";
@@ -40,7 +40,7 @@ test("guided examples retain fixture provenance and do not invent real observati
   }
 });
 
-test("the account examples retain only employer field work and link evidence", () => {
+test("the Work field examples retain only employer field work and link evidence", () => {
   assert.deepEqual(accountRecords.map((item) => item.kind), ["Field work", "Field work"]);
   for (const record of accountRecords) {
     assert.match(record.source.href, /^https:/);

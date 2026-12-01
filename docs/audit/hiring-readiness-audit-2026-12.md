@@ -92,10 +92,10 @@ These are not filled in on the site. The private Notion checklist has the full q
 1. **Leadership scope:** the co-led sales team experience, and what "Lead" (Forcepoint) and "Manager" (Das Keyboard) meant. This is the biggest gap for the founder and Head of Sales reader.
 2. **Proof of size:** any attainment, ranking or award you want public, and one anonymized deal (industry, buying group, cycle length band, outcome type). This is the biggest gap for the Strategic AE reader.
 3. **Darktrace ramp:** a measure, if you want the outcome back.
-4. **Account Intelligence:** move its field work into Work, or keep it as a personal design without employer content.
-5. **Product Release Intelligence:** confirm "At Truffle I designed the operating model", and whether "the PRD" and Gainsight references are yours to publish.
-6. **`/connect/truffle`:** confirm it should stay public.
-7. **"10+ years in enterprise sales, most of them in cybersecurity":** confirm the wording.
+4. ~~Account Intelligence placement~~ resolved below.
+5. ~~Product Release Intelligence attribution~~ resolved below.
+6. ~~`/connect/truffle`~~ resolved below.
+7. ~~"10+ years" wording~~ resolved below.
 8. **Negotiation, procurement and customer handoff:** examples you are comfortable sharing.
 
 ## Readiness assessment
@@ -109,3 +109,12 @@ These are not filled in on the site. The private Notion checklist has the full q
 3. Merge in order: #420, then #421, then #422.
 
 The gaps above are not merge blockers: the site makes no claim it cannot support. Filling gaps 1 and 2 is the highest-value next step for interview conversion.
+
+## Owner decisions, 2026-12-01
+
+| Item | Decision | Implementation |
+| --- | --- | --- |
+| Account Intelligence | Move the employer field work into Work | The Rapid7 and Truffle Security field examples now sit in the GTM Strategy Work story (`#field-examples`). Account Intelligence is an independent signal-feed design with a link back to Work. |
+| Product Release Intelligence | Present it as an independent design; remove Truffle, PRD and Gainsight references | "At Truffle I designed..." becomes "I designed the operating model on my own time"; vendor and PRD references are generalized. |
+| `/connect/truffle` | Replace with an employer-neutral card to reuse at a new job | New `/connect/work` (noindex), blank until `lib/connect/employer.ts` names a company. `/connect/truffle` and its QR image redirect there. Truffle brand assets removed. |
+| Tenure wording | "10+ years in enterprise sales, specialized in cybersecurity" | Hero and meta description name the domains from the career record: application, cloud, data, network and developer security, and threat intelligence. |

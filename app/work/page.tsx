@@ -1,5 +1,6 @@
 import { completePageMetadata } from "@/lib/page-metadata";
 import { EvidencePanel } from "@/components/editorial/evidence-panel";
+import { FieldExamples } from "@/components/editorial/field-examples";
 import { LeadershipLevels } from "@/components/editorial/leadership-levels";
 import { evidencePanels } from "@/lib/work/evidence";
 import { ProfessionalCaseStudy } from "@/components/editorial/professional-case-study";
@@ -57,7 +58,23 @@ export default function WorkPage() {
               scope={story.scope}
               collaboration={story.collaboration}
               role={story.contribution}
-              example={evidencePanels[story.id] ? <EvidencePanel panel={evidencePanels[story.id]} /> : undefined}
+              example={
+                evidencePanels[story.id] ? (
+                  <>
+                    <EvidencePanel panel={evidencePanels[story.id]} />
+                    {story.id === "competitive-evidence" ? (
+                      <section id="field-examples" aria-labelledby="field-examples-title" className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 sm:p-6">
+                        <p className="text-sm font-medium text-accent">Professional experience</p>
+                        <h4 id="field-examples-title" className="mt-1 font-display text-xl">Two field examples, with sources</h4>
+                        <p className="mt-2 mb-4 max-w-2xl text-sm leading-6 text-muted">
+                          Rapid7 and Truffle Security were my employers. The company links give product context; the career entries describe my contribution.
+                        </p>
+                        <FieldExamples />
+                      </section>
+                    ) : null}
+                  </>
+                ) : undefined
+              }
               execution={story.execution}
               decisions={story.decision}
               evidence={story.evidence}

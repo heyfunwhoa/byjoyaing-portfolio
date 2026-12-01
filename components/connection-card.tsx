@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BrandAvatar } from "@/components/brand-avatar";
 import { PageMain } from "@/components/page-main";
+import { blankWorkCard, currentEmployer } from "@/lib/connect/employer";
 import { socialProfiles } from "@/lib/portfolio/external-links";
 
 // Fixed destination from the existing public-profile registry; never use query input.
@@ -10,10 +11,12 @@ const linkedin = socialProfiles.find((profile) => profile.id === "linkedin")!;
 export function ConnectionCard({
   variant = "personal",
 }: {
-  variant?: "personal" | "truffle";
+  variant?: "personal" | "work";
 }) {
-  const sales = variant === "truffle";
-  const path = sales ? "/connect/truffle" : "/connect";
+  // The work card is employer-neutral until lib/connect/employer.ts names a company.
+  const work = variant === "work";
+  const employer = work ? currentEmployer : null;
+  const path = work ? "/connect/work" : "/connect";
   const qrPath = `${path}/qr.png`;
 
   return (
@@ -24,20 +27,10 @@ export function ConnectionCard({
         aria-labelledby="connect-heading"
         className="mx-auto flex w-full max-w-md flex-col items-center gap-4 py-8 text-center sm:py-12"
       >
-        {sales ? (
-          <Image
-            src="/brand/truffle/wordmark.svg"
-            alt="Truffle Security"
-            width={230}
-            height={32}
-            unoptimized
-            className="h-auto w-52 rounded-md bg-white px-2 py-1"
-          />
-        ) : null}
         <div className="w-24 sm:w-28">
           <BrandAvatar decorative />
         </div>
-        {sales ? null : (
+        {work ? null : (
           <p className="font-display text-lg text-accent">joy.</p>
         )}
         <h1
@@ -47,47 +40,31 @@ export function ConnectionCard({
           Kristen Aing
         </h1>
         <p className="text-base font-medium">
-          {sales
-            ? "Senior Enterprise Account Executive · Truffle Security"
-            : "Revenue & GTM Leader · Curious Builder"}
+          {employer
+            ? `${employer.title} · ${employer.name}`
+            : work
+              ? blankWorkCard.title
+              : "Revenue & GTM Leader · Curious Builder"}
         </p>
         <p className="text-base leading-7 text-muted">
-          {sales
-            ? "Let’s talk about exposed secrets and how your team finds and fixes them."
-            : "Great meeting you. Let’s keep the conversation going."}
+          {work ? blankWorkCard.message : "Great meeting you. Let’s keep the conversation going."}
         </p>
-        {sales ? (
+        {employer ? (
           <section
-            aria-labelledby="truffle-message"
+            aria-labelledby="employer-message"
             className="w-full rounded-xl border border-border bg-card p-5 text-left"
           >
-            <div className="flex items-center gap-4">
-              <Image
-                src="/brand/truffle/pixel-pig.svg"
-                alt=""
-                width={64}
-                height={64}
-                unoptimized
-                className="h-auto w-16 shrink-0"
-              />
-              <h2
-                id="truffle-message"
-                className="text-2xl font-semibold tracking-tight"
-              >
-                Make secrets easier.
-              </h2>
-            </div>
-            <p className="mt-3 text-sm leading-6 text-muted">
-              TruffleHog helps security teams find exposed credentials, check
-              whether they are active, and prioritize remediation.
-            </p>
+            <h2 id="employer-message" className="text-xl font-semibold tracking-tight">
+              {employer.name}
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-muted">{employer.pitch}</p>
             <a
-              href="https://trufflesecurity.com/"
+              href={employer.siteUrl}
               rel="noopener noreferrer"
               referrerPolicy="no-referrer"
               className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4"
             >
-              Explore Truffle Security ↗
+              Explore {employer.name} ↗
             </a>
           </section>
         ) : null}
@@ -108,18 +85,18 @@ export function ConnectionCard({
             Opens my profile. You decide whether to send a connection request.
           </p>
         </div>
-        {sales ? (
+        {employer?.contactUrl ? (
           <div className="w-full">
             <a
-              href="https://trufflesecurity.com/contact"
+              href={employer.contactUrl}
               rel="noopener noreferrer"
               referrerPolicy="no-referrer"
               className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-border px-4 py-3 font-medium text-accent"
             >
-              Contact the Truffle team ↗
+              Contact the {employer.name} team ↗
             </a>
             <p className="mt-2 text-xs leading-5 text-muted">
-              Opens trufflesecurity.com/contact. For a personal connection with
+              Opens the company’s contact page. For a personal connection with
               me, use LinkedIn above.
             </p>
           </div>
@@ -130,8 +107,8 @@ export function ConnectionCard({
           </summary>
           <div className="flex flex-col items-center gap-3 px-4 pb-5 text-center">
             <p className="text-sm leading-6 text-muted">
-              {sales
-                ? "Scan to open my Truffle Security connection card."
+              {work
+                ? "Scan to open my work connection card."
                 : "Let someone scan this to open my connection page."}
             </p>
             <Image
@@ -147,16 +124,14 @@ export function ConnectionCard({
             </p>
             <a
               href={qrPath}
-              download={
-                sales ? "kristen-aing-truffle-qr.png" : "kristen-aing-qr.png"
-              }
+              download={work ? "kristen-aing-work-qr.png" : "kristen-aing-qr.png"}
               className="inline-flex min-h-11 items-center rounded-md px-3 font-medium text-accent underline underline-offset-4"
             >
               Save QR image
             </a>
           </div>
         </details>
-        {sales ? (
+        {work ? (
           <p className="text-xs leading-5 text-muted">
             Kristen’s professional contact card, hosted on her personal website.
           </p>
@@ -172,9 +147,7 @@ export function ConnectionCard({
           </Link>
         )}
         <p className="text-sm text-muted italic">
-          {sales
-            ? "Truffle Security · Secrets detection"
-            : "Curious by nature. Builder by instinct."}
+          {employer ? employer.name : "Curious by nature. Builder by instinct."}
         </p>
       </section>
     </PageMain>
