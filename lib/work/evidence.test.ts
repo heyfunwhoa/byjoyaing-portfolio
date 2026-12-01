@@ -78,3 +78,11 @@ test("the sales-motion note adapts to three company stages and stays illustrativ
   assert.match(page, /status="illustrative"/);
   assert.match(page, /not a record of past roles/);
 });
+
+test("the anonymized deal publishes only owner-supplied fields, with no name or amount", async () => {
+  const { anonymizedDeal } = await import("./anonymized-deal.ts");
+  assert.deepEqual(Object.keys(anonymizedDeal), ["company", "industry", "buyingGroup", "cycle", "outcome", "privacy"]);
+  assert.ok(companies.has(anonymizedDeal.company));
+  assert.doesNotMatch(JSON.stringify(anonymizedDeal), /\$|%|\b(Inc|LLC|Corp)\b/);
+  assert.match(read("app/work/page.tsx"), /id="anonymized-deal"/);
+});

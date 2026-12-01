@@ -1,6 +1,7 @@
 import { completePageMetadata } from "@/lib/page-metadata";
 import { EvidencePanel } from "@/components/editorial/evidence-panel";
 import { FieldExamples } from "@/components/editorial/field-examples";
+import { anonymizedDeal } from "@/lib/work/anonymized-deal";
 import { LeadershipLevels } from "@/components/editorial/leadership-levels";
 import { evidencePanels } from "@/lib/work/evidence";
 import { ProfessionalCaseStudy } from "@/components/editorial/professional-case-study";
@@ -62,6 +63,30 @@ export default function WorkPage() {
                 evidencePanels[story.id] ? (
                   <>
                     <EvidencePanel panel={evidencePanels[story.id]} />
+                    {story.id === "enterprise-selling" ? (
+                      <section id="anonymized-deal" aria-labelledby="anonymized-deal-title" className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 sm:p-6">
+                        <p className="text-sm font-medium text-accent">Professional experience · Anonymized</p>
+                        <h4 id="anonymized-deal-title" className="mt-1 font-display text-xl">One deal, start to finish</h4>
+                        <dl className="mt-4 grid gap-3 text-sm leading-6 sm:grid-cols-2">
+                          {[
+                            ["Company", anonymizedDeal.company],
+                            ["Industry", anonymizedDeal.industry],
+                            ["Buying group", anonymizedDeal.buyingGroup],
+                            ["Sales cycle", anonymizedDeal.cycle],
+                          ].map(([term, detail]) => (
+                            <div key={term} className="min-w-0 rounded-lg border border-border bg-card p-3">
+                              <dt className="font-semibold">{term}</dt>
+                              <dd className="mt-1 text-muted">{detail}</dd>
+                            </div>
+                          ))}
+                          <div className="min-w-0 rounded-lg border border-border border-s-2 border-s-accent bg-card p-3 sm:col-span-2">
+                            <dt className="font-semibold">Outcome</dt>
+                            <dd className="mt-1 text-muted">{anonymizedDeal.outcome}.</dd>
+                          </div>
+                        </dl>
+                        <p className="mt-3 text-xs leading-5 text-muted">{anonymizedDeal.privacy}</p>
+                      </section>
+                    ) : null}
                     {story.id === "competitive-evidence" ? (
                       <section id="field-examples" aria-labelledby="field-examples-title" className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 sm:p-6">
                         <p className="text-sm font-medium text-accent">Professional experience</p>

@@ -73,6 +73,7 @@ const enterpriseSellingStages: readonly EvidenceItem[] = [
     record: [
       { company: "Truffle Security", text: "Full-cycle sales to security, engineering and executive buyers." },
       { company: "Rapid7", text: "Threat-intelligence resource for accounts, partners and customers." },
+      { company: "Truffle Security", text: "Anonymized manufacturing deal: application security, product security, R&D and engineering in one buying group." },
     ],
     method: { label: "Multithreading & Stakeholder Mapping", href: "/field-notes/multithreading", category: "Field Notes" },
   },
@@ -115,6 +116,7 @@ const enterpriseSellingStages: readonly EvidenceItem[] = [
     title: "Account expansion",
     record: [
       { company: "Forcepoint", text: "Expansion business across an enterprise territory." },
+      { company: "Truffle Security", text: "Anonymized manufacturing deal: won as a new customer, then expanded." },
     ],
   },
 ];

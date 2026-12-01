@@ -132,4 +132,8 @@ The gaps above are not merge blockers: the site makes no claim it cannot support
 
 The Player-coach note now reads: "No direct reports or ownership of a team forecast. Hiring input is not the same as owning hiring decisions." Tests allow only these approved dollar figures and still block attainment, rankings and management claims.
 
-Remaining gaps: an anonymized deal story, attainment or awards (optional), and negotiation, procurement and handoff examples.
+Remaining gaps: attainment or awards (optional), and negotiation, procurement and handoff examples.
+
+## Anonymized deal, 2026-12-01
+
+Owner-supplied and published on Work (Enterprise Sales, `#anonymized-deal`) and in the multithreading and expansion stages: Truffle Security; manufacturing; buying group of application security, product security, R&D and engineering; 3 to 6 months from first meeting to signature; won as a new customer, then expanded. No name, amount, terms or approach narrative added.
