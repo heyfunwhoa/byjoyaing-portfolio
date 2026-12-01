@@ -50,7 +50,6 @@ const supportingPages = [
   ["/experience", "Experience", "Work", "/work"],
   ["/capabilities", "Capabilities", "Work", "/work"],
   ["/builder-academy", "Builder Academy", "Side Quests", "/side-quests"],
-  ["/account-signal", "LimaCharlie research brief", "Side Quests", "/side-quests"],
   ["/private-work", "Private case studies", "Field Notes", "/field-notes"],
 ];
 

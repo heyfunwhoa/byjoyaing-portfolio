@@ -163,6 +163,8 @@ for (const slug of [
     if (await menu.isVisible()) await menu.press("Enter");
     await contents.getByRole("link", { name: "Architecture", exact: false }).or(
       contents.getByRole("link", { name: "How the brief works", exact: true }),
+    ).or(
+      contents.getByRole("link", { name: "How evidence review works", exact: true }),
     ).click();
     await expect(architecture).toHaveAttribute("open", "");
   });

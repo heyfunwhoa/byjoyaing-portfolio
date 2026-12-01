@@ -1,22 +1,4 @@
 /** Employer examples use Kristen's published career account. Publisher links support product context only. */
-export const limaCharlieRecord = {
-  id: "limacharlie",
-  company: "LimaCharlie",
-  kind: "Personal research",
-  title: "Building a brief a reader can check",
-  context:
-    "On October 10, 2026, I saved LimaCharlie’s public product overview. It describes open APIs, centralized telemetry, and detection and response.",
-  action:
-    "I kept the source and capture date with the brief. I separated the capabilities the vendor describes from my interpretation of who might value them.",
-  outcome:
-    "The published brief lets a reader inspect the source, the evidence behind the interpretation, and the questions the page leaves open.",
-  source: {
-    label: "LimaCharlie’s product documentation",
-    href: "https://docs.limacharlie.io/1-getting-started/what-is-limacharlie/",
-  },
-  artifact: { label: "Read the saved research brief", href: "/account-signal" },
-} as const;
-
 export const accountRecords = [
   {
     id: "rapid7",
@@ -55,5 +37,4 @@ export const accountRecords = [
     },
     artifact: { label: "My enablement work", href: "/work#people-leadership" },
   },
-  limaCharlieRecord,
 ] as const;
