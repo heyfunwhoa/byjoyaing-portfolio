@@ -29,6 +29,7 @@ This folder records findings. It does not replace the canonical brand guide, ADR
 | Implementation roadmap | [implementation-roadmap.md](implementation-roadmap.md) |
 | Validation and acceptance checklist | [validation-checklist.md](validation-checklist.md) |
 | How product and engineering execute the top 10 | [execution-playbook.md](execution-playbook.md) |
+| Professional evidence audit for Strategic AE, Founding AE and Head of Sales (2026-12-01) | [professional-evidence-audit-2026-12.md](professional-evidence-audit-2026-12.md) |
 
 ## Inspection limits
 
