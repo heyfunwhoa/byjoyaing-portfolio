@@ -38,6 +38,14 @@ const guides = [
     icon: Users,
     when: "See whose perspective is missing when a deal depends on one contact.",
   },
+  {
+    title: "From Verbal Yes to Live Customer",
+    href: "/field-notes/close-to-handoff",
+    task: "Close and hand off",
+    format: "Process guide",
+    icon: Handshake,
+    when: "Run security review, procurement, negotiation and handoff as one plan that a team can repeat.",
+  },
 ];
 
 const textLink = "inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2";
@@ -81,7 +89,7 @@ export default function FieldNotesPage() {
 
       <section id="featured" aria-labelledby="featured-heading" className="scroll-mt-24 border-b border-border py-8">
         <h2 id="featured-heading" className="font-display text-3xl tracking-tight">Sales strategy and deal guides</h2>
-        <div className="mt-5 grid gap-3 md:grid-cols-3">
+        <div className="mt-5 grid gap-3 md:grid-cols-2">
           {guides.map(({ icon: Icon, task, title, href, when, format }) => (
             <article key={href} className="card-lift relative min-w-0 rounded-xl border border-border bg-card p-5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring">
               <p className="flex items-center gap-2 text-sm font-medium text-accent">

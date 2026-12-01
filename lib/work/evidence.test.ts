@@ -86,3 +86,13 @@ test("the anonymized deal publishes only owner-supplied fields, with no name or 
   assert.doesNotMatch(JSON.stringify(anonymizedDeal), /\$|%|\b(Inc|LLC|Corp)\b/);
   assert.match(read("app/work/page.tsx"), /id="anonymized-deal"/);
 });
+
+test("the late-stage guide is labeled methodology and makes no deal claims", async () => {
+  const { lateStageSteps, repeatableStandards } = await import("../field-notes/late-stage.ts");
+  assert.deepEqual(lateStageSteps.map((s) => s.id), ["close-plan", "security-review", "procurement-legal", "negotiation", "handoff"]);
+  const blob = JSON.stringify({ lateStageSteps, repeatableStandards });
+  assert.doesNotMatch(blob, /\$|%|Truffle|Rapid7|Darktrace|Forcepoint|customer name|we closed|I closed/i);
+  const page = read("app/field-notes/close-to-handoff/page.tsx");
+  assert.match(page, /Methodology/);
+  assert.match(page, /not a record of specific deals/);
+});

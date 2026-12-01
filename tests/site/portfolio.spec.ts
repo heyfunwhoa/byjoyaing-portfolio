@@ -17,6 +17,7 @@ const routes = [
   "/capabilities/sales-enablement",
   "/field-notes/enterprise-deal",
   "/field-notes/multithreading",
+  "/field-notes/close-to-handoff",
   "/work/truffle-camp",
   "/work/a-keys-day",
   "/work/competitive-intelligence-engine",
