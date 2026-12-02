@@ -17,6 +17,7 @@ import type { LifecyclePhase } from "@/lib/portfolio";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { SlidingIndicator, useSlidingIndicator } from "@/components/sliding-indicator";
 
 
 // "Work" means professional evidence in the site nav, so the empty filter
@@ -51,6 +52,7 @@ export function ProjectsDirectory({
     setPreviousUrlQuery(urlQuery);
     setQuery(urlQuery);
   }
+  const [categoryGroupRef, categoryBox] = useSlidingIndicator(category);
   const hasFilters = category !== "All work" || stage !== "All" || query.length > 0;
   const projects = useMemo(() => {
     const matching = filterDirectoryProjects(category, stage, query);
@@ -147,10 +149,12 @@ export function ProjectsDirectory({
           </label>
         </div>
         <div
+          ref={categoryGroupRef}
           role="group"
           aria-label="Project categories"
-          className="hidden min-w-0 flex-wrap gap-2 sm:flex"
+          className="relative hidden min-w-0 flex-wrap gap-2 sm:flex"
         >
+          <SlidingIndicator box={categoryBox} />
           {directoryCategories.map((item) => {
             const selected = category === item;
             return (
@@ -161,8 +165,8 @@ export function ProjectsDirectory({
                 onClick={() => updateFilters(item, stage)}
                 className={
                   selected
-                    ? "min-h-11 shrink-0 rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-foreground"
-                    : "min-h-11 shrink-0 rounded-md border border-border bg-card px-3 py-2 text-sm font-medium hover:border-accent"
+                    ? `relative z-10 min-h-11 shrink-0 rounded-md px-3 py-2 text-sm font-medium text-accent-foreground ${categoryBox ? "bg-transparent" : "bg-accent"}`
+                    : "relative z-10 min-h-11 shrink-0 rounded-md border border-border bg-card px-3 py-2 text-sm font-medium hover:border-accent"
                 }
               >
                 {categoryLabel(item)}

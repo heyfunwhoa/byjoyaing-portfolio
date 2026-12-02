@@ -528,3 +528,18 @@ html.dark .page-art-dark { display: block; }
 .orbit-art-dark { display: none; }
 html.dark .orbit-art-light { display: none; }
 html.dark .orbit-art-dark { display: block; }
+
+/* Sliding selection under the selected filter (KRU-401). 160 ms selection token. */
+.sliding-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 0.375rem;
+  background: var(--accent);
+  pointer-events: none;
+  transition:
+    transform var(--motion-select) var(--motion-ease),
+    width var(--motion-select) var(--motion-ease),
+    height var(--motion-select) var(--motion-ease);
+}
