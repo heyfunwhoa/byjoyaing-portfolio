@@ -145,7 +145,9 @@ export function FeaturedSideQuestStrip({
             const hasExample = projectAction(card.slide.id)?.label === "Try the example";
             const action = hasExample ? "Try the interactive example" : "Read the case study";
             const ActionIcon = hasExample ? Play : FileText;
-            const href = hasExample ? `${card.slide.href}#guided-example` : card.slide.href;
+            // Account intelligence's example is its interactive workflow section.
+            const exampleAnchor = card.slide.href === "/work/account-intelligence" ? "commercial-workflow" : "guided-example";
+            const href = hasExample ? `${card.slide.href}#${exampleAnchor}` : card.slide.href;
             return (
               <li
                 key={card.slide.id}
