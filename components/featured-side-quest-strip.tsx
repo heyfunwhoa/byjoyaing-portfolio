@@ -145,16 +145,15 @@ export function FeaturedSideQuestStrip({
             const hasExample = projectAction(card.slide.id)?.label === "Try the example";
             const action = hasExample ? "Try the interactive example" : "Read the case study";
             const ActionIcon = hasExample ? Play : FileText;
-            // Account intelligence replaced its guided example with the interactive workflow section.
-            const exampleAnchor = card.slide.href === "/work/account-intelligence" ? "commercial-workflow" : "guided-example";
-            const href = hasExample ? `${card.slide.href}#${exampleAnchor}` : card.slide.href;
+            const href = hasExample ? `${card.slide.href}#guided-example` : card.slide.href;
             return (
               <li
                 key={card.slide.id}
                 className="w-[min(22rem,85%)] min-w-0 shrink-0 snap-start sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)]"
               >
                 <article className="card-lift editorial-panel flex h-full min-w-0 max-w-full flex-col overflow-hidden bg-surface-sage p-5 sm:p-6">
-                  <p className="editorial-eyebrow text-accent">{card.categories[0]}</p>
+                  {/* Accent on the sage surface measures 4.33:1; primary-hover keeps the hue and passes AA in both themes. */}
+                  <p className="editorial-eyebrow text-primary-hover">{card.categories[0]}</p>
                   <h3 className="mt-3 font-display text-xl leading-tight tracking-tight">
                     <Link
                       href={card.slide.href}
@@ -187,7 +186,7 @@ export function FeaturedSideQuestStrip({
                   <Link
                     href={href}
                     aria-label={`${action} for ${card.slide.title}`}
-                    className="editorial-link mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-semibold text-accent underline underline-offset-4"
+                    className="editorial-link mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-sm font-semibold text-primary-hover underline underline-offset-4"
                   >
                     <ActionIcon size={16} className="shrink-0" aria-hidden="true" focusable="false" />
                     <span>{action}</span>
@@ -225,7 +224,7 @@ export function FeaturedSideQuestStrip({
         href="/projects#directory"
         className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
       >
-        Browse all projects →
+        Browse all side quests →
       </Link>
     </div>
   );

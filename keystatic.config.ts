@@ -1,4 +1,5 @@
 import { collection, config, fields, singleton } from "@keystatic/core";
+import { automotiveTopics } from "./lib/workshop/topics";
 
 const storage =
   process.env.NODE_ENV === "production" &&
@@ -158,8 +159,9 @@ export default config({
         }),
         scope: text("Scope", true),
         collaboration: text("Collaboration", true),
-        decision: text("Decision", true),
-        context: text("Context", true),
+        decision: text("Key decisions and actions", true),
+        context: text("Business and customer context", true),
+        challenge: text("Sales challenge", true),
         contribution: text("Contribution", true),
         execution: text("Execution", true),
         evidence: text("Evidence and limitations", true),
@@ -343,6 +345,62 @@ export default config({
           validation: { length: { min: 3 } },
         }),
         contactHeading: text("Contact heading"),
+        ...governanceFields(),
+      },
+    }),
+    automotive: singleton({
+      label: "Automotive Maintenance & DIY",
+      path: "content/workshop/automotive",
+      format: "json",
+      schema: {
+        description: text("Page description", true),
+        origin: fields.array(text("Paragraph", true), {
+          label: "How It Started",
+          itemLabel: (props) => props.value,
+          validation: { length: { min: 1 } },
+        }),
+        sections: fields.array(
+          fields.object({
+            topic: fields.select({
+              label: "Topic",
+              options: automotiveTopics.map(({ value, label }) => ({ value, label })),
+              defaultValue: "maintenance",
+            }),
+            paragraphs: fields.array(text("Paragraph", true), {
+              label: "Section paragraphs",
+              itemLabel: (props) => props.value,
+              validation: { length: { min: 1 } },
+            }),
+          }),
+          {
+            label: "Populated sections",
+            itemLabel: (props) => props.fields.topic.value,
+          },
+        ),
+        ...governanceFields(),
+      },
+    }),
+    vehicleProfiles: singleton({
+      label: "Workshop Vehicle Profiles",
+      path: "content/workshop/vehicle-profiles",
+      format: "json",
+      schema: {
+        profiles: fields.array(
+          fields.object({
+            slug: slug("Profile URL slug"),
+            name: text("Vehicle name"),
+            summary: text("Summary", true),
+            notes: fields.array(fields.object({
+              title: text("Title"),
+              status: text("Research or work status"),
+              description: text("Description", true),
+            }), { label: "Research and planning notes", itemLabel: (props) => props.fields.title.value }),
+            sourceLabel: text("Source title"),
+            sourceUrl: fields.url({ label: "Source URL", validation: { isRequired: true } }),
+            sourceScope: text("What this source supports", true),
+          }),
+          { label: "Vehicle profiles", itemLabel: (props) => props.fields.name.value },
+        ),
         ...governanceFields(),
       },
     }),

@@ -43,20 +43,22 @@ test("project stories keep one contribution and reveal legacy status links", asy
   }
 });
 
-test("side quests offers one academy entry, one revenue system, and no status pills", async ({ page }) => {
+test("side quests offers one academy entry and no status pills; the revenue system lives in the directory", async ({ page }) => {
   test.skip(test.info().project.name !== "site-desktop", "Run the presentation journey once.");
-  await page.goto("/side-quests");
+  await page.goto("/projects");
   await expect(page.getByRole("heading", { name: "GTM Revenue OS" })).toBeVisible();
-  const academy = page.getByRole("link", { name: "Open Builder Academy" });
-  await expect(academy).toHaveAttribute("href", "/builder-academy");
   await expect(page.getByRole("link", { name: /Explore the project\s*:\s*Planning$/ })).toHaveAttribute("href", "/work/revenue-planning-simulator");
   await expect(page.getByRole("link", { name: /Explore the project\s*:\s*Coverage and capacity$/ })).toHaveAttribute("href", "/work/gtm-operating-plan");
   await expect(page.getByRole("link", { name: /Explore the project\s*:\s*Pipeline review$/ })).toHaveAttribute("href", "/work/revenue-intelligence");
   await expect(page.getByRole("link", { name: "Request a walkthrough" })).toHaveAttribute("href", "/contact");
+  await page.goto("/side-quests");
+  await expect(page.getByRole("heading", { name: "GTM Revenue OS" })).toHaveCount(0);
+  const academy = page.getByRole("link", { name: "Open Builder Academy" });
+  await expect(academy).toHaveAttribute("href", "/builder-academy");
   await expect(page.getByRole("heading", { name: "Account Intelligence" })).toBeVisible();
   await expect(page.getByText("Problem:").first()).toBeVisible();
   await expect(page.getByText("Intended value:").first()).toBeVisible();
-  await expect(page.getByRole("link", { name: "Browse all projects" })).toHaveAttribute("href", "/projects#directory");
+  await expect(page.getByRole("link", { name: "Browse all side quests" })).toHaveAttribute("href", "/projects#directory");
   await expect(page.getByText("Prototype", { exact: true })).toHaveCount(0);
   await expect(page.locator("a[href*='gtm-revenue-os'], a[href*='vercel.app']")).toHaveCount(0);
 
@@ -99,14 +101,13 @@ test("featured Side Quests distinguish interactive examples, case studies, and s
   const links = page.getByRole("list", { name: "Featured builds", exact: true });
   const examples = links.getByRole("link", { name: /^Try the interactive example for / });
   await expect(examples).toHaveCount(2);
-  await expect(examples.nth(0)).toHaveAttribute("href", "/work/account-intelligence#commercial-workflow");
-  await examples.nth(0).press("Enter");
-  await expect(page.locator("#commercial-workflow")).toBeVisible();
-  await page.goBack();
-  await expect(examples.nth(1)).toHaveAttribute("href", "/work/detector-coverage-atlas#guided-example");
-  await examples.nth(1).press("Enter");
-  await expect(page.locator("#guided-example")).toHaveAttribute("open", "");
-  await page.goBack();
+  const destinations = ["/work/account-intelligence#guided-example", "/work/detector-coverage-atlas#guided-example"];
+  for (const [index, href] of destinations.entries()) {
+    await expect(examples.nth(index)).toHaveAttribute("href", href);
+    await examples.nth(index).press("Enter");
+    await expect(page.locator("#guided-example")).toHaveAttribute("open", "");
+    await page.goBack();
+  }
   await expect(links.getByRole("link", { name: /^Read the case study for / })).toHaveAttribute("href", "/work/a-keys-day");
   await expect(page.getByRole("link", { name: /View Security Market Map source on GitHub/ })).toHaveAttribute("target", "_blank");
 });

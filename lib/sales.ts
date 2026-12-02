@@ -158,16 +158,16 @@ const salesProfiles: Array<Omit<SalesProfile, keyof CapabilityFacts>> = [
     decision:
       "Whether this person can talk to a Head of AppSec without overclaiming coverage.",
     myRole:
-      "I have already done the field version of this work: discovery frameworks and a self-serve onboarding resource at Truffle, industry training at Darktrace, discovery templates at Forcepoint, threat-intelligence playbooks at Rapid7, and ramp resources at Websense. Truffle Camp is the product I designed on top of that pattern. It is not those assets.",
+      "I have already done the field version of this work: discovery frameworks and product training for new hires at Truffle, industry training at Darktrace, discovery templates at Forcepoint, threat-intelligence playbooks at Rapid7, and ramp resources at Websense. Truffle Camp is the product I designed on top of that pattern. It is not those assets.",
     maturityDetail:
-      "A separate training app implements the camp map, Trailhead, one synthetic Dig Site mission, decision feedback, and browser-local progress. This page includes a sample module. The Darktrace ramp result belongs to the training I created there.",
+      "A separate training app implements the camp map, Trailhead, one synthetic Dig Site mission, decision feedback, and browser-local progress. This page includes a sample module.",
     fieldAsset:
       "Discovery frameworks, onboarding material, industry training, and playbooks that teams used.",
     proposedSoftware:
       "Verification Lab, Risk Room, Handoff Desk, and Field Brief are later camp days. Atlas integration is planned; source repository is private.",
     links: [],
     result: {
-      kind: "measured",
+      kind: "to-test",
       text: "The Darktrace training and the Truffle onboarding resource are field work. Camp is independent software built from that pattern; no learner outcome study has been completed.",
     },
     related: [
@@ -238,17 +238,17 @@ const salesProfiles: Array<Omit<SalesProfile, keyof CapabilityFacts>> = [
   {
     slug: "account-intelligence",
     useCase: "account",
-    salesQuestion: "How have I used threat intelligence, buyer questions and public research in my work?",
-    userMoment: "A sales leader looking for a field example or a research brief they can inspect.",
-    intake: "My public career record and a fictional research scenario.",
-    produces: "Field examples from Rapid7 and Truffle Security and a synthetic research walkthrough.",
-    decision: "Which claims are supported by a publisher, and which depend on first-hand experience?",
-    myRole: "I wrote playbooks at Rapid7, built discovery and evaluation resources at Truffle Security.",
-    maturityDetail: "The portfolio team used the Rapid7 playbooks. The Truffle sales team adopted the resources.",
-    fieldAsset: "Threat-intelligence playbooks and discovery and evaluation guides.",
-    proposedSoftware: "The original product design includes a personal signal feed and assignment sync.",
+    salesQuestion: "Which signal on my assigned accounts is worth a conversation this week, and what should the first message cite?",
+    userMoment: "One seller reviewing assigned accounts before outreach. Not a multi-rep admin console.",
+    intake: "Account assignments, synced or entered by hand, and public signals. The walkthrough on this page uses a fictional account.",
+    produces: "A personal feed of classified signals and a draft message that cites the specific event.",
+    decision: "Whether a signal is a fact, an interpretation or an open question before it reaches a buyer.",
+    myRole: "I designed the workflow, the signal types and the review step on my own time. It is an independent design, not employer software. The field experience behind it is in Work.",
+    maturityDetail: "Workflow design with a synthetic walkthrough. No public repository.",
+    fieldAsset: null,
+    proposedSoftware: "Assignment sync, signal classification, a read and dismiss queue, and a draft builder that cites its source.",
     links: [],
-    result: { kind: "measured", text: "Team use is documented in my career account." },
+    result: { kind: "to-test", text: "No users or outcomes yet. The test I want: does a draft that cites a specific event earn more replies than a generic one?" },
     related: [
       "security-signal-intelligence",
       "gtm-campaign-lab",
@@ -294,11 +294,10 @@ const salesProfiles: Array<Omit<SalesProfile, keyof CapabilityFacts>> = [
     decision:
       "Inform, push adoption, re-engage, expand, renew, run a proof of concept, or say nothing.",
     myRole:
-      "At Truffle I designed the operating model: what shipped, who cares, which accounts it applies to, and what the field should do next.",
+      "I designed the operating model on my own time: what shipped, who cares, which accounts it applies to, and what the field should do next. It is an independent design, not an employer process.",
     maturityDetail:
-      "Designed. There is no release hub running. The field asset is the question set, not an application.",
-    fieldAsset:
-      "The questions I use with the field: what changed, why we built it, who cares, why it matters, how to use it, and what not to overpromise.",
+      "Designed. There is no release hub running. The design is a six-question release brief: what changed, why it was built, who cares, why it matters, how to use it, and what not to overpromise.",
+    fieldAsset: null,
     proposedSoftware:
       "Proposed release hub with tiers, tags and account matches.",
     links: [],

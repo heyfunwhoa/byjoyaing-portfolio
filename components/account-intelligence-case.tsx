@@ -1,12 +1,14 @@
-import { AccountIntelligenceWorkflow } from "@/components/account-intelligence-workflow";
 import { CaseStudyContents } from "@/components/case-study-contents";
 import { CommercialIntelligenceLab } from "@/components/commercial-intelligence-lab";
 import { DisclosureSection } from "@/components/disclosure-section";
 import { PageMain } from "@/components/page-main";
+import { PortfolioExample } from "@/components/portfolio-example";
 import { ProjectKindLabel } from "@/components/project-kind-label";
 import { ProjectTechnologyStack } from "@/components/portfolio/technology-stack";
 import { RelatedWork } from "@/components/related-work";
 import { WorkCaseBreadcrumb } from "@/components/work-case-breadcrumb";
+import { portfolioExamples } from "@/lib/portfolio-examples";
+import Link from "next/link";
 
 export function AccountIntelligenceCase() {
   return (
@@ -21,51 +23,47 @@ export function AccountIntelligenceCase() {
           id="problem-title"
           className="mt-2 max-w-3xl font-display text-4xl leading-tight tracking-tight sm:text-6xl"
         >
-          From market signals to commercial action.
+          A signal feed for the accounts a seller owns
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-8">
-          I turn market research, technical context and buyer insights into account strategies, discovery frameworks and repeatable field playbooks. My field experience informs the operating model below.
+          An independent design for one seller: sync assigned accounts, classify
+          public signals such as funding, leadership changes and hiring, and draft
+          outreach that cites the specific event. It is a workflow design with a
+          synthetic walkthrough, not employer software.
+        </p>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+          The field work that shaped it, threat-intelligence playbooks at Rapid7
+          and discovery resources at Truffle Security, is professional experience.
+          It lives in{" "}
+          <Link href="/work#gtm-strategy" className="font-semibold text-accent underline underline-offset-4">
+            Work
+          </Link>
+          .
         </p>
         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
           <a
             className="inline-flex min-h-11 items-center rounded-md bg-accent px-4 text-accent-foreground"
-            href="#commercial-workflow"
+            href="#guided-example"
           >
-            Explore the workflow
+            See the example
           </a>
-          <a className="inline-flex min-h-11 items-center text-accent underline" href="#workflow">Read the field examples</a>
         </div>
       </header>
       <CaseStudyContents
         sections={[
+          { id: "guided-example", label: "See the example" },
           { id: "commercial-workflow", label: "Interactive workflow" },
-          { id: "workflow", label: "Field examples" },
           { id: "leadership", label: "Leadership and measurement" },
           { id: "architecture", label: "How evidence review works" },
           { id: "connected-title", label: "Related work" },
         ]}
       />
+      <PortfolioExample example={portfolioExamples["account-intelligence"]} />
       <CommercialIntelligenceLab />
-      <section
-        id="workflow"
-        aria-labelledby="workflow-title"
-        className="scroll-mt-24 border-b border-border py-8"
-      >
-        <h2
-          id="workflow-title"
-          className="font-display text-3xl tracking-tight"
-        >
-          The work behind the examples
-        </h2>
-        <p className="mt-3 mb-5 max-w-2xl text-base leading-7 text-muted">
-          Rapid7 and Truffle Security were my employers. The company links give product context, while my career entries describe my contribution.
-        </p>
-        <AccountIntelligenceWorkflow />
-      </section>
       <section id="leadership" aria-labelledby="leadership-title" className="scroll-mt-24 border-b border-border py-10">
         <p className="text-sm font-medium text-muted">Proposed operating model</p>
         <h2 id="leadership-title" className="mt-2 font-display text-3xl tracking-tight">From individual execution to team capability</h2>
-        <p className="mt-3 max-w-2xl leading-7 text-muted">The same research discipline can support a seller’s account plan or a leader’s repeatable coaching and resource allocation process. This is a proposed leadership application, not a claim of having operated a sales organization.</p>
+        <p className="mt-3 max-w-2xl leading-7 text-muted">The same research discipline can support a seller’s account plan or a leader’s repeatable coaching and resource allocation process. I’ve co-led sales teams alongside management; this is how I’d run the model as the owner.</p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {[
             ["Research accounts", "Define ICP and evidence standards"],
@@ -124,22 +122,6 @@ export function AccountIntelligenceCase() {
         <h2 id="connected-title" className="font-display text-2xl">
           Related work
         </h2>
-        <p className="mt-3 max-w-2xl leading-7 text-muted">These are complementary projects and learning resources, not live integrations. Private research and operating data stay in their owning systems.</p>
-        <div className="my-5 grid gap-3 sm:grid-cols-2">
-          {[
-            ["Security Market Map", "Market categories and competitive context", "https://github.com/heyfunwhoa/security-market-map"],
-            ["Account Signal Engine", "Research and evidence review (private project; represented here)", "#commercial-workflow"],
-            ["GTM Revenue OS", "Capacity, commercial planning and resource allocation", "/work/gtm-operating-plan"],
-            ["Field Notes", "Discovery, qualification and enterprise execution", "/field-notes"],
-            ["Builder Academy", "Technical learning and responsible AI practice", "/builder-academy"],
-            ["Technical Docs Platform", "Documentation, governance and quality standards (private project)", null],
-          ].map(([name, description, href]) => (
-            <div key={name} className="rounded-xl border border-border bg-card p-4">
-              {href ? <a className="font-medium text-accent underline underline-offset-4" href={href}>{name}</a> : <p className="font-medium">{name}</p>}
-              <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
-            </div>
-          ))}
-        </div>
         <RelatedWork slug="account-intelligence" />
       </section>
     </PageMain>
