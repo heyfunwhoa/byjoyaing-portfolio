@@ -271,6 +271,7 @@ const gtmAreas: readonly EvidenceItem[] = [
     need: "AI saves a seller hours on research, notes and drafts, but only if someone decides what it may draft and what a person checks.",
     record: [
       { company: "Truffle Security", text: "Use AI for account research and call prep." },
+      { company: "Truffle Security", text: "Use AI to prioritize account signals and decide which accounts to work first." },
       { company: "Truffle Security", text: "Use AI to turn call notes into recaps and follow-ups." },
       { company: "Truffle Security", text: "Use AI for competitive research." },
       { company: "Truffle Security", text: "Use AI to draft enablement and onboarding content for the team." },

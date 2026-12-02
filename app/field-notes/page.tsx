@@ -52,7 +52,7 @@ const guides = [
     task: "Use AI in selling",
     format: "Workflow guide",
     icon: Sparkles,
-    when: "Use AI for research, notes, competitive work and enablement, with clear checks on what a person reviews.",
+    when: "Use AI for research, signal prioritization, notes, competitive work and enablement, with clear checks on what a person reviews.",
   },
 ];
 

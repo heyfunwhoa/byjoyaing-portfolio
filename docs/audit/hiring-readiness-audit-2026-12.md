@@ -160,3 +160,5 @@ Changes:
 - Close-to-handoff guide: names where the work was done and links back to Work.
 
 No outcomes, figures or customer details were added. Tool names are not published.
+
+2026-12-02: owner added signal prioritization as a fifth AI-assisted workflow (Truffle Security). The "what I check" and "never goes in" wording in the guide is drafted for owner confirmation.

@@ -20,6 +20,13 @@ export const aiWorkflows: readonly AiWorkflow[] = [
     neverIn: "Internal pipeline data or anything a buyer shared under NDA.",
   },
   {
+    id: "signal-prioritization",
+    title: "Prioritizing account signals",
+    aiDoes: "Sorts signals across my accounts, such as hiring, funding, new products, security news and leadership changes, and ranks which accounts to work this week and why.",
+    iCheck: "That each signal is real, recent and relevant to what we sell before an account moves up the list. The ranking is a starting point; I make the final call.",
+    neverIn: "Outreach triggered by a signal no one has checked.",
+  },
+  {
     id: "notes-follow-ups",
     title: "Call notes to recaps and follow-ups",
     aiDoes: "Turns my notes into a recap: what we heard, decisions, open questions, owners and next steps.",
