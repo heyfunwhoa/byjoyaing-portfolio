@@ -1,4 +1,6 @@
+import { initBotId } from "botid/client/core";
 import posthog from "posthog-js";
+import { botProtectedRoutes } from "./lib/bot-check-routes";
 import {
   posthogCapabilities,
   posthogClientOptions,
@@ -12,6 +14,13 @@ const env = {
   deployment: process.env.NEXT_PUBLIC_VERCEL_ENV,
   mode: process.env.NODE_ENV,
 };
+// Attach BotID challenge headers to the form endpoints that send email (KRU-404).
+try {
+  initBotId({ protect: botProtectedRoutes.map((route) => ({ ...route })) });
+} catch {
+  // Bot protection setup must not stop hydration; the server still applies its other checks.
+}
+
 const capabilities = posthogCapabilities(env);
 const isConnectionPage = /^\/connect(?:\/|$)/.test(window.location.pathname);
 if (!isConnectionPage && (capabilities.monitoring || capabilities.analytics)) {
