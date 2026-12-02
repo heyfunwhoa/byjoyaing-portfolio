@@ -110,7 +110,7 @@ test("featured Side Quests distinguish interactive examples, case studies, and s
   await expect(page.locator("#guided-example")).toHaveAttribute("open", "");
   await page.goBack();
   await expect(links.getByRole("link", { name: /^Read the case study for / })).toHaveAttribute("href", "/work/a-keys-day");
-  await expect(page.getByRole("link", { name: /View Security Market Map source on GitHub/ })).toHaveAttribute("target", "_blank");
+  await expect(page.getByRole("link", { name: /View stack atlas source on GitHub/ })).toHaveAttribute("target", "_blank");
 });
 
 

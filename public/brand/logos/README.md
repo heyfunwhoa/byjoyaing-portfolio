@@ -5,5 +5,5 @@ Minimum size 16px; don't recolor or move the dot. Each mark has a `-dark` partne
 
 | File | Project |
 | --- | --- |
-| stack-atlas-mark.svg | stack atlas (Security Market Map) |
+| stack-atlas-mark.svg | stack atlas (repo: security-market-map) |
 | secret-scanning-atlas-mark.svg | secret scanning atlas |

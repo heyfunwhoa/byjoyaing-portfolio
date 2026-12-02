@@ -195,7 +195,7 @@ export default function SideQuestsPage() {
               />
             </span>
             <span>
-              View Security Market Map source on GitHub
+              View stack atlas source on GitHub
               <span className="sr-only"> (opens in a new tab)</span>
             </span>
             <ExternalLink
