@@ -2,7 +2,7 @@
 export const componentApps = [
   "Portfolio",
   "Account Signal Engine",
-  "Security Market Map",
+  "stack atlas",
   "Secret Scanning Atlas",
   "Truffle Camp",
   "Interview dashboard",
@@ -56,7 +56,7 @@ export const componentOptions: ComponentOption[] = [
     ],
     "apps": [
       "Portfolio",
-      "Security Market Map",
+      "stack atlas",
       "Truffle Camp",
       "Interview dashboard"
     ],
@@ -75,7 +75,7 @@ export const componentOptions: ComponentOption[] = [
     "apps": [
       "Portfolio",
       "Account Signal Engine",
-      "Security Market Map",
+      "stack atlas",
       "Secret Scanning Atlas",
       "Truffle Camp",
       "Interview dashboard",
@@ -102,7 +102,7 @@ export const componentOptions: ComponentOption[] = [
     "apps": [
       "Portfolio",
       "Account Signal Engine",
-      "Security Market Map",
+      "stack atlas",
       "Secret Scanning Atlas",
       "Interview dashboard",
       "Channel Territory Mapping",
@@ -124,7 +124,7 @@ export const componentOptions: ComponentOption[] = [
     ],
     "apps": [
       "Account Signal Engine",
-      "Security Market Map",
+      "stack atlas",
       "Secret Scanning Atlas",
       "GTM Revenue OS",
       "Channel Territory Mapping",
@@ -145,7 +145,7 @@ export const componentOptions: ComponentOption[] = [
     ],
     "apps": [
       "Account Signal Engine",
-      "Security Market Map",
+      "stack atlas",
       "Secret Scanning Atlas",
       "Interview dashboard",
       "Channel Territory Mapping",
@@ -187,7 +187,7 @@ export const componentOptions: ComponentOption[] = [
     "apps": [
       "Portfolio",
       "Account Signal Engine",
-      "Security Market Map",
+      "stack atlas",
       "Secret Scanning Atlas",
       "Truffle Camp",
       "Interview dashboard",
@@ -213,7 +213,7 @@ export const componentOptions: ComponentOption[] = [
     ],
     "apps": [
       "Account Signal Engine",
-      "Security Market Map",
+      "stack atlas",
       "Secret Scanning Atlas",
       "Interview dashboard",
       "GTM Revenue OS",
@@ -272,7 +272,7 @@ export const componentOptions: ComponentOption[] = [
     ],
     "apps": [
       "Secret Scanning Atlas",
-      "Security Market Map"
+      "stack atlas"
     ],
     "source": "https://visx.airbnb.tech/gallery",
     "adoption": "Use the existing semantic comparison table as the foundation. Categorical evidence states require explicit text, not a numeric heat scale. Unknown, not evaluated and unsupported remain distinct. Cells link to evidence; chart density must not imply detection effectiveness or market leadership."
@@ -306,7 +306,7 @@ export const componentOptions: ComponentOption[] = [
       "Category detail"
     ],
     "apps": [
-      "Security Market Map",
+      "stack atlas",
       "Portfolio"
     ],
     "source": "https://visx.airbnb.tech/gallery",
@@ -343,7 +343,7 @@ export const componentOptions: ComponentOption[] = [
     "apps": [
       "Portfolio",
       "Account Signal Engine",
-      "Security Market Map",
+      "stack atlas",
       "Secret Scanning Atlas",
       "GTM Revenue OS"
     ],
@@ -766,7 +766,7 @@ export const componentOptions: ComponentOption[] = [
     ],
     "apps": [
       "Secret Scanning Atlas",
-      "Security Market Map",
+      "stack atlas",
       "Account Signal Engine",
       "Portfolio Ops Runtime",
       "Technical Docs Platform"
@@ -1051,7 +1051,7 @@ export const componentOptions: ComponentOption[] = [
     purpose: "Present expandable evidence or decision details without hiding essential status and next action.",
     availability: "Candidate",
     parts: ["Animated disclosure", "Content preview", "Progress feedback"],
-    apps: ["Portfolio", "GTM Revenue OS", "Security Market Map", "Interview dashboard"],
+    apps: ["Portfolio", "GTM Revenue OS", "stack atlas", "Interview dashboard"],
     source: "https://github.com/ibelick/motion-primitives",
     adoption: "Source candidate; exact-source license remains unresolved in this review. Review and pin exact source and licensing before adapting a single component, preserve local semantics and styling, and respect reduced-motion. Start with native details/accordion or existing workbench patterns. No copy or Motion dependency added.",
   },
@@ -1068,7 +1068,7 @@ export const componentOptions: ComponentOption[] = [
     "apps": [
       "GTM Revenue OS",
       "Portfolio",
-      "Security Market Map"
+      "stack atlas"
     ],
     "source": "https://github.com/ibelick/motion-primitives/blob/main/components/core/animated-background.tsx",
     "adoption": "Reference only: inspected blob ae0a1ffc5b375ee59744089c83527cdbe6acec8b imports motion/react and adds click/hover handlers, not complete tab semantics. Preserve the consumer's aria-selected and keyboard model; do not overwrite handlers. License file was not resolved in this review, so do not copy until exact-source licensing is verified. Static selected state under reduced motion."
