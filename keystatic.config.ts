@@ -380,6 +380,30 @@ export default config({
         ...governanceFields(),
       },
     }),
+    vehicleProfiles: singleton({
+      label: "Workshop Vehicle Profiles",
+      path: "content/workshop/vehicle-profiles",
+      format: "json",
+      schema: {
+        profiles: fields.array(
+          fields.object({
+            slug: slug("Profile URL slug"),
+            name: text("Vehicle name"),
+            summary: text("Summary", true),
+            notes: fields.array(fields.object({
+              title: text("Title"),
+              status: text("Research or work status"),
+              description: text("Description", true),
+            }), { label: "Research and planning notes", itemLabel: (props) => props.fields.title.value }),
+            sourceLabel: text("Source title"),
+            sourceUrl: fields.url({ label: "Source URL", validation: { isRequired: true } }),
+            sourceScope: text("What this source supports", true),
+          }),
+          { label: "Vehicle profiles", itemLabel: (props) => props.fields.name.value },
+        ),
+        ...governanceFields(),
+      },
+    }),
     verification: lessonSingleton(
       "verification",
       "Verification lesson",
