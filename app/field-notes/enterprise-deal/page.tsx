@@ -2,6 +2,7 @@ import { EvaluationDecisionPacket } from "@/components/field-notes/evaluation-de
 import { completePageMetadata } from "@/lib/page-metadata";
 import { PageMain } from "@/components/page-main";
 import { FieldNoteBreadcrumb } from "@/components/collection-breadcrumb";
+import { ReadingProgress } from "@/components/field-notes/reading-progress";
 import { OnThisPage } from "@/components/on-this-page";
 import { SourceAndEvidencePanel } from "@/components/editorial/source-and-evidence-panel";
 import { FieldNoteNextStep } from "@/components/field-notes/next-step";
@@ -24,6 +25,7 @@ export const metadata: Metadata = completePageMetadata({
 export default function EnterpriseDealPage() {
   return (
     <PageMain>
+      <ReadingProgress />
       <article className="min-w-0">
       <header className="border-b border-border py-8 sm:py-12">
         <FieldNoteBreadcrumb title={note.title} />

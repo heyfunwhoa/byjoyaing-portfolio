@@ -1,5 +1,6 @@
 import { completePageMetadata } from "@/lib/page-metadata";
 import { FieldNoteBreadcrumb } from "@/components/collection-breadcrumb";
+import { ReadingProgress } from "@/components/field-notes/reading-progress";
 import { SourceAndEvidencePanel } from "@/components/editorial/source-and-evidence-panel";
 import { FieldNoteNextStep } from "@/components/field-notes/next-step";
 import { OnThisPage } from "@/components/on-this-page";
@@ -29,6 +30,7 @@ export const metadata: Metadata = completePageMetadata({
 export default function MultithreadingPage() {
   return (
     <PageMain>
+      <ReadingProgress />
       <header className="border-b border-border py-8 sm:py-12">
         <FieldNoteBreadcrumb title={note.title} />
         <p className="editorial-eyebrow mt-5 text-muted">
