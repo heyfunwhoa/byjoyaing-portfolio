@@ -528,3 +528,11 @@ html.dark .page-art-dark { display: block; }
 .orbit-art-dark { display: none; }
 html.dark .orbit-art-light { display: none; }
 html.dark .orbit-art-dark { display: block; }
+
+/* Selectable evidence pipeline map (KRU-402). Selection styling only; no constant motion. */
+.pipeline-node {
+  transition:
+    background-color var(--motion-select) var(--motion-ease),
+    border-color var(--motion-select) var(--motion-ease),
+    color var(--motion-select) var(--motion-ease);
+}
