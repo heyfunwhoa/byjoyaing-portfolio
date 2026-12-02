@@ -249,6 +249,31 @@ Use the progression: **Do the work → capture what you learned → explain the 
 
 Field Notes remains the public editorial home. Relevant project pages and repository artifacts provide supporting evidence; LinkedIn can introduce a concise insight and link to deeper public material. Do not add a separate Thought Leadership navigation item or self-label as a thought leader. Publication and outreach remain separate actions.
 
+### LinkedIn content journey (December 2026; working plan)
+
+LinkedIn is the entry point, not the archive. Each post introduces one insight and points to something real on the site.
+
+**Flow:** LinkedIn post (one insight, one reader, one decision) → Field Note (the full playbook or framework, with its label) → Work case study or Side Quest (the proof) → Contact.
+
+**Post themes** follow the topic areas above and the People / Strategy / Systems foundation:
+
+| Theme | Foundation | Draws from |
+| --- | --- | --- |
+| Security adoption | Systems | Source-linked research and clearly scoped builds, such as the secret scanning atlas and stack atlas |
+| Technical buying decisions | Strategy | ICP, segmentation, account planning and evaluation examples, public or approved only |
+| People and GTM systems | People | Coaching, onboarding and enablement lessons, qualitative only |
+
+**Phases:**
+
+1. **Set up the profile.** The headline matches the site positioning (Revenue & GTM Leader · Curious Builder, grounded in enterprise cybersecurity). Featured links to kristenaing.com, one Work case study and one Side Quest.
+2. **Weeks 1–4: build the habit.** Two posts a week, rotating the three themes, each with an original diagram or screenshot and a link to the site.
+3. **Months 2–3: run it as a system.** One new Field Note every two weeks, turned into two or three posts. A short weekly review of which posts drew profile views, comments or conversations from the intended audience. Keep those observations private; do not publish them as metrics.
+4. **Later: assisted drafting.** A drafting workflow can turn an approved Field Note into post drafts in Kristen's voice, once the formats that work are known. Kristen reviews and publishes every post herself.
+
+**Posting while employed:** Follow the employer's social media policy and agree with marketing what can be shared about product, customers and roadmap. Employer topics support that company's buyers; personal builds stay labeled as made outside employer work. A new-role announcement says why the company and problem matter, not internal details.
+
+**Rules carried over from this guide:** no metrics, quota or deal sizes; no implied Head of Sales title; no self-labeling as a thought leader; no confidential customer details; fictional example companies instead of named outside vendors; Field Notes labels (Used in practice, Illustrative model, Exploring) apply to the material a post links to.
+
 ### Audience paths and navigation migration
 
 - **Experience** maps to `/experience`. **Work** maps to `/work`. **Side Quests** maps to `/side-quests`. **Field Notes** maps to `/field-notes`. `/projects` and `/capabilities` are supporting Side Quest routes. These labels are navigational, not claims that every collection is fully populated.
