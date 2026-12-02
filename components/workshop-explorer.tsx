@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { WorkshopCar } from "./workshop-car";
 
 const systems = [
   { name: "Suspension", detail: "How struts, control arms, springs and bushings work together to support ride and handling.", x: 82, y: 91 },
@@ -16,15 +17,9 @@ export function WorkshopExplorer() {
     <div className="mt-5 min-w-0 rounded-xl border border-border bg-background p-3 sm:p-4">
       <p className="text-sm font-semibold">Explore automotive systems</p>
       <div className="relative mt-3 aspect-[16/9] w-full">
-        <svg aria-hidden="true" viewBox="0 0 320 180" className="absolute inset-0 h-full w-full">
-          <g stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinejoin="round">
-            <path d="M30 99 65 81 111 75 139 40H218L259 77 286 94V125H30Z" fill="var(--surface-mist)"/>
-            <path d="M122 75 146 48H211L244 75Z"/>
-            <circle cx="82" cy="126" r="24" fill="var(--card)"/><circle cx="82" cy="126" r="12"/>
-            <circle cx="240" cy="126" r="24" fill="var(--card)"/><circle cx="240" cy="126" r="12"/>
-          </g>
+        <WorkshopCar className="absolute inset-0 h-full w-full">
           {systems.map((item,i)=><circle key={item.name} cx={item.x} cy={item.y} r={active===i?14:9} fill="var(--accent)" opacity={active===i?.35:.15}/>)}
-        </svg>
+        </WorkshopCar>
         {systems.map((item,i)=><button key={item.name} type="button" aria-label={`${i+1}: Inspect ${item.name}`} aria-pressed={active===i} onClick={()=>setActive(i)} className="absolute grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-input bg-card text-xs font-semibold aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-foreground" style={{left:item.x/320*100+"%",top:item.y/180*100+"%"}}>{i+1}</button>)}
       </div>
       <div role="group" aria-label="Automotive learning topics" className="mt-2 grid grid-cols-2 gap-2">

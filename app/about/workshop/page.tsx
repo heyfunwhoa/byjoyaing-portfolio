@@ -1,6 +1,6 @@
 import { CollectionBreadcrumb } from "@/components/collection-breadcrumb";
 import { PageMain } from "@/components/page-main";
-import { WorkshopExplorer } from "@/components/workshop-explorer";
+import { WorkshopCar } from "@/components/workshop-car";
 import { completePageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -40,45 +40,29 @@ export default function WorkshopPage() {
         </p>
       </section>
 
-      <section
-        aria-labelledby="automotive-heading"
-        className="border-b border-border py-8 sm:py-10"
-      >
-        <div className="rounded-xl border border-border bg-surface-mist p-5 sm:p-6">
-          <h2
-            id="automotive-heading"
-            className="font-display text-2xl tracking-tight"
-          >
-            Automotive Maintenance &amp; DIY
-          </h2>
-          <p className="mt-2 max-w-xl text-base leading-7">
-            My first functional hobby. I started by tracking routine maintenance
-            and got curious about how the systems, tools and parts fit together.
-          </p>
-          <Link
-            href="/about/workshop/automotive"
-            className="mt-2 inline-flex min-h-11 items-center font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4"
-          >
-            Explore Automotive Maintenance &amp; DIY →
-          </Link>
+      <section aria-labelledby="automotive-heading" className="py-8 sm:py-10">
+        <div className="grid items-center gap-4 rounded-xl border border-border bg-surface-mist p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,15rem)] sm:gap-6 sm:p-6">
+          <div>
+            <h2
+              id="automotive-heading"
+              className="font-display text-2xl tracking-tight"
+            >
+              Automotive Maintenance &amp; DIY
+            </h2>
+            <p className="mt-2 max-w-xl text-base leading-7">
+              My first functional hobby. I started by tracking routine
+              maintenance and got curious about how the systems, tools and parts
+              fit together.
+            </p>
+            <Link
+              href="/about/workshop/automotive"
+              className="mt-2 inline-flex min-h-11 items-center font-semibold text-foreground underline decoration-accent decoration-2 underline-offset-4"
+            >
+              Explore Automotive Maintenance &amp; DIY →
+            </Link>
+          </div>
+          <WorkshopCar className="w-full max-w-48 justify-self-center rounded-lg border border-border bg-card text-foreground sm:max-w-none" />
         </div>
-      </section>
-
-      <section
-        aria-labelledby="workshop-explorer-heading"
-        className="grid gap-8 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]"
-      >
-        <div>
-          <h2 id="workshop-explorer-heading" className="font-display text-2xl">
-            What I&apos;m practicing
-          </h2>
-          <ul className="mt-4 space-y-2 text-sm leading-6">
-            <li>Understanding mechanical systems and tools</li>
-            <li>Practicing troubleshooting and hands-on repair</li>
-            <li>Knowing when to seek professional help</li>
-          </ul>
-        </div>
-        <WorkshopExplorer />
       </section>
 
       <p className="border-t border-border py-8 text-sm">
