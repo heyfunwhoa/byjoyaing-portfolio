@@ -270,14 +270,14 @@ test("About orbit switches artwork with the explicit theme", async ({ page }) =>
   const hero = page.locator("main > section").first();
   await expect(hero.locator("img:visible")).toHaveCount(1);
   await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-filled-nodes/);
-  const themeSwitch = page.getByRole("switch", { name: "Dark appearance" });
-  await themeSwitch.click();
+  const theme = page.getByRole("group", { name: "Color theme" });
+  await theme.getByRole("button", { name: "Dark" }).click();
   await expect(page.locator("html")).toHaveClass(/\bdark\b/);
   await expect(hero.locator("img:visible")).toHaveCount(1);
   await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-outlined-nodes-on-charcoal/);
   await hero.locator("img:visible").scrollIntoViewIfNeeded();
   await expect.poll(() => hero.locator("img:visible").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0), { timeout: 20_000 }).toBe(true);
-  await themeSwitch.click();
+  await theme.getByRole("button", { name: "Light" }).click();
   await expect(page.locator("html")).not.toHaveClass(/\bdark\b/);
   await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-filled-nodes/);
 });
