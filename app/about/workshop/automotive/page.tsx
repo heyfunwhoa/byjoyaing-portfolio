@@ -8,6 +8,11 @@ import { robotsNoindex } from "@/lib/indexing";
 import { completePageMetadata } from "@/lib/page-metadata";
 import { automotivePage } from "@/lib/workshop/automotive";
 
+import {
+  automotiveRoute,
+  vehicleProfiles,
+} from "@/lib/workshop/vehicle-profiles";
+
 export const metadata: Metadata = completePageMetadata(
   {
     title: "Automotive Maintenance & DIY",
@@ -19,6 +24,7 @@ export const metadata: Metadata = completePageMetadata(
 
 const contents = [
   { id: "how-it-started", label: "How It Started" },
+  { id: "vehicle-profiles", label: "Vehicle Profiles" },
   { id: "automotive-systems", label: "Automotive systems" },
   ...automotivePage.sections.map(({ id, label }) => ({ id, label })),
 ];
@@ -64,6 +70,37 @@ export default function AutomotivePage() {
       </section>
 
       <section
+        id="vehicle-profiles"
+        aria-labelledby="vehicle-heading"
+        className="scroll-mt-36 border-b border-border py-10 sm:py-12"
+      >
+        <h2
+          id="vehicle-heading"
+          className="font-display text-2xl tracking-tight sm:text-3xl"
+        >
+          Vehicle Profiles
+        </h2>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {vehicleProfiles.map(({ slug, name, summary }) => (
+            <li
+              key={slug}
+              className="rounded-xl border border-border bg-card p-5"
+            >
+              <h3 className="font-display text-xl tracking-tight">
+                <Link
+                  href={`${automotiveRoute}/vehicles/${slug}`}
+                  className="inline-flex min-h-11 items-center text-accent underline underline-offset-4"
+                >
+                  {name}
+                </Link>
+              </h3>
+              <p className="mt-2 leading-7 text-muted">{summary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section
         id="automotive-systems"
         aria-labelledby="systems-heading"
         className="grid scroll-mt-36 gap-x-8 border-b border-border py-10 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-start"
@@ -76,8 +113,8 @@ export default function AutomotivePage() {
             Automotive systems
           </h2>
           <p className="mt-3 max-w-prose text-base leading-7 text-muted">
-            Choose a numbered point or a system name to see where it fits on
-            the car and what it does.
+            Choose a numbered point or a system name to see where it fits on the
+            car and what it does.
           </p>
         </div>
         <WorkshopExplorer />

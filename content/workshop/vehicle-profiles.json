@@ -1,0 +1,45 @@
+{
+  "profiles": [
+    {
+      "slug": "2015-toyota-rav4-xle",
+      "name": "2015 Toyota RAV4 XLE",
+      "summary": "Building a maintenance baseline and researching front suspension work.",
+      "notes": [
+        { "title": "Maintenance planning", "status": "Research", "description": "The pilot compared the model-year schedule with available service records for oil and filter, tire rotation, coolant, and transmission fluid." },
+        { "title": "Front suspension", "status": "Parts research", "description": "The parts comparison focused on complete strut assemblies versus individual components and what equipment or shop help each approach would require. Fitment and torque questions remain open." }
+      ],
+      "sourceLabel": "Toyota 2015 RAV4 Warranty & Maintenance Guide",
+      "sourceUrl": "https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-15RAV4/pdf/2015_Toyota_RAV4_WMG.pdf",
+      "sourceScope": "Model-year maintenance schedule. The guide does not establish which services were performed or resolve suspension fitment."
+    },
+    {
+      "slug": "2018-subaru-forester-touring",
+      "name": "2018 Subaru Forester 2.5i Touring AWD",
+      "summary": "Comparing suspension parts, organizing fluid research, and documenting an intermittent window symptom.",
+      "notes": [
+        { "title": "Suspension and fluid research", "status": "Parts and maintenance research", "description": "The research compared OEM and aftermarket options and kept CVT and differential service questions separate." },
+        { "title": "Passenger window", "status": "Troubleshooting research", "description": "A useful starting point was to record which switch was used, what moved, and whether the symptom could be repeated. The cause and repair outcome are unconfirmed." }
+      ],
+      "sourceLabel": "Subaru Owner Resources",
+      "sourceUrl": "https://www.subaru.com/owners/vehicle-resources.html",
+      "sourceScope": "Starting point for model-year documentation. Individual intervals and procedures need exact source confirmation."
+    },
+    {
+      "slug": "2014-subaru-forester-limited",
+      "name": "2014 Subaru Forester 2.5i Limited",
+      "summary": "Organizing maintenance history and deciding what to inspect before an older-car recovery.",
+      "notes": [
+        { "title": "Maintenance baseline", "status": "Research", "description": "The pilot used the model-year booklet to organize maintenance questions and kept unknown services open for verification." },
+        { "title": "Recovery preparation", "status": "Repair planning", "description": "The plan grouped outstanding inspection questions, dependencies, and work that might need professional help before use. Readiness remains unverified." }
+      ],
+      "sourceLabel": "Subaru 2014 Warranty and Maintenance Booklet",
+      "sourceUrl": "https://techinfo.subaru.com/stis/doc/warrantyBooklet/2014_war_and_maint.pdf",
+      "sourceScope": "Manufacturer maintenance reference with model-specific tables. It does not establish this vehicle’s condition or service history."
+    }
+  ],
+  "owner": "Kristen Aing",
+  "reviewer": "Pending owner review",
+  "contentVersion": 1,
+  "classification": "public",
+  "publicationStatus": "review"
+}
