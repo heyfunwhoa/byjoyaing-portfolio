@@ -13,7 +13,7 @@ export const metadata: Metadata = completePageMetadata(
     openGraph: { url: "/field-notes/ai-in-the-sales-cycle" },
     title: "AI in the Sales Cycle",
     description:
-      "How I use AI for account research, call notes, competitive research and enablement, what I check by hand, and what a team can standardize.",
+      "How I use AI for account research, signal prioritization, call notes, competitive research and enablement, what I check by hand, and what a team can standardize.",
   },
   "/field-notes/ai-in-the-sales-cycle",
 );
@@ -30,8 +30,9 @@ export default function AiInTheSalesCyclePage() {
           AI drafts. A person checks and sends.
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-muted">
-          I use AI in four parts of my week: researching accounts, turning call
-          notes into follow-ups, competitive research and drafting enablement. It
+          I use AI in five parts of my week: researching accounts, prioritizing
+          account signals, turning call notes into follow-ups, competitive research
+          and drafting enablement. It
           saves time on the first draft. The judgment, the sources and anything a
           buyer reads stay with me.
         </p>
@@ -50,7 +51,7 @@ export default function AiInTheSalesCyclePage() {
 
       <section aria-labelledby="workflows-title" className="py-10">
         <h2 id="workflows-title" className="font-display text-2xl">
-          Four workflows, one rule.
+          Five workflows, one rule.
         </h2>
         <ol className="mt-6 grid gap-5 md:grid-cols-2">
           {aiWorkflows.map((workflow, index) => (

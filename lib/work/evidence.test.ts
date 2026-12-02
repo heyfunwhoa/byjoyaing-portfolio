@@ -100,7 +100,7 @@ test("the late-stage guide is labeled methodology and makes no deal claims", asy
 
 test("the AI guide is labeled methodology, keeps a person in the loop and makes no deal claims", async () => {
   const { aiWorkflows, aiTeamStandards } = await import("../field-notes/ai-workflows.ts");
-  assert.deepEqual(aiWorkflows.map((w) => w.id), ["account-research", "notes-follow-ups", "competitive-research", "enablement-drafts"]);
+  assert.deepEqual(aiWorkflows.map((w) => w.id), ["account-research", "signal-prioritization", "notes-follow-ups", "competitive-research", "enablement-drafts"]);
   for (const w of aiWorkflows) assert.ok(w.iCheck.length > 20 && w.neverIn.length > 10, w.id);
   assert.doesNotMatch(JSON.stringify({ aiWorkflows, aiTeamStandards }), /\$|%|Rapid7|Darktrace|Forcepoint|we closed|I closed/i);
   const page = read("app/field-notes/ai-in-the-sales-cycle/page.tsx");
