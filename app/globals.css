@@ -524,15 +524,32 @@ details[open] > summary:not(:has(svg, [aria-hidden="true"]))::after {
 html.dark .page-art-light { display: none; }
 html.dark .page-art-dark { display: block; }
 
-/* Page art settles in once on load, and focus-card icons tilt with the card's lift.
-   Opt-in to no-preference only: with reduced motion the art is simply there. */
+/* Page art: settles in on load, then drifts slowly. Focus-card icons settle in as they
+   scroll into view and tilt with the card's lift. Decorative only; all of it is off
+   under reduced motion (see docs/design/workbench-reuse.md motion contract). */
 @keyframes page-art-settle {
   from { opacity: 0; transform: scale(0.94) rotate(-3deg); }
   to { opacity: 1; transform: none; }
 }
+@keyframes page-art-drift {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(-5px) rotate(1.5deg); }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .page-art { animation: page-art-settle 700ms cubic-bezier(.2,.7,.2,1) 120ms backwards; }
-  .art-nudge { transition: transform 260ms cubic-bezier(.2,.7,.2,1); }
+  .page-art {
+    animation:
+      page-art-settle 700ms cubic-bezier(.2,.7,.2,1) 120ms backwards,
+      page-art-drift 8s ease-in-out 900ms infinite;
+  }
+  .art-nudge .page-art { animation: page-art-settle 700ms cubic-bezier(.2,.7,.2,1) backwards; }
+  @supports (animation-timeline: view()) {
+    .art-nudge .page-art {
+      animation: page-art-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+  .art-nudge { display: block; transition: transform 260ms cubic-bezier(.2,.7,.2,1); }
   .card-lift:hover .art-nudge,
   .card-lift:focus-visible .art-nudge { transform: rotate(-8deg) scale(1.06); }
 }
