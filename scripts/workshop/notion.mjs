@@ -1,16 +1,13 @@
 // Local-only adapter. HTTP methods and destinations are fixed here.
-export async function readNotionPage(id, token, fetcher = fetch) {
-  if (!/^[a-f0-9]{32}$/i.test(id.replaceAll("-", "")) || !token) {
-    throw new Error(
-      "A Notion page ID and read-only integration token are required.",
-    );
-  }
+export function notionReadClient(token, fetcher = fetch) {
+  if (!token)
+    throw new Error("A Notion read-only integration token is required.");
   const headers = {
     Authorization: `Bearer ${token}`,
     "Notion-Version": "2025-09-03",
   };
 
-  async function get(path) {
+  return async function get(path) {
     const response = await fetcher(`https://api.notion.com/v1/${path}`, {
       headers,
       method: "GET",
@@ -20,8 +17,14 @@ export async function readNotionPage(id, token, fetcher = fetch) {
     if (!response.ok)
       throw new Error(`Notion read failed (HTTP ${response.status}).`);
     return response.json();
-  }
+  };
+}
 
+export async function readNotionPage(id, token, fetcher = fetch) {
+  if (!/^[a-f0-9]{32}$/i.test(id.replaceAll("-", ""))) {
+    throw new Error("A Notion page ID is required.");
+  }
+  const get = notionReadClient(token, fetcher);
   const page = await get(`pages/${id}`);
   const blocks = [];
   const visited = new Set();

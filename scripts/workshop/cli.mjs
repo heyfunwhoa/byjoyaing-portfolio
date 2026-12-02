@@ -1,15 +1,9 @@
 import { createHash } from "node:crypto";
-import {
-  mkdir,
-  readFile,
-  realpath,
-  rm,
-  stat,
-  writeFile,
-} from "node:fs/promises";
+import { mkdir, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readNotionPage } from "./notion.mjs";
+import { outsideCheckout, readPrivate } from "./private-path.mjs";
 import {
   approveDraft,
   digest,
@@ -19,32 +13,6 @@ import {
 
 const repository = fileURLToPath(new URL("../../", import.meta.url));
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
-
-async function outsideCheckout(candidate) {
-  const absolute = path.resolve(candidate);
-  const parent = await realpath(path.dirname(absolute));
-  for (let directory = parent; ; directory = path.dirname(directory)) {
-    const git = await stat(path.join(directory, ".git")).catch((error) => {
-      if (error.code !== "ENOENT") throw error;
-    });
-    const gitHead = git?.isDirectory()
-      ? await stat(path.join(directory, ".git", "HEAD")).catch((error) => {
-          if (error.code !== "ENOENT") throw error;
-        })
-      : undefined;
-    if (git?.isFile() || gitHead)
-      throw new Error(
-        "Workshop inputs and outputs belong outside Git checkouts.",
-      );
-    if (directory === path.dirname(directory)) break;
-  }
-  return path.join(parent, path.basename(absolute));
-}
-
-async function readPrivate(candidate) {
-  const file = await realpath(candidate);
-  return JSON.parse(await readFile(await outsideCheckout(file), "utf8"));
-}
 
 async function writeNew(candidate, content) {
   await writeFile(await outsideCheckout(candidate), json(content), {
