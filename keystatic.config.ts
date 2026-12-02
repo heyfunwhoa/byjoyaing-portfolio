@@ -1,5 +1,6 @@
 import { collection, config, fields, singleton } from "@keystatic/core";
-import { automotiveTopics } from "./lib/workshop/topics";
+import { workshopContentFormats } from "./lib/workshop/content-formats.ts";
+import { automotiveTopics } from "./lib/workshop/topics.ts";
 
 const storage =
   process.env.NODE_ENV === "production" &&
@@ -137,6 +138,88 @@ export default config({
   storage,
   ui: { brand: { name: "joy. · content editor" } },
   collections: {
+    workshopArticles: collection({
+      label: "Workshop content",
+      slugField: "slug",
+      path: "content/workshop/articles/*",
+      format: { data: "json" },
+      schema: {
+        slug: fields.slug({ name: { label: "Public slug" } }),
+        title: text("Title"),
+        summary: text("Summary", true),
+        format: fields.select({
+          label: "Format",
+          options: [...workshopContentFormats],
+          defaultValue: "garage-story",
+        }),
+        systems: fields.array(slug("System")),
+        paragraphs: fields.array(text("Paragraph", true), {
+          validation: { length: { min: 1 } },
+        }),
+        claimIds: fields.array(slug("Claim ID")),
+        related: fields.array(slug("Related content slug")),
+        evidencePackage: slug("Evidence package"),
+        assets: fields.array(
+          fields.object({
+            path: text("Approved image path"),
+            alt: text("Alternative text"),
+            sha256: text("Approved image SHA-256"),
+            rights: fields.select({
+              label: "Usage rights",
+              options: [{ label: "Owner approved", value: "owner-approved" }],
+              defaultValue: "owner-approved",
+            }),
+          }),
+        ),
+        ...governanceFields(),
+      },
+    }),
+    workshopEvidence: collection({
+      label: "Workshop evidence packages",
+      slugField: "title",
+      path: "content/workshop/evidence/*",
+      format: { data: "json" },
+      schema: {
+        title: fields.slug({ name: { label: "Package slug" } }),
+        schemaVersion: fields.integer({
+          label: "Schema version",
+          defaultValue: 1,
+        }),
+        version: fields.integer({ label: "Content version", defaultValue: 1 }),
+        claims: fields.array(
+          fields.object({
+            id: slug("Claim ID"),
+            statement: text("Claim", true),
+            kind: text("Claim type"),
+            verificationStatus: text("Verification status"),
+            verifiedAt: fields.date({ label: "Verified on" }),
+            verifiedBy: text("Verified by"),
+            supports: text("Source support", true),
+            limitations: text("Limitations", true),
+            confidence: text("Confidence"),
+            reviewTrigger: text("Review trigger"),
+            reference: fields.conditional(
+              fields.checkbox({
+                label: "Public source present",
+                defaultValue: false,
+              }),
+              {
+                false: fields.empty(),
+                true: fields.object({
+                  title: text("Source title"),
+                  publisher: text("Publisher"),
+                  url: fields.url({ label: "Public source URL" }),
+                  locator: text("Source locator"),
+                  rights: text("Rights"),
+                  use: text("Source use"),
+                }),
+              },
+            ),
+          }),
+          { itemLabel: (props) => props.fields.id.value },
+        ),
+      },
+    }),
     workNarratives: collection({
       label: "Work narratives",
       slugField: "title",
