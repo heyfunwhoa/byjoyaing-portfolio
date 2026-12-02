@@ -10,8 +10,8 @@ const systems = [
       "Springs, dampers and control arms connect the wheels to the body and help the tires stay in contact with the road over bumps.",
     x: 59,
     y: 45,
-    leader: "M59 45V62L82 88",
-    outline: "M69 99L82 86L94 99M82 86v33M72 120h20",
+    leader: "M59 45V62L76.5 87",
+    outline: "M64.5 99L76.5 87L88.5 99M76.5 87v27M67 114h19",
   },
   {
     name: "Engine",
@@ -19,8 +19,8 @@ const systems = [
       "The engine makes the power that moves the car. Oil reduces friction between moving parts, and the cooling system carries heat away.",
     x: 264,
     y: 45,
-    leader: "M264 45v18l-14 21",
-    outline: "M231 85h26l12 9v12h-42V93h4zM239 85v-5h12v5M236 95h16m-16 5h10",
+    leader: "M264 45v23l-12 22",
+    outline: "M236 90h24l11 7v10h-39V97h4zM243 90v-5h11v5M241 98h16m-16 4h10",
   },
   {
     name: "Transmission",
@@ -28,8 +28,8 @@ const systems = [
       "The transmission carries power from the engine toward the driven wheels and changes the relationship between engine speed and wheel speed.",
     x: 153,
     y: 149,
-    leader: "M153 149v-18l20-19",
-    outline: "M226 106h-23l-13-8h-20l-12 8 12 8h20l13-8M158 106h-41",
+    leader: "M153 149v-21l20-16",
+    outline: "M229 106h-25l-14-8h-20l-12 8 12 8h20l14-8M158 106h-41",
   },
   {
     name: "Braking",
@@ -37,8 +37,9 @@ const systems = [
       "At a disc brake, pads squeeze a rotor that spins with the wheel. The friction slows the wheel and helps stop the car.",
     x: 278,
     y: 149,
-    leader: "M278 149h-14l-14-13",
-    outline: "M251 126a11 11 0 1 0-22 0 11 11 0 0 0 22 0ZM246 117l6 1 2 8-5 3",
+    leader: "M278 149h-14l-17-22",
+    outline:
+      "M247.8 116.6a11 11 0 1 0-22 0 11 11 0 0 0 22 0ZM243 107.5l6 1 2 8-5 3",
   },
 ] as const;
 
