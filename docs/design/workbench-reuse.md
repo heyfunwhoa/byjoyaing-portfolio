@@ -38,7 +38,7 @@ Use movement to explain a state change, orientation or feedback. Prefer existing
 - Honor device reduced motion and any explicit motion-off setting, including portals and carousels.
 - Keep essential content visible if animation is disabled, interrupted or unavailable.
 - No autoplay of content, scroll hijacking or artificial delay before an action.
-- A little ambient motion is allowed on decorative art only (for example page illustrations): slow (6s or longer per cycle), small (a few pixels or degrees), and never on text, controls, tables, charts or anything that carries meaning. Scroll-linked entrances are allowed if they never change scroll position or speed. Both stay off under reduced motion.
+- A little ambient motion is allowed on decorative art only (for example page illustrations): small (a few pixels or degrees), and finished within 5 seconds unless the reader can pause it (WCAG 2.2.2), and never on text, controls, tables, charts or anything that carries meaning. Scroll-linked entrances are allowed if they never change scroll position or speed. Both stay off under reduced motion.
 - Keep dense tables, numeric meaning and focus stable.
 - Verify opening, closing, interrupted transitions and return of focus where relevant.
 
