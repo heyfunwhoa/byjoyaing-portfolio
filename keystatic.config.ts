@@ -1,4 +1,5 @@
 import { collection, config, fields, singleton } from "@keystatic/core";
+import { automotiveTopics } from "./lib/workshop/topics";
 
 const storage =
   process.env.NODE_ENV === "production" &&
@@ -344,6 +345,38 @@ export default config({
           validation: { length: { min: 3 } },
         }),
         contactHeading: text("Contact heading"),
+        ...governanceFields(),
+      },
+    }),
+    automotive: singleton({
+      label: "Automotive Maintenance & DIY",
+      path: "content/workshop/automotive",
+      format: "json",
+      schema: {
+        description: text("Page description", true),
+        origin: fields.array(text("Paragraph", true), {
+          label: "How It Started",
+          itemLabel: (props) => props.value,
+          validation: { length: { min: 1 } },
+        }),
+        sections: fields.array(
+          fields.object({
+            topic: fields.select({
+              label: "Topic",
+              options: automotiveTopics.map(({ value, label }) => ({ value, label })),
+              defaultValue: "maintenance",
+            }),
+            paragraphs: fields.array(text("Paragraph", true), {
+              label: "Section paragraphs",
+              itemLabel: (props) => props.value,
+              validation: { length: { min: 1 } },
+            }),
+          }),
+          {
+            label: "Populated sections",
+            itemLabel: (props) => props.fields.topic.value,
+          },
+        ),
         ...governanceFields(),
       },
     }),

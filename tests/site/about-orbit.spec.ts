@@ -252,16 +252,15 @@ test("About in-page navigation reaches real sections with keyboard links", async
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("Workshop page holds the automotive explorer and returns to About", async ({ page }, testInfo) => {
+test("Workshop page previews automotive and returns to About", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "site-desktop", "Run once.");
   await page.goto("/about/workshop");
   await expect(page.getByRole("heading", { level: 1, name: "Learning by doing." })).toBeVisible();
   await expect(page.getByRole("link", { name: "About", exact: true }).first()).toHaveAttribute("aria-current", /page|true/);
-  const inspect = page.getByRole("button", { name: "2: Inspect Engine", exact: true });
-  await inspect.focus();
-  await page.keyboard.press("Enter");
-  await expect(inspect).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByText("Understanding lubrication, cooling and preventive maintenance.")).toBeVisible();
+  const card = page.getByRole("region", { name: "Automotive Maintenance & DIY" });
+  await expect(card.locator("svg")).toBeVisible();
+  await expect(card.getByRole("link", { name: /Explore Automotive/ })).toHaveAttribute("href", "/about/workshop/automotive");
+  await expect(page.getByRole("button", { name: /Inspect Engine/ })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "← Back to About", exact: true })).toHaveAttribute("href", "/about#beyond-work");
 });
 
