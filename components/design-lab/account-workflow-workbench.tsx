@@ -227,7 +227,7 @@ export function AccountWorkflowWorkbench() {
           <p><strong>Evidence detail:</strong> distinguish a dated observation from unknown buying intent.</p>
           <p><strong>Checkbox shortlist:</strong> support multiple independent selections, without silently ranking accounts.</p>
           <p><strong>Export preview:</strong> verify what would be shared before a real system creates a file.</p>
-          <p><strong>Project fit:</strong> adapt for Channel Territory Mapping and GTM Revenue OS, but keep CRM access and enrichment in their owning apps.</p>
+          <p><strong>Project fit:</strong> adapt for partner atlas and GTM Revenue OS, but keep CRM access and enrichment in their owning apps.</p>
         </div>}
       </div>
       <p className="text-xs text-muted">Exercise: explain why a sheet might replace the inline evidence detail, and why a real export requires source and authorization checks. No completion is recorded.</p>

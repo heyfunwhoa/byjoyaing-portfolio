@@ -1038,7 +1038,7 @@ export const projects: Project[] = [
       job: "Ingest sheets, classify ownership by domain, score whitespace, and keep partner relationship context on every conflict.",
     },
     evidence:
-      "Metadot channel program: I helped stand up distribution sales. The v1 design is Channel Territory Mapping: column mapping per partner, domain as sole source of truth, search plus human review when domain is missing — never a model guessing a domain from memory. No public repository.",
+      "Metadot channel program: I helped stand up distribution sales. The v1 build is partner atlas (formerly Channel Territory Mapping): column mapping per partner, domain as sole source of truth, search plus human review when domain is missing — never a model guessing a domain from memory. No public repository.",
     goals: [
       "Ownership classes: internal_only, single_partner, multi_partner_conflict, unclaimed.",
       "Score unclaimed/internal-only accounts (100 pts: tech 30, employees 25, ICP 25, funding 20).",
@@ -1101,14 +1101,14 @@ export const projects: Project[] = [
       ],
     },
     hypothesis:
-      "If overlap, conflicts, and whitespace are structured around domain, partner activation and sourced pipeline should rise. Metadot is historical proof of the motion; Channel Territory Mapping is the system.",
+      "If overlap, conflicts, and whitespace are structured around domain, partner activation and sourced pipeline should rise. Metadot is historical proof of the motion; partner atlas is the system.",
     tradeoffs: [
       "Domain as sole match key vs. fuzzy names.",
       "Personal v1 vs. team admin.",
       "Search-backed domain deduction vs. model recall.",
     ],
     prototype:
-      "Working build of Channel Territory Mapping: upload a partner workbook, review matches row by row, nothing written to the CRM. Includes a reseller guide for secrets conversations. Companion: Account Intelligence, no shared database. Neither has a public repository.",
+      "Working build of partner atlas: upload a partner workbook, review matches row by row, then work an internal feed of ownership conflicts, list changes and next steps. Runs on made-up data; nothing is written to the CRM. Includes a reseller guide for secrets conversations. Companion: Account Intelligence, no shared database. Neither has a public repository.",
     next: [
       "Partner-auth’d enablement packs (battlecards + per-account messaging) in v2.",
       "Keep Clay out of this build.",
@@ -1141,7 +1141,7 @@ export const projects: Project[] = [
       job: "See assigned-account signals and draft outreach that cites the specific event.",
     },
     evidence:
-      "Companion to Channel Territory Mapping. Assignments would arrive by webhook from the partner app, or manually. Own copy of accounts — no shared database — so either app could stay up if the other is down. No public repository.",
+      "Companion to partner atlas. Assignments would arrive by webhook from the partner app, or manually. Own copy of accounts — no shared database — so either app could stay up if the other is down. No public repository.",
     goals: [
       "Classify signals: funding, leadership_change, hiring_surge, tech_change, news_mention.",
       "Mark read/dismissed.",

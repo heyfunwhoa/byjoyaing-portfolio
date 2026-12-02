@@ -7,7 +7,7 @@ export const componentApps = [
   "Truffle Camp",
   "Interview dashboard",
   "GTM Revenue OS",
-  "Channel Territory Mapping",
+  "partner atlas",
   "Portfolio Ops Runtime",
   "Technical Docs Platform",
   "Attio Setup",
@@ -80,7 +80,7 @@ export const componentOptions: ComponentOption[] = [
       "Truffle Camp",
       "Interview dashboard",
       "GTM Revenue OS",
-      "Channel Territory Mapping",
+      "partner atlas",
       "Portfolio Ops Runtime",
       "Technical Docs Platform",
       "Attio Setup",
@@ -105,7 +105,7 @@ export const componentOptions: ComponentOption[] = [
       "Security Market Map",
       "Secret Scanning Atlas",
       "Interview dashboard",
-      "Channel Territory Mapping",
+      "partner atlas",
       "Portfolio Ops Runtime",
       "Technical Docs Platform"
     ],
@@ -127,7 +127,7 @@ export const componentOptions: ComponentOption[] = [
       "Security Market Map",
       "Secret Scanning Atlas",
       "GTM Revenue OS",
-      "Channel Territory Mapping",
+      "partner atlas",
       "Portfolio Ops Runtime"
     ],
     "source": "https://ui.shadcn.com/docs/components/data-table",
@@ -148,7 +148,7 @@ export const componentOptions: ComponentOption[] = [
       "Security Market Map",
       "Secret Scanning Atlas",
       "Interview dashboard",
-      "Channel Territory Mapping",
+      "partner atlas",
       "Portfolio Ops Runtime",
       "Technical Docs Platform"
     ],
@@ -192,7 +192,7 @@ export const componentOptions: ComponentOption[] = [
       "Truffle Camp",
       "Interview dashboard",
       "GTM Revenue OS",
-      "Channel Territory Mapping",
+      "partner atlas",
       "Portfolio Ops Runtime",
       "Technical Docs Platform",
       "Attio Setup",
@@ -217,7 +217,7 @@ export const componentOptions: ComponentOption[] = [
       "Secret Scanning Atlas",
       "Interview dashboard",
       "GTM Revenue OS",
-      "Channel Territory Mapping",
+      "partner atlas",
       "Portfolio Ops Runtime",
       "Technical Docs Platform"
     ],
@@ -748,7 +748,7 @@ export const componentOptions: ComponentOption[] = [
       "Potential"
     ],
     "apps": [
-      "Channel Territory Mapping",
+      "partner atlas",
       "Account Signal Engine",
       "Attio Setup"
     ],

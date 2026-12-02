@@ -38,12 +38,13 @@ h1,h2,h3,h4{line-height:1.15;font-weight:610;letter-spacing:-.032em}
 .signature{gap:.7rem;font-weight:550}
 .joy{color:var(--bronze);font-weight:780;font-size:1.75rem;line-height:1;letter-spacing:-.09em}
 .masttools>a{border-right:1px solid var(--line);padding-right:1rem}
-#theme{display:flex;align-items:center;justify-content:center;padding:0 3px;min-height:44px;background:none;border:0;touch-action:pan-y}
-.theme-track{position:relative;display:block;width:55px;height:28px;border:1px solid var(--input);border-radius:99px;background:var(--clay);color:var(--ink);user-select:none}
-.sun,.moon{position:absolute;top:50%;transform:translateY(-50%);width:20px;text-align:center;font-family:system-ui;font-size:15px;line-height:1}
-.sun{left:3px}.moon{right:3px}
-.thumb{position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--ink);transform:translateX(var(--drag,0px));transition:transform .24s cubic-bezier(.2,.7,.2,1)}
-.dark .thumb{transform:translateX(var(--drag,27px))}.theme-track.dragging .thumb{transition:none}
+.theme-choice{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--input);border-radius:99px;background:var(--clay)}
+.theme-choice[hidden]{display:none}
+.theme-choice .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.theme-choice button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:99px;background:none;color:var(--ink);font:15px/1 system-ui;cursor:pointer;opacity:.7;transition:background-color .24s cubic-bezier(.2,.7,.2,1)}
+.theme-choice button[aria-pressed="true"]{background:var(--card,var(--paper));opacity:1;box-shadow:0 0 0 1px var(--input)}
+.theme-choice button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.theme-choice button{transition:none}}
 .cover{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(230px,.75fr);gap:clamp(2.5rem,8vw,8rem);align-items:center;padding:clamp(1.8rem,3.4vw,3rem) 0 2.35rem;border-bottom:1px solid var(--line)}
 .eyebrow,.time,.columnheads,.toc h2,.sheet h3:before{font-family:var(--mono);font-size:.74rem;letter-spacing:.035em;font-weight:500}
 .eyebrow{display:flex;align-items:center;gap:.6rem;color:var(--muted);margin-bottom:.85rem}

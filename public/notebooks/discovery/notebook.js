@@ -145,64 +145,24 @@ document.body.classList.add('ready');
 setSection('prepare');
 refresh();
 
-const themeButton = byId('theme');
-const track = themeButton.querySelector('.theme-track');
-const thumb = themeButton.querySelector('.thumb');
+// System / Light / Dark, shared with the rest of kristenaing.com (stored as "theme" like next-themes).
+const themeGroup = byId('theme');
+const themeButtons = Array.from(themeGroup.querySelectorAll('[data-theme]'));
 const systemAppearance = matchMedia('(prefers-color-scheme: dark)');
-const isDark = () => document.documentElement.classList.contains('dark');
-let appearanceSelected = false;
-try { appearanceSelected = ['dark','light'].includes(localStorage.getItem('theme')); } catch {}
-function applyTheme(dark, remember) {
+let themeChoice = 'light';
+try { themeChoice = localStorage.getItem('theme') || 'light'; } catch {}
+if (!['system','light','dark'].includes(themeChoice)) themeChoice = 'light';
+function applyTheme(choice, remember) {
+  themeChoice = choice;
+  const dark = choice === 'dark' || (choice === 'system' && systemAppearance.matches);
   document.documentElement.classList.toggle('dark', dark);
-  themeButton.setAttribute('aria-checked', String(dark));
-  if (remember) {
-    appearanceSelected = true;
-    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
-  }
+  for (const button of themeButtons) button.setAttribute('aria-pressed', String(button.dataset.theme === choice));
+  if (remember) { try { localStorage.setItem('theme', choice); } catch {} }
 }
-applyTheme(isDark(), false);
-themeButton.hidden = false;
-systemAppearance.addEventListener('change', e => { if (!appearanceSelected) applyTheme(e.matches, false); });
-let gesture = null;
-let ignoreClick = false;
-themeButton.addEventListener('pointerdown', e => {
-  if (!e.isPrimary || e.button !== 0) return;
-  const travel = track.clientWidth - thumb.offsetWidth - 6;
-  gesture = {id:e.pointerId, x:e.clientX, start:isDark() ? travel : 0, travel, moved:false};
-  ignoreClick = false;
-  themeButton.setPointerCapture(e.pointerId);
-});
-function positionAt(x) { return Math.min(gesture.travel, Math.max(0, gesture.start + x - gesture.x)); }
-themeButton.addEventListener('pointermove', e => {
-  if (gesture?.id !== e.pointerId) return;
-  if (Math.abs(e.clientX - gesture.x) > 3) gesture.moved = true;
-  if (gesture.moved) {
-    track.classList.add('dragging');
-    track.style.setProperty('--drag', positionAt(e.clientX) + 'px');
-  }
-});
-function endDrag() {
-  gesture = null;
-  track.classList.remove('dragging');
-  track.style.removeProperty('--drag');
-}
-themeButton.addEventListener('pointerup', e => {
-  if (gesture?.id !== e.pointerId) return;
-  if (gesture.moved || Math.abs(e.clientX - gesture.x) > 3) {
-    ignoreClick = true;
-    applyTheme(positionAt(e.clientX) >= gesture.travel / 2, true);
-  }
-  endDrag();
-});
-for (const event of ['pointercancel','lostpointercapture']) {
-  themeButton.addEventListener(event, e => {
-    if (gesture?.id === e.pointerId) { ignoreClick = true; endDrag(); }
-  });
-}
-themeButton.addEventListener('click', e => {
-  if (!(ignoreClick && e.detail > 0)) applyTheme(!isDark(), true);
-  ignoreClick = false;
-});
+applyTheme(themeChoice, false);
+themeGroup.hidden = false;
+systemAppearance.addEventListener('change', () => { if (themeChoice === 'system') applyTheme('system', false); });
+for (const button of themeButtons) button.addEventListener('click', () => applyTheme(button.dataset.theme, true));
 const leaves = [
   {id:'prepare', title:'Before the call', focus:'prepare-title', cue:'What would make this conversation useful for you?'},
   {id:'capture', title:'Conversation notes', focus:'capture-title', cue:'Walk me through the last time this happened.'},

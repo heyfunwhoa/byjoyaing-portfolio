@@ -15,7 +15,7 @@ export const connectedSources = [
   },
   {
     id: "channel-territory-mapping",
-    name: "Channel Territory Mapping",
+    name: "partner atlas",
     publicProjectSlug: "partner-gtm-engine",
     visibility: "private",
     capability: "Account matching and partner-overlap ownership",

@@ -130,6 +130,20 @@ Do not recolor third-party logos, employer artwork, or semantic status indicator
 | Beyond Work | Original photography, warm paper and occasional dusk panels |
 | Personal Atlas | Cartographic linework, ivory map canvas, midnight labels; visited bronze, wish-list outlined lavender with dark outline, revisit distinct double-ring symbol; text legend and equivalent destination list |
 
+### Atlas family
+
+joy. is the parent brand for Kristen's public research tools: **stack atlas** (security and engineering market map), **Secret Scanning Atlas** (secrets detector coverage) and **partner atlas** (partner and territory alignment, internal pilot). They read as one family endorsed by joy., not as pages of this portfolio.
+
+| Shared across the family | Owned by each atlas |
+| --- | --- |
+| Base colors from this guide: ivory page `#F3EFE6`, soft moonlight cards `#FBF8F2`, midnight ink `#232936`, moonstone `#5F6472`, borders `#CFC3B3`; after-dusk page `#1B202B`, cards `#252B38` | One accent color for buttons, links, the active tab and focus: stack atlas harbor blue, Secret Scanning Atlas deep green, partner atlas copper |
+| Geist and Geist Mono | Its own mark on the shared 24px grid (1.8 stroke, open tile) |
+| The antique bronze dot as the family signature, and the "by Kristen Aing" credit with Kristen's mark | Its own tagline in the form "name: what it covers, mapped with sources." |
+| The System / Light / Dark appearance control | Its default appearance (atlases default to System; this portfolio stays on daylight until the dark audit below is done) |
+| A footer link back to kristenaing.com | |
+
+Atlas names are lowercase except Secret Scanning Atlas. Bronze stays the portfolio's own accent; an atlas never uses bronze for buttons or links. Each atlas keeps its brand notes in its own repository and links here for the shared rules; this section is the single family reference.
+
 ### Beyond Work / Personal Atlas experience
 
 Retain the About entry point and link to a deeper experience only when warranted. Lead with A Life in Progress, a current chapter, an interest grid, Personal Atlas, Workshop, Curiosity Cabinet, milestones and selected photography as approved content becomes available. Reuse existing editorial cards, Radix Sheet, tabs, Embla and native CSS transitions; evaluate React Simple Maps or native SVG only after checking rights, compatibility and accessibility. No new animation dependency by default.

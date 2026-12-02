@@ -168,7 +168,7 @@ const foundations: ComponentLesson[] = [
           "The page column is max-w-5xl, with px-5 and sm:px-8. Sections use py-12 and sm:py-16.",
       },
       {
-        name: "Channel Territory Mapping",
+        name: "partner atlas",
         application:
           "A dense review list can use a tighter gap than a marketing page.",
       },
@@ -636,7 +636,7 @@ const components: ComponentLesson[] = [
       "Group the options with a fieldset and legend. Each box has a label. The count is a status, so the total is not only visible by looking at the checks.",
     projects: [
       {
-        name: "Channel Territory Mapping",
+        name: "partner atlas",
         application: "Select accounts for review.",
       },
       {
