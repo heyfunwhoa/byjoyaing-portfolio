@@ -56,19 +56,22 @@ export default async function CapabilityPage({ params }: PageProps) {
             role="listitem"
             variant="outline"
             style={riseIndex(index)}
-            className="card-lift rise-in group min-w-0 flex-col flex-nowrap items-stretch gap-3 rounded-2xl bg-card p-5"
+            className="card-lift rise-in group relative min-w-0 flex-col flex-nowrap items-stretch gap-0 rounded-2xl bg-card p-0 hover:border-accent focus-within:border-accent"
           >
-            <ItemHeader className="basis-auto flex-wrap justify-start gap-2">
+            <ItemHeader className="basis-auto flex-col items-start justify-start gap-1.5 border-b border-border px-5 py-3">
               <ProjectStatusPill status={project.status} />
               <span className="text-xs text-muted">{project.categories[0]}</span>
             </ItemHeader>
-            <ItemContent className="basis-auto gap-2">
-              <h3 className="text-xl font-semibold tracking-tight">{project.title}</h3>
+            <ItemContent className="basis-auto gap-2 px-5 pt-4 pb-5">
+              <h3 className="text-xl font-semibold tracking-tight text-balance">{project.title}</h3>
               <ItemDescription className="line-clamp-none leading-6 text-pretty text-muted">{project.summary}</ItemDescription>
-              <p className="text-sm leading-6">{project.role}</p>
+              <p className="border-l-2 border-accent/50 pl-3 text-sm leading-6">{project.role}</p>
             </ItemContent>
-            <ItemFooter className="mt-auto basis-auto">
-              <Link href={project.caseStudyUrl} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline-offset-4 hover:underline">
+            <ItemFooter className="mt-auto basis-auto border-t border-border px-5">
+              <Link
+                href={project.caseStudyUrl}
+                className="inline-flex min-h-12 items-center text-sm font-medium text-accent after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent"
+              >
                 View case study<span className="sr-only">: {project.title}</span>
                 <span aria-hidden="true" className="nudge-link ml-1.5">→</span>
               </Link>
