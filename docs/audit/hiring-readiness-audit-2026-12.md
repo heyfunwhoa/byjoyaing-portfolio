@@ -161,4 +161,4 @@ Changes:
 
 No outcomes, figures or customer details were added. Tool names are not published.
 
-2026-12-02: owner added signal prioritization as a fifth AI-assisted workflow (Truffle Security). The "what I check" and "never goes in" wording in the guide is drafted for owner confirmation.
+2026-12-02: owner added signal prioritization as a fifth AI-assisted workflow (Truffle Security) and confirmed the details: signals watched are security and engineering hiring and tech stack and GitHub changes; AI summarizes signals, ranks accounts and drafts outreach; the owner verifies each signal before acting, weekly. The other four workflows' "what I check" and "never goes in" wording is still awaiting owner confirmation.

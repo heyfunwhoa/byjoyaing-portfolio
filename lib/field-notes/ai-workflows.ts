@@ -22,8 +22,8 @@ export const aiWorkflows: readonly AiWorkflow[] = [
   {
     id: "signal-prioritization",
     title: "Prioritizing account signals",
-    aiDoes: "Sorts signals across my accounts, such as hiring, funding, new products, security news and leadership changes, and ranks which accounts to work this week and why.",
-    iCheck: "That each signal is real, recent and relevant to what we sell before an account moves up the list. The ranking is a starting point; I make the final call.",
+    aiDoes: "Every week, pulls together signals across my accounts, mainly security and engineering hiring and changes in their tech stack and GitHub activity. It summarizes them, suggests which accounts to work first and why, and drafts outreach that references the signal.",
+    iCheck: "That each signal is real, recent and relevant to what we sell before an account moves up the list or a draft goes out. The ranking is a starting point; I make the final call.",
     neverIn: "Outreach triggered by a signal no one has checked.",
   },
   {
