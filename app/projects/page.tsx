@@ -9,12 +9,13 @@ import { categoryFromSlug,
   lifecycleStages,
 } from "@/lib/project-directory";
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = completePageMetadata(
   {
-  title: "Projects",
+  title: "All Side Quests: Project Directory",
   description:
-    "Revenue, account, enablement, customer, and technical GTM examples, with the problem, the contribution, and a next step.",
+    "Every independent project Kristen Aing has built or designed outside employer work, with filters by focus and stage. Revenue, account, enablement, customer and technical GTM examples.",
 },
   "/projects",
 );
@@ -32,13 +33,13 @@ export default async function ProjectsPage({
     <PageMain>
       <section className="grid items-center gap-7 border-b border-border py-12 sm:py-16 md:grid-cols-[minmax(0,1fr)_12rem]">
         <div className="min-w-0">
-        <CollectionBreadcrumb items={[{"href":"/","label":"Home"},{"href":"/side-quests","label":"Side Quests"},{"label":"Projects"}]} />
-          <p className="editorial-eyebrow text-accent">Builds · Side Quests</p>
+        <CollectionBreadcrumb items={[{"href":"/","label":"Home"},{"href":"/side-quests","label":"Side Quests"},{"label":"All side quests"}]} />
+          <p className="editorial-eyebrow text-accent">Side Quests · Directory</p>
         <h1 className="editorial-title mt-3 max-w-3xl">
-          Systems for how a revenue team plans, sells, and learns.
+          Every side quest, in one directory.
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-          I design and build GTM systems that turn fragmented information into structured intelligence and workflows a person can use. The work joins enterprise sales, product thinking, and technical implementation, from competitive intelligence and customer feedback to security research, enablement, and account-based GTM.
+          Independent projects I built or designed on my own time: systems for how a revenue team plans, sells and learns. None of them are employer deployments. For professional contributions, see <Link href="/work" className="font-semibold text-accent underline underline-offset-4">Work</Link>.
         </p>
         </div>
         <div className="mx-auto w-full max-w-[8rem] md:max-w-[12rem]"><OrbitStudyIllustration variant="projects" /><p className="editorial-eyebrow mt-3 text-center text-muted">Builder / Side Quests</p>
@@ -46,7 +47,7 @@ export default async function ProjectsPage({
       </section>
 
       <section id="directory" className="section-enter scroll-mt-24 border-b border-border py-12">
-        <h2 className="font-display text-3xl tracking-tight sm:text-4xl">Explore all projects</h2>
+        <h2 className="font-display text-3xl tracking-tight sm:text-4xl">Search and filter</h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
           Filter by focus or lifecycle stage, then open a project for the problem, the contribution, and one next step.
         </p>

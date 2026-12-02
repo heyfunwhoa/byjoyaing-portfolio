@@ -22,7 +22,7 @@ const checkpoints = [
 ];
 
 export const metadata = completePageMetadata({
-  title: "Sales coaching and onboarding",
+  title: "Sales Coaching & Onboarding",
   description: "Coach a new enterprise seller through a fictional discovery call, a retry and an evidence-based stage decision.",
 }, "/field-notes/sales-coaching");
 

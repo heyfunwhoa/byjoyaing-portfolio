@@ -164,7 +164,7 @@ export function SiteHeader() {
         <nav className={`relative mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-5 sm:gap-4 sm:px-8 ${scrolled ? "py-1.5 sm:py-2" : "py-2.5 sm:py-4"}`} aria-label="Primary">
           <Link
             ref={brandRef}
-            href="/" className="group/brand relative flex min-w-0 items-center gap-2.5 rounded-md text-foreground transition-colors duration-200 hover:text-accent">
+            href="/" aria-label="Kristen Aing, home" className="group/brand relative flex min-w-0 items-center gap-2.5 rounded-md text-foreground transition-colors duration-200 hover:text-accent">
             <span className="nav-brand-mark relative shrink-0">
               <Mark className="text-accent" />
               <span className="pointer-events-none absolute top-[calc(100%+0.4rem)] left-0 z-40 hidden w-max rounded-md border border-border bg-card px-2 py-1 text-xs font-medium text-foreground group-hover/brand:block group-focus-visible/brand:block">

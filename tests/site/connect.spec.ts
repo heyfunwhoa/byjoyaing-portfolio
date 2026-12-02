@@ -56,38 +56,44 @@ test("QR landing keeps confirmation deliberate and destination fixed", async ({
   await expect(page).toHaveURL("https://www.linkedin.com/in/kristenaing");
 });
 
-test("sales card has its own brand, QR and fixed destinations", async ({
+test("work card stays employer-neutral, hidden from search, with its own QR", async ({
   page,
   request,
 }) => {
   const response = await request.get(
-    "/connect/truffle?url=https://example.invalid",
+    "/connect/work?url=https://example.invalid",
   );
   expect(response.status()).toBe(200);
   expect(response.headers()["x-frame-options"]).toBe("DENY");
   expect(response.headers()["referrer-policy"]).toBe("no-referrer");
-  await page.goto("/connect/truffle?url=https://example.invalid");
+  await page.goto("/connect/work?url=https://example.invalid");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   const main = page.locator("main");
-  await expect(
-    main.getByRole("heading", { name: "Make secrets easier." }),
-  ).toBeVisible();
-  await expect(
-    main.getByRole("img", { name: "Truffle Security", exact: true }),
-  ).toBeVisible();
-  await expect(
-    main.getByRole("link", { name: "Contact the Truffle team" }),
-  ).toHaveAttribute("href", "https://trufflesecurity.com/contact");
+  await expect(main.getByRole("heading", { level: 1 })).toHaveText("Kristen Aing");
+  await expect(main.getByText("Enterprise Cybersecurity Sales", { exact: true })).toBeVisible();
+  // Blank until lib/connect/employer.ts names a company.
+  await expect(main.getByText(/Truffle/)).toHaveCount(0);
+  await expect(main.getByRole("link", { name: /Contact the .* team/ })).toHaveCount(0);
   await expect(
     main.getByRole("link", { name: "Continue to LinkedIn" }),
   ).toHaveAttribute("href", "https://www.linkedin.com/in/kristenaing");
   await main.locator("summary").click();
   await expect(
     main.getByRole("link", { name: "Save QR image" }),
-  ).toHaveAttribute("href", "/connect/truffle/qr.png");
+  ).toHaveAttribute("href", "/connect/work/qr.png");
   await expect(main.locator("form")).toHaveCount(0);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+});
+
+test("old employer card links and QR codes redirect to the work card", async ({ request }) => {
+  const card = await request.get("/connect/truffle", { maxRedirects: 0 });
+  expect(card.status()).toBe(308);
+  expect(card.headers()["location"]).toBe("/connect/work");
+  const qr = await request.get("/connect/truffle/qr.png", { maxRedirects: 0 });
+  expect(qr.status()).toBe(308);
+  expect(qr.headers()["location"]).toBe("/connect/work/qr.png");
 });

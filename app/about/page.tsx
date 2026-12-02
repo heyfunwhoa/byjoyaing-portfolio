@@ -27,7 +27,7 @@ export const metadata: Metadata = completePageMetadata(
   {
     alternates: { canonical: "/about" },
     openGraph: { url: "/about" },
-    title: "About: Cybersecurity Sales & GTM",
+    title: "About: Background, Values & Approach",
     description: aboutPage.metaDescription,
   },
   "/about",

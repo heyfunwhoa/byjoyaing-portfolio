@@ -1,4 +1,3 @@
-import { AccountIntelligenceWorkflow } from "@/components/account-intelligence-workflow";
 import { CaseStudyContents } from "@/components/case-study-contents";
 import { DisclosureSection } from "@/components/disclosure-section";
 import { PageMain } from "@/components/page-main";
@@ -8,6 +7,7 @@ import { ProjectTechnologyStack } from "@/components/portfolio/technology-stack"
 import { RelatedWork } from "@/components/related-work";
 import { WorkCaseBreadcrumb } from "@/components/work-case-breadcrumb";
 import { portfolioExamples } from "@/lib/portfolio-examples";
+import Link from "next/link";
 
 export function AccountIntelligenceCase() {
   return (
@@ -22,46 +22,39 @@ export function AccountIntelligenceCase() {
           id="problem-title"
           className="mt-2 max-w-3xl font-display text-4xl leading-tight tracking-tight sm:text-6xl"
         >
-          From threat intelligence to a field playbook
+          A signal feed for the accounts a seller owns
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-8">
-          At Rapid7, I sold threat intelligence and wrote the playbooks our
-          portfolio team used. At Truffle Security, I turned recurring buyer
-          questions into discovery and evaluation guides.
+          An independent design for one seller: sync assigned accounts, classify
+          public signals such as funding, leadership changes and hiring, and draft
+          outreach that cites the specific event. It is a workflow design with a
+          synthetic walkthrough, not employer software.
+        </p>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+          The field work that shaped it, threat-intelligence playbooks at Rapid7
+          and discovery resources at Truffle Security, is professional experience.
+          It lives in{" "}
+          <Link href="/work#gtm-strategy" className="font-semibold text-accent underline underline-offset-4">
+            Work
+          </Link>
+          .
         </p>
         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
           <a
             className="inline-flex min-h-11 items-center rounded-md bg-accent px-4 text-accent-foreground"
-            href="#workflow"
+            href="#guided-example"
           >
-            Read the field examples
+            See the example
           </a>
         </div>
       </header>
       <CaseStudyContents
         sections={[
           { id: "guided-example", label: "See the example" },
-          { id: "workflow", label: "Field examples" },
           { id: "architecture", label: "How evidence review works" },
           { id: "connected-title", label: "Related work" },
         ]}
       />
-      <section
-        id="workflow"
-        aria-labelledby="workflow-title"
-        className="scroll-mt-24 border-b border-border py-8"
-      >
-        <h2
-          id="workflow-title"
-          className="font-display text-3xl tracking-tight"
-        >
-          The work behind the examples
-        </h2>
-        <p className="mt-3 mb-5 max-w-2xl text-base leading-7 text-muted">
-          Rapid7 and Truffle Security were my employers. The company links give product context, while my career entries describe my contribution.
-        </p>
-        <AccountIntelligenceWorkflow />
-      </section>
       <PortfolioExample example={portfolioExamples["account-intelligence"]} />
       <DisclosureSection
         id="architecture"
