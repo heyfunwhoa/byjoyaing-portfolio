@@ -196,6 +196,9 @@ export default function SideQuestsPage() {
             </span>
             <span>
               View stack atlas source on GitHub
+              <span className="block text-xs font-normal text-muted no-underline">
+                Security and engineering, mapped with sources
+              </span>
               <span className="sr-only"> (opens in a new tab)</span>
             </span>
             <ExternalLink

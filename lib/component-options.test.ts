@@ -59,7 +59,7 @@ test("search combines purpose, components, project and availability filters", ()
     ),
     ["data"],
   );
-  assert.equal(optionsForApp("Security Market Map", "avatar").length, 0);
+  assert.equal(optionsForApp("stack atlas", "avatar").length, 0);
   assert.equal(optionsForApp("All", "calendar", "Available here").length, 0);
 });
 
