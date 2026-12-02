@@ -340,23 +340,29 @@ body {
 .nav-interactive[aria-current]::after {
   transform: scaleX(1);
 }
-/* The open-orbit signature responds to intentional hover and keyboard focus only. */
-.nav-brand-mark svg {
-  transform-origin: center;
-  transition: transform 180ms ease-out;
+/* The joy. sun: in the header its rays turn once on load, and once more on intentional
+   hover or keyboard focus. The ring and dot never move. Still under reduced motion. */
+.joy-rays,
+.joy-rays-arrive {
+  transform-origin: 12px 12px;
+  transform-box: view-box;
 }
-.group\/brand:hover .nav-brand-mark svg,
-.group\/brand:focus-visible .nav-brand-mark svg {
-  transform: rotate(8deg) translateY(-1px);
+@media (prefers-reduced-motion: no-preference) {
+  .nav-brand-mark .joy-rays-arrive {
+    animation: joy-arrive 1400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .group\/brand:hover .nav-brand-mark .joy-rays,
+  .group\/brand:focus-visible .nav-brand-mark .joy-rays {
+    animation: joy-turn 900ms cubic-bezier(0.45, 0, 0.2, 1);
+  }
 }
-@media (prefers-reduced-motion: reduce) {
-  .nav-brand-mark svg {
-    transition: none;
-  }
-  .group\/brand:hover .nav-brand-mark svg,
-  .group\/brand:focus-visible .nav-brand-mark svg {
-    transform: none;
-  }
+@keyframes joy-arrive {
+  from { transform: rotate(-360deg); opacity: 0; }
+  to { transform: rotate(0deg); opacity: 1; }
+}
+@keyframes joy-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 @keyframes nav-panel-reveal {
   from { opacity: 0.92; transform: translateY(-0.35rem); }
