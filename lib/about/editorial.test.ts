@@ -100,3 +100,16 @@ test("malformed About content and missing required fields fail closed", () => {
   blankPrinciple.principles[0].body = "";
   assert.throws(() => readAboutEditorial(blankPrinciple));
 });
+
+test("the atlas shows only the owner's fourteen visited countries, each matched to a map shape", async () => {
+  const { visitedPlaces } = await import("../atlas.ts");
+  const { worldCountries } = await import("../atlas-world.ts");
+  const names = new Set(worldCountries.map((c) => c.name));
+  assert.deepEqual(
+    visitedPlaces.map((p) => p.label).sort(),
+    ["Belgium", "Canada", "Cuba", "Denmark", "England", "France", "Germany", "Japan", "Mexico", "Norway", "Philippines", "Sweden", "Switzerland", "The Netherlands"],
+  );
+  for (const place of visitedPlaces) assert.ok(names.has(place.mapName), place.mapName);
+  const atlasModule = await import("../atlas.ts");
+  assert.deepEqual(Object.keys(atlasModule).sort(), ["atlasRegions", "visitedPlaces"]);
+});

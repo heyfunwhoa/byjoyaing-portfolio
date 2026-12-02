@@ -71,3 +71,22 @@ test("Workshop readers can open the automotive landing, choose a section, and re
   await main.getByRole("link", { name: /Back to the Workshop/ }).click();
   await expect(page).toHaveURL(/\/about\/workshop$/);
 });
+
+test("the atlas list and map stay in sync, and About links to it", async ({ page }) => {
+  await page.goto("/about");
+  await expect(page.getByRole("link", { name: /See the atlas/ })).toHaveAttribute("href", "/about/atlas");
+  await page.goto("/about/atlas");
+  const atlas = page.locator("[data-personal-atlas]");
+  await expect(atlas.locator("svg")).toHaveAttribute("aria-hidden", "true");
+  await expect(atlas.locator("path[data-visited]")).toHaveCount(14);
+  const japan = atlas.getByRole("button", { name: "Japan", exact: true });
+  await japan.focus();
+  await page.keyboard.press("Enter");
+  await expect(japan).toHaveAttribute("aria-pressed", "true");
+  await expect(atlas.locator('path[data-country="Japan"]')).toHaveClass(/atlas-active/);
+  await expect(atlas.getByText("Japan: visited, Asia.")).toBeVisible();
+  await atlas.getByRole("button", { name: "England", exact: true }).click();
+  await expect(atlas.locator('path[data-country="United Kingdom"]')).toHaveClass(/atlas-active/);
+  await expect(atlas.locator('path[data-country="Japan"]')).not.toHaveClass(/atlas-active/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
