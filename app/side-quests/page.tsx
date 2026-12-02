@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { completePageMetadata } from "@/lib/page-metadata";
 import { riseIndex } from "@/lib/motion";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
@@ -175,6 +176,24 @@ export default function SideQuestsPage() {
             rel="noopener noreferrer"
             className="relative inline-flex min-h-11 items-center gap-2 text-accent underline underline-offset-4"
           >
+            <span aria-hidden="true" className="inline-flex w-5 shrink-0">
+              <Image
+                src="/brand/logos/stack-atlas-mark.svg"
+                alt=""
+                width={20}
+                height={20}
+                unoptimized
+                className="page-art-light h-5 w-5"
+              />
+              <Image
+                src="/brand/logos/stack-atlas-mark-dark.svg"
+                alt=""
+                width={20}
+                height={20}
+                unoptimized
+                className="page-art-dark h-5 w-5"
+              />
+            </span>
             <span>
               View Security Market Map source on GitHub
               <span className="sr-only"> (opens in a new tab)</span>

@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { ArrowLeft } from "@/components/icons/arrow-left";
 import { ArrowRight } from "@/components/icons/arrow-right";
 import { ProjectEvidence } from "@/components/project-evidence";
@@ -17,6 +19,12 @@ import Link from "next/link";
 import { FileText, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
+import { StackLogos, type StackLogo } from "@/components/stack-logos";
+
+/** Project marks from the stack atlas brand guide (public/brand/logos). */
+const projectMarks: Record<string, string | undefined> = {
+  "detector-coverage-atlas": "/brand/logos/secret-scanning-atlas-mark.svg",
+};
 
 type QuestCard = {
   slide: FeaturedSlide;
@@ -27,6 +35,7 @@ type QuestCard = {
   phase: string;
   statusLabel: string;
   technologies: string;
+  stack: readonly StackLogo[];
   preview: DirectoryPreview;
 };
 
@@ -47,6 +56,7 @@ function cardsFor(slides: readonly FeaturedSlide[]): QuestCard[] {
           directoryStatus(directory.status).label ||
           statusCopy[directory.status],
         technologies: directory.technologies,
+        stack: directory.stack ?? [],
         preview: directory.preview,
       },
     ];
@@ -183,9 +193,38 @@ export function FeaturedSideQuestStrip({
               >
                 <article className="card-lift editorial-panel flex h-full max-w-full min-w-0 flex-col overflow-hidden bg-surface-sage p-5 sm:p-6">
                   {/* Accent on the sage surface measures 4.33:1; primary-hover keeps the hue and passes AA in both themes. */}
-                  <p className="editorial-eyebrow text-primary-hover">
-                    {card.categories[0]}
-                  </p>
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="editorial-eyebrow flex items-center gap-2 text-primary-hover">
+                      {projectMarks[card.slide.id] ? (
+                        <span
+                          aria-hidden="true"
+                          className="inline-flex w-6 shrink-0"
+                        >
+                          <Image
+                            src={projectMarks[card.slide.id]!}
+                            alt=""
+                            width={24}
+                            height={24}
+                            unoptimized
+                            className="page-art-light h-6 w-6"
+                          />
+                          <Image
+                            src={projectMarks[card.slide.id]!.replace(
+                              ".svg",
+                              "-dark.svg",
+                            )}
+                            alt=""
+                            width={24}
+                            height={24}
+                            unoptimized
+                            className="page-art-dark h-6 w-6"
+                          />
+                        </span>
+                      ) : null}
+                      {card.categories[0]}
+                    </p>
+                    <StackLogos stack={card.stack} className="shrink-0" />
+                  </div>
                   <h3 className="mt-3 font-display text-xl leading-tight tracking-tight">
                     <Link
                       href={card.slide.href}
