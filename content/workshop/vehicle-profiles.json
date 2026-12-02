@@ -38,8 +38,10 @@
     }
   ],
   "owner": "Kristen Aing",
-  "reviewer": "Pending owner review",
+  "reviewer": "Kristen Aing",
+  "lastReviewed": "2026-12-01",
+  "reviewDue": "2027-03-01",
   "contentVersion": 1,
   "classification": "public",
-  "publicationStatus": "review"
+  "publicationStatus": "published"
 }
