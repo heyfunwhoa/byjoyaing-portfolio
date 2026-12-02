@@ -8,12 +8,18 @@ import Link from "next/link";
  * Tiles stack in that order below the `lg` breakpoint.
  * Asymmetric spans apply only from `lg` up.
  */
-export function EditorialBento() {
+export function EditorialBento({
+  eyebrow = "02 / Explore",
+  title = "Explore my work.",
+}: {
+  eyebrow?: string;
+  title?: string;
+} = {}) {
   return (
     <section aria-labelledby="explore-bento-title" className="section-enter border-b border-border py-12 sm:py-16">
-      <p className="editorial-eyebrow text-accent">02 / Explore</p>
+      <p className="editorial-eyebrow text-accent">{eyebrow}</p>
       <h2 id="explore-bento-title" className="editorial-section-title mt-3 max-w-[14ch]">
-        Explore my work.
+        {title}
       </h2>
 
       <div className="mt-8 grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2 lg:gap-4">

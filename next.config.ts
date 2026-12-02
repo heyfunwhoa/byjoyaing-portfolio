@@ -43,6 +43,10 @@ const nextConfig: NextConfig = {
       },
       // Retired orphan page; Home does the same job.
       { source: "/builder-guide", destination: "/", permanent: true },
+      // The employer-specific card became a neutral work card (Dec 2026).
+      // Printed QR codes for the old address keep working.
+      { source: "/connect/truffle", destination: "/connect/work", permanent: true },
+      { source: "/connect/truffle/qr.png", destination: "/connect/work/qr.png", permanent: true },
     ];
   },
 };

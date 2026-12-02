@@ -43,20 +43,22 @@ test("project stories keep one contribution and reveal legacy status links", asy
   }
 });
 
-test("side quests offers one academy entry, one revenue system, and no status pills", async ({ page }) => {
+test("side quests offers one academy entry and no status pills; the revenue system lives in the directory", async ({ page }) => {
   test.skip(test.info().project.name !== "site-desktop", "Run the presentation journey once.");
-  await page.goto("/side-quests");
+  await page.goto("/projects");
   await expect(page.getByRole("heading", { name: "GTM Revenue OS" })).toBeVisible();
-  const academy = page.getByRole("link", { name: "Open Builder Academy" });
-  await expect(academy).toHaveAttribute("href", "/builder-academy");
   await expect(page.getByRole("link", { name: /Explore the project\s*:\s*Planning$/ })).toHaveAttribute("href", "/work/revenue-planning-simulator");
   await expect(page.getByRole("link", { name: /Explore the project\s*:\s*Coverage and capacity$/ })).toHaveAttribute("href", "/work/gtm-operating-plan");
   await expect(page.getByRole("link", { name: /Explore the project\s*:\s*Pipeline review$/ })).toHaveAttribute("href", "/work/revenue-intelligence");
   await expect(page.getByRole("link", { name: "Request a walkthrough" })).toHaveAttribute("href", "/contact");
+  await page.goto("/side-quests");
+  await expect(page.getByRole("heading", { name: "GTM Revenue OS" })).toHaveCount(0);
+  const academy = page.getByRole("link", { name: "Open Builder Academy" });
+  await expect(academy).toHaveAttribute("href", "/builder-academy");
   await expect(page.getByRole("heading", { name: "Account Intelligence" })).toBeVisible();
   await expect(page.getByText("Problem:").first()).toBeVisible();
   await expect(page.getByText("Intended value:").first()).toBeVisible();
-  await expect(page.getByRole("link", { name: "Browse all projects" })).toHaveAttribute("href", "/projects#directory");
+  await expect(page.getByRole("link", { name: "Browse all side quests" })).toHaveAttribute("href", "/projects#directory");
   await expect(page.getByText("Prototype", { exact: true })).toHaveCount(0);
   await expect(page.locator("a[href*='gtm-revenue-os'], a[href*='vercel.app']")).toHaveCount(0);
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Handshake, Route, Users } from "lucide-react";
+import { Handshake, Route, Sparkles, Users } from "lucide-react";
 import { MovedPlaybookLinks } from "@/components/field-notes/moved-playbook-links";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { PageMain } from "@/components/page-main";
@@ -37,6 +37,22 @@ const guides = [
     format: "Interactive exercise",
     icon: Users,
     when: "See whose perspective is missing when a deal depends on one contact.",
+  },
+  {
+    title: "From Verbal Yes to Live Customer",
+    href: "/field-notes/close-to-handoff",
+    task: "Close and hand off",
+    format: "Process guide",
+    icon: Handshake,
+    when: "Run security review, procurement, negotiation and handoff as one plan that a team can repeat.",
+  },
+  {
+    title: "AI in the Sales Cycle",
+    href: "/field-notes/ai-in-the-sales-cycle",
+    task: "Use AI in selling",
+    format: "Workflow guide",
+    icon: Sparkles,
+    when: "Use AI for research, notes, competitive work and enablement, with clear checks on what a person reviews.",
   },
 ];
 
@@ -81,7 +97,7 @@ export default function FieldNotesPage() {
 
       <section id="featured" aria-labelledby="featured-heading" className="scroll-mt-24 border-b border-border py-8">
         <h2 id="featured-heading" className="font-display text-3xl tracking-tight">Sales strategy and deal guides</h2>
-        <div className="mt-5 grid gap-3 md:grid-cols-3">
+        <div className="mt-5 grid gap-3 md:grid-cols-2">
           {guides.map(({ icon: Icon, task, title, href, when, format }) => (
             <article key={href} className="card-lift relative min-w-0 rounded-xl border border-border bg-card p-5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring">
               <p className="flex items-center gap-2 text-sm font-medium text-accent">

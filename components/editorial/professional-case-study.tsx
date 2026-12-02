@@ -9,11 +9,13 @@ type CaseConnection = { href: string; label: string; category: string };
 export function ProfessionalCaseStudy({
   title,
   context,
+  challenge,
   scope,
   collaboration,
   example,
   role,
   execution,
+  decisions,
   evidence,
   reflection,
   requestHref,
@@ -23,11 +25,13 @@ export function ProfessionalCaseStudy({
 }: {
   title: string;
   context: ReactNode;
+  challenge: ReactNode;
   scope?: ReactNode;
   collaboration?: ReactNode;
   example?: ReactNode;
   role: ReactNode;
   execution: ReactNode;
+  decisions: ReactNode;
   evidence: ReactNode;
   reflection: ReactNode;
   requestHref?: string;
@@ -35,12 +39,15 @@ export function ProfessionalCaseStudy({
   relatedLabel?: string;
   relatedItems?: readonly CaseConnection[];
 }) {
+  // One structure for every professional case. Outcomes are limited to what the record verifies.
   const sections: CaseSection[] = [
-    { heading: "Context", content: context },
-    { heading: "My contribution", content: role },
-    { heading: "Execution and decisions", content: execution },
-    { heading: "What changed", content: evidence, emphasis: true },
-    { heading: "What I learned", content: reflection },
+    { heading: "Business and customer context", content: context },
+    { heading: "Sales challenge", content: challenge },
+    { heading: "My responsibility", content: role },
+    { heading: "How I approached it", content: execution },
+    { heading: "Key decisions and actions", content: decisions },
+    { heading: "Outcome, when verified", content: evidence, emphasis: true },
+    { heading: "What it demonstrates", content: reflection },
   ];
   return (
     <article className="editorial-panel bg-card p-5 sm:p-8" aria-label={title}>
@@ -51,12 +58,13 @@ export function ProfessionalCaseStudy({
         {scope ? <div><dt className="font-semibold">My role</dt><dd className="mt-1 leading-6 text-muted">{scope}</dd></div> : null}
         {collaboration ? <div><dt className="font-semibold">Who the work involved</dt><dd className="mt-1 leading-6 text-muted">{collaboration}</dd></div> : null}
       </dl> : null}
-      {example}
       <CaseBandSteps
         steps={sections}
         title={title}
         connections={
-          relatedItems && relatedItems.length > 0 ? (
+          <>
+          {example}
+          {relatedItems && relatedItems.length > 0 ? (
             <nav
               aria-label={`Explore connections for ${title}`}
               className="mt-7 border-t border-border pt-5"
@@ -87,7 +95,8 @@ export function ProfessionalCaseStudy({
             >
               {relatedLabel} →
             </Link>
-          ) : null
+          ) : null}
+          </>
         }
       />
       {requestHref ? <Link href={requestHref} className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">Request more context →</Link> : null}

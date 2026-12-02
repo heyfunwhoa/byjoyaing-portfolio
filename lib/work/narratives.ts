@@ -16,6 +16,7 @@ const requiredKeys = [
   "collaboration",
   "decision",
   "context",
+  "challenge",
   "contribution",
   "execution",
   "evidence",
@@ -34,6 +35,7 @@ const textKeys = [
   "collaboration",
   "decision",
   "context",
+  "challenge",
   "contribution",
   "execution",
   "evidence",
@@ -50,6 +52,7 @@ export type WorkNarrativeProse = {
   collaboration: string;
   decision: string;
   context: string;
+  challenge: string;
   contribution: string;
   execution: string;
   evidence: string;
@@ -114,6 +117,7 @@ export function readWorkNarrative(
     collaboration: input.collaboration as string,
     decision: input.decision as string,
     context: input.context as string,
+    challenge: input.challenge as string,
     contribution: input.contribution as string,
     execution: input.execution as string,
     evidence: input.evidence as string,
