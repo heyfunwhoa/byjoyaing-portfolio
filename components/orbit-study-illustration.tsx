@@ -43,7 +43,7 @@ export function OrbitStudyIllustration({
         width={1024}
         height={1024}
         unoptimized
-        className={`page-art-light h-auto w-full ${className}`}
+        className={`page-art page-art-light h-auto w-full ${className}`}
       />
       <Image
         src={src.replace(".svg", "-dark.svg")}
@@ -52,7 +52,7 @@ export function OrbitStudyIllustration({
         width={1024}
         height={1024}
         unoptimized
-        className={`page-art-dark h-auto w-full ${className}`}
+        className={`page-art page-art-dark h-auto w-full ${className}`}
       />
     </>
   );

@@ -143,7 +143,7 @@ export default function SideQuestsPage() {
               style={riseIndex(index)}
               className="card-lift rise-in rounded-xl border border-border bg-card p-4 hover:border-accent"
             >
-              <span aria-hidden="true" className="mb-3 block w-14">
+              <span aria-hidden="true" className="art-nudge mb-3 block w-14">
                 <OrbitStudyIllustration variant={item.art} />
               </span>
               <span className="block font-display text-xl">{item.label}</span>
