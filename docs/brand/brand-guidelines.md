@@ -81,7 +81,7 @@ Sound confident but not corporate, curious but grounded, warm but concise, credi
 
 **Dual-audience requirement:** Never imply a Head of Sales title already held, and never bury evidence of individual enterprise selling beneath team-building claims. Each professional case study should identify scope of ownership, decision makers, sales-cycle complexity, collaborators, and verified personal outcomes. Leadership case studies should differentiate direct management from informal coaching or team-lead contributions.
 
-**Homepage hero copy baseline:** Eyebrow: “Enterprise cybersecurity · Revenue & GTM”; headline: “Revenue & GTM Leader. Curious Builder.”; philosophy below: “People first. Problem-driven. Systems-minded.”; body links revenue execution, complex buying journeys, people development and useful systems. The hero’s primary action is Work. About is the secondary hero action. Side Quests stays in the bento, after Work and Field Notes.
+**Homepage hero copy baseline (December 2026 hiring-clarity revision):** Eyebrow: “Enterprise Cybersecurity Sales & GTM Leadership”; headline unchanged: “Revenue & GTM Leader. Curious Builder.”; philosophy below: “People first. Problem-driven. Systems-minded.”; body states the current title, tenure as stated in the career record (10+ years in enterprise sales, specialized in cybersecurity across application, cloud, data, network and developer security and threat intelligence), complex security selling, coaching sellers and building repeatable sales practices. A short supporting line names the roles Kristen is open to (Strategic Enterprise AE, Founding AE / GTM Lead, Head of Sales) as future roles, never as titles held. The hero’s primary action is Work; Experience is the secondary hero action, and About stays in the closing section. Below the hero, professional evidence (experience, leadership and GTM, selected Work) comes before the Field Notes and Side Quests bento, and the single featured Side Quest stays visually smaller than the professional sections.
 
 **About hero:** “Strategist. Leader. Builder.” expresses the three operating modes. The introduction names the revenue/GTM positioning and enterprise cybersecurity context. Content marketing belongs within the existing approach and evidence, with personal interests kept lower on the page.
 
@@ -176,9 +176,9 @@ Celestial geometry is a supporting line language. It is not a space theme, a gam
 
 ## 5. Information architecture
 
-**Verified on `main` (October 2026):** primary navigation is **Home / About / Work / Field Notes / Side Quests / Contact**. `/work` and `/side-quests` are live indexes. `/experience` remains the career timeline. `/projects` remains the filterable directory. Product requirements for the next pass live in [portfolio-experience-v2-prd.md](../product/portfolio-experience-v2-prd.md). Older notes that say this navigation is only proposed, or that the public name is "Builds," describe an earlier plan.
+**December 2026 IA pass (review pending):** primary navigation is **About / Experience / Work / Field Notes / Side Quests / Contact**. Home is the name link at the start of the header, so Experience takes the slot Home used and the header stays at six items. `/experience` is a top-level career timeline, no longer a child of Work. `/projects` is the full Side Quest directory ("All side quests"). `/capabilities` groups side quests by skill and sits under Side Quests. See [information-architecture-2026-12.md](../design/information-architecture-2026-12.md) for the before-and-after maps. Product requirements for the earlier pass live in [portfolio-experience-v2-prd.md](../product/portfolio-experience-v2-prd.md).
 
-Target primary destinations: **Home / About / Work / Field Notes / Side Quests / Contact**. Do not break live URLs.
+Primary destinations: **About / Experience / Work / Field Notes / Side Quests / Contact**, with Home on the name link. Do not break live URLs.
 
 **Page-flow review:** Evaluate each page with its likely entry point and next destinations. State the reader question, the new context this page contributes, its primary action, and the path onward. Repeat identity and essential brand language consistently; give each page distinct supporting detail. Verify the reading order and actual links, then update the documented sequence when an approved flow changes. Visitors may enter on any page and should not need a prescribed tour.
 
@@ -186,11 +186,12 @@ Each public area has one job:
 
 | Area | Its job |
 | --- | --- |
-| Home | Introduce Kristen and point visitors toward the strongest work |
-| About | Explain background, approach, values, and interests |
-| Work | Show professional contributions in selling, coaching, and GTM |
+| Home | Introduce Kristen's professional identity and value, and route to Experience and Work |
+| About | Explain personality, background, values and working philosophy |
+| Experience | List employers, titles, dates and responsibilities |
+| Work | Show verified professional contributions in selling, coaching, and GTM |
 | Field Notes | Share practical thinking and useful frameworks |
-| Side Quests | Introduce independent projects and learning experiences |
+| Side Quests | Introduce independent projects and learning experiences; `/projects` is its full directory and `/capabilities` groups it by skill |
 | Project pages | Explain a problem, show the contribution, and offer one useful example |
 | Builder Academy | Hold the deeper learning experience, reached through Side Quests |
 | Contact | Make a conversation easy |
@@ -205,7 +206,7 @@ Each public area has one job:
 
 **Routing rule:** Current `/projects` and `/work/[slug]` are live legacy routes. Do not change or redirect them until corresponding destination pages exist; maintain durable old links and metadata. A personal technical project is not “Work” merely because its present URL starts with `/work/`.
 
-**Navigation (verified):** Home, About, Work (`/work`), Field Notes (`/field-notes`), Side Quests (`/side-quests`), and Contact are in the header. Keep the private Joy Index entirely outside the public portfolio. Do not redirect `/experience` or `/projects` until a reviewed change adds tests for every inbound link.
+**Navigation:** the name link (Home), About, Experience (`/experience`), Work (`/work`), Field Notes (`/field-notes`), Side Quests (`/side-quests`), and Contact are in the header. The footer repeats them and adds Builder Academy. Keep the private Joy Index entirely outside the public portfolio. Do not redirect `/experience` or `/projects` until a reviewed change adds tests for every inbound link.
 
 **Homepage direction:** The homepage is a cover: positioning, condensed enterprise credibility, a Work-led bento with Field Notes and Side Quests, one labeled Side Quest, and a short close. Detail lives on Work, Experience, Field Notes, Side Quests, and About. See [homepage-simplification.md](../design/homepage-simplification.md) and [personality-interactions.md](../design/personality-interactions.md). `/prototype` is an exploratory page, not an approved replacement for `/`.
 
@@ -248,8 +249,8 @@ Field Notes remains the public editorial home. Relevant project pages and reposi
 
 ### Audience paths and navigation migration
 
-- **Work** navigation maps to `/work`. **Side Quests** maps to `/side-quests`. **Field Notes** maps to `/field-notes`. `/experience` and `/projects` remain supporting routes. These labels are navigational, not claims that every collection is fully populated.
-- Preserve direct legacy routes `/experience`, `/projects`, `/capabilities` and `/work/[slug]`. Keep capabilities accessible from Work/About until a proper taxonomy is ready.
+- **Experience** maps to `/experience`. **Work** maps to `/work`. **Side Quests** maps to `/side-quests`. **Field Notes** maps to `/field-notes`. `/projects` and `/capabilities` are supporting Side Quest routes. These labels are navigational, not claims that every collection is fully populated.
+- Preserve direct legacy routes `/experience`, `/projects`, `/capabilities` and `/work/[slug]`. Capabilities stays reachable from About and Side Quests. Independent projects never move into Work because of a shared URL prefix.
 - Do not add public Joy Index navigation. Revisit route changes separately after link, SEO and responsive checks.
 
 ## 7. UX and accessibility standards

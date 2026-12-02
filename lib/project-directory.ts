@@ -90,8 +90,8 @@ const sources: DirectorySource[] = [
   {
     slug: "account-intelligence",
     categories: ["Account & Market Intelligence"],
-    role: "I wrote field playbooks and built discovery and evaluation resources.",
-    scope: "Rapid7 and Truffle Security field work, plus a fictional research walkthrough.",
+    role: "I designed a personal signal feed and the review step before outreach.",
+    scope: "Independent workflow design with a fictional research walkthrough. The related field work is in Work.",
     sampleNote: null,
     technologies: "Next.js walkthrough on this page.",
     featuredOrder: 1,
@@ -114,8 +114,8 @@ const sources: DirectorySource[] = [
   {
     slug: "product-release-intelligence",
     categories: ["Customer & Product Intelligence", "Sales Enablement & Productivity"],
-    role: "I designed the question set I use with the field.",
-    scope: "This page is that question set.",
+    role: "I designed a six-question release brief and the operating model around it.",
+    scope: "Independent design. This page is the question set and the workflow behind it.",
     sampleNote: null,
     technologies: "The questions on this page.",
     featuredOrder: null,

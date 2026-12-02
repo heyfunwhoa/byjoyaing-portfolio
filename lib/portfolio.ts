@@ -255,8 +255,8 @@ export const roles = [
     title: "Senior Enterprise Account Executive",
     category: "Developer security, secrets, machine identity",
     points: [
-      "Full-cycle enterprise sales for developer-first secrets detection, across security, engineering, and executive buyers.",
-      "Created product training for new hires. Coached newer sellers and helped onboard teammates across sales, solutions architecture, and customer success.",
+      "Full-cycle enterprise sales for developer-first secrets detection, across security, engineering, and executive buyers. Deals from $50K to $600K ARR, averaging about $125K.",
+      "Co-led the sales team, with hiring input and onboarding for new hires across sales, solutions architecture, and customer success. Created product training for new hires and coached SDRs, newer AEs, and solution architects.",
       "The sales team adopted my discovery, ICP, competitive and POC resources, and I co-wrote setup guides with solution architects. I brought field feedback to Product and Marketing.",
     ],
   },
@@ -267,7 +267,7 @@ export const roles = [
     category: "Threat intelligence and network / AI security",
     points: [
       "Greenfield territory, and a coach for newer sellers on discovery, competitive positioning, and value-based selling.",
-      "Built product and industry training and onboarding resources that shortened new-rep ramp.",
+      "Built product and industry training and onboarding resources for new reps.",
     ],
   },
   {
@@ -287,6 +287,7 @@ export const roles = [
     category: "Web security and data protection",
     points: [
       "Mid-Atlantic and Southeast enterprise: new logo, expansion, and a field lead for discovery and account strategy.",
+      "As team lead, held coaching 1:1s with AEs and helped train SDRs.",
       "Closed strategic web-security opportunities and supported broader field execution.",
       "Co-created discovery templates the team used and worked with solution architects to write setup guides.",
     ],
@@ -298,6 +299,7 @@ export const roles = [
     category: "Channel, partners, and new-category GTM",
     points: [
       "Helped stand up a global channel program with executive leadership, including national distributors.",
+      "Managed distributor and reseller relationships.",
     ],
   },
   {
@@ -479,7 +481,7 @@ export const projects: Project[] = [
       job: "When something ships, identify the customer problem, persona, technology, commercial moment, and next action without reconstructing it independently.",
     },
     evidence:
-      "A detector, verification, analyzer, or integration change still leaves the field to invent why it matters. The PRD’s six questions: what changed, why we built it, who cares, why it matters, how the field uses it, and what not to overpromise. Gainsight is the future CS context layer — not the release source of truth.",
+      "A product change can still leave the field to invent why it matters. The design answers six questions: what changed, why it was built, who cares, why it matters, how the field uses it, and what not to overpromise. A customer success platform could add context later; it is not the release source of truth.",
     goals: [
       "Tier releases: GTM-impacting, customer-impacting, technical/maintenance.",
       "Tag technology and match accounts with confidence: confirmed, observed, customer-reported, inferred.",
@@ -489,7 +491,7 @@ export const projects: Project[] = [
     nonGoals: [
       "A prettier public changelog.",
       "Perfect technographics or autonomous outreach.",
-      "Replacing Product/Engineering release systems, Salesforce, or Gainsight.",
+      "Replacing Product/Engineering release systems, Salesforce, or a customer success platform.",
       "Treating inferred stack data as fact.",
     ],
     mvp: {
@@ -554,17 +556,17 @@ export const projects: Project[] = [
       "If release-to-field translation is faster and account relevance is accurate, field readiness, follow-up, adoption, and revenue influence should improve. Hypothesis until usage data exists.",
     tradeoffs: [
       "Explainable rules before ranking models.",
-      "Salesforce as the operational layer vs. Gainsight as future CS context.",
+      "Salesforce as the operational layer vs. a customer success platform as future context.",
       "Batch digest vs. event-triggered alerts.",
       "High-confidence matches vs. broad matching.",
       "Human approval vs. automated outreach.",
     ],
     prototype:
-      "PRD and operating model. Next exercise: 5–10 historical or synthetic releases against a small account set. Ask: who cares, why, which accounts, what should we do?",
+      "Design brief and operating model. Next exercise: 5–10 historical or synthetic releases against a small account set. Ask: who cares, why, which accounts, what should we do?",
     next: [
       "Standardize the internal release template and tags.",
       "Manual Salesforce / CS / POC matching for Tier 1.",
-      "Design so Gainsight can attach health, renewal, and adoption later without a rebuild.",
+      "Design so a customer success platform can attach health, renewal, and adoption later without a rebuild.",
     ],
     businessValue: [
       "Faster field readiness",
