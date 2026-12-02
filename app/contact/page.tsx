@@ -1,5 +1,5 @@
 import { completePageMetadata } from "@/lib/page-metadata";
-import { resolvePlaybookRequest } from "@/lib/playbook-request";
+import { resolveMessageStarter, resolvePlaybookRequest } from "@/lib/playbook-request";
 import { InquiryForm } from "@/app/inquiry-form";
 import { PageMain } from "@/components/page-main";
 import type { Metadata } from "next";
@@ -15,10 +15,11 @@ export const metadata: Metadata = completePageMetadata({
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ playbook?: string | string[]; example?: string | string[] }>;
+  searchParams: Promise<{ playbook?: string | string[]; example?: string | string[]; suggest?: string | string[] }>;
 }) {
-  const { playbook, example } = await searchParams;
+  const { playbook, example, suggest } = await searchParams;
   const selectedPlaybook = resolvePlaybookRequest(example ?? playbook);
+  const suggestion = selectedPlaybook ? undefined : resolveMessageStarter(suggest);
   return (
     <PageMain>
       <section className="grid gap-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start lg:gap-16">
@@ -28,8 +29,11 @@ export default async function ContactPage({
           </h1>
           <p className="max-w-xl text-base leading-7 text-muted">Looking for someone to own complex enterprise deals and help build the sales motion? Send me a message about the role or the team, or ask for a closer look at my work.</p>
           <p className="text-sm font-medium text-muted">US-based, open to remote</p>
+          {suggestion ? (
+            <p className="max-w-xl rounded-lg border border-border bg-card p-4 text-sm leading-6">{suggestion.intro}</p>
+          ) : null}
         </div>
-        <InquiryForm selectedPlaybook={selectedPlaybook} />
+        <InquiryForm selectedPlaybook={selectedPlaybook} starter={suggestion?.starter} />
       </section>
     </PageMain>
   );

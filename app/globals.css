@@ -529,7 +529,8 @@ html.dark .page-art-dark { display: block; }
 html.dark .orbit-art-light { display: none; }
 html.dark .orbit-art-dark { display: block; }
 
-/* Personal Atlas (KRU-403). Cartographic linework on the card surface; bronze for visited. */
+/* Personal Atlas (KRU-403). Cartographic linework on the card surface; bronze for visited.
+   Per-place selection rules are generated in components/personal-atlas.tsx. */
 .atlas-country {
   fill: var(--surface-mist);
   stroke: var(--border);
@@ -537,6 +538,5 @@ html.dark .orbit-art-dark { display: block; }
   transition: fill var(--motion-select) var(--motion-ease);
 }
 .atlas-visited { fill: color-mix(in srgb, var(--accent) 45%, var(--card)); cursor: pointer; }
-.atlas-active { fill: var(--accent); cursor: pointer; }
 .atlas-marker { fill: var(--accent); stroke: var(--card); stroke-width: 1.25; cursor: pointer; }
-.atlas-ring { fill: none; stroke: var(--foreground); stroke-width: 1.25; }
+.atlas-ring { display: none; fill: none; stroke: var(--foreground); stroke-width: 1.25; }

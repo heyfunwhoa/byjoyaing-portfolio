@@ -1,117 +1,84 @@
-"use client";
-
+import { AtlasSelection } from "@/components/atlas-selection";
+import Image from "next/image";
+import { EUROPE_VIEWBOX, europeCountries } from "@/lib/atlas-europe";
 import { ATLAS_VIEWBOX, worldCountries } from "@/lib/atlas-world";
-import { atlasRegions, visitedPlaces } from "@/lib/atlas";
-import { useState } from "react";
+import { visitedPlaces, type AtlasPlace } from "@/lib/atlas";
 
-const byMapName = new Map(worldCountries.map((country) => [country.name, country]));
-const visitedNames = new Set(visitedPlaces.map((place) => place.mapName));
+type Shape = { name: string; d: string; c: readonly [number, number]; m?: string };
+
+const placeFor = new Map(visitedPlaces.map((place) => [place.mapName, place]));
 
 /**
- * Personal Atlas map (KRU-403). The list of places is the primary, keyboard-operable
- * control; the map shows the same information and is hidden from assistive technology.
- * Only the selection colour transitions; reduced motion removes that.
+ * Personal Atlas (KRU-403). Server component: the full outlines are cached static images and only visited
+ * countries are drawn inline, so the page stays small. Both maps are aria-hidden; the region list in AtlasSelection carries the same information. Selection
+ * highlight rules are generated per approved place, so no geometry ships as JavaScript.
  */
-export function PersonalAtlas() {
-  const [selected, setSelected] = useState<string | null>(null);
-  const place = visitedPlaces.find((item) => item.label === selected) ?? null;
-
+function MapSvg({ shapes, viewBox, label, markerSize }: { shapes: readonly Shape[]; viewBox: string; label: string; markerSize: number }) {
+  const visited = shapes.filter((shape) => placeFor.has(shape.name));
+  const [, , width, height] = viewBox.split(" ").map(Number);
   return (
-    <div data-personal-atlas>
+    <div className="relative w-full" style={{ aspectRatio: `${width} / ${height}` }} data-atlas-map={label}>
+      {/* Full outlines are cached static files (scripts/atlas-base-maps.mjs), one per theme. */}
+      <Image src={`/atlas/${label}-light.svg`} alt="" aria-hidden="true" width={width} height={height} unoptimized className="page-art-light absolute inset-0 h-full w-full" />
+      <Image src={`/atlas/${label}-dark.svg`} alt="" aria-hidden="true" width={width} height={height} unoptimized className="page-art-dark absolute inset-0 h-full w-full" />
+      <svg viewBox={viewBox} aria-hidden="true" focusable="false" className="absolute inset-0 h-full w-full">
+        <g>
+          {visited.map((shape) => {
+            const place = placeFor.get(shape.name) as AtlasPlace;
+            // Mainland-only countries (France, Norway) shade just the main shape.
+            return (
+              <path key={shape.name} d={shape.m ?? shape.d} data-country={shape.name} data-place={place.label} data-visited="" className="atlas-country atlas-visited" />
+            );
+          })}
+        </g>
+        <g>
+          {visited.map((shape) => {
+            const place = placeFor.get(shape.name) as AtlasPlace;
+            return (
+              <g key={shape.name} data-marker={place.label}>
+                <circle cx={shape.c[0]} cy={shape.c[1]} r={markerSize * 2.6} className="atlas-ring" />
+                <circle cx={shape.c[0]} cy={shape.c[1]} r={markerSize} data-place={place.label} className="atlas-marker" />
+              </g>
+            );
+          })}
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+const selectionCss = visitedPlaces
+  .map((place) => {
+    const sel = `[data-personal-atlas][data-selected="${place.label}"]`;
+    return `${sel} [data-place="${place.label}"].atlas-country{fill:var(--accent)}${sel} [data-marker="${place.label}"] .atlas-ring{display:inline}`;
+  })
+  .join("");
+
+export function PersonalAtlas() {
+  const maps = (
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
       <figure className="rounded-xl border border-border bg-card p-3 sm:p-5">
-        <svg
-          viewBox={ATLAS_VIEWBOX}
-          aria-hidden="true"
-          focusable="false"
-          className="h-auto w-full"
-        >
-          <g>
-            {worldCountries.map((country) => {
-              const visited = visitedNames.has(country.name);
-              const active = place?.mapName === country.name;
-              const shade = active ? "atlas-active" : visited ? "atlas-visited" : "";
-              const select = visited ? () => setSelected(visitedPlaces.find((p) => p.mapName === country.name)!.label) : undefined;
-              // Mainland-only countries (France) keep a neutral full outline, so overseas
-              // territories are not shown as visited; only the main shape is shaded.
-              if (visited && country.m) {
-                return (
-                  <g key={country.name}>
-                    <path d={country.d} className="atlas-country" />
-                    <path d={country.m} data-country={country.name} data-visited="" className={`atlas-country ${shade}`} onClick={select} />
-                  </g>
-                );
-              }
-              return (
-                <path
-                  key={country.name}
-                  d={country.d}
-                  data-country={country.name}
-                  data-visited={visited ? "" : undefined}
-                  className={`atlas-country ${shade}`}
-                  onClick={select}
-                />
-              );
-            })}
-          </g>
-          <g>
-            {visitedPlaces.map((item) => {
-              const country = byMapName.get(item.mapName);
-              if (!country) return null;
-              const active = item.label === selected;
-              return (
-                <g key={item.label}>
-                  {active ? <circle cx={country.c[0]} cy={country.c[1]} r={9} className="atlas-ring" /> : null}
-                  <circle
-                    cx={country.c[0]}
-                    cy={country.c[1]}
-                    r={active ? 5 : 3.5}
-                    className="atlas-marker"
-                    onClick={() => setSelected(item.label)}
-                  />
-                </g>
-              );
-            })}
-          </g>
-        </svg>
+        <MapSvg shapes={worldCountries} viewBox={ATLAS_VIEWBOX} label="world" markerSize={3.5} />
         <figcaption className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
           <span className="inline-flex items-center gap-2">
             <span aria-hidden="true" className="inline-block size-2.5 rounded-full bg-accent" />
             Visited ({visitedPlaces.length} countries)
           </span>
-          <span>Country level only. Map: Natural Earth, public domain.</span>
+          <span>Country level only.</span>
         </figcaption>
       </figure>
-
-      <div className="mt-6 grid gap-6 md:grid-cols-3">
-        {atlasRegions.map((region) => (
-          <section key={region} aria-labelledby={`atlas-${region}`}>
-            <h2 id={`atlas-${region}`} className="text-sm font-semibold">
-              {region}
-            </h2>
-            <ul className="mt-2 flex flex-wrap gap-2">
-              {visitedPlaces
-                .filter((item) => item.region === region)
-                .map((item) => (
-                  <li key={item.label}>
-                    <button
-                      type="button"
-                      aria-pressed={item.label === selected}
-                      onClick={() => setSelected(item.label === selected ? null : item.label)}
-                      className="atlas-chip min-h-11 rounded-md border border-border bg-card px-3 py-2 text-sm font-medium hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-foreground"
-                    >
-                      {item.label}
-                    </button>
-                  </li>
-                ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-      <p aria-live="polite" className="mt-4 min-h-6 text-sm text-muted">
-        {place
-          ? `${place.label}: visited, ${place.region}.${place.note ? ` ${place.note}` : ""}`
-          : "Select a place to find it on the map."}
-      </p>
+      <figure className="rounded-xl border border-border bg-card p-3 sm:p-5">
+        <MapSvg shapes={europeCountries} viewBox={EUROPE_VIEWBOX} label="europe" markerSize={4} />
+        <figcaption className="mt-3 text-xs text-muted">
+          Europe, closer. Maps: Natural Earth, public domain.
+        </figcaption>
+      </figure>
     </div>
+  );
+  return (
+    <>
+      <style>{selectionCss}</style>
+      <AtlasSelection maps={maps} />
+    </>
   );
 }

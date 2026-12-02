@@ -35,7 +35,22 @@ export default function AtlasPage() {
       <section aria-label="Visited countries" className="py-10">
         <PersonalAtlas />
       </section>
-      <nav aria-label="Next step" className="border-t border-border py-8">
+      <section aria-labelledby="suggest-title" className="rounded-xl border border-border bg-card p-6">
+        <h2 id="suggest-title" className="font-display text-2xl">
+          Where should I go next?
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+          Suggest a place and something to do there. It comes to me privately through the
+          contact form; nothing is posted on this page.
+        </p>
+        <Link
+          href="/contact?suggest=place"
+          className="mt-4 inline-flex min-h-11 items-center rounded-md bg-accent px-4 text-sm font-semibold text-accent-foreground"
+        >
+          Suggest a place
+        </Link>
+      </section>
+      <nav aria-label="Next step" className="mt-8 border-t border-border py-8">
         <Link
           href="/about"
           className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"

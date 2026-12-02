@@ -10,7 +10,10 @@ export type AtlasPlace = {
   /** Natural Earth country name used to shade the map. */
   mapName: string;
   region: "Asia" | "North America" | "Europe";
-  note?: string;
+  /** The owner's own note about the place. Published only when the owner supplies it. */
+  story?: string;
+  /** How the place is drawn, when that differs from its label. */
+  mapNote?: string;
 };
 
 export const visitedPlaces: readonly AtlasPlace[] = [
@@ -21,7 +24,7 @@ export const visitedPlaces: readonly AtlasPlace[] = [
   { label: "Mexico", mapName: "Mexico", region: "North America" },
   { label: "Belgium", mapName: "Belgium", region: "Europe" },
   { label: "Denmark", mapName: "Denmark", region: "Europe" },
-  { label: "England", mapName: "United Kingdom", region: "Europe", note: "Shown on the map as the United Kingdom outline." },
+  { label: "England", mapName: "United Kingdom", region: "Europe", mapNote: "Shown on the map as the United Kingdom outline." },
   { label: "France", mapName: "France", region: "Europe" },
   { label: "Germany", mapName: "Germany", region: "Europe" },
   { label: "Norway", mapName: "Norway", region: "Europe" },
