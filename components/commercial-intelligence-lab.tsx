@@ -21,7 +21,7 @@ export function CommercialIntelligenceLab() {
   const scenario = scenarios[selected];
   return (
     <section id="commercial-workflow" aria-labelledby="commercial-workflow-title" className="scroll-mt-24 border-b border-border py-10">
-      <p className="text-sm font-medium text-muted">Operating model · proposed workflow</p>
+      <p className="text-sm font-medium text-muted">Proposed workflow</p>
       <h2 id="commercial-workflow-title" className="mt-2 font-display text-3xl tracking-tight">From research to a decision</h2>
       <p className="mt-3 max-w-2xl leading-7 text-muted">Expand each stage to see its inputs, outputs and review gates. A signal is a reason to investigate, not proof of purchase intent.</p>
       <ol className="mt-6 space-y-3">
