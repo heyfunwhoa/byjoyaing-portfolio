@@ -76,8 +76,8 @@ export default function AutomotivePage() {
             Automotive systems
           </h2>
           <p className="mt-3 max-w-prose text-base leading-7 text-muted">
-            Choose a system to see which components and maintenance questions
-            I’m learning about.
+            Choose a numbered point or a system name to see where it fits on
+            the car and what it does.
           </p>
         </div>
         <WorkshopExplorer />

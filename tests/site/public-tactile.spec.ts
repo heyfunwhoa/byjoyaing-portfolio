@@ -5,9 +5,13 @@ test("workshop topics and illustration remain synchronized", async ({ page }) =>
   const workshop = page.getByRole("region", { name: "Automotive systems" });
   await workshop.getByRole("button", { name: "2: Inspect Engine", exact: true }).click();
   await expect(workshop.getByRole("button", { name: "Engine", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(workshop.locator("[data-active-system]")).toHaveAttribute("data-active-system", "Engine");
+  await expect(workshop.getByRole("heading", { name: "Engine", exact: true })).toBeVisible();
   await workshop.getByRole("button", { name: "Braking", exact: true }).focus();
   await page.keyboard.press("Enter");
   await expect(workshop.getByRole("button", { name: "4: Inspect Braking", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(workshop.locator("[data-active-system]")).toHaveAttribute("data-active-system", "Braking");
+  await expect(workshop.getByRole("heading", { name: "Braking", exact: true })).toBeVisible();
 });
 
 test("deal scrubber and decision selection share state", async ({ page }) => {
