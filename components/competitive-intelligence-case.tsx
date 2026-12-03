@@ -119,7 +119,7 @@ export function CompetitiveIntelligenceCase() {
             <StatusBadge status="field" />
           </div>
           <div>
-            <p className="text-sm font-medium text-muted">Competitive Intelligence Engine</p>
+            <p className="text-sm font-medium text-muted">Competitive Field Briefs</p>
             <h1 className="mt-2 font-display text-4xl leading-[1.08] tracking-tight sm:text-5xl">
               Know what changed. Understand why it matters. Act with confidence.
             </h1>

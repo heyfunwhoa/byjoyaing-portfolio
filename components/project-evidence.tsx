@@ -11,7 +11,7 @@ const evidence: Record<DirectoryPreview, { label: string; caption: string }> = {
     caption: "A sample research brief explaining source-review practices.",
   },
   account: {
-    label: "Account intelligence examples",
+    label: "Account Signals examples",
     caption: "Field examples and a fictional walkthrough separating facts from hypotheses.",
   },
   "keys-day": {

@@ -254,7 +254,7 @@ export default function DesignLabPage() {
               items={[
                 { href: "/", label: "Home" },
                 { href: "/work", label: "Work" },
-                { label: "Competitive Intelligence Engine" },
+                { label: "Competitive Field Briefs" },
               ]}
             />
           </div>
