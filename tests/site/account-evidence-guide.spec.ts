@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-test("readers can inspect field work and the supporting sources", async ({
+test("Work shows the Rapid7 and Truffle field examples with their sources", async ({
   page,
 }) => {
-  await page.goto("/work/account-intelligence#workflow");
-  const workflow = page.locator("#workflow");
+  await page.goto("/work#gtm-strategy");
+  const workflow = page.locator("#field-examples");
   await expect(
     workflow.getByRole("link", { name: /acquisition announcement/ }),
   ).toHaveAttribute(
@@ -26,32 +26,15 @@ test("readers can inspect field work and the supporting sources", async ({
   await expect(workflow.getByRole("button", { name: "LimaCharlie" })).toHaveCount(0);
 });
 
+test("Account Intelligence is a personal design and points to the field work in Work", async ({ page }) => {
+  await page.goto("/work/account-intelligence");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("A signal feed for the accounts a seller owns");
+  await expect(page.locator("#workflow")).toHaveCount(0);
+  await expect(page.getByText(/not employer software/).first()).toBeVisible();
+  await expect(page.locator("main header").getByRole("link", { name: "Work", exact: true })).toHaveAttribute("href", "/work#gtm-strategy");
+});
+
 test("the retired research route returns to the case study", async ({ page }) => {
   await page.goto("/account-signal");
   await expect(page).toHaveURL(/\/work\/account-intelligence$/);
-});
-
-test("personal notes stay with their source and the career account stays intact", async ({
-  page,
-}) => {
-  await page.goto("/work/account-intelligence#workflow");
-  const workflow = page.locator("#workflow");
-  const edit = workflow.getByText("Edit or copy a reading note");
-  await edit.click();
-  const rapid7 = workflow.getByLabel("Your note for Rapid7");
-  await expect(rapid7).toHaveValue(/playbooks/);
-  await rapid7.fill("My question for the author");
-  await workflow.getByRole("button", { name: "Truffle Security" }).click();
-  await edit.click();
-  await expect(workflow.getByLabel("Your note for Truffle Security")).toHaveValue(
-    /discovery templates/,
-  );
-  await workflow.getByRole("button", { name: "Rapid7" }).click();
-  await edit.click();
-  await expect(rapid7).toHaveValue("My question for the author");
-  await expect(
-    workflow
-      .getByRole("article")
-      .getByText(/portfolio team used the playbooks/),
-  ).toBeVisible();
 });

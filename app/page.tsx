@@ -6,12 +6,12 @@ import { CelestialFrame } from "@/components/celestial-frame";
 import { EditorialBento } from "@/components/editorial-bento";
 import { Marginalia } from "@/components/marginalia";
 import { PageMain } from "@/components/page-main";
-import { ProjectTechnologyStack } from "@/components/portfolio/technology-stack";
 import { salesMotionPhases } from "@/lib/field-notes/sales-motion";
 import { homePage } from "@/lib/home/editorial";
+import { riseIndex } from "@/lib/motion";
 import { directoryProjects } from "@/lib/project-directory";
-import { getProject, roles, statusCopy, statusHelp } from "@/lib/portfolio";
-import { salesFor } from "@/lib/sales";
+import { roles, statusCopy } from "@/lib/portfolio";
+import { publicStories } from "@/lib/public-stories";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -35,40 +35,49 @@ function roleByCompany(company: string) {
   return role;
 }
 
+/** Work explorer anchors and the action each professional story invites. */
+const storyLinks: Record<string, { anchor: string; action: string }> = {
+  "Enterprise Sales": { anchor: "enterprise-sales", action: "See how I run enterprise deals" },
+  "People & Leadership": { anchor: "people-leadership", action: "See how I coach sellers" },
+  "GTM Strategy": { anchor: "gtm-strategy", action: "See how I build a GTM motion" },
+};
+
+/**
+ * Every line below restates the career record in lib/portfolio.ts (roles).
+ * Do not add outcomes, metrics or titles here that the record does not hold.
+ */
+const coaching = [
+  "Co-led the Truffle Security sales team, with hiring input and onboarding for new hires.",
+  "Coached SDRs, newer AEs and solution architects at Truffle Security; held coaching 1:1s with AEs as team lead at Forcepoint.",
+  "Product training for new hires at Darktrace and Truffle Security.",
+  "Built discovery, ICP, competitive and POC resources the Truffle Security sales team adopted.",
+];
+
+const gtmMotions = [
+  "Co-created an agency-targeting and outreach playbook as an early member of Quantcast’s Austin sales team.",
+  "Helped stand up a global channel program with executive leadership at Das Keyboard, including national distributors.",
+  "Wrote threat-intelligence playbooks Rapid7’s portfolio team used.",
+  "Co-wrote setup guides with solution architects at Forcepoint and Truffle Security.",
+];
+
 export default function Home() {
-  const current = roleByCompany("Truffle Security");
-  const earlier = [roleByCompany("Rapid7"), roleByCompany("Forcepoint")];
-  const roleProofs = [
-    {
-      role: current,
-      label: "Developer security",
-      detail:
-        "Created discovery templates and co-wrote setup guides with solution architects.",
-      href: "/work#people-leadership",
-      action: "See how I coach sellers",
-    },
-    {
-      role: earlier[0],
-      label: "Strategic enterprise",
-      detail: "Wrote threat-intelligence playbooks the portfolio team used.",
-      href: "/work#enterprise-sales",
-      action: "See how I run enterprise deals",
-    },
-    {
-      role: earlier[1],
-      label: "Security sales",
-      detail: "Closed strategic web-security opportunities and supported broader field execution.",
-      href: "/experience#career-details",
-      action: "Full career timeline",
-    },
+  const securityRoles = [
+    { role: roleByCompany("Truffle Security"), label: "Secrets detection" },
+    { role: roleByCompany("Darktrace"), label: "Greenfield territory" },
+    { role: roleByCompany("Rapid7"), label: "Strategic enterprise" },
+    { role: roleByCompany("Forcepoint"), label: "New logo and expansion" },
   ];
+  const earlierRoles = ["Websense", "Quantcast", "Das Keyboard (Metadot)"].map(roleByCompany);
+  const featuredStories = publicStories.map((story) => {
+    const link = storyLinks[story.area];
+    if (!link) {
+      throw new Error(`Missing homepage link for ${story.area}`);
+    }
+    return { ...story, ...link };
+  });
   const sideQuest = directoryProjects.find((project) => project.slug === "detector-coverage-atlas",
   );
   if (!sideQuest) {
-    throw new Error("Missing detector-coverage-atlas");
-  }
-  const sideQuestRecord = getProject(sideQuest.slug);
-  if (!sideQuestRecord) {
     throw new Error("Missing detector-coverage-atlas");
   }
 
@@ -90,6 +99,9 @@ export default function Home() {
           <p className="editorial-subtle mt-3 max-w-[38rem] text-base leading-7">
             {homePage.body}
           </p>
+          <p className="editorial-subtle mt-3 max-w-[38rem] text-sm leading-6">
+            Open to Strategic Enterprise AE, Founding AE / GTM Lead and Head of Sales roles.
+          </p>
           <div className="mt-7 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap">
             <Link
               href="/work"
@@ -99,10 +111,10 @@ export default function Home() {
               <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
             </Link>
             <Link
-              href="/about"
+              href="/experience"
               className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#D4CEC4] px-5 py-3 text-center text-sm font-semibold text-[#F3EFE6] hover:bg-white/10"
             >
-              About Me {" "}
+              View Experience {" "}
               <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
             </Link>
           </div>
@@ -115,51 +127,85 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="credibility-title" className="section-enter border-b border-border py-12 sm:py-16">
-        <p className="editorial-eyebrow text-accent">01 / Credibility</p>
-        <h2 id="credibility-title" className="editorial-section-title mt-3 max-w-[24ch]">
-          Enterprise sales, team development, and practical systems.
+      <section aria-labelledby="experience-title" className="section-enter border-b border-border py-12 sm:py-16">
+        <p className="editorial-eyebrow text-accent">01 / Experience</p>
+        <h2 id="experience-title" className="editorial-section-title mt-3 max-w-[24ch]">
+          Enterprise cybersecurity sales, from strategic accounts to greenfield territory.
         </h2>
-        <div className="mt-6 grid min-w-0 gap-3 sm:mt-7 sm:grid-cols-2 lg:grid-cols-3">
-          {roleProofs.map(({ role, label, detail, href, action }, index) => (
-            <article
+        <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
+          Four security companies since 2018, each an enterprise selling role. I own the
+          opportunity myself, from discovery and technical evaluation to the commercial decision.
+          At Truffle Security, I&apos;ve worked deals from $50K to $600K ARR.
+        </p>
+        <ol aria-label="Recent security roles, most recent first" className="mt-7 grid min-w-0 gap-3 sm:grid-cols-2 lg:gap-4">
+          {securityRoles.map(({ role, label }, index) => (
+            <li
               key={role.company}
-              className={`flex min-w-0 flex-col rounded-2xl border border-border bg-card p-4 sm:p-6 ${
-                index === 2
-                  ? "sm:col-span-2 sm:w-1/2 sm:justify-self-center lg:col-span-1 lg:w-full"
-                  : ""
-              }`}
+              style={riseIndex(index)}
+              className="rise-in flex min-w-0 flex-col rounded-2xl border border-border bg-card p-4 sm:p-6"
             >
               <p className="editorial-eyebrow text-accent">{label}</p>
-              <h3 className="mt-2 font-display text-xl leading-tight tracking-tight sm:mt-3 sm:text-2xl">
+              <h3 className="mt-2 font-display text-xl leading-tight tracking-tight sm:text-2xl">
                 {role.company}
               </h3>
-              <p className="mt-1 text-sm font-medium leading-6">{role.title}</p>
-              {/* Phones show the evidence line only; the role summary returns from sm. */}
-              <p className="mt-4 hidden text-sm leading-6 text-muted sm:block">
-                {role.points[0]}
+              <p className="mt-1 flex flex-wrap items-baseline gap-x-3 text-sm">
+                <span className="font-medium">{role.title}</span>
+                <span className="tabular-nums text-accent">{role.years}</span>
               </p>
-              {detail ? (
-                <p className="mt-3 text-sm leading-6 text-muted">{detail}</p>
-              ) : null}
-              <Link
-                href={href}
-                className="editorial-link mt-auto inline-flex min-h-11 items-center pt-2 text-sm font-semibold text-accent underline sm:pt-4"
-              >
-                {action}
-                <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
-              </Link>
+              <p className="mt-3 text-sm leading-6 text-muted">{role.points[0]}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-6 max-w-3xl text-sm leading-7 text-muted">
+          Earlier roles:{" "}
+          {earlierRoles.map((role, index) => (
+            <span key={role.company}>
+              {role.title} at {role.company.replace(" (Metadot)", "")} ({role.years})
+              {index < earlierRoles.length - 1 ? "; " : "."}
+            </span>
+          ))}
+        </p>
+        <Link
+          href="/experience#career-details"
+          className="editorial-link mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline"
+        >
+          Full career timeline
+          <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
+        </Link>
+      </section>
+
+      <section aria-labelledby="leadership-title" className="section-enter border-b border-border py-12 sm:py-16">
+        <p className="editorial-eyebrow text-accent">02 / Leadership &amp; GTM</p>
+        <h2 id="leadership-title" className="editorial-section-title mt-3 max-w-[22ch]">
+          Coaching sellers and building repeatable sales practices.
+        </h2>
+        <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
+          Alongside my own quota, I coach newer sellers, build the resources teams use and
+          take what buyers ask in the field back to Product and Marketing.
+        </p>
+        <div className="mt-7 grid min-w-0 gap-3 md:grid-cols-2 lg:gap-4">
+          {[
+            { id: "coaching", eyebrow: "People", title: "Coaching and enablement", items: coaching },
+            { id: "gtm", eyebrow: "Strategy", title: "GTM motions and playbooks", items: gtmMotions },
+          ].map((group, index) => (
+            <article
+              key={group.id}
+              aria-labelledby={`leadership-${group.id}`}
+              style={riseIndex(index)}
+              className="rise-in min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-6"
+            >
+              <p className="editorial-eyebrow text-accent">{group.eyebrow}</p>
+              <h3 id={`leadership-${group.id}`} className="mt-2 font-display text-xl leading-tight">
+                {group.title}
+              </h3>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-muted">
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>
-        <p className="mt-6 max-w-3xl text-sm leading-7 text-muted">
-          Earlier, I co-created an agency-targeting and outreach playbook as an early
-          member of Quantcast’s Austin sales team, and helped stand up a global
-          channel program with executive leadership at Das Keyboard.
-          {" "}<Link href="/work#gtm-strategy" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
-            See how I build a GTM motion →
-          </Link>
-        </p>
         <aside aria-label="Sales leadership approach" className="mt-6 rounded-xl border border-border bg-card p-5 sm:p-6">
           <p className="editorial-eyebrow text-muted">Field Notes · Illustrative model</p>
           <h3 className="mt-2 font-display text-xl">How I’d build a motion at your stage</h3>
@@ -186,65 +232,85 @@ export default function Home() {
         </aside>
       </section>
 
-      <EditorialBento />
+      <section aria-labelledby="selected-work-title" className="section-enter border-b border-border py-12 sm:py-16">
+        <p className="editorial-eyebrow text-accent">03 / Selected work</p>
+        <h2 id="selected-work-title" className="editorial-section-title mt-3 max-w-[20ch]">
+          Professional case studies.
+        </h2>
+        <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
+          What I did, who I worked with and the judgment behind it. Customer names and
+          deal amounts stay private; I’m happy to walk through examples in a conversation.
+        </p>
+        <ul className="mt-7 grid min-w-0 gap-3 lg:grid-cols-3 lg:gap-4">
+          {featuredStories.map((story, index) => (
+            <li
+              key={story.id}
+              style={riseIndex(index)}
+              className="card-lift rise-in flex min-w-0 flex-col rounded-2xl border border-border bg-card p-5 sm:p-6"
+            >
+              <p className="editorial-eyebrow text-accent">{story.area}</p>
+              <h3 className="mt-2 font-display text-xl leading-tight">{story.title}</h3>
+              <Link
+                href={`/work#${story.anchor}`}
+                className="editorial-link mt-auto inline-flex min-h-11 items-center pt-4 text-sm font-semibold text-accent underline"
+              >
+                {story.action}
+                <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link
+          href="/work"
+          className="editorial-link mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline"
+        >
+          All professional work
+          <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
+        </Link>
+      </section>
 
-      <section aria-labelledby="build-title" className="section-enter border-b border-border py-12 sm:py-16">
-        <p className="editorial-eyebrow text-accent">03 / A side quest</p>
-        <div className="mt-4 grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-14">
-          <div className="min-w-0">
-            <p className="editorial-eyebrow text-muted">{statusCopy[sideQuest.status]}</p>
-            <h2 id="build-title" className="editorial-section-title mt-3 max-w-[16ch]">
-              {sideQuest.title}
-            </h2>
-            <p className="mt-4 max-w-xl text-base leading-7">{sideQuest.summary}</p>
-            <Marginalia>A personal build, not employer work. See the walkthrough for its scope and limitations.</Marginalia>
-          </div>
-          <div className="min-w-0">
-            <dl className="grid max-w-xl gap-4 border-l-2 border-border pl-5">
-              <div>
-                <dt className="editorial-eyebrow text-accent">Problem</dt>
-                <dd className="mt-1 text-sm leading-6">{sideQuestRecord.problem.summary}</dd>
-              </div>
-              <div>
-                <dt className="editorial-eyebrow text-accent">Contribution</dt>
-                <dd className="mt-1 text-sm leading-6">{sideQuest.role}</dd>
-              </div>
-              <div>
-                <dt className="editorial-eyebrow text-accent">Intended value</dt>
-                <dd className="mt-1 text-sm leading-6">{salesFor(sideQuest.slug).decision}</dd>
-              </div>
-            </dl>
-            <p className="mt-5 text-xs leading-5 text-muted">
-              {statusHelp[sideQuest.status]} Built with:
-            </p>
-            <ProjectTechnologyStack slug={sideQuest.slug} presentation="compact" labels className="mt-2" />
-            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-1">
-              <Link
-                href={sideQuest.caseStudyUrl}
-                className="editorial-link inline-flex min-h-11 items-center text-sm font-semibold text-accent underline"
-              >
-                Read the sample {" "}
-                <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
-              </Link>
-              <Link
-                href="/side-quests"
-                className="editorial-link inline-flex min-h-11 items-center text-sm font-semibold text-accent underline"
-              >
-                All Side Quests {" "}
-                <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
-              </Link>
-            </div>
+      <EditorialBento eyebrow="04 / Beyond the case studies" title="How I think and what I build." />
+
+      <section aria-labelledby="build-title" className="section-enter border-b border-border py-10 sm:py-12">
+        <p className="editorial-eyebrow text-accent">05 / A side quest</p>
+        <div className="mt-3 max-w-2xl">
+          <p className="editorial-eyebrow text-muted">{statusCopy[sideQuest.status]}</p>
+          <h2 id="build-title" className="mt-2 font-display text-2xl leading-tight">
+            {sideQuest.title}
+          </h2>
+          <p className="mt-3 text-base leading-7">{sideQuest.summary}</p>
+          <Marginalia>A personal build, not employer work. See the walkthrough for its scope and limitations.</Marginalia>
+          <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
+            <Link
+              href={sideQuest.caseStudyUrl}
+              className="editorial-link inline-flex min-h-11 items-center text-sm font-semibold text-accent underline"
+            >
+              Read the sample {" "}
+              <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
+            </Link>
+            <Link
+              href="/side-quests"
+              className="editorial-link inline-flex min-h-11 items-center text-sm font-semibold text-accent underline"
+            >
+              All Side Quests {" "}
+              <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
+            </Link>
           </div>
         </div>
       </section>
 
       <section aria-labelledby="close-title" className="section-enter py-14 sm:py-20">
-        <p className="editorial-eyebrow text-accent">04 / A note</p>
+        <p className="editorial-eyebrow text-accent">06 / A note</p>
         <h2 id="close-title" className="editorial-quotation mt-4 max-w-[24ch]">
           The useful next step is a conversation.
         </h2>
         <p className="mt-5 max-w-xl text-base leading-7 text-muted">
-          Looking for someone to own complex enterprise deals and help build the sales motion? Let’s talk about the customers, team and stage you’re building for.
+          Hiring a strategic enterprise AE, a founding AE or GTM lead, or a sales leader?
+          Let’s talk about the customers, team and stage you’re building for.
+        </p>
+        <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
+          Away from work, you’ll find me traveling, discovering new electronic music, or
+          working on a car or a DIY project.
         </p>
         <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center">
           <Link
@@ -265,4 +331,3 @@ export default function Home() {
     </PageMain>
   );
 }
-

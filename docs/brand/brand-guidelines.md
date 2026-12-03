@@ -81,7 +81,7 @@ Sound confident but not corporate, curious but grounded, warm but concise, credi
 
 **Dual-audience requirement:** Never imply a Head of Sales title already held, and never bury evidence of individual enterprise selling beneath team-building claims. Each professional case study should identify scope of ownership, decision makers, sales-cycle complexity, collaborators, and verified personal outcomes. Leadership case studies should differentiate direct management from informal coaching or team-lead contributions.
 
-**Homepage hero copy baseline:** Eyebrow: “Enterprise cybersecurity · Revenue & GTM”; headline: “Revenue & GTM Leader. Curious Builder.”; philosophy below: “People first. Problem-driven. Systems-minded.”; body links revenue execution, complex buying journeys, people development and useful systems. The hero’s primary action is Work. About is the secondary hero action. Side Quests stays in the bento, after Work and Field Notes.
+**Homepage hero copy baseline (December 2026 hiring-clarity revision):** Eyebrow: “Enterprise Cybersecurity Sales & GTM Leadership”; headline unchanged: “Revenue & GTM Leader. Curious Builder.”; philosophy below: “People first. Problem-driven. Systems-minded.”; body states the current title, tenure as stated in the career record (10+ years in enterprise sales, specialized in cybersecurity across application, cloud, data, network and developer security and threat intelligence), complex security selling, coaching sellers and building repeatable sales practices. A short supporting line names the roles Kristen is open to (Strategic Enterprise AE, Founding AE / GTM Lead, Head of Sales) as future roles, never as titles held. The hero’s primary action is Work; Experience is the secondary hero action, and About stays in the closing section. Below the hero, professional evidence (experience, leadership and GTM, selected Work) comes before the Field Notes and Side Quests bento, and the single featured Side Quest stays visually smaller than the professional sections.
 
 **About hero:** “Strategist. Leader. Builder.” expresses the three operating modes. The introduction names the revenue/GTM positioning and enterprise cybersecurity context. Content marketing belongs within the existing approach and evidence, with personal interests kept lower on the page.
 
@@ -149,6 +149,8 @@ Home retains its approved portrait at `/brand/avatar/home-portrait.webp`. About 
 ### Logo, shapes and imagery
 
 - Use `joy.` as a recognizable **personal signature**, paired with readable “Kristen Aing” where identity clarity matters.
+- **Signature mark (December 2026): the joy. sun.** The original open-orbit ring keeps its bronze dot at the opening and gains five short rays that curve as if turning. Geometry lives in `components/mark.tsx` (24px grid, 1.8 stroke, round caps). The ring and the dot never move. In the header only, the rays make one turn on page load (1.4s) and one more on intentional hover or keyboard focus (0.9s); under `prefers-reduced-motion: reduce` the mark is completely still. The rays never spin continuously, so the mark is never mistaken for a loading indicator. The favicon (`app/icon.tsx`) uses the same sun in bronze on ivory.
+- **Project family.** Independent builds can carry their own mark while sharing the bronze dot, the 1.8 stroke and Geist. The project mark is an open rounded tile with the dot in its open corner and a project symbol inside: **stack atlas** (formerly the Security Market Map) uses three stacked lanes, **secret scanning atlas** a key. Project names are lowercase; “Kristen Aing” stays capitalized in every endorsement (“by Kristen Aing”). Projects keep their own functional palettes; only the bronze dot is shared.
 - The current topographic/engraved portrait is an existing visual exploration, **not a mandatory future brand asset**.
 - Favor original diagrams, product screenshots, source artifacts, systems maps, and intentional editorial compositions over stock photos or fabricated app mockups.
 - Keep shape language simple: measured rounded panels, fine borders, aligned grids and generous whitespace. Avoid decorative clutter, gratuitous shadows and over-animated transitions.
@@ -161,13 +163,13 @@ Celestial geometry is a supporting line language. It is not a space theme, a gam
 
 - Use a few static orbital lines, nodes, and simple connectors. They may frame the homepage portrait, sit on the Work tile, or connect projects on `/experience`. They do not replace headlines, evidence, or the bento.
 - Draw them in ivory `#F3EFE6`, midnight ink `#232936`, antique bronze `#8A6040`, or the border `#CFC3B3`. On a midnight surface, a line may use the light bronze highlight as the “Curious Builder.” italic. Do not introduce a green, star field, or planet palette for these marks.
-- Rings do not spin. Nodes do not encode data. If a drawing shows a relationship, a visible sentence and a keyboard link say the same thing.
+- Rings do not spin. The one exception is the signature mark’s rays, which turn as described under Logo; its ring and dot stay still. Nodes do not encode data. If a drawing shows a relationship, a visible sentence and a keyboard link say the same thing.
 - `/brand/avatar/home-portrait.webp` is the approved homepage portrait. The shared `/brand/avatar/illustrated-portrait.png` remains available for approved personal and connection-card placements. About uses transparent orbit artwork without a portrait. Work is text first; other collection headers use the geometric illustrations in the [component inventory](../design/component-inventory.md). Geometry around a portrait does not change the face. Portrait rules stay in [avatar-system.md](./avatar-system.md).
 
 
 ### Orbital editorial rollout (October 14, 2026; review pending)
 
-- **Signature mark:** the open-orbit replacement for the square `Mark` is owned by draft PR #165. Do not copy or independently redefine it on individual pages. Until that PR passes review and merges, the production header/footer continue using their existing shared component.
+- **Signature mark:** the shared `Mark` in `components/mark.tsx` is the only definition (open orbit from PR #165, turning rays added in December 2026). Do not copy or independently redefine it on individual pages.
 - **Existing compositions:** the homepage `CelestialFrame` frames the portrait; About uses `OrbitArtwork` without a portrait and retains `CapabilityOrbit`; Experience has `CareerRail` and `ProjectConstellation`. Preserve their explanatory text and links. No additional hero rings or diagram nodes are justified simply to achieve consistency.
 - **Section cue:** a small static, flat, open circular stroke in `.orbital-section-label` is reserved for occasional editorial section labels. The CSS pseudo-element is decorative and contributes no readable text or meaning. Current proposed locations: About philosophy / approach; Work selected evidence; Side Quests featured builds; Field Notes introductory label. It inherits the bronze token; no image, JS, animation or package is added.
 - **Intentional exceptions:** plain professional cards, screenshots, portrait crops, project-status pills, form controls, active navigation, progress indicators and Builder Academy lesson controls retain their functional shapes. Do not turn them into orbit symbols. Side Quests categories and Experience chronology continue to rely on words, structure and links rather than unlabeled geometry.
@@ -176,9 +178,9 @@ Celestial geometry is a supporting line language. It is not a space theme, a gam
 
 ## 5. Information architecture
 
-**Verified on `main` (October 2026):** primary navigation is **Home / About / Work / Field Notes / Side Quests / Contact**. `/work` and `/side-quests` are live indexes. `/experience` remains the career timeline. `/projects` remains the filterable directory. Product requirements for the next pass live in [portfolio-experience-v2-prd.md](../product/portfolio-experience-v2-prd.md). Older notes that say this navigation is only proposed, or that the public name is "Builds," describe an earlier plan.
+**December 2026 IA pass (review pending):** primary navigation is **About / Experience / Work / Field Notes / Side Quests / Contact**. Home is the name link at the start of the header, so Experience takes the slot Home used and the header stays at six items. `/experience` is a top-level career timeline, no longer a child of Work. `/projects` is the full Side Quest directory ("All side quests"). `/capabilities` groups side quests by skill and sits under Side Quests. See [information-architecture-2026-12.md](../design/information-architecture-2026-12.md) for the before-and-after maps. Product requirements for the earlier pass live in [portfolio-experience-v2-prd.md](../product/portfolio-experience-v2-prd.md).
 
-Target primary destinations: **Home / About / Work / Field Notes / Side Quests / Contact**. Do not break live URLs.
+Primary destinations: **About / Experience / Work / Field Notes / Side Quests / Contact**, with Home on the name link. Do not break live URLs.
 
 **Page-flow review:** Evaluate each page with its likely entry point and next destinations. State the reader question, the new context this page contributes, its primary action, and the path onward. Repeat identity and essential brand language consistently; give each page distinct supporting detail. Verify the reading order and actual links, then update the documented sequence when an approved flow changes. Visitors may enter on any page and should not need a prescribed tour.
 
@@ -186,11 +188,12 @@ Each public area has one job:
 
 | Area | Its job |
 | --- | --- |
-| Home | Introduce Kristen and point visitors toward the strongest work |
-| About | Explain background, approach, values, and interests |
-| Work | Show professional contributions in selling, coaching, and GTM |
+| Home | Introduce Kristen's professional identity and value, and route to Experience and Work |
+| About | Explain personality, background, values and working philosophy |
+| Experience | List employers, titles, dates and responsibilities |
+| Work | Show verified professional contributions in selling, coaching, and GTM |
 | Field Notes | Share practical thinking and useful frameworks |
-| Side Quests | Introduce independent projects and learning experiences |
+| Side Quests | Introduce independent projects and learning experiences; `/projects` is its full directory and `/capabilities` groups it by skill |
 | Project pages | Explain a problem, show the contribution, and offer one useful example |
 | Builder Academy | Hold the deeper learning experience, reached through Side Quests |
 | Contact | Make a conversation easy |
@@ -205,7 +208,7 @@ Each public area has one job:
 
 **Routing rule:** Current `/projects` and `/work/[slug]` are live legacy routes. Do not change or redirect them until corresponding destination pages exist; maintain durable old links and metadata. A personal technical project is not “Work” merely because its present URL starts with `/work/`.
 
-**Navigation (verified):** Home, About, Work (`/work`), Field Notes (`/field-notes`), Side Quests (`/side-quests`), and Contact are in the header. Keep the private Joy Index entirely outside the public portfolio. Do not redirect `/experience` or `/projects` until a reviewed change adds tests for every inbound link.
+**Navigation:** the name link (Home), About, Experience (`/experience`), Work (`/work`), Field Notes (`/field-notes`), Side Quests (`/side-quests`), and Contact are in the header. The footer repeats them and adds Builder Academy. Keep the private Joy Index entirely outside the public portfolio. Do not redirect `/experience` or `/projects` until a reviewed change adds tests for every inbound link.
 
 **Homepage direction:** The homepage is a cover: positioning, condensed enterprise credibility, a Work-led bento with Field Notes and Side Quests, one labeled Side Quest, and a short close. Detail lives on Work, Experience, Field Notes, Side Quests, and About. See [homepage-simplification.md](../design/homepage-simplification.md) and [personality-interactions.md](../design/personality-interactions.md). `/prototype` is an exploratory page, not an approved replacement for `/`.
 
@@ -246,10 +249,35 @@ Use the progression: **Do the work → capture what you learned → explain the 
 
 Field Notes remains the public editorial home. Relevant project pages and repository artifacts provide supporting evidence; LinkedIn can introduce a concise insight and link to deeper public material. Do not add a separate Thought Leadership navigation item or self-label as a thought leader. Publication and outreach remain separate actions.
 
+### LinkedIn content journey (December 2026; working plan)
+
+LinkedIn is the entry point, not the archive. Each post introduces one insight and points to something real on the site.
+
+**Flow:** LinkedIn post (one insight, one reader, one decision) → Field Note (the full playbook or framework, with its label) → Work case study or Side Quest (the proof) → Contact.
+
+**Post themes** follow the topic areas above and the People / Strategy / Systems foundation:
+
+| Theme | Foundation | Draws from |
+| --- | --- | --- |
+| Security adoption | Systems | Source-linked research and clearly scoped builds, such as the secret scanning atlas and stack atlas |
+| Technical buying decisions | Strategy | ICP, segmentation, account planning and evaluation examples, public or approved only |
+| People and GTM systems | People | Coaching, onboarding and enablement lessons, qualitative only |
+
+**Phases:**
+
+1. **Set up the profile.** The headline matches the site positioning (Revenue & GTM Leader · Curious Builder, grounded in enterprise cybersecurity). Featured links to kristenaing.com, one Work case study and one Side Quest.
+2. **Weeks 1–4: build the habit.** Two posts a week, rotating the three themes, each with an original diagram or screenshot and a link to the site.
+3. **Months 2–3: run it as a system.** One new Field Note every two weeks, turned into two or three posts. A short weekly review of which posts drew profile views, comments or conversations from the intended audience. Keep those observations private; do not publish them as metrics.
+4. **Later: assisted drafting.** A drafting workflow can turn an approved Field Note into post drafts in Kristen's voice, once the formats that work are known. Kristen reviews and publishes every post herself.
+
+**Posting while employed:** Follow the employer's social media policy and agree with marketing what can be shared about product, customers and roadmap. Employer topics support that company's buyers; personal builds stay labeled as made outside employer work. A new-role announcement says why the company and problem matter, not internal details.
+
+**Rules carried over from this guide:** no metrics, quota or deal sizes; no implied Head of Sales title; no self-labeling as a thought leader; no confidential customer details; fictional example companies instead of named outside vendors; Field Notes labels (Used in practice, Illustrative model, Exploring) apply to the material a post links to.
+
 ### Audience paths and navigation migration
 
-- **Work** navigation maps to `/work`. **Side Quests** maps to `/side-quests`. **Field Notes** maps to `/field-notes`. `/experience` and `/projects` remain supporting routes. These labels are navigational, not claims that every collection is fully populated.
-- Preserve direct legacy routes `/experience`, `/projects`, `/capabilities` and `/work/[slug]`. Keep capabilities accessible from Work/About until a proper taxonomy is ready.
+- **Experience** maps to `/experience`. **Work** maps to `/work`. **Side Quests** maps to `/side-quests`. **Field Notes** maps to `/field-notes`. `/projects` and `/capabilities` are supporting Side Quest routes. These labels are navigational, not claims that every collection is fully populated.
+- Preserve direct legacy routes `/experience`, `/projects`, `/capabilities` and `/work/[slug]`. Capabilities stays reachable from About and Side Quests. Independent projects never move into Work because of a shared URL prefix.
 - Do not add public Joy Index navigation. Revisit route changes separately after link, SEO and responsive checks.
 
 ## 7. UX and accessibility standards

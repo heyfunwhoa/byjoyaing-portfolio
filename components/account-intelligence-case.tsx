@@ -1,13 +1,12 @@
-import { AccountIntelligenceWorkflow } from "@/components/account-intelligence-workflow";
 import { CaseStudyContents } from "@/components/case-study-contents";
+import { CommercialIntelligenceLab } from "@/components/commercial-intelligence-lab";
 import { DisclosureSection } from "@/components/disclosure-section";
 import { PageMain } from "@/components/page-main";
-import { PortfolioExample } from "@/components/portfolio-example";
 import { ProjectKindLabel } from "@/components/project-kind-label";
 import { ProjectTechnologyStack } from "@/components/portfolio/technology-stack";
 import { RelatedWork } from "@/components/related-work";
 import { WorkCaseBreadcrumb } from "@/components/work-case-breadcrumb";
-import { portfolioExamples } from "@/lib/portfolio-examples";
+import Link from "next/link";
 
 export function AccountIntelligenceCase() {
   return (
@@ -22,47 +21,71 @@ export function AccountIntelligenceCase() {
           id="problem-title"
           className="mt-2 max-w-3xl font-display text-4xl leading-tight tracking-tight sm:text-6xl"
         >
-          From threat intelligence to a field playbook
+          A signal feed for the accounts a seller owns
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-8">
-          At Rapid7, I sold threat intelligence and wrote the playbooks our
-          portfolio team used. At Truffle Security, I turned recurring buyer
-          questions into discovery and evaluation guides.
+          A personal design for one seller: sync assigned accounts, classify
+          public signals such as funding, leadership changes and hiring, and draft
+          outreach that cites the specific event. It is a workflow design with a
+          synthetic walkthrough, not employer software.
+        </p>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+          The field work that shaped it, threat-intelligence playbooks at Rapid7
+          and discovery resources at Truffle Security, is professional experience.
+          It lives in{" "}
+          <Link href="/work#gtm-strategy" className="font-semibold text-accent underline underline-offset-4">
+            Work
+          </Link>
+          .
         </p>
         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
           <a
             className="inline-flex min-h-11 items-center rounded-md bg-accent px-4 text-accent-foreground"
-            href="#workflow"
+            href="#commercial-workflow"
           >
-            Read the field examples
+            Try the workflow
           </a>
         </div>
       </header>
       <CaseStudyContents
         sections={[
-          { id: "guided-example", label: "See the example" },
-          { id: "workflow", label: "Field examples" },
+          { id: "commercial-workflow", label: "Interactive workflow" },
+          { id: "leadership", label: "Leadership and measurement" },
           { id: "architecture", label: "How evidence review works" },
           { id: "connected-title", label: "Related work" },
         ]}
       />
-      <section
-        id="workflow"
-        aria-labelledby="workflow-title"
-        className="scroll-mt-24 border-b border-border py-8"
-      >
-        <h2
-          id="workflow-title"
-          className="font-display text-3xl tracking-tight"
-        >
-          The work behind the examples
-        </h2>
-        <p className="mt-3 mb-5 max-w-2xl text-base leading-7 text-muted">
-          Rapid7 and Truffle Security were my employers. The company links give product context, while my career entries describe my contribution.
-        </p>
-        <AccountIntelligenceWorkflow />
+      <CommercialIntelligenceLab />
+      <section id="leadership" aria-labelledby="leadership-title" className="scroll-mt-24 border-b border-border py-10">
+        <p className="text-sm font-medium text-muted">Leadership and measurement</p>
+        <h2 id="leadership-title" className="mt-2 font-display text-3xl tracking-tight">From individual execution to team capability</h2>
+        <p className="mt-3 max-w-2xl leading-7 text-muted">The same research discipline can support a seller’s account plan or a leader’s repeatable coaching and resource allocation process. I’ve co-led sales teams alongside management; this is how I’d run the model as the owner.</p>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          {[
+            ["Research accounts", "Define ICP and evidence standards"],
+            ["Identify stakeholders", "Coach persona mapping and discovery"],
+            ["Prioritize opportunities", "Allocate team capacity and review tradeoffs"],
+            ["Validate hypotheses", "Coach qualification and inspect pipeline quality"],
+            ["Capture buyer feedback", "Refine positioning and field playbooks"],
+          ].map(([seller, leader]) => (
+            <div key={seller} className="rounded-xl border border-border bg-card p-4 text-sm leading-6">
+              <p className="text-muted">Seller: {seller}</p><p className="mt-1 font-medium">Leader: {leader}</p>
+            </div>
+          ))}
+        </div>
+        <h3 className="mt-8 font-display text-2xl">How I would measure value</h3>
+        <p className="mt-2 text-sm text-muted">Proposed measures only. Establish a baseline and compare equivalent account cohorts before attributing improvements.</p>
+        <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+          {[
+            ["Research time", "How long it takes to research an account well enough to act."],
+            ["Evidence quality", "How many claims in a sample hold up against their source."],
+            ["Conversion", "How many researched accounts become qualified opportunities."],
+            ["Adoption", "How many sellers on the team actually use the workflow."],
+          ].map(([label, detail]) => (
+            <div key={label} className="rounded-lg border border-border p-4"><dt className="font-semibold">{label}</dt><dd className="mt-1 text-sm leading-6 text-muted">{detail}</dd></div>
+          ))}
+        </dl>
       </section>
-      <PortfolioExample example={portfolioExamples["account-intelligence"]} />
       <DisclosureSection
         id="architecture"
         title="How evidence review works"

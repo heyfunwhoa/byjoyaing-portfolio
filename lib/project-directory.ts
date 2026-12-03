@@ -43,7 +43,12 @@ export const lifecycleStages = [
   "Measure",
 ] as const satisfies readonly LifecyclePhase[];
 
-export type DirectoryPreview = "atlas" | "competitive" | "account" | "keys-day" | "note";
+export type DirectoryPreview =
+  "atlas" | "competitive" | "account" | "keys-day" | "note";
+
+/** Technology logos a card may show; see components/stack-logos.tsx. */
+export type StackLogo =
+  "nextjs" | "react" | "typescript" | "html" | "css" | "javascript";
 
 type DirectorySource = {
   slug: CaseStudySlug;
@@ -54,6 +59,8 @@ type DirectorySource = {
   /** One sample-data note when the summary does not already say so. */
   sampleNote: string | null;
   technologies: string;
+  /** Logos shown beside `technologies`; only what that line names. */
+  stack?: readonly StackLogo[];
   featuredOrder: number | null;
   preview: DirectoryPreview;
   demoUrl: string | null;
@@ -70,6 +77,7 @@ const sources: DirectorySource[] = [
     sampleNote: null,
     technologies:
       "The portfolio comparison uses Next.js, React, and TypeScript.",
+    stack: ["nextjs", "react", "typescript"],
     featuredOrder: 3,
     preview: "atlas",
     demoUrl: "https://detector-coverage-atlas.vercel.app/",
@@ -77,9 +85,13 @@ const sources: DirectorySource[] = [
   },
   {
     slug: "competitive-intelligence-engine",
-    categories: ["Account & Market Intelligence", "Sales Enablement & Productivity"],
+    categories: [
+      "Account & Market Intelligence",
+      "Sales Enablement & Productivity",
+    ],
     role: "I wrote the briefs and taught them.",
-    scope: "The case study walkthrough stays in the browser. It does not monitor sites.",
+    scope:
+      "The case study walkthrough stays in the browser. It does not monitor sites.",
     sampleNote: "The monitor on the case study is a sample.",
     technologies: "Field documents and a Next.js walkthrough on this page.",
     featuredOrder: 2,
@@ -90,10 +102,12 @@ const sources: DirectorySource[] = [
   {
     slug: "account-intelligence",
     categories: ["Account & Market Intelligence"],
-    role: "I wrote field playbooks and built discovery and evaluation resources.",
-    scope: "Rapid7 and Truffle Security field work, plus a fictional research walkthrough.",
+    role: "I designed a personal signal feed and the review step before outreach.",
+    scope:
+      "Independent workflow design with a fictional research walkthrough. The related field work is in Work.",
     sampleNote: null,
     technologies: "Next.js walkthrough on this page.",
+    stack: ["nextjs"],
     featuredOrder: 1,
     preview: "account",
     demoUrl: null,
@@ -102,8 +116,9 @@ const sources: DirectorySource[] = [
   {
     slug: "customer-feedback-intelligence",
     categories: ["Customer & Product Intelligence"],
-    role: "I run the sales-to-product loop in the field and designed this review.",
-    scope: "Confirming a theme stays in the browser and does not send a message.",
+    role: "I've run the sales-to-product loop in the field and designed this review.",
+    scope:
+      "Confirming a theme stays in the browser and does not send a message.",
     sampleNote: "Fictional accounts.",
     technologies: "Next.js walkthrough on this page.",
     featuredOrder: 4,
@@ -113,9 +128,13 @@ const sources: DirectorySource[] = [
   },
   {
     slug: "product-release-intelligence",
-    categories: ["Customer & Product Intelligence", "Sales Enablement & Productivity"],
-    role: "I designed the question set I use with the field.",
-    scope: "This page is that question set.",
+    categories: [
+      "Customer & Product Intelligence",
+      "Sales Enablement & Productivity",
+    ],
+    role: "I designed a six-question release brief and the operating model around it.",
+    scope:
+      "Independent design. This page is the question set and the workflow behind it.",
     sampleNote: null,
     technologies: "The questions on this page.",
     featuredOrder: null,
@@ -144,6 +163,7 @@ const sources: DirectorySource[] = [
     scope: "The key is made up. Nothing is scanned and progress is not saved.",
     sampleNote: null,
     technologies: "A static site: HTML, CSS, and JavaScript.",
+    stack: ["html", "css", "javascript"],
     featuredOrder: null,
     preview: "keys-day",
     demoUrl: null,
@@ -151,7 +171,10 @@ const sources: DirectorySource[] = [
   },
   {
     slug: "partner-gtm-engine",
-    categories: ["Revenue Strategy & Operations", "Account & Market Intelligence"],
+    categories: [
+      "Revenue Strategy & Operations",
+      "Account & Market Intelligence",
+    ],
     role: "I designed the match rule from channel work: a similar name is not a confirmed account.",
     scope: "The example does not upload a spreadsheet or sync a CRM.",
     sampleNote: "One fictional match.",
@@ -177,9 +200,11 @@ const sources: DirectorySource[] = [
     slug: "revenue-planning-simulator",
     categories: ["Revenue Strategy & Operations"],
     role: "I built the planner so retention, expansion, and new ARR stay separate formulas.",
-    scope: "The planner is a separate app. This page does not save a scenario or export a file.",
+    scope:
+      "The planner is a separate app. This page does not save a scenario or export a file.",
     sampleNote: null,
-    technologies: "Next.js, TypeScript, and Postgres in the separate planner. The formulas are deterministic.",
+    technologies:
+      "Next.js, TypeScript, and Postgres in the separate planner. The formulas are deterministic.",
     featuredOrder: null,
     preview: "note",
     demoUrl: null,
@@ -189,7 +214,8 @@ const sources: DirectorySource[] = [
     slug: "revenue-intelligence",
     categories: ["Revenue Strategy & Operations"],
     role: "I wrote the queries so win rate comes from the close, not the current stage.",
-    scope: "The dashboard is a separate app. This page does not query a database.",
+    scope:
+      "The dashboard is a separate app. This page does not query a database.",
     sampleNote: null,
     technologies: "Next.js and PostgreSQL in the separate dashboard.",
     featuredOrder: null,
@@ -201,9 +227,11 @@ const sources: DirectorySource[] = [
     slug: "gtm-operating-plan",
     categories: ["Revenue Strategy & Operations"],
     role: "I built the operating plan so a hiring change moves capacity and leaves bookings still.",
-    scope: "The plan is a separate app. This page does not assign live accounts.",
+    scope:
+      "The plan is a separate app. This page does not assign live accounts.",
     sampleNote: null,
-    technologies: "Next.js and PostgreSQL in the separate operating plan. Same capacity formulas as the planner.",
+    technologies:
+      "Next.js and PostgreSQL in the separate operating plan. Same capacity formulas as the planner.",
     featuredOrder: null,
     preview: "note",
     demoUrl: null,
@@ -277,11 +305,19 @@ export function roadmapProjects() {
 export const systemLayers = [
   {
     title: "Market and customer intelligence",
-    slugs: ["competitive-intelligence-engine", "customer-feedback-intelligence", "detector-coverage-atlas"],
+    slugs: [
+      "competitive-intelligence-engine",
+      "customer-feedback-intelligence",
+      "detector-coverage-atlas",
+    ],
   },
   {
     title: "GTM and product execution",
-    slugs: ["account-intelligence", "partner-gtm-engine", "product-release-intelligence"],
+    slugs: [
+      "account-intelligence",
+      "partner-gtm-engine",
+      "product-release-intelligence",
+    ],
   },
   {
     title: "Field enablement",
@@ -294,16 +330,30 @@ export function directoryStatus(status: ProjectStatus) {
 }
 
 /** Shared ordering and matching for the directory and its case-study sequence. */
-export function filterDirectoryProjects(category: DirectoryCategory, stage: LifecyclePhase | "All", query: string) {
+export function filterDirectoryProjects(
+  category: DirectoryCategory,
+  stage: LifecyclePhase | "All",
+  query: string,
+) {
   const normalizedQuery = query.trim().toLocaleLowerCase();
-  return activeProjects().filter(project =>
-    (category === "All work" || project.categories.includes(category)) &&
-    (stage === "All" || project.phase === stage) &&
-    (!normalizedQuery || [
-      project.title, project.slug.replaceAll("-", " "),
-      project.summary, project.role, project.scope, project.sampleNote ?? "",
-      directoryStatus(project.status).label,
-      project.phase, ...project.categories,
-    ].join(" ").toLocaleLowerCase().includes(normalizedQuery))
+  return activeProjects().filter(
+    (project) =>
+      (category === "All work" || project.categories.includes(category)) &&
+      (stage === "All" || project.phase === stage) &&
+      (!normalizedQuery ||
+        [
+          project.title,
+          project.slug.replaceAll("-", " "),
+          project.summary,
+          project.role,
+          project.scope,
+          project.sampleNote ?? "",
+          directoryStatus(project.status).label,
+          project.phase,
+          ...project.categories,
+        ]
+          .join(" ")
+          .toLocaleLowerCase()
+          .includes(normalizedQuery)),
   );
 }

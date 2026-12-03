@@ -1,5 +1,8 @@
-/** Employer examples use Kristen's published career account. Publisher links support product context only. */
-export const accountRecords = [
+/**
+ * Professional field examples for the GTM Strategy Work story.
+ * Employer examples restate Kristen's published career account. Publisher links support product context only.
+ */
+export const fieldExamples = [
   {
     id: "rapid7",
     company: "Rapid7",
@@ -28,7 +31,7 @@ export const accountRecords = [
     context:
       "Selling secrets detection put me in conversations with security, engineering and executive buyers. The same questions came up during discovery and technical evaluations.",
     action:
-      "I turned recurring questions into discovery templates and proof-of-concept resources. I co-wrote setup guides with solution architects, created product training for new hires and brought field feedback to Product and Marketing.",
+      "I turned recurring questions into discovery and proof-of-concept resources the sales team adopted. I co-wrote setup guides with solution architects, created product training for new hires and brought field feedback to Product and Marketing.",
     outcome:
       "The sales team adopted the discovery and evaluation materials. I helped onboard people across sales, solutions architecture and customer success.",
     source: {

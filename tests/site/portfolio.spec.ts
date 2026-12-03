@@ -17,6 +17,8 @@ const routes = [
   "/capabilities/sales-enablement",
   "/field-notes/enterprise-deal",
   "/field-notes/multithreading",
+  "/field-notes/close-to-handoff",
+  "/field-notes/ai-in-the-sales-cycle",
   "/work/truffle-camp",
   "/work/a-keys-day",
   "/work/competitive-intelligence-engine",
@@ -230,7 +232,6 @@ test("the mobile menu confines focus and restores it on Escape", async ({
 for (const slug of [
   "detector-coverage-atlas",
   "competitive-intelligence-engine",
-  "account-intelligence",
   "customer-feedback-intelligence",
   "truffle-camp",
 ]) {
@@ -291,7 +292,7 @@ test("professional requests retain context without granting private access", asy
 }) => {
   await page.goto("/work#people-leadership");
   const story = page.getByRole("article", {
-    name: "Turning field knowledge into resources teammates use",
+    name: "Player-coach: coaching sellers while carrying a number",
     exact: true,
   });
   await expect(
@@ -299,7 +300,7 @@ test("professional requests retain context without granting private access", asy
   ).toBeVisible();
   await expect(
     story.getByText(
-      "Peer coaching, onboarding and resource creation alongside my own enterprise selling, across my security roles.",
+      "Co-leading the Truffle Security sales team (hiring input and onboarding), team lead coaching at Forcepoint, and peer coaching and enablement at Websense and Darktrace, all alongside my own quota.",
       { exact: true },
     ),
   ).toBeVisible();

@@ -20,6 +20,7 @@ type Mark = {
 
 // Match the institution or credential name rather than the editable list's order.
 // Items without a known mark keep their text and simply render without media.
+// Marks sit on a fixed ivory tile in both themes: third-party logos are not recolored.
 const schoolMarks: Mark[] = [
   {
     name: "The University of Texas at Austin",
@@ -108,19 +109,19 @@ export function EducationCredentials({
       {degrees.length ? (
         <>
           <p className="editorial-eyebrow mt-5 text-muted">Degrees</p>
-          <ItemGroup className="mt-3 grid gap-3 md:grid-cols-2">
+          <ItemGroup className="mt-4 grid gap-6 md:grid-cols-2 md:gap-8">
             {degrees.map((credential, index) => (
               <Item
                 key={credential.key}
                 role="listitem"
                 variant="outline"
                 style={riseIndex(index)}
-                className="rise-in min-w-0 flex-nowrap items-start rounded-xl bg-card p-4 sm:p-5"
+                className="rise-in min-w-0 flex-nowrap items-start gap-4 rounded-none border-0 p-0"
               >
                 {credential.mark ? (
                   <ItemMedia
                     aria-hidden="true"
-                    className="h-14 w-24 rounded-lg border border-border bg-white px-2.5 sm:w-28"
+                    className="h-16 w-28 rounded-lg border border-border bg-white px-3 sm:w-32"
                   >
                     <Image
                       src={credential.mark.src}
@@ -128,12 +129,12 @@ export function EducationCredentials({
                       width={credential.mark.width}
                       height={credential.mark.height}
                       unoptimized
-                      className="h-auto max-h-8 w-auto max-w-full object-contain"
+                      className="h-auto max-h-9 w-auto max-w-full object-contain"
                     />
                   </ItemMedia>
                 ) : null}
                 <ItemContent className="min-w-0">
-                  <ItemTitle className="text-base text-foreground">
+                  <ItemTitle className="text-lg leading-snug text-foreground">
                     {credential.title}
                   </ItemTitle>
                   {credential.details.map((detail) => (
@@ -161,18 +162,18 @@ export function EducationCredentials({
 
       {certifications.length ? (
         <>
-          <p className="editorial-eyebrow mt-7 text-muted">Certifications</p>
-          <ItemGroup className="mt-3 grid gap-3 md:grid-cols-2">
+          <p className="editorial-eyebrow mt-8 text-muted">Certifications</p>
+          <ItemGroup className="mt-3 grid gap-4 rounded-xl bg-surface-sage/55 p-4 sm:p-5 md:grid-cols-2">
             {certifications.map((credential, index) => (
               <Item
                 key={credential.key}
                 role="listitem"
                 variant="outline"
                 style={riseIndex(degrees.length + index)}
-                className="rise-in min-w-0 flex-nowrap rounded-xl bg-card p-3 sm:p-4"
+                className="rise-in min-w-0 flex-nowrap gap-4 rounded-none border-0 p-0"
               >
                 {credential.mark ? (
-                  <ItemMedia aria-hidden="true" className="size-12 sm:size-14">
+                  <ItemMedia aria-hidden="true" className="size-16">
                     <Image
                       src={credential.mark.src}
                       alt=""
@@ -197,8 +198,8 @@ export function EducationCredentials({
                   ))}
                   {credential.status ? (
                     <Badge
-                      variant="secondary"
-                      className="mt-1.5 bg-surface-sage text-foreground"
+                      variant="outline"
+                      className="mt-1.5 border-border bg-background text-foreground"
                     >
                       {credential.status}
                     </Badge>
