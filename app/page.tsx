@@ -135,7 +135,8 @@ export default function Home() {
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
           Four security companies since 2018, each an enterprise selling role. I own the
           opportunity myself, from discovery and technical evaluation to the commercial decision.
-          At Truffle Security, I&apos;ve worked deals from $50K to $600K ARR.
+          At Truffle Security, I&apos;ve sold to security, engineering and executive buyers
+          in the same deal.
         </p>
         <ol aria-label="Recent security roles, most recent first" className="mt-7 grid min-w-0 gap-3 sm:grid-cols-2 lg:gap-4">
           {securityRoles.map(({ role, label }, index) => (
