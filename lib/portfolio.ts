@@ -255,7 +255,7 @@ export const roles = [
     title: "Senior Enterprise Account Executive",
     category: "Developer security, secrets, machine identity",
     points: [
-      "Full-cycle enterprise sales for developer-first secrets detection, across security, engineering, and executive buyers. Deals from $50K to $600K ARR, averaging about $125K.",
+      "Full-cycle enterprise sales for developer-first secrets detection, across security, engineering, and executive buyers.",
       "Co-led the sales team, with hiring input and onboarding for new hires across sales, solutions architecture, and customer success. Created product training for new hires and coached SDRs, newer AEs, and solution architects.",
       "The sales team adopted my discovery, ICP, competitive and POC resources, and I co-wrote setup guides with solution architects. I brought field feedback to Product and Marketing.",
     ],

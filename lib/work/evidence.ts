@@ -120,7 +120,7 @@ const enterpriseSellingStages: readonly EvidenceItem[] = [
     title: "Closing",
     record: [
       { company: "Forcepoint", text: "Closed strategic web-security opportunities." },
-      { company: "Truffle Security", text: "Full-cycle enterprise sales, from first conversation to the commercial decision, on deals from $50K to $600K ARR (about $125K on average)." },
+      { company: "Truffle Security", text: "Full-cycle enterprise sales, from first conversation to the commercial decision." },
     ],
     method: { label: "From verbal yes to a live customer", href: "/field-notes/close-to-handoff", category: "Field Notes" },
   },

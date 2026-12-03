@@ -36,7 +36,7 @@ test("areas without verified evidence are not published, and no figures or manag
     assert.ok(items.some((item) => item.id === id), id);
   const blob = JSON.stringify({ items, leadershipLevels });
   // The only dollar figures are the owner-approved Truffle deal range (2026-12-01).
-  assert.doesNotMatch(blob.replace(/\$50K to \$600K ARR \(about \$125K on average\)/g, ""), /\$|%|quota attainment|president'?s club|largest|shortened|direct reports? (to|of) me|managed a team|head of sales/i);
+  assert.doesNotMatch(blob, /\$|%|quota attainment|president'?s club|largest|shortened|direct reports? (to|of) me|managed a team|head of sales/i);
 });
 
 test("method links stay internal and Work links never point at a Side Quest", () => {
