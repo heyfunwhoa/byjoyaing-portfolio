@@ -116,7 +116,7 @@ const sources: DirectorySource[] = [
   {
     slug: "customer-feedback-intelligence",
     categories: ["Customer & Product Intelligence"],
-    role: "I run the sales-to-product loop in the field and designed this review.",
+    role: "I've run the sales-to-product loop in the field and designed this review.",
     scope:
       "Confirming a theme stays in the browser and does not send a message.",
     sampleNote: "Fictional accounts.",
