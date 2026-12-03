@@ -320,7 +320,7 @@ const salesProfiles: Array<Omit<SalesProfile, keyof CapabilityFacts>> = [
       "One theme with duplicates collapsed, the accounts behind it, and a handoff to the release note when it ships.",
     decision: "What to prioritize, and what to tell the customer who asked.",
     myRole:
-      "At Truffle I run a sales-to-product feedback loop. That loop is a working habit. The layer that would theme and deduplicate it is a design, not an app.",
+      "At Truffle I've run a sales-to-product feedback loop. That loop is a working habit. The layer that would theme and deduplicate it is a design, not an app.",
     maturityDetail:
       "Designed for the software. The feedback loop with product is in use. I am not calling that loop a shipped product.",
     fieldAsset: "The sales-to-product feedback loop at Truffle.",

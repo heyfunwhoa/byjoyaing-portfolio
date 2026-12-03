@@ -80,7 +80,7 @@ const enterpriseSellingStages: readonly EvidenceItem[] = [
     title: "Bridging security and engineering",
     need: "Security tools fail when developers see them as friction. Security teams need findings that the people who build the product will actually fix.",
     record: [
-      { company: "Truffle Security", text: "Sell developer-first secrets detection to security and engineering buyers together." },
+      { company: "Truffle Security", text: "Sold developer-first secrets detection to security and engineering buyers together." },
       { company: "Truffle Security", text: "Co-wrote setup guides with solution architects so evaluations fit how engineering teams work." },
     ],
     withWhom: "AppSec and product security, engineering and R&D, and solution architects.",
@@ -100,7 +100,7 @@ const enterpriseSellingStages: readonly EvidenceItem[] = [
     id: "business-impact",
     title: "Translating technical proof into business impact",
     record: [
-      { company: "Truffle Security", text: "Carry one technical evaluation to security, engineering and executive buyers, each with a reason that fits their role." },
+      { company: "Truffle Security", text: "Carried one technical evaluation to security, engineering and executive buyers, each with a reason that fits their role." },
       { company: "Truffle Security", text: "Anonymized manufacturing deal: AppSec, product security, R&D and engineering agreed on one decision; won, then expanded." },
       { company: "Darktrace", text: "Coached newer sellers on value-based selling." },
     ],
@@ -181,7 +181,7 @@ const peopleLeadershipAreas: readonly EvidenceItem[] = [
     need: "Newer sellers need help running discovery, positioning against competitors and talking about value, from someone who is still in live deals.",
     record: [
       { company: "Darktrace", text: "Coached newer sellers on discovery, competitive positioning and value-based selling." },
-      { company: "Truffle Security", text: "Coach SDRs, newer AEs and solution architects while carrying my own quota." },
+      { company: "Truffle Security", text: "Coached SDRs, newer AEs and solution architects while carrying my own quota." },
       { company: "Forcepoint", text: "Held coaching 1:1s with AEs as team lead." },
     ],
     withWhom: "SDRs, newer AEs and solution architects.",
@@ -270,11 +270,11 @@ const gtmAreas: readonly EvidenceItem[] = [
     title: "AI-assisted selling workflows",
     need: "AI saves a seller hours on research, notes and drafts, but only if someone decides what it may draft and what a person checks.",
     record: [
-      { company: "Truffle Security", text: "Use AI for account research and call prep." },
-      { company: "Truffle Security", text: "Use AI each week to summarize account signals, mainly security and engineering hiring and tech stack and GitHub changes, rank which accounts to work first and draft outreach. I verify each signal before acting." },
-      { company: "Truffle Security", text: "Use AI to turn call notes into recaps and follow-ups." },
-      { company: "Truffle Security", text: "Use AI for competitive research." },
-      { company: "Truffle Security", text: "Use AI to draft enablement and onboarding content for the team." },
+      { company: "Truffle Security", text: "Used AI for account research and call prep." },
+      { company: "Truffle Security", text: "Used AI each week to summarize account signals, mainly security and engineering hiring and tech stack and GitHub changes, rank which accounts to work first and draft outreach, verifying each signal before acting." },
+      { company: "Truffle Security", text: "Used AI to turn call notes into recaps and follow-ups." },
+      { company: "Truffle Security", text: "Used AI for competitive research." },
+      { company: "Truffle Security", text: "Used AI to draft enablement and onboarding content for the team." },
     ],
     relevance: "A first sales leader sets how the team uses AI: what it drafts, what a person checks and what data never goes in.",
     method: { label: "AI in the sales cycle", href: "/field-notes/ai-in-the-sales-cycle", category: "Field Notes" },
