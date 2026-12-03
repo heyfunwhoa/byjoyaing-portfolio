@@ -113,7 +113,7 @@ const enterpriseSellingStages: readonly EvidenceItem[] = [
       { company: "Truffle Security", text: "Built competitive resources the sales team adopted." },
       { company: "Darktrace", text: "Coached newer sellers on competitive positioning." },
     ],
-    method: { label: "Competitive Intelligence Engine field practice", href: "/work/competitive-intelligence-engine", category: "Work" },
+    method: { label: "Competitive Field Briefs field practice", href: "/work/competitive-intelligence-engine", category: "Work" },
   },
   {
     id: "closing",

@@ -494,7 +494,7 @@ const capabilityFacts: Record<string, CapabilityFacts> = {
     workingToday:
       "A Next.js and Postgres application in gtm-revenue-os, documented here through its workflow and source.",
     plannedNext:
-      "Reviewed accounts with a source note. Live signal polling stays on the Account Intelligence design.",
+      "Reviewed accounts with a source note. Live signal polling stays on the Account Signals design.",
     implementedTech:
       "Next.js and PostgreSQL in gtm-revenue-os. Same capacity formulas as the revenue planner.",
   },

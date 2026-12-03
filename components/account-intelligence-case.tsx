@@ -15,7 +15,7 @@ export function AccountIntelligenceCase() {
         <WorkCaseBreadcrumb slug="account-intelligence" />
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <ProjectKindLabel slug="account-intelligence" />
-          <p className="text-sm font-medium text-muted">Account Intelligence</p>
+          <p className="text-sm font-medium text-muted">Account Signals</p>
         </div>
         <h1
           id="problem-title"

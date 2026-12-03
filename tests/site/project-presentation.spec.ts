@@ -55,7 +55,7 @@ test("side quests offers one academy entry and no status pills; the revenue syst
   await expect(page.getByRole("heading", { name: "GTM Revenue OS" })).toHaveCount(0);
   const academy = page.getByRole("link", { name: "Open Builder Academy" });
   await expect(academy).toHaveAttribute("href", "/builder-academy");
-  await expect(page.getByRole("heading", { name: "Account Intelligence" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Account Signals" })).toBeVisible();
   await expect(page.getByText("Problem:").first()).toBeVisible();
   await expect(page.getByText("Intended value:").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "Browse all side quests" })).toHaveAttribute("href", "/projects#directory");

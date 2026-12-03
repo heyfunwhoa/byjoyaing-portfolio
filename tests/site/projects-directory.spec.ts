@@ -4,7 +4,7 @@ test("filters preserve focus, scroll and an open matching preview without route 
   await page.goto("/projects?category=customer#directory");
   await page.evaluate(() => document.fonts.ready);
   const card = page.locator("#directory article").filter({
-    has: page.getByRole("heading", { name: "Customer Feedback Intelligence", exact: true }),
+    has: page.getByRole("heading", { name: "Voice of the Customer", exact: true }),
   });
   const preview = card.locator("details");
   await preview.locator("summary").click();
