@@ -263,7 +263,7 @@ LinkedIn is the entry point, not the archive. Each post introduces one insight a
 | Technical buying decisions | Strategy | ICP, segmentation, account planning and evaluation examples, public or approved only |
 | People and GTM systems | People | Coaching, onboarding and enablement lessons, qualitative only |
 
-**Editorial angle:** translate security and agent tech for the people who buy it, sell it and partner on it. This describes what the posts do. It is not a title or a replacement for the site positioning.
+**Editorial angle:** build with AI, and translate security and agent tech for the people who buy it, sell it and partner on it. This describes what the posts do. It is not a title or a replacement for the site positioning.
 
 **Content pillars** extend the three themes above. Each pillar maps to a theme and foundation:
 
