@@ -19,9 +19,9 @@ Positioning stays **Revenue & GTM Leader · Curious Builder**. The philosophy is
 | Work | Show professional contributions in selling, coaching, and GTM | What has Kristen done in the field? | A project page, Experience, or Contact. |
 | Field Notes | Share practical thinking and useful frameworks | How does she approach a selling or coaching problem? | Practice the discovery call or coach it, read a sales guide, or browse the Playbook Library. Related reading and links to Work and Contact close the index. |
 | Side Quests | Introduce independent projects and learning experiences | What has she built or studied on her own? | One project, or Builder Academy for the deeper lesson. |
-| Project pages | Explain a problem, show the contribution, and offer one useful example | What was hard, what did she do, and what can I try? | The example, then a related note or Contact. |
+| Project pages | Explain a problem, show the contribution, and offer one useful example | What was hard, what did she do, and what can I try? | The example, then a **Next step** block: the field work behind the build (from the capability mapping in `lib/capabilities.ts`) and Ask about this build (`/contact?reason=project`). |
 | Builder Academy | Hold the deeper learning experience, reached through Side Quests | Where do I practice the idea? | A lesson or lab, then back to Side Quests. |
-| Contact | Make a conversation easy | How do I reach Kristen? | Send a message through the form or reach out on LinkedIn. |
+| Contact | Make a conversation easy | How do I reach Kristen? | Send a message through the form or reach out on LinkedIn. Links can pass `?reason=role`, `project` or `connect` (allowlisted in `lib/contact-reasons.ts`), which starts the message; anything else leaves it blank. |
 
 Home and About still differ. Repeat the name, enterprise cybersecurity context, positioning, and philosophy where needed for direct visitors. Home states the philosophy; About explains how it shows up in practice. Keep the expanded education, toolkit, writing excerpts, and personal interests on About. Keep the four security role cards, the leadership lists, the selected Work stories and the destination bento on Home.
 
@@ -52,9 +52,9 @@ Every professional statement on Home restates `lib/portfolio.ts` `roles` or the 
 | Field Notes tile | `/field-notes`: practical guides and frameworks |
 | Side Quests tile | `/side-quests`: independent projects, then Builder Academy for the deeper learning experience |
 | Secret Scanning Atlas sample | `/work/detector-coverage-atlas`: the existing case-study route, labeled as an independent project |
-| Get in touch | `/contact`: the conversation and contact options |
+| Get in touch | `/contact?reason=role`: the conversation and contact options |
 
-On About, the on-page links follow the section order and include **Work & writing**. The capability and career sections offer professional evidence paths. The writing section links directly to two illustrative guides and the relevant collections. The compact personal section comes near the end, followed by Start a conversation.
+On About, the on-page links follow the section order and include **Work & writing**. **The atlases** (`/about#atlases`) is where the atlas sites' "by Kristen Aing" credits land: what each atlas is, then Professional Work and Side Quests. The capability and career sections offer professional evidence paths. The writing section links directly to two illustrative guides and the relevant collections. The compact personal section comes near the end, followed by Start a conversation.
 
 Visitors can enter on any page. Preserve clear onward and return paths without requiring everyone to follow the same tour.
 

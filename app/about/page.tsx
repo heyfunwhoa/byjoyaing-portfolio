@@ -16,6 +16,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { OnThisPage } from "@/components/on-this-page";
 
+/** The atlas family, as each site describes itself. Only public sites get a link. */
+const atlasSites = [
+  {
+    name: "stack atlas",
+    href: "https://security-market-map.vercel.app/",
+    note: "The security and engineering world, mapped with sources: domains, categories and product profiles.",
+  },
+  {
+    name: "Secret Scanning Atlas",
+    href: "https://detector-coverage-atlas.vercel.app/",
+    note: "Which scanner finds which secret: detectors, connectors and matches, each with a source.",
+  },
+  {
+    name: "partner atlas",
+    href: null,
+    note: "Who covers which account, mapped with sources. An internal pilot on made-up data, so there is no public link yet.",
+  },
+] as const;
+
 const interestIcons = new Map([
   ["travel", Plane],
   ["music", Headphones],
@@ -69,6 +88,7 @@ export default function AboutPage() {
           { id: "career-progression", label: "Career & education" },
           { id: "technologies", label: "Tools & systems" },
           { id: "work-and-writing", label: "Work & writing" },
+          { id: "atlases", label: "The atlases" },
           { id: "beyond-work", label: "Beyond work" },
         ]}
       />
@@ -230,6 +250,46 @@ export default function AboutPage() {
             </Link>
           </li>
         </ul>
+      </section>
+
+      <section
+        id="atlases"
+        aria-labelledby="atlases-heading"
+        className="section-enter scroll-mt-24 border-b border-border py-8"
+      >
+        <h2 id="atlases-heading" className="font-display text-2xl">
+          The atlases
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
+          Research sites I built on my own time, in the same family as this one. Every claim links to its source.
+        </p>
+        <ul className="mt-5 divide-y divide-border border-y border-border">
+          {atlasSites.map((site) => (
+            <li key={site.name} className="py-4">
+              <h3 className="text-base font-semibold">
+                {site.href ? (
+                  <a href={site.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+                    {site.name}
+                  </a>
+                ) : (
+                  site.name
+                )}
+              </h3>
+              <p className="max-w-2xl text-sm leading-6 text-muted">{site.note}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 max-w-2xl text-sm leading-7 text-muted">
+          Came here from an atlas? The selling and coaching behind them is in{" "}
+          <Link href="/work" className="font-medium text-accent underline underline-offset-4">
+            Professional Work
+          </Link>
+          , and the rest of what I build is in{" "}
+          <Link href="/side-quests" className="font-medium text-accent underline underline-offset-4">
+            Side Quests
+          </Link>
+          .
+        </p>
       </section>
 
       <section

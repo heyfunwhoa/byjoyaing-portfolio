@@ -1,3 +1,4 @@
+import { UserPlus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { BrandAvatar } from "@/components/brand-avatar";
@@ -83,6 +84,18 @@ export function ConnectionCard({
           </p>
           <p id="linkedin-explanation" className="text-sm leading-6 text-muted">
             Opens my profile. You decide whether to send a connection request.
+          </p>
+          <a
+            href="/kristen-aing.vcf"
+            download="kristen-aing.vcf"
+            aria-describedby="save-contact-explanation"
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-border px-4 py-3 font-medium text-accent"
+          >
+            <UserPlus aria-hidden="true" focusable="false" strokeWidth={1.8} className="size-4 shrink-0" />
+            Save contact
+          </a>
+          <p id="save-contact-explanation" className="text-sm leading-6 text-muted">
+            Adds my name, website and LinkedIn to your phone&apos;s contacts.
           </p>
         </div>
         {employer?.contactUrl ? (
