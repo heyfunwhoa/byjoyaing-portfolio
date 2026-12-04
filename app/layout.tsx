@@ -1,6 +1,6 @@
 import { publicSiteOrigin } from "@/lib/site-origin";
 import { ThemeProvider } from "next-themes";
-import { ThemeSwitch } from "@/components/theme-switch";
+import { ThemeChoice } from "@/components/theme-choice";
 import { Mark } from "@/components/mark";
 import { VercelAnalytics } from "@/components/vercel-analytics";
 import { SiteHeader } from "@/components/site-header";
@@ -67,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
         <TooltipProvider>
           <a href="#main-content" className="skip-link">
             Skip to main content
@@ -114,7 +114,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 ))}
               </nav>
               <div className="flex flex-wrap items-center gap-3">
-                <ThemeSwitch />
+                <ThemeChoice />
                 <SocialLinks placement="footer" />
               </div>
               </div>
