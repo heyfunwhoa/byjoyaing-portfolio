@@ -65,8 +65,7 @@ test("Workshop readers can open the automotive landing, choose a section, and re
   await expect(main.getByRole("heading", { name: "Garage notes and repair experiences" })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
-  const theme = page.getByRole("switch", { name: "Dark appearance" });
-  await theme.click();
+  await page.getByRole("group", { name: "Color theme" }).getByRole("button", { name: "Dark" }).click();
   await expect(page.locator("html")).toHaveClass(/\bdark\b/);
   await main.getByRole("link", { name: /Back to the Workshop/ }).click();
   await expect(page).toHaveURL(/\/about\/workshop$/);
