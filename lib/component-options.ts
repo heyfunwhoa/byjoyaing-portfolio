@@ -1252,6 +1252,115 @@ export const componentOptions: ComponentOption[] = [
       "Account Signal Engine"
     ]
   },
+  {
+    "id": "mui-x-data-grid",
+    "name": "MUI X: Data Grid",
+    "purpose": "Work through large record sets with sorting, quick search, header filters and pagination in one grid.",
+    "availability": "Candidate",
+    "parts": [
+      "Data Grid",
+      "Header filters",
+      "Quick search",
+      "Pagination"
+    ],
+    "apps": [
+      "Secret Scanning Atlas",
+      "stack atlas",
+      "Account Signal Engine",
+      "GTM Revenue OS",
+      "Channel Territory Mapping",
+      "Portfolio Ops Runtime"
+    ],
+    "source": "https://mui.com/x/react-data-grid/",
+    "adoption": "Compare with the shadcn data table first (catalog `data`). The free Community package (MIT) covers sorting, filtering, column resizing and pagination. Row grouping, pivoting, charts integration, undo/redo and the AI assistant are Premium (commercial license). MUI X brings Material UI and Emotion styling into a Tailwind app, so adopt only when a grid need outgrows the existing table, and map tokens before shipping."
+  },
+  {
+    "id": "mui-x-radar",
+    "name": "MUI X: radar chart",
+    "purpose": "Compare two or more profiles across the same set of scored dimensions, such as scanner coverage by category.",
+    "availability": "Candidate",
+    "parts": [
+      "Radar chart",
+      "Multi-series overlay",
+      "Tooltip"
+    ],
+    "apps": [
+      "Secret Scanning Atlas",
+      "stack atlas"
+    ],
+    "source": "https://mui.com/x/react-charts/radar/",
+    "adoption": "Community package (@mui/x-charts, MIT). Use for a small number of series and dimensions only; filled areas exaggerate differences, so always pair it with a table of the exact values and source. No Pro license needed."
+  },
+  {
+    "id": "mui-x-sankey",
+    "name": "MUI X: Sankey flow",
+    "purpose": "Show how volume moves between stages or groups, such as partners to territories to accounts.",
+    "availability": "Candidate",
+    "parts": [
+      "Sankey chart",
+      "Node and link highlight",
+      "Tooltip"
+    ],
+    "apps": [
+      "Channel Territory Mapping",
+      "GTM Revenue OS"
+    ],
+    "source": "https://mui.com/x/react-charts/sankey/",
+    "adoption": "Pro plan (commercial license, about $299 per developer per year at the time of review). Price an MIT alternative such as visx or d3-sankey first. Keep a text or table summary of each flow; color alone must not carry meaning. Use fictional or approved data in demos."
+  },
+  {
+    "id": "mui-x-funnel",
+    "name": "MUI X: funnel chart",
+    "purpose": "Show stage-to-stage conversion for a pipeline or campaign with the drop-off between each step.",
+    "availability": "Candidate",
+    "parts": [
+      "Funnel chart",
+      "Stage labels",
+      "Tooltip"
+    ],
+    "apps": [
+      "GTM Revenue OS",
+      "Account Signal Engine"
+    ],
+    "source": "https://mui.com/x/react-charts/funnel/",
+    "adoption": "Pro plan (commercial license). A labeled horizontal bar chart from the free package often answers the same question. Show counts and conversion rates as text, define each stage, and never invent figures in demos."
+  },
+  {
+    "id": "mui-x-rich-tree-view",
+    "name": "MUI X: Rich Tree View",
+    "purpose": "Browse and reorganize a nested taxonomy, such as vendor categories, detector families or doc sections.",
+    "availability": "Candidate",
+    "parts": [
+      "Rich Tree View",
+      "Drag-and-drop reorder",
+      "Label editing",
+      "Selection"
+    ],
+    "apps": [
+      "stack atlas",
+      "Secret Scanning Atlas",
+      "Technical Docs Platform"
+    ],
+    "source": "https://mui.com/x/react-tree-view/",
+    "adoption": "Rich Tree View with drag-and-drop and label editing is in the Community package (MIT). Virtualization and lazy-loaded children are Pro. Overlaps catalog `visx-hierarchy`, which visualizes a tree; this one is for navigating and editing it. Verify keyboard arrows, type-ahead and focus return."
+  },
+  {
+    "id": "mui-x-scheduler",
+    "name": "MUI X: Scheduler (alpha)",
+    "purpose": "Plan events against people or resources in day, week, month and agenda views.",
+    "availability": "Candidate",
+    "parts": [
+      "Event calendar",
+      "Agenda view",
+      "Event timeline"
+    ],
+    "apps": [
+      "Interview dashboard",
+      "GTM Revenue OS"
+    ],
+    "source": "https://mui.com/x/react-scheduler/",
+    "adoption": "Released as an alpha in MUI X v9 (April 2026); MUI targeted a stable release for July 2026, so confirm current status before use. The event calendar (day, week, month, agenda, drag to move and resize) is Community. The event timeline and recurring events are Premium. Overlaps catalog `schedule`. A scheduler view is not calendar sync; define time zone and all-day behavior before connecting real calendars."
+  },
 ];
 export function optionsForApp(
   app: ComponentApp | "All",
