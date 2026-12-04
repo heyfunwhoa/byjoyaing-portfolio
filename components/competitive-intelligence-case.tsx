@@ -9,7 +9,6 @@ import { WorkCaseBreadcrumb } from "@/components/work-case-breadcrumb";
 import { CaseStudyContents } from "@/components/case-study-contents";
 import { ProjectKindLabel } from "@/components/project-kind-label";
 import { StatusBadge } from "@/components/status-badge";
-import { providers } from "@/lib/competitive-intelligence-demo";
 
 function Label({ index, children }: { index: string; children: string }) {
   return (
@@ -105,8 +104,6 @@ const layers = [
 ];
 
 export function CompetitiveIntelligenceCase() {
-  const reviewed = providers.filter((provider) => provider.lastReviewed !== "Not reviewed",
-  ).length;
   return (
     <PageMain>
       <section className="grid items-start gap-10 border-b border-border py-16 lg:grid-cols-2 lg:py-20">
@@ -114,8 +111,6 @@ export function CompetitiveIntelligenceCase() {
           <WorkCaseBreadcrumb slug="competitive-intelligence-engine" />
           <div className="flex flex-wrap items-center gap-3">
             <ProjectKindLabel slug="competitive-intelligence-engine" />
-            <p className="text-sm font-medium text-muted">Project 03</p>
-            <Label index="01">Competitive strategy and GTM systems</Label>
             <StatusBadge status="field" />
           </div>
           <div>
@@ -125,24 +120,21 @@ export function CompetitiveIntelligenceCase() {
             </h1>
           </div>
           <p className="max-w-xl text-base leading-7 text-muted">
-            For sellers answering technical comparison questions, I developed briefs and field guidance that connect a claim to its source and a useful discovery question. This example explores how Sales, Product, and Product Marketing could share that review process. The aim is to make expertise easier to reuse and help buyers understand the tradeoffs. Field briefs were used with teams; the monitoring workflow here is a design.
+            I wrote briefs that help sellers answer technical comparison questions: each claim tied to its source and a useful discovery question. This page shows how Sales, Product, and Product Marketing could keep those briefs current together.
           </p>
           <dl className="grid gap-4 text-sm sm:grid-cols-2">
             <div>
               <dt className="font-medium">Role</dt>
-              <dd className="mt-1 leading-6 text-muted">I wrote competitive briefs and taught the guidance; this page illustrates the proposed software workflow.</dd>
+              <dd className="mt-1 leading-6 text-muted">Wrote the briefs and taught the guidance.</dd>
             </div>
             <div>
               <dt className="font-medium">Stage</dt>
-              <dd className="mt-1 leading-6 text-muted">Field-system foundation. Monitoring is designed, not software in this repository.</dd>
+              <dd className="mt-1 leading-6 text-muted">Briefs used with teams. The monitoring workflow is a design.</dd>
             </div>
           </dl>
           <div className="flex flex-col gap-3 sm:flex-row">
             <a href="#workflow" className="inline-flex h-11 items-center justify-center rounded-md bg-accent px-5 text-sm font-medium text-accent-foreground">
               Explore the workflow
-            </a>
-            <a href="#architecture" className="inline-flex h-11 items-center justify-center rounded-md border border-border px-5 text-sm font-medium">
-              View technical architecture
             </a>
           </div>
         </div>
@@ -151,27 +143,12 @@ export function CompetitiveIntelligenceCase() {
             <p className="text-xs font-medium tracking-wide text-muted">Intelligence workspace</p>
             <p className="text-[11px] text-muted">Example data</p>
           </div>
-          <dl className="mt-4 grid grid-cols-3 gap-3 text-sm">
-            <div>
-              <dt className="text-muted">Example providers</dt>
-              <dd className="mt-1 text-2xl font-semibold">{providers.length}</dd>
-            </div>
-            <div>
-              <dt className="text-muted">Sources reviewed here</dt>
-              <dd className="mt-1 text-2xl font-semibold">{reviewed}</dd>
-            </div>
-            <div>
-              <dt className="text-muted">Live monitors</dt>
-              <dd className="mt-1 text-2xl font-semibold">0</dd>
-            </div>
-          </dl>
           <div className="mt-4 rounded-xl border border-border bg-background p-4 text-sm leading-6">
-            <p className="text-[11px] font-medium text-muted">Recent example</p>
-            <p className="mt-1 font-medium">TruffleHog · product capability</p>
-            <p className="mt-2 text-muted">An illustrative sentence pair, not a historical vendor change. Review status: needs a person.</p>
-            <p className="mt-2 text-muted">Available brief: Detection is not verification.</p>
+            <p className="text-[11px] font-medium text-muted">Sample brief</p>
+            <p className="mt-1 font-medium">Detection is not verification.</p>
+            <p className="mt-2 text-muted">TruffleHog · product capability. An illustrative change waiting on a person to review it.</p>
             <a href="#workflow" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-accent">
-              View details
+              Open the workflow
             </a>
           </div>
         </div>
@@ -179,12 +156,12 @@ export function CompetitiveIntelligenceCase() {
 
       <CaseStudyContents
         sections={[
-          { id: "guided-example", label: "See the example" },
-          { id: "outcomes-title", label: "Proposed measures" },
           { id: "problem-title", label: "Problem" },
           { id: "workflow", label: "Workflow" },
+          { id: "guided-example", label: "Practice" },
           { id: "architecture", label: "Architecture" },
           { id: "design-decisions", label: "Decisions" },
+          { id: "outcomes-title", label: "Proposed measures" },
         ]}
       />
 
@@ -192,7 +169,7 @@ export function CompetitiveIntelligenceCase() {
       <ProjectTechnologyStack slug="competitive-intelligence-engine" />
 
       <section className="border-b border-border py-16">
-        <Label index="02">The intelligence problem</Label>
+        <Label index="01">The intelligence problem</Label>
         <h2 id="problem-title" className="scroll-mt-24 mt-3 max-w-2xl font-display text-3xl leading-tight tracking-tight sm:text-5xl">
           Competitive knowledge changes. Static battlecards do not.
         </h2>
@@ -228,7 +205,7 @@ export function CompetitiveIntelligenceCase() {
         title="Explore the workflow"
         className="my-6"
       >
-        <Label index="03">Product experience</Label>
+        <Label index="02">Product experience</Label>
         <h2 className="mt-3 max-w-2xl font-display text-3xl leading-tight tracking-tight sm:text-5xl">
           From a competitor change to field execution.
         </h2>
@@ -244,7 +221,7 @@ export function CompetitiveIntelligenceCase() {
         <p className="text-xs font-semibold uppercase tracking-wide text-muted">Optional practice</p>
         <h2 className="mt-2 font-display text-2xl">Practice the evidence habit</h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-          The five-stage workflow above is the main interactive demonstration. This separate four-step exercise is an optional teaching example for inspecting a source, distinguishing interpretation, and drafting a field question. It does not update the workflow or approve a claim.
+          Four steps: read a source, separate it from interpretation, draft a field question. It does not update the workflow or approve a claim.
         </p>
         <PortfolioExample key="competitive-intelligence-engine" example={portfolioExamples["competitive-intelligence-engine"]} />
       </section>
@@ -254,7 +231,7 @@ export function CompetitiveIntelligenceCase() {
         title="Architecture and implementation"
         className="my-6"
       >
-        <Label index="04">System architecture</Label>
+        <Label index="03">System architecture</Label>
         <h2 className="mt-3 max-w-2xl font-display text-3xl leading-tight tracking-tight sm:text-5xl">
           How the intelligence system would work.
         </h2>
@@ -309,7 +286,7 @@ export function CompetitiveIntelligenceCase() {
         title="Design decisions and tradeoffs"
         className="my-6"
       >
-        <Label index="05">Product decisions</Label>
+        <Label index="04">Product decisions</Label>
         <h2 className="mt-3 max-w-2xl font-display text-3xl leading-tight tracking-tight sm:text-5xl">
           Designing for trustworthy intelligence.
         </h2>
@@ -351,7 +328,7 @@ export function CompetitiveIntelligenceCase() {
       </DisclosureSection>
 
       <section className="border-b border-border py-16">
-        <Label index="06">Outcomes and roadmap</Label>
+        <Label index="05">Outcomes and roadmap</Label>
         <h2 id="outcomes-title" className="scroll-mt-24 mt-3 max-w-2xl font-display text-3xl leading-tight tracking-tight sm:text-5xl">
           Measuring intelligence quality and field adoption.
         </h2>
@@ -377,7 +354,6 @@ export function CompetitiveIntelligenceCase() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <p className="mt-4 text-xs font-medium">Proposed. Not measured.</p>
             </article>
           ))}
         </div>
