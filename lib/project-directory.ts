@@ -199,12 +199,10 @@ const sources: DirectorySource[] = [
   {
     slug: "revenue-planning-simulator",
     categories: ["Revenue Strategy & Operations"],
-    role: "I built the planner so retention, expansion, and new ARR stay separate formulas.",
-    scope:
-      "The planner is a separate app. This page does not save a scenario or export a file.",
+    role: "I built the planner so retention, expansion, and new ARR stay separate.",
+    scope: "Separate app. This page does not save a scenario or export a file.",
     sampleNote: null,
-    technologies:
-      "Next.js, TypeScript, and Postgres in the separate planner. The formulas are deterministic.",
+    technologies: "Next.js, TypeScript, and Postgres. Deterministic formulas.",
     featuredOrder: null,
     preview: "note",
     demoUrl: null,
@@ -214,8 +212,7 @@ const sources: DirectorySource[] = [
     slug: "revenue-intelligence",
     categories: ["Revenue Strategy & Operations"],
     role: "I wrote the queries so win rate comes from the close, not the current stage.",
-    scope:
-      "The dashboard is a separate app. This page does not query a database.",
+    scope: "Separate app. This page does not query a database.",
     sampleNote: null,
     technologies: "Next.js and PostgreSQL in the separate dashboard.",
     featuredOrder: null,
@@ -226,12 +223,10 @@ const sources: DirectorySource[] = [
   {
     slug: "gtm-operating-plan",
     categories: ["Revenue Strategy & Operations"],
-    role: "I built the operating plan so a hiring change moves capacity and leaves bookings still.",
-    scope:
-      "The plan is a separate app. This page does not assign live accounts.",
+    role: "I built the plan so a hiring change moves capacity, not bookings.",
+    scope: "Separate app. This page does not assign live accounts.",
     sampleNote: null,
-    technologies:
-      "Next.js and PostgreSQL in the separate operating plan. Same capacity formulas as the planner.",
+    technologies: "Next.js and PostgreSQL. Same capacity formulas as the planner.",
     featuredOrder: null,
     preview: "note",
     demoUrl: null,
