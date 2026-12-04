@@ -127,7 +127,7 @@ const salesProfiles: Array<Omit<SalesProfile, keyof CapabilityFacts>> = [
     links: [
       {
         label: "Open the live catalog",
-        href: "https://detector-coverage-atlas.vercel.app/",
+        href: "https://secrets.kristenaing.com/",
       },
       {
         label: "Comparison example",

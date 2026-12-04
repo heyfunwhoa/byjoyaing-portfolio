@@ -22,7 +22,7 @@ const atlasSites = [
   {
     id: "stack",
     name: "stack atlas",
-    href: "https://security-market-map.vercel.app/",
+    href: "https://stack.kristenaing.com/",
     status: "Live",
     note: "The security and engineering world, mapped with sources: domains, categories and product profiles.",
     caseStudy: null,
@@ -30,7 +30,7 @@ const atlasSites = [
   {
     id: "scanning",
     name: "Secret Scanning Atlas",
-    href: "https://detector-coverage-atlas.vercel.app/",
+    href: "https://secrets.kristenaing.com/",
     status: "Live",
     note: "Which scanner finds which secret: detectors, connectors and matches, each with a source.",
     caseStudy: "/work/detector-coverage-atlas",
