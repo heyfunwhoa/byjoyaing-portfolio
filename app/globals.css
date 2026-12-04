@@ -340,23 +340,29 @@ body {
 .nav-interactive[aria-current]::after {
   transform: scaleX(1);
 }
-/* The open-orbit signature responds to intentional hover and keyboard focus only. */
-.nav-brand-mark svg {
-  transform-origin: center;
-  transition: transform 180ms ease-out;
+/* The joy. sun: in the header its rays turn once on load, and once more on intentional
+   hover or keyboard focus. The ring and dot never move. Still under reduced motion. */
+.joy-rays,
+.joy-rays-arrive {
+  transform-origin: 12px 12px;
+  transform-box: view-box;
 }
-.group\/brand:hover .nav-brand-mark svg,
-.group\/brand:focus-visible .nav-brand-mark svg {
-  transform: rotate(8deg) translateY(-1px);
+@media (prefers-reduced-motion: no-preference) {
+  .nav-brand-mark .joy-rays-arrive {
+    animation: joy-arrive 1400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .group\/brand:hover .nav-brand-mark .joy-rays,
+  .group\/brand:focus-visible .nav-brand-mark .joy-rays {
+    animation: joy-turn 900ms cubic-bezier(0.45, 0, 0.2, 1);
+  }
 }
-@media (prefers-reduced-motion: reduce) {
-  .nav-brand-mark svg {
-    transition: none;
-  }
-  .group\/brand:hover .nav-brand-mark svg,
-  .group\/brand:focus-visible .nav-brand-mark svg {
-    transform: none;
-  }
+@keyframes joy-arrive {
+  from { transform: rotate(-360deg); opacity: 0; }
+  to { transform: rotate(0deg); opacity: 1; }
+}
+@keyframes joy-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 @keyframes nav-panel-reveal {
   from { opacity: 0.92; transform: translateY(-0.35rem); }
@@ -523,6 +529,36 @@ details[open] > summary:not(:has(svg, [aria-hidden="true"]))::after {
 .page-art-dark { display: none; }
 html.dark .page-art-light { display: none; }
 html.dark .page-art-dark { display: block; }
+
+/* Page art: settles in on load, then sways once (all motion ends within 5s, WCAG 2.2.2). Focus-card icons settle in as they
+   scroll into view and tilt with the card's lift. Decorative only; all of it is off
+   under reduced motion (see docs/design/workbench-reuse.md motion contract). */
+@keyframes page-art-settle {
+  from { opacity: 0; transform: scale(0.94) rotate(-3deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes page-art-drift {
+  0%, 100% { transform: none; }
+  50% { transform: translateY(-5px) rotate(1.5deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-art {
+    animation:
+      page-art-settle 700ms cubic-bezier(.2,.7,.2,1) 120ms backwards,
+      page-art-drift 3.6s ease-in-out 900ms 1;
+  }
+  .art-nudge .page-art { animation: page-art-settle 700ms cubic-bezier(.2,.7,.2,1) backwards; }
+  @supports (animation-timeline: view()) {
+    .art-nudge .page-art {
+      animation: page-art-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+  .art-nudge { display: block; transition: transform 260ms cubic-bezier(.2,.7,.2,1); }
+  .card-lift:hover .art-nudge,
+  .card-lift:focus-visible .art-nudge { transform: rotate(-8deg) scale(1.06); }
+}
 
 /* Orbit illustrations follow the explicit site theme, not OS preference. */
 .orbit-art-dark { display: none; }
