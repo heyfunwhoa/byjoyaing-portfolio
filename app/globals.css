@@ -564,3 +564,24 @@ html.dark .page-art-dark { display: block; }
 .orbit-art-dark { display: none; }
 html.dark .orbit-art-light { display: none; }
 html.dark .orbit-art-dark { display: block; }
+
+/* Atlas family marks (components/atlas-marks.tsx). Values come from each atlas repo's
+   own tokens (converted from oklch to hex) so the marks match their sites in light and dark mode. */
+.atlas-mark {
+  --atlas-harbor: #1a3a48;
+  --atlas-copper: #b8621c;
+  --atlas-verified: #2f7d5b;
+  --atlas-indigo: #384593;
+  --atlas-plum: #6b2d5c;
+  --atlas-plum-soft: #f1e3ec;
+  --atlas-bronze: #8a6040;
+}
+html.dark .atlas-mark {
+  --atlas-harbor: #8fb8c9;
+  --atlas-copper: #e39a5c;
+  --atlas-verified: #6cc49a;
+  --atlas-indigo: #aeb8f2;
+  --atlas-plum: #e0a6d0;
+  --atlas-plum-soft: #3b2838;
+  --atlas-bronze: #d9a67a;
+}

@@ -15,23 +15,33 @@ import { Headphones, Palette, Plane, Wrench } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OnThisPage } from "@/components/on-this-page";
+import { AtlasMark } from "@/components/atlas-marks";
 
 /** The atlas family, as each site describes itself. Only public sites get a link. */
 const atlasSites = [
   {
+    id: "stack",
     name: "stack atlas",
     href: "https://security-market-map.vercel.app/",
+    status: "Live",
     note: "The security and engineering world, mapped with sources: domains, categories and product profiles.",
+    caseStudy: null,
   },
   {
+    id: "scanning",
     name: "Secret Scanning Atlas",
     href: "https://detector-coverage-atlas.vercel.app/",
+    status: "Live",
     note: "Which scanner finds which secret: detectors, connectors and matches, each with a source.",
+    caseStudy: "/work/detector-coverage-atlas",
   },
   {
+    id: "partner",
     name: "partner atlas",
     href: null,
-    note: "Who covers which account, mapped with sources. An internal pilot on made-up data, so there is no public link yet.",
+    status: "Internal pilot",
+    note: "Who covers which account, mapped with sources. It runs on made-up data, so there is no public link yet.",
+    caseStudy: null,
   },
 ] as const;
 
@@ -265,17 +275,30 @@ export default function AboutPage() {
         </p>
         <ul className="mt-5 divide-y divide-border border-y border-border">
           {atlasSites.map((site) => (
-            <li key={site.name} className="py-4">
-              <h3 className="text-base font-semibold">
-                {site.href ? (
-                  <a href={site.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
-                    {site.name}
-                  </a>
-                ) : (
-                  site.name
-                )}
-              </h3>
-              <p className="max-w-2xl text-sm leading-6 text-muted">{site.note}</p>
+            <li key={site.name} className="flex gap-3 py-4">
+              <span className="mt-2.5">
+                <AtlasMark atlas={site.id} />
+              </span>
+              <div className="min-w-0">
+                <h3 className="flex flex-wrap items-center gap-x-3 text-base font-semibold">
+                  {site.href ? (
+                    <a href={site.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+                      {site.name}
+                    </a>
+                  ) : (
+                    <span className="inline-flex min-h-11 items-center">{site.name}</span>
+                  )}
+                  <span className="text-xs font-medium text-muted">{site.status}</span>
+                </h3>
+                <p className="max-w-2xl text-sm leading-6 text-muted">{site.note}</p>
+                {site.caseStudy ? (
+                  <Link href={site.caseStudy} className="group mt-1 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">
+                    How I built it
+                    <span aria-hidden="true" className="nudge-link ml-1.5 inline-block">→</span>
+                    <span className="sr-only">: {site.name}</span>
+                  </Link>
+                ) : null}
+              </div>
             </li>
           ))}
         </ul>
