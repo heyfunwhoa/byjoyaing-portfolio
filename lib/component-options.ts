@@ -1342,7 +1342,7 @@ export const componentOptions: ComponentOption[] = [
       "Technical Docs Platform"
     ],
     "source": "https://mui.com/x/react-tree-view/",
-    "adoption": "Rich Tree View with drag-and-drop and label editing is in the Community package (MIT). Virtualization and lazy-loaded children are Pro. Overlaps catalog `visx-hierarchy`, which visualizes a tree; this one is for navigating and editing it. Verify keyboard arrows, type-ahead and focus return."
+    "adoption": "Rich Tree View with drag-and-drop and label editing is in the Community package (MIT). Virtualization and lazy-loaded children are Pro. Overlaps catalog `visx-hierarchy`, which visualizes a tree; this one is for navigating and editing it. Verify keyboard arrows, type-ahead and focus return. A native WAI-ARIA tree baseline with fictional categories lives in the Design Lab (components/design-lab/tree-view-comparison.tsx); MUI is still not installed."
   },
   {
     "id": "mui-x-scheduler",
@@ -1359,7 +1359,7 @@ export const componentOptions: ComponentOption[] = [
       "GTM Revenue OS"
     ],
     "source": "https://mui.com/x/react-scheduler/",
-    "adoption": "Released as an alpha in MUI X v9 (April 2026); MUI targeted a stable release for July 2026, so confirm current status before use. The event calendar (day, week, month, agenda, drag to move and resize) is Community. The event timeline and recurring events are Premium. Overlaps catalog `schedule`. A scheduler view is not calendar sync; define time zone and all-day behavior before connecting real calendars."
+    "adoption": "Released as an alpha in MUI X v9 (April 2026); MUI targeted a stable release for July 2026, so confirm current status before use. The event calendar (day, week, month, agenda, drag to move and resize) is Community. The event timeline and recurring events are Premium. Overlaps catalog `schedule`. A scheduler view is not calendar sync; define time zone and all-day behavior before connecting real calendars. A native week-grid and agenda baseline with fictional events lives in the Design Lab (components/design-lab/scheduler-comparison.tsx); MUI is still not installed."
   },
 ];
 export function optionsForApp(
