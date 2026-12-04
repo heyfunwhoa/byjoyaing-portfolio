@@ -312,15 +312,10 @@ export function ProjectsDirectory({
                 </details>
                 <Link
                   href={href}
-                  className="group/cta inline-flex min-h-11 items-center justify-between gap-3 rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="group inline-flex min-h-11 items-center justify-between gap-3 rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <span>{action.label}<span className="sr-only">: {project.title}</span></span>
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform duration-200 group-hover/cta:translate-x-0.5 group-focus-visible/cta:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover/cta:translate-x-0 motion-reduce:group-focus-visible/cta:translate-x-0"
-                  >
-                    →
-                  </span>
+                  <span aria-hidden="true" className="nudge-link">→</span>
                 </Link>
               </article>
             </li>
