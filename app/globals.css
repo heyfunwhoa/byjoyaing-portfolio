@@ -430,7 +430,9 @@ body:has([data-connect-page]) [data-site-chrome] {
     .rise-in {
       animation-delay: 0s;
       animation-timeline: view();
-      animation-range: entry calc(var(--rise-i, 0) * 6%) cover calc(18% + var(--rise-i, 0) * 6%);
+      /* Finish by the time the card is fully on screen. Ending inside `cover` left cards
+         near the bottom of short pages stuck half-faded, because they could never scroll far enough. */
+      animation-range: entry calc(var(--rise-i, 0) * 8%) entry 100%;
     }
   }
 
