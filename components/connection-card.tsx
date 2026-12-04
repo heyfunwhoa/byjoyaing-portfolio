@@ -104,7 +104,7 @@ export function ConnectionCard({
         ) : null}
         <details className="group w-full rounded-xl border border-border bg-card text-left">
           <summary className="min-h-12 cursor-pointer rounded-xl px-5 py-3 text-center font-medium">
-            <QrCode aria-hidden="true" focusable="false" strokeWidth={1.75} className="mr-2 inline-block size-4 align-[-0.15em]" />
+            <QrCode aria-hidden="true" focusable="false" strokeWidth={1.8} className="mr-2 inline-block size-4 align-[-0.15em]" />
             Show my QR code
           </summary>
           <div className="flex flex-col items-center gap-3 px-4 pb-5 text-center">
@@ -129,7 +129,7 @@ export function ConnectionCard({
               download={work ? "kristen-aing-work-qr.png" : "kristen-aing-qr.png"}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-3 font-medium text-accent underline underline-offset-4"
             >
-              <Download aria-hidden="true" focusable="false" strokeWidth={1.75} className="size-4 shrink-0" />
+              <Download aria-hidden="true" focusable="false" strokeWidth={1.8} className="size-4 shrink-0" />
               Save QR image
             </a>
           </div>

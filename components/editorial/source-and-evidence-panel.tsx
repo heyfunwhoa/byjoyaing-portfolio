@@ -39,7 +39,7 @@ export function SourceAndEvidencePanel({
     <aside aria-label="Evidence, sources and limitations" className="editorial-panel mt-8 bg-card p-5 sm:p-7">
       <p className="editorial-eyebrow text-accent">Evidence and limitations</p>
       <p className="mt-3 flex items-center gap-2 text-sm font-semibold">
-        <StatusIcon aria-hidden="true" focusable="false" strokeWidth={1.75} className="size-4 shrink-0 text-accent" />
+        <StatusIcon aria-hidden="true" focusable="false" strokeWidth={1.8} className="size-4 shrink-0 text-accent" />
         {evidenceLabels[status]}
       </p>
       {children ? <div className="editorial-prose mt-3 text-sm text-muted">{children}</div> : null}

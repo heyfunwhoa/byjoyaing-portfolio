@@ -12,5 +12,5 @@ const capabilityIcons: Record<string, LucideIcon> = {
 export function CapabilityIcon({ slug, className = "size-6" }: { slug: string; className?: string }) {
   const Icon = capabilityIcons[slug];
   if (!Icon) return null;
-  return <Icon aria-hidden="true" focusable="false" strokeWidth={1.75} className={`shrink-0 text-accent ${className}`} />;
+  return <Icon aria-hidden="true" focusable="false" strokeWidth={1.8} className={`shrink-0 text-accent ${className}`} />;
 }
