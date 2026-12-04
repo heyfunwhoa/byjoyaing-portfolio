@@ -1306,7 +1306,7 @@ export const componentOptions: ComponentOption[] = [
       "GTM Revenue OS"
     ],
     "source": "https://mui.com/x/react-charts/sankey/",
-    "adoption": "Pro plan (commercial license, about $299 per developer per year at the time of review). Price an MIT alternative such as visx or d3-sankey first. Keep a text or table summary of each flow; color alone must not carry meaning. Use fictional or approved data in demos."
+    "adoption": "Pro plan (commercial license, about $299 per developer per year at the time of review). Price an MIT alternative such as visx or d3-sankey first. Keep a text or table summary of each flow; color alone must not carry meaning. Use fictional or approved data in demos. A plain SVG baseline with fictional data lives in the Design Lab (components/design-lab/sankey-comparison.tsx); MUI is still not installed."
   },
   {
     "id": "mui-x-funnel",
@@ -1323,7 +1323,7 @@ export const componentOptions: ComponentOption[] = [
       "Account Signal Engine"
     ],
     "source": "https://mui.com/x/react-charts/funnel/",
-    "adoption": "Pro plan (commercial license). A labeled horizontal bar chart from the free package often answers the same question. Show counts and conversion rates as text, define each stage, and never invent figures in demos."
+    "adoption": "Pro plan (commercial license). A labeled horizontal bar chart from the free package often answers the same question. Show counts and conversion rates as text, define each stage, and never invent figures in demos. A plain SVG baseline with fictional data lives in the Design Lab (components/design-lab/funnel-comparison.tsx); MUI is still not installed."
   },
   {
     "id": "mui-x-rich-tree-view",
