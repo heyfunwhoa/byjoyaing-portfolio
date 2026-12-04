@@ -57,7 +57,7 @@ test("side quests offers one academy entry and no status pills; the revenue syst
   await expect(academy).toHaveAttribute("href", "/builder-academy");
   await expect(page.getByRole("heading", { name: "Account Signals" })).toBeVisible();
   await expect(page.getByText("Problem:").first()).toBeVisible();
-  await expect(page.getByText("Intended value:").first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "All featured" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Browse all side quests" })).toHaveAttribute("href", "/projects#directory");
   await expect(page.getByText("Prototype", { exact: true })).toHaveCount(0);
   await expect(page.locator("a[href*='gtm-revenue-os'], a[href*='vercel.app']")).toHaveCount(0);
@@ -96,7 +96,7 @@ test("side quests offers one academy entry and no status pills; the revenue syst
 });
 
 
-test("featured Side Quests distinguish interactive examples, case studies, and source links", async ({ page }) => {
+test("featured Side Quests distinguish interactive examples and case studies", async ({ page }) => {
   await page.goto("/side-quests");
   const links = page.getByRole("list", { name: "Featured builds", exact: true });
   const examples = links.getByRole("link", { name: /^Try the interactive example for / });
@@ -110,7 +110,6 @@ test("featured Side Quests distinguish interactive examples, case studies, and s
   await expect(page.locator("#guided-example")).toHaveAttribute("open", "");
   await page.goBack();
   await expect(links.getByRole("link", { name: /^Read the case study for / })).toHaveAttribute("href", "/work/a-keys-day");
-  await expect(page.getByRole("link", { name: /View stack atlas source on GitHub/ })).toHaveAttribute("target", "_blank");
 });
 
 
