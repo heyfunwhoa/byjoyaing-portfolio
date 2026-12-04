@@ -14,6 +14,9 @@ import { FeedbackPatternComparison } from "@/components/design-lab/feedback-patt
 import { AccountWorkflowWorkbench } from "@/components/design-lab/account-workflow-workbench";
 import { FormPatternComparison } from "@/components/design-lab/form-pattern-comparison";
 import { DataDisplayComparison } from "@/components/design-lab/data-display-comparison";
+import { RadarComparison } from "@/components/design-lab/radar-comparison";
+import { FunnelComparison } from "@/components/design-lab/funnel-comparison";
+import { SankeyComparison } from "@/components/design-lab/sankey-comparison";
 import { DashboardCompositionComparison } from "@/components/design-lab/dashboard-composition-comparison";
 import { NavigationPatternComparison } from "@/components/design-lab/navigation-pattern-comparison";
 import { ProjectDiscoveryComparison } from "@/components/design-lab/project-discovery-comparison";
@@ -180,6 +183,9 @@ export default function DesignLabPage() {
         <div id="guided-data-display" className="scroll-mt-24">
           <DataDisplayComparison />
         </div>
+        <RadarComparison />
+        <FunnelComparison />
+        <SankeyComparison />
         <div id="guided-dashboard" className="scroll-mt-24">
           <DashboardCompositionComparison />
         </div>
