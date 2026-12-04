@@ -1289,7 +1289,7 @@ export const componentOptions: ComponentOption[] = [
       "stack atlas"
     ],
     "source": "https://mui.com/x/react-charts/radar/",
-    "adoption": "Community package (@mui/x-charts, MIT). Use for a small number of series and dimensions only; filled areas exaggerate differences, so always pair it with a table of the exact values and source. No Pro license needed."
+    "adoption": "Community package (@mui/x-charts, MIT). Use for a small number of series and dimensions only; filled areas exaggerate differences, so always pair it with a table of the exact values and source. No Pro license needed. A plain SVG baseline with fictional data lives in the Design Lab (components/design-lab/radar-comparison.tsx) for comparison; MUI is still not installed."
   },
   {
     "id": "mui-x-sankey",
