@@ -13,19 +13,18 @@ import {
 } from "@/lib/project-directory";
 import { projectAction } from "@/lib/project-presentation";
 import Link from "next/link";
-import { FileText, Play } from "lucide-react";
+import { BookOpenText, FileText, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { StackLogos, type StackLogo } from "@/components/stack-logos";
 
 /** Project marks from the stack atlas brand guide (public/brand/logos). */
 const projectMarks: Record<string, string | undefined> = {
   "detector-coverage-atlas": "/brand/logos/secret-scanning-atlas-mark.svg",
+  "account-intelligence": "/brand/logos/account-signals-mark.svg",
 };
 
 type QuestCard = {
   slide: FeaturedSlide;
   problem: string;
-  stack: readonly StackLogo[];
   preview: DirectoryPreview;
 };
 
@@ -38,7 +37,6 @@ function cardsFor(slides: readonly FeaturedSlide[]): QuestCard[] {
       {
         slide,
         problem: project.problem.summary,
-        stack: directory.stack ?? [],
         preview: directory.preview,
       },
     ];
@@ -127,13 +125,13 @@ export function FeaturedSideQuestStrip({
                 className="w-[min(22rem,85%)] min-w-0 shrink-0 snap-start sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.7rem)]"
               >
                 <article className="card-lift editorial-panel flex h-full max-w-full min-w-0 flex-col overflow-hidden bg-surface-sage p-5 sm:p-6">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="flex items-center gap-2 font-display text-xl leading-tight tracking-tight">
+                  <h3 className="flex items-center gap-2.5 font-display text-xl leading-tight tracking-tight">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex w-6 shrink-0 text-muted"
+                    >
                       {projectMarks[card.slide.id] ? (
-                        <span
-                          aria-hidden="true"
-                          className="inline-flex w-6 shrink-0"
-                        >
+                        <>
                           <Image
                             src={projectMarks[card.slide.id]!}
                             alt=""
@@ -153,17 +151,23 @@ export function FeaturedSideQuestStrip({
                             unoptimized
                             className="page-art-dark h-6 w-6"
                           />
-                        </span>
-                      ) : null}
-                      <Link
-                        href={card.slide.href}
-                        className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-                      >
-                        {card.slide.title}
-                      </Link>
-                    </h3>
-                    <StackLogos stack={card.stack} className="mt-1 shrink-0" />
-                  </div>
+                        </>
+                      ) : (
+                        // No joy. family mark (A Key's Day stays Truffle-branded): a plain 1.8 line icon.
+                        <BookOpenText
+                          size={24}
+                          strokeWidth={1.8}
+                          focusable="false"
+                        />
+                      )}
+                    </span>
+                    <Link
+                      href={card.slide.href}
+                      className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    >
+                      {card.slide.title}
+                    </Link>
+                  </h3>
                   <p className="mt-3 text-sm leading-6">
                     <span className="font-medium">Problem: </span>
                     {card.problem}
@@ -180,6 +184,7 @@ export function FeaturedSideQuestStrip({
                   >
                     <ActionIcon
                       size={16}
+                      strokeWidth={1.8}
                       className="shrink-0"
                       aria-hidden="true"
                       focusable="false"

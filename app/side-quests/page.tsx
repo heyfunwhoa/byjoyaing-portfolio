@@ -87,19 +87,26 @@ export default function SideQuestsPage() {
         aria-labelledby="academy-entry-title"
         className="border-b border-border py-12"
       >
-        <p className="editorial-eyebrow text-accent">Learning experiences</p>
-        <h2 id="academy-entry-title" className="mt-2 font-display text-3xl">
-          Builder Academy
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          {academyEntry.summary}
-        </p>
-        <Link
-          href="/builder-academy"
-          className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
-        >
-          Open Builder Academy
-        </Link>
+        <div className="flex items-start gap-5">
+          <span aria-hidden="true" className="art-nudge hidden w-16 shrink-0 sm:block">
+            <OrbitStudyIllustration variant="academy" />
+          </span>
+          <div>
+            <p className="editorial-eyebrow text-accent">Learning experiences</p>
+            <h2 id="academy-entry-title" className="mt-2 font-display text-3xl">
+              Builder Academy
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+              {academyEntry.summary}
+            </p>
+            <Link
+              href="/builder-academy"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
+            >
+              Open Builder Academy
+            </Link>
+          </div>
+        </div>
       </section>
 
       <section

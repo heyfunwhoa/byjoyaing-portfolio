@@ -9,6 +9,12 @@ import { WorkCaseBreadcrumb } from "@/components/work-case-breadcrumb";
 import { CaseStudyContents } from "@/components/case-study-contents";
 import { ProjectKindLabel } from "@/components/project-kind-label";
 import { StatusBadge } from "@/components/status-badge";
+import { Activity, BadgeCheck, FileCheck, ListFilter, UserCheck, Users, type LucideIcon } from "lucide-react";
+
+/** Decorative card icons: 1.8 stroke and round caps to match the joy. mark. */
+function CardIcon({ icon: Icon }: { icon: LucideIcon }) {
+  return <Icon size={22} strokeWidth={1.8} className="text-accent" aria-hidden="true" focusable="false" />;
+}
 
 function Label({ index, children }: { index: string; children: string }) {
   return (
@@ -185,7 +191,7 @@ export function CompetitiveIntelligenceCase() {
             </ul>
           </div>
           <svg aria-hidden="true" viewBox="0 0 48 120" className="mx-auto hidden h-28 w-12 text-muted lg:block">
-            <path d="M4 60h40M32 48l12 12-12 12" fill="none" stroke="currentColor" strokeWidth="1.25" />
+            <path d="M4 60h40M32 48l12 12-12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <div className="rounded-2xl border border-border bg-card p-5">
             <h3 className="text-sm font-medium text-accent">Designed</h3>
@@ -291,16 +297,17 @@ export function CompetitiveIntelligenceCase() {
           Designing for trustworthy intelligence.
         </h2>
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
-          {[
-            ["Evidence before interpretation", "A claim keeps the original source and the review date. A sentence without those two is not ready for the field.",
+          {([
+            [FileCheck, "Evidence before interpretation", "A claim keeps the original source and the review date. A sentence without those two is not ready for the field.",
             ],
-            ["A person approves the guidance", "Change detection can point at a diff. It cannot approve what a seller is allowed to say.",
+            [UserCheck, "A person approves the guidance", "Change detection can point at a diff. It cannot approve what a seller is allowed to say.",
             ],
-            ["A short list before broad coverage", "Start with a few providers and sources that can be checked. An empty cell stays empty.",
+            [ListFilter, "A short list before broad coverage", "Start with a few providers and sources that can be checked. An empty cell stays empty.",
             ],
-          ].map(([title, body]) => (
+          ] as const).map(([icon, title, body]) => (
             <article key={title} className="rounded-2xl border border-border bg-card p-5">
-              <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
+              <CardIcon icon={icon} />
+              <h3 className="mt-3 text-lg font-semibold tracking-tight">{title}</h3>
               <p className="mt-3 text-sm leading-6 text-muted">{body}</p>
             </article>
           ))}
@@ -336,21 +343,22 @@ export function CompetitiveIntelligenceCase() {
           Proposed success criteria. Nothing below has been measured in this repository.
         </p>
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
-          {[
-            ["System reliability", ["Source monitoring coverage", "Change detection latency", "Evidence completeness",
+          {([
+            [Activity, "System reliability", ["Source monitoring coverage", "Change detection latency", "Evidence completeness",
               ],
             ],
-            ["Intelligence quality", ["Time to human review", "Percentage of findings approved", "Battlecard freshness",
+            [BadgeCheck, "Intelligence quality", ["Time to human review", "Percentage of findings approved", "Battlecard freshness",
               ],
             ],
-            ["Field adoption", ["Brief usage", "Field feedback submissions", "Competitive opportunity usage",
+            [Users, "Field adoption", ["Brief usage", "Field feedback submissions", "Competitive opportunity usage",
               ],
             ],
-          ].map(([title, items]) => (
-            <article key={title as string} className="rounded-2xl border border-border p-5">
-              <h3 className="text-sm font-medium text-muted">{title as string}</h3>
+          ] as const).map(([icon, title, items]) => (
+            <article key={title} className="rounded-2xl border border-border p-5">
+              <CardIcon icon={icon} />
+              <h3 className="mt-3 text-sm font-medium text-muted">{title}</h3>
               <ul className="mt-3 space-y-2 text-sm leading-6">
-                {(items as string[]).map((item) => (
+                {items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
