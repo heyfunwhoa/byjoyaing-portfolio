@@ -150,12 +150,46 @@ Home retains its approved portrait at `/brand/avatar/home-portrait.webp`. About 
 
 - Use `joy.` as a recognizable **personal signature**, paired with readable “Kristen Aing” where identity clarity matters.
 - **Signature mark (December 2026): the joy. sun.** The original open-orbit ring keeps its bronze dot at the opening and gains five short rays that curve as if turning. Geometry lives in `components/mark.tsx` (24px grid, 1.8 stroke, round caps). The ring and the dot never move. In the header only, the rays make one turn on page load (1.4s) and one more on intentional hover or keyboard focus (0.9s); under `prefers-reduced-motion: reduce` the mark is completely still. The rays never spin continuously, so the mark is never mistaken for a loading indicator. The favicon (`app/icon.tsx`) uses the same sun in bronze on ivory.
-- **Project family.** Independent builds can carry their own mark while sharing the bronze dot, the 1.8 stroke and Geist. The project mark is an open rounded tile with the dot in its open corner and a project symbol inside: **stack atlas** (formerly the Security Market Map) uses three stacked lanes, **secret scanning atlas** a key. Project names are lowercase; “Kristen Aing” stays capitalized in every endorsement (“by Kristen Aing”). Projects keep their own functional palettes; only the bronze dot is shared.
+- **Project family.** Independent builds can carry their own mark while sharing the bronze dot, the 1.8 stroke and Geist. The project mark is an open rounded tile with the dot in its open corner and a project symbol inside: **stack atlas** (formerly the Security Market Map) uses three stacked lanes, **secret scanning atlas** a key, and **partner atlas** two overlapping circles. See [Atlas family](#atlas-family). Project names are lowercase; “Kristen Aing” stays capitalized in every endorsement (“by Kristen Aing”). Projects keep their own functional palettes; only the bronze dot is shared.
 - The current topographic/engraved portrait is an existing visual exploration, **not a mandatory future brand asset**.
 - Favor original diagrams, product screenshots, source artifacts, systems maps, and intentional editorial compositions over stock photos or fabricated app mockups.
 - Keep shape language simple: measured rounded panels, fine borders, aligned grids and generous whitespace. Avoid decorative clutter, gratuitous shadows and over-animated transitions.
 - Motion must aid understanding and honor `prefers-reduced-motion`.
 - Institution marks identify education providers. Preserve their supplied proportions and colors, pair them with readable institution and credential text, and retain qualifications such as “in progress.” Their colors belong to the marks, not new joy. palette tokens. See the [education asset provenance](../../public/logos/education/README.md).
+
+### Atlas family
+
+The atlases are kristenaing.com's project sites: **stack atlas** (`heyfunwhoa/security-market-map`), **Secret Scanning Atlas** (`heyfunwhoa/detector-coverage-atlas`) and **partner atlas** (`heyfunwhoa/channel-territory-mapping`). Each repo keeps a short brand page for its own details. This section holds the rules they share.
+
+- **Shared base:** kristenaing.com's page, text, card, border and dark-mode colors, Geist and Geist Mono, and the System / Light / Dark appearance control.
+- **One accent per atlas:** stack atlas is harbor blue, Secret Scanning Atlas is indigo, partner atlas is plum. An atlas never borrows another's accent.
+- **Mark:** an open rounded tile on the 24px grid with a 1.8 stroke and round caps, a project symbol inside, and the **bronze dot** (r 1.75) at the open corner. The bronze dot is the only element every mark shares, and it appears only in marks and beside the "by Kristen Aing" credit.
+- **Names:** lowercase in product UI. "Kristen Aing" stays capitalized in every endorsement.
+
+Known gap (December 2026): Secret Scanning Atlas draws its dot in the text color, not bronze, and defines no bronze token. Fix it in that repo.
+
+### Icon vocabulary
+
+Interface icons across kristenaing.com and the atlases follow one rule. They use the marks' grammar (24px grid, **1.8 stroke**, round caps and joins) and carry **no bronze dot and no open tile**, which stay reserved for identity marks. Icons sit beside visible text and are decorative (`aria-hidden`). The label carries the meaning. Source: the installed `lucide-react` at `strokeWidth={1.8}`, in the current text or accent color. Don't use shapes that echo a family mark: overlapping circles (partner atlas), stacked lanes (stack atlas) or an open ring (the joy. sun). Lucide ships no brand logos, so don't draw third-party logos as icons.
+
+Each meaning gets one icon, and each icon gets one meaning:
+
+| Meaning | Icon | Where | Status |
+| --- | --- | --- | --- |
+| People | `UsersRound` | Anywhere evidence is grouped by People, Strategy, Systems | Approved December 2026, not yet in use |
+| Strategy | `Route` | Same | Approved December 2026, not yet in use |
+| Systems | `Blocks` | Same | Approved December 2026, not yet in use |
+| Sample data / illustrative | `FlaskConical` | Synthetic figures, "Illustrative model" evidence | Proposed in #448 and #449 |
+| Used in practice | `Briefcase` | Evidence status | Proposed in #449 |
+| Exploring | `Compass` | Evidence status | Proposed in #449 |
+| Opens another site | Keyline `ArrowUpRight` | External source links, with "(opens in a new tab)" for screen readers | Proposed in #449 |
+| Next / go | `→` with `.nudge-link` | Card and section links | In use |
+| Revenue, Accounts, Enablement, Customer, Technical | `ChartLine`, `Building2`, `GraduationCap`, `MessagesSquare`, `Cpu` | Project categories | Proposed in #448 |
+| Planning, Coverage, Pipeline review | `Calculator`, `Map`, `Funnel` | GTM Revenue OS workflows | Proposed in #448 |
+
+| GTM Engineering, Revenue Operations, AI Product and Systems | `Workflow`, `Gauge`, `BrainCircuit` | Capabilities (Revenue Strategy and Sales Enablement reuse `ChartLine` and `GraduationCap`) | Proposed in #449 |
+
+Before adding an icon, check this table. Reuse the existing icon for the same meaning, and don't give a listed icon a second meaning (for example, `Workflow` is GTM Engineering, so it can't also mean Systems). Add new meanings here in the same PR.
 
 ### Celestial geometry
 
