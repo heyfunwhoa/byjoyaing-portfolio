@@ -159,14 +159,14 @@ Home retains its approved portrait at `/brand/avatar/home-portrait.webp`. About 
 
 ### Atlas family
 
-The atlases are kristenaing.com's project sites: **stack atlas** (`heyfunwhoa/security-market-map`), **Secret Scanning Atlas** (`heyfunwhoa/detector-coverage-atlas`) and **partner atlas** (`heyfunwhoa/channel-territory-mapping`). Each repo keeps a short brand page for its own details. This section holds the rules they share.
+The atlases are kristenaing.com's project sites: **stack atlas** (`heyfunwhoa/security-market-map`), **Secret Scanning Atlas** (`heyfunwhoa/secret-scanning-atlas`, formerly `detector-coverage-atlas`) and **partner atlas** (`heyfunwhoa/channel-territory-mapping`). Each repo keeps a short brand page for its own details. This section holds the rules they share.
 
 - **Shared base:** kristenaing.com's page, text, card, border and dark-mode colors, Geist and Geist Mono, and the System / Light / Dark appearance control.
 - **One accent per atlas:** stack atlas is harbor blue, Secret Scanning Atlas is indigo, partner atlas is plum. An atlas never borrows another's accent.
 - **Mark:** an open rounded tile on the 24px grid with a 1.8 stroke and round caps, a project symbol inside, and the **bronze dot** (r 1.75) at the open corner. The bronze dot is the only element every mark shares, and it appears only in marks and beside the "by Kristen Aing" credit.
 - **Names:** lowercase in product UI. "Kristen Aing" stays capitalized in every endorsement.
 
-Known gap (December 2026): Secret Scanning Atlas draws its dot in the text color, not bronze, and defines no bronze token. Fix it in that repo.
+Known gap (December 2026): Secret Scanning Atlas drew its dot in the text color, not bronze. The fix is proposed in heyfunwhoa/secret-scanning-atlas#505. Light bronze is #8a6040 in every repo. Dark bronze differs: stack atlas and Secret Scanning Atlas use `oklch(0.762 0.084 61.8)`, partner atlas uses `oklch(0.804 0.051 66.0)`.
 
 ### Icon vocabulary
 
