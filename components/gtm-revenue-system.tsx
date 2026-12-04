@@ -39,7 +39,7 @@ export function GtmRevenueSystem({ current }: { current?: string }) {
               className={`relative rounded-xl border bg-background p-4 ${here ? "border-accent" : "border-border"}`}
             >
               <p className="flex items-center gap-2 text-xs font-medium text-muted">
-                <Icon aria-hidden="true" focusable="false" className="size-4 shrink-0" strokeWidth={1.75} />
+                <Icon aria-hidden="true" focusable="false" className="size-4 shrink-0" strokeWidth={1.8} />
                 {workflow.name}
               </p>
               <p className="mt-2 text-sm leading-6">{workflow.detail}</p>

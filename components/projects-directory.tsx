@@ -186,7 +186,7 @@ export function ProjectsDirectory({
                     : "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border border-border bg-card px-3 py-2 text-sm font-medium hover:border-accent"
                 }
               >
-                <Icon aria-hidden="true" focusable="false" className="size-4 shrink-0" strokeWidth={1.75} />
+                <Icon aria-hidden="true" focusable="false" className="size-4 shrink-0" strokeWidth={1.8} />
                 {categoryLabel(item)}
               </button>
             );

@@ -18,7 +18,7 @@ export function SampleDataNote({
         aria-hidden="true"
         focusable="false"
         className="mt-0.5 size-3.5 shrink-0"
-        strokeWidth={1.75}
+        strokeWidth={1.8}
       />
       <span>
         <span className="font-medium text-foreground">Sample data.</span>{" "}
