@@ -46,7 +46,7 @@ export const lifecycleStages = [
 export type DirectoryPreview =
   "atlas" | "competitive" | "account" | "keys-day" | "note";
 
-/** Technology logos a card may show; see components/stack-logos.tsx. */
+/** Stack keys recorded per project. Featured cards no longer draw them as logos; the case study names the stack. */
 export type StackLogo =
   "nextjs" | "react" | "typescript" | "html" | "css" | "javascript";
 

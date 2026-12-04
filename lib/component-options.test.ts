@@ -13,7 +13,7 @@ test("curated options retain valid destinations and official source links", () =
     componentOptions.length,
   );
   for (const option of componentOptions) {
-    assert.ok(["ui.shadcn.com", "visx.airbnb.tech", "caliperui.site", "prestigeui.com", "github.com", "kenney.nl", "twinery.org", "motioncanvas.io", "ffmpeg.org", "www.remotion.dev", "h5p.org", "motion.dev", "www.radix-ui.com", "animate-ui.com", "developer.mozilla.org"].includes(new URL(option.source).hostname));
+    assert.ok(["ui.shadcn.com", "visx.airbnb.tech", "caliperui.site", "prestigeui.com", "github.com", "kenney.nl", "twinery.org", "motioncanvas.io", "ffmpeg.org", "www.remotion.dev", "h5p.org", "motion.dev", "www.radix-ui.com", "animate-ui.com", "developer.mozilla.org", "mui.com"].includes(new URL(option.source).hostname));
     assert.ok(option.apps.length > 0);
     assert.ok(option.apps.every((app) => componentApps.includes(app)));
   }
@@ -154,4 +154,25 @@ test("native learning territories retain source IDs without unmaintained native 
   assert.ok(option);
   assert.equal(option.availability, "Available here");
   assert.match(option.adoption, /native HTML buttons/i);
+});
+
+test("MUI X options stay uninstalled candidates with license tiers stated", () => {
+  const mui = componentOptions.filter((option) => option.id.startsWith("mui-x-"));
+  assert.equal(mui.length, 6);
+  for (const option of mui) {
+    assert.equal(option.availability, "Candidate");
+    assert.equal(new URL(option.source).hostname, "mui.com");
+    assert.match(option.adoption, /Community|Pro|Premium/);
+  }
+  const root = new URL("../", import.meta.url);
+  const manifest = JSON.parse(readFileSync(new URL("package.json", root), "utf8"));
+  const deps = { ...manifest.dependencies, ...manifest.devDependencies };
+  assert.ok(Object.keys(deps).every((name) => !name.startsWith("@mui/")));
+  for (const id of ["mui-x-sankey", "mui-x-funnel"])
+    assert.match(componentOptions.find((option) => option.id === id)!.adoption, /Pro plan/);
+  assert.deepEqual(
+    optionsForApp("Channel Territory Mapping", "sankey", "Candidate").map((option) => option.id),
+    ["mui-x-sankey"],
+  );
+  assert.ok(optionsForApp("Secret Scanning Atlas", "radar").some((option) => option.id === "mui-x-radar"));
 });
