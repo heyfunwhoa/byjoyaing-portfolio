@@ -1,40 +1,120 @@
 "use client";
 
 import { useState } from "react";
+import { WorkshopCar } from "./workshop-car";
 
 const systems = [
-  { name: "Suspension", detail: "How struts, control arms, springs and bushings work together to support ride and handling.", x: 82, y: 91 },
-  { name: "Engine", detail: "Understanding lubrication, cooling and preventive maintenance.", x: 258, y: 70 },
-  { name: "Transmission", detail: "Learning how power reaches the wheels and why fluid condition matters.", x: 165, y: 107 },
-  { name: "Braking", detail: "Understanding braking components, wear and when professional inspection is needed.", x: 240, y: 128 },
+  {
+    name: "Suspension",
+    detail:
+      "Springs, dampers and control arms connect the wheels to the body and help the tires stay in contact with the road over bumps.",
+    x: 59,
+    y: 45,
+    leader: "M59 45V62L76.5 87",
+    outline: "M64.5 99L76.5 87L88.5 99M76.5 87v27M67 114h19",
+  },
+  {
+    name: "Engine",
+    detail:
+      "The engine makes the power that moves the car. Oil reduces friction between moving parts, and the cooling system carries heat away.",
+    x: 264,
+    y: 45,
+    leader: "M264 45v23l-12 22",
+    outline: "M236 90h24l11 7v10h-39V97h4zM243 90v-5h11v5M241 98h16m-16 4h10",
+  },
+  {
+    name: "Transmission",
+    detail:
+      "The transmission carries power from the engine toward the driven wheels and changes the relationship between engine speed and wheel speed.",
+    x: 153,
+    y: 149,
+    leader: "M153 149v-21l20-16",
+    outline: "M229 106h-25l-14-8h-20l-12 8 12 8h20l14-8M158 106h-41",
+  },
+  {
+    name: "Braking",
+    detail:
+      "At a disc brake, pads squeeze a rotor that spins with the wheel. The friction slows the wheel and helps stop the car.",
+    x: 278,
+    y: 149,
+    leader: "M278 149h-14l-17-22",
+    outline:
+      "M247.8 116.6a11 11 0 1 0-22 0 11 11 0 0 0 22 0ZM243 107.5l6 1 2 8-5 3",
+  },
 ] as const;
 
 export function WorkshopExplorer() {
   const [active, setActive] = useState(0);
   const selected = systems[active];
+
   return (
-    <div className="mt-5 min-w-0 rounded-xl border border-border bg-background p-3 sm:p-4">
-      <p className="text-sm font-semibold">Explore automotive systems</p>
-      <div className="relative mt-3 aspect-[16/9] w-full">
-        <svg aria-hidden="true" viewBox="0 0 320 180" className="absolute inset-0 h-full w-full">
-          <g stroke="currentColor" strokeWidth="1.6" fill="none" strokeLinejoin="round">
-            <path d="M30 99 65 81 111 75 139 40H218L259 77 286 94V125H30Z" fill="var(--surface-mist)"/>
-            <path d="M122 75 146 48H211L244 75Z"/>
-            <circle cx="82" cy="126" r="24" fill="var(--card)"/><circle cx="82" cy="126" r="12"/>
-            <circle cx="240" cy="126" r="24" fill="var(--card)"/><circle cx="240" cy="126" r="12"/>
+    <div className="min-w-0 rounded-xl border border-border bg-card p-3 sm:p-4">
+      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-border bg-background">
+        <WorkshopCar className="absolute inset-0 h-full w-full text-muted">
+          <g fill="none" stroke="var(--border)" strokeWidth="1">
+            <path d="M37 153H283M37 158H283" />
           </g>
-          {systems.map((item,i)=><circle key={item.name} cx={item.x} cy={item.y} r={active===i?14:9} fill="var(--accent)" opacity={active===i?.35:.15}/>)}
-        </svg>
-        {systems.map((item,i)=><button key={item.name} type="button" aria-label={`${i+1}: Inspect ${item.name}`} aria-pressed={active===i} onClick={()=>setActive(i)} className="absolute grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-input bg-card text-xs font-semibold aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-foreground" style={{left:item.x/320*100+"%",top:item.y/180*100+"%"}}>{i+1}</button>)}
+          <g
+            data-active-system={selected.name}
+            fill="none"
+            stroke="var(--accent)"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d={selected.leader} strokeWidth="1.5" strokeDasharray="3 4" />
+            <path d={selected.outline} strokeWidth="3" />
+          </g>
+        </WorkshopCar>
+        {systems.map((item, index) => (
+          <button
+            key={item.name}
+            type="button"
+            aria-label={`${index + 1}: Inspect ${item.name}`}
+            aria-pressed={active === index}
+            onClick={() => setActive(index)}
+            className="absolute grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-input bg-card text-xs font-semibold hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-foreground"
+            style={{
+              left: `${(item.x / 320) * 100}%`,
+              top: `${(item.y / 180) * 100}%`,
+            }}
+          >
+            {index + 1}
+          </button>
+        ))}
       </div>
-      <div role="group" aria-label="Automotive learning topics" className="mt-2 grid grid-cols-2 gap-2">
-        {systems.map((item,i)=><button key={item.name} type="button" aria-pressed={active===i} onClick={()=>setActive(i)} className="min-h-11 break-words rounded-md border border-input px-2 py-2 text-sm font-medium aria-pressed:border-accent aria-pressed:bg-surface-dusk">{item.name}</button>)}
+
+      <div
+        role="group"
+        aria-label="Automotive learning topics"
+        className="mt-3 grid grid-cols-2 gap-2"
+      >
+        {systems.map((item, index) => (
+          <button
+            key={item.name}
+            type="button"
+            aria-pressed={active === index}
+            onClick={() => setActive(index)}
+            className="flex min-h-11 items-center gap-2 rounded-md border border-input px-2 py-2 text-left text-sm font-medium hover:border-accent aria-pressed:border-accent aria-pressed:bg-surface-dusk sm:px-3"
+          >
+            <span aria-hidden="true" className="font-mono text-xs text-muted">
+              {index + 1}
+            </span>
+            {item.name}
+          </button>
+        ))}
       </div>
-      <div aria-live="polite" className="mt-3 rounded-lg bg-surface-dusk p-3">
-        <p className="text-sm font-semibold">{selected.name}</p>
-        <p className="mt-1 text-sm leading-6">{selected.detail}</p>
+
+      <div
+        aria-live="polite"
+        aria-atomic="true"
+        className="mt-3 rounded-lg border border-border bg-background p-3"
+      >
+        <h3 className="text-base font-semibold">{selected.name}</h3>
+        <p className="mt-1 text-sm leading-6 text-muted">{selected.detail}</p>
       </div>
-      <p className="mt-3 text-xs leading-5 text-muted">Conceptual illustration for learning, not a vehicle-specific diagram or repair instructions.</p>
+      <p className="mt-3 text-xs leading-5 text-muted">
+        Simplified side view. Component locations vary by vehicle.
+      </p>
     </div>
   );
 }

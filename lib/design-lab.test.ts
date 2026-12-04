@@ -13,7 +13,7 @@ import {
 const sources: LabProjectSource[] = [
   {
     slug: "competitive-intelligence-engine",
-    title: "Competitive Intelligence Engine",
+    title: "Competitive Field Briefs",
     summary: "Turn competitor research into a source-backed brief and field guidance.",
     categories: ["Account & Market Intelligence", "Sales Enablement & Productivity"],
     technologies: "Field documents. This page is a sample, not a crawler.",
@@ -46,7 +46,7 @@ const sources: LabProjectSource[] = [
   },
   {
     slug: "account-intelligence",
-    title: "Account Intelligence",
+    title: "Account Signals",
     summary: "The walkthrough uses fictional accounts and does not call a data source.",
     categories: ["Account & Market Intelligence"],
     technologies: "Next.js sample.",

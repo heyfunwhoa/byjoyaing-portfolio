@@ -255,7 +255,7 @@ export const roles = [
     title: "Senior Enterprise Account Executive",
     category: "Developer security, secrets, machine identity",
     points: [
-      "Full-cycle enterprise sales for developer-first secrets detection, across security, engineering, and executive buyers. Deals from $50K to $600K ARR, averaging about $125K.",
+      "Full-cycle enterprise sales for developer-first secrets detection, across security, engineering, and executive buyers.",
       "Co-led the sales team, with hiring input and onboarding for new hires across sales, solutions architecture, and customer success. Created product training for new hires and coached SDRs, newer AEs, and solution architects.",
       "The sales team adopted my discovery, ICP, competitive and POC resources, and I co-wrote setup guides with solution architects. I brought field feedback to Product and Marketing.",
     ],
@@ -463,7 +463,7 @@ export const projects: Project[] = [
   },
   {
     slug: "product-release-intelligence",
-    title: "Product Release Intelligence",
+    title: "Release Enablement",
     phase: "Launch",
     careerSignal: "Product GTM, Product Commercialization, Product Operations",
     status: "designed",
@@ -782,7 +782,7 @@ export const projects: Project[] = [
   },
   {
     slug: "competitive-intelligence-engine",
-    title: "Competitive Intelligence Engine",
+    title: "Competitive Field Briefs",
     phase: "Discover",
     careerSignal: "Competitive Strategy, Market Intelligence, Product GTM",
     status: "field",
@@ -876,7 +876,7 @@ export const projects: Project[] = [
   },
   {
     slug: "customer-feedback-intelligence",
-    title: "Customer Feedback Intelligence",
+    title: "Voice of the Customer",
     phase: "Discover",
     careerSignal: "Product Strategy, Product Operations, Product Management",
     status: "designed",
@@ -1042,7 +1042,7 @@ export const projects: Project[] = [
     goals: [
       "Ownership classes: internal_only, single_partner, multi_partner_conflict, unclaimed.",
       "Score unclaimed/internal-only accounts (100 pts: tech 30, employees 25, ICP 25, funding 20).",
-      "Sync assignments and scores to Account Intelligence via API/webhook.",
+      "Sync assignments and scores to Account Signals via API/webhook.",
     ],
     nonGoals: [
       "Salesforce IDs, map viz, live Nooks/Outreach, multi-rep admin, Clay (Sumble + Exa only).",
@@ -1060,7 +1060,7 @@ export const projects: Project[] = [
       "Classify ownership",
       "Enrich and score whitespace",
       "Export partner-safe lists",
-      "Sync assignments to Account Intelligence",
+      "Sync assignments to Account Signals",
     ],
     systemPlain: [
       "Partner sheets",
@@ -1108,7 +1108,7 @@ export const projects: Project[] = [
       "Search-backed domain deduction vs. model recall.",
     ],
     prototype:
-      "Working build of Channel Territory Mapping: upload a partner workbook, review matches row by row, nothing written to the CRM. Includes a reseller guide for secrets conversations. Companion: Account Intelligence, no shared database. Neither has a public repository.",
+      "Working build of Channel Territory Mapping: upload a partner workbook, review matches row by row, nothing written to the CRM. Includes a reseller guide for secrets conversations. Companion: Account Signals, no shared database. Neither has a public repository.",
     next: [
       "Partner-auth’d enablement packs (battlecards + per-account messaging) in v2.",
       "Keep Clay out of this build.",
@@ -1122,7 +1122,7 @@ export const projects: Project[] = [
   },
   {
     slug: "account-intelligence",
-    title: "Account Intelligence",
+    title: "Account Signals",
     phase: "Distribute",
     careerSignal: "GTM Systems, Product GTM, Growth",
     status: "designed",
@@ -1305,7 +1305,7 @@ export const projects: Project[] = [
   },
   {
     slug: "revenue-intelligence",
-    title: "Revenue Intelligence",
+    title: "Pipeline Health",
     phase: "Measure",
     careerSignal: "Revenue Operations, Analytics",
     status: "prototype",
@@ -1480,7 +1480,7 @@ export const projects: Project[] = [
       "Implementation: gtm-revenue-os. Accepting Larkspur Regional Health, a synthetic review, creates an unassigned account with $380,000 potential and does not insert an opportunity.",
     next: [
       "Receive only reviewed accounts that include a source note.",
-      "Leave live signal polling and sequencer push on the Account Intelligence design.",
+      "Leave live signal polling and sequencer push on the Account Signals design.",
     ],
     businessValue: [
       "Unassigned potential stays visible and unlabeled as pipeline",

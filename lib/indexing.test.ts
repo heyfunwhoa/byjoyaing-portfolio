@@ -7,6 +7,7 @@ import { indexableStaticPaths, noindexPaths } from "./indexing.ts";
 const root = path.resolve(import.meta.dirname, "..");
 
 const noindexSource: Record<string, string> = {
+  "/about/workshop/automotive": "app/about/workshop/automotive/page.tsx",
   "/builder-academy/journeys/follow-one-click": "app/builder-academy/journeys/layout.tsx",
   "/builder-academy/programming": "app/builder-academy/programming/page.tsx",
   "/builder-academy/playground": "app/builder-academy/playground/layout.tsx",

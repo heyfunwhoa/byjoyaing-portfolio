@@ -24,10 +24,10 @@ export const connectedSources = [
   },
   {
     id: "security-market-map",
-    name: "Security Market Map",
+    name: "stack atlas",
     visibility: "public",
     url: "https://github.com/heyfunwhoa/security-market-map",
-    capability: "Evidenced security categories, buyer roles, capabilities, and vendor positioning",
+    capability: "Security and engineering, mapped with sources: categories, buyer roles, capabilities, and vendor positioning",
     stage: "Public runnable project with evidence limitations",
     application: "Prepare role-specific discovery and translate technical capabilities into buyer priorities",
   },

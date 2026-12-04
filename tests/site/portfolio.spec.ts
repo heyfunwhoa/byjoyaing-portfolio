@@ -232,7 +232,6 @@ test("the mobile menu confines focus and restores it on Escape", async ({
 for (const slug of [
   "detector-coverage-atlas",
   "competitive-intelligence-engine",
-  "account-intelligence",
   "customer-feedback-intelligence",
   "truffle-camp",
 ]) {

@@ -252,16 +252,15 @@ test("About in-page navigation reaches real sections with keyboard links", async
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("Workshop page holds the automotive explorer and returns to About", async ({ page }, testInfo) => {
+test("Workshop page previews automotive and returns to About", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "site-desktop", "Run once.");
   await page.goto("/about/workshop");
   await expect(page.getByRole("heading", { level: 1, name: "Learning by doing." })).toBeVisible();
   await expect(page.getByRole("link", { name: "About", exact: true }).first()).toHaveAttribute("aria-current", /page|true/);
-  const inspect = page.getByRole("button", { name: "2: Inspect Engine", exact: true });
-  await inspect.focus();
-  await page.keyboard.press("Enter");
-  await expect(inspect).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByText("Understanding lubrication, cooling and preventive maintenance.")).toBeVisible();
+  const card = page.getByRole("region", { name: "Automotive Maintenance & DIY" });
+  await expect(card.locator("svg")).toBeVisible();
+  await expect(card.getByRole("link", { name: /Explore Automotive/ })).toHaveAttribute("href", "/about/workshop/automotive");
+  await expect(page.getByRole("button", { name: /Inspect Engine/ })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "← Back to About", exact: true })).toHaveAttribute("href", "/about#beyond-work");
 });
 
@@ -271,14 +270,14 @@ test("About orbit switches artwork with the explicit theme", async ({ page }) =>
   const hero = page.locator("main > section").first();
   await expect(hero.locator("img:visible")).toHaveCount(1);
   await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-filled-nodes/);
-  const themeSwitch = page.getByRole("switch", { name: "Dark appearance" });
-  await themeSwitch.click();
+  const theme = page.getByRole("group", { name: "Color theme" });
+  await theme.getByRole("button", { name: "Dark" }).click();
   await expect(page.locator("html")).toHaveClass(/\bdark\b/);
   await expect(hero.locator("img:visible")).toHaveCount(1);
   await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-outlined-nodes-on-charcoal/);
   await hero.locator("img:visible").scrollIntoViewIfNeeded();
   await expect.poll(() => hero.locator("img:visible").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0), { timeout: 20_000 }).toBe(true);
-  await themeSwitch.click();
+  await theme.getByRole("button", { name: "Light" }).click();
   await expect(page.locator("html")).not.toHaveClass(/\bdark\b/);
   await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-filled-nodes/);
 });

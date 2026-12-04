@@ -60,6 +60,10 @@ test("actual SDK transport is redacted and transport failure does not escape", a
     assert.equal(payload.includes("synthetic-secret-do-not-send"), false);
     assert.equal(payload.includes("/private/customer"), false);
     assert.ok(payload.includes("handler.ts"));
+    // posthog-node 6 adds nothing after beforeSend, so GeoIP must stay off
+    // and the event must stay personless.
+    assert.ok(/"\$geoip_disable":\s*true/.test(payload));
+    assert.ok(/"process_person_profile":\s*false/.test(payload));
     globalThis.fetch = async () => {
       throw new Error("Synthetic outage");
     };

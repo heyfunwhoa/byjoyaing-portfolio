@@ -3,19 +3,26 @@ import { resolvePlaybookRequest } from "@/lib/playbook-request";
 import { InquiryForm } from "@/app/inquiry-form";
 import { PageMain } from "@/components/page-main";
 import type { Metadata } from "next";
+import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 
-export const metadata: Metadata = completePageMetadata({
-  alternates: { canonical: "/contact" },
-  openGraph: { url: "/contact" },
-  title: "Contact",
-  description:
-    "Connect with Kristen Aing or request reviewed work examples covering enterprise selling, coaching and GTM systems.",
-}, "/contact");
+export const metadata: Metadata = completePageMetadata(
+  {
+    alternates: { canonical: "/contact" },
+    openGraph: { url: "/contact" },
+    title: "Contact",
+    description:
+      "Connect with Kristen Aing or request reviewed work examples covering enterprise selling, coaching and GTM systems.",
+  },
+  "/contact",
+);
 
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ playbook?: string | string[]; example?: string | string[] }>;
+  searchParams: Promise<{
+    playbook?: string | string[];
+    example?: string | string[];
+  }>;
 }) {
   const { playbook, example } = await searchParams;
   const selectedPlaybook = resolvePlaybookRequest(example ?? playbook);
@@ -26,8 +33,17 @@ export default async function ContactPage({
           <h1 className="max-w-xl font-display text-4xl leading-[1.08] tracking-tight sm:text-5xl">
             Let&apos;s talk about the work.
           </h1>
-          <p className="max-w-xl text-base leading-7 text-muted">Looking for someone to own complex enterprise deals and help build the sales motion? Send me a message about the role or the team, or ask for a closer look at my work.</p>
-          <p className="text-sm font-medium text-muted">US-based, open to remote</p>
+          <p className="max-w-xl text-base leading-7 text-muted">
+            Looking for someone to own complex enterprise deals and help build
+            the sales motion? Send me a message about the role or the team, or
+            ask for a closer look at my work.
+          </p>
+          <p className="text-sm font-medium text-muted">
+            US-based, open to remote
+          </p>
+          <div aria-hidden="true" className="hidden w-40 lg:block">
+            <OrbitStudyIllustration variant="contact" />
+          </div>
         </div>
         <InquiryForm selectedPlaybook={selectedPlaybook} />
       </section>

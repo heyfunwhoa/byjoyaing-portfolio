@@ -50,7 +50,7 @@ export const identityJourneys: Record<JourneyKey, Journey> = {
     permission: "The server checks tool rights and the requesting user's resource grant before any action.",
     lifecycle: "Audit tool requests, expire delegation, revoke access and remove unused tool privileges.",
     learning: "An agent must not inherit all of a backend's privileges merely because it can call a tool.",
-    project: "Security Market Map · AI/NHI security",
+    project: "stack atlas · AI/NHI security",
   },
 };
 
