@@ -263,6 +263,20 @@ LinkedIn is the entry point, not the archive. Each post introduces one insight a
 | Technical buying decisions | Strategy | ICP, segmentation, account planning and evaluation examples, public or approved only |
 | People and GTM systems | People | Coaching, onboarding and enablement lessons, qualitative only |
 
+**Editorial angle:** translate security and agent tech for the people who buy it, sell it and partner on it. This describes what the posts do. It is not a title or a replacement for the site positioning.
+
+**Content pillars** extend the three themes above. Each pillar maps to a theme and foundation:
+
+| Pillar | What it covers | Theme / foundation |
+| --- | --- | --- |
+| Translate the tech | Agent identity, non-human identity and secrets, explained in plain language | Security adoption / Systems |
+| Translate the market | Who sells what and where categories overlap, drawing on stack atlas | Technical buying decisions / Strategy |
+| Translate for sellers | How to talk about a concept with a buyer, buying group or partner | Technical buying decisions / Strategy |
+| Build in public | Tools built with AI as a seller, with what worked and what didn't | Security adoption / Systems |
+| What I value | Leadership, coaching, inclusion and access, told through first-hand stories | People and GTM systems / People |
+
+Values posts start once the habit is set (about week 4 or 5) and run about every two weeks. Personal stories are shared only by Kristen's choice. The working topic list and drafts stay in a private planning space, not in this repository.
+
 **Phases:**
 
 1. **Set up the profile.** The headline matches the site positioning (Revenue & GTM Leader · Curious Builder, grounded in enterprise cybersecurity). Featured links to kristenaing.com, one Work case study and one Side Quest.
