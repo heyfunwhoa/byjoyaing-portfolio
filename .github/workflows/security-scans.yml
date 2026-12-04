@@ -29,7 +29,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: trufflesecurity/trufflehog@2c0788405fe2fc2cb1e033bbbb66047579435ec3 # main
+      - uses: trufflesecurity/trufflehog@2a1648e2d96364db6120a2d4728175bfe5135089 # main
         with:
           version: "3.99.2"
           extra_args: --results=verified,unknown

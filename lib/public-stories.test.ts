@@ -26,8 +26,8 @@ test("the three commercial stories stay qualitative", () => {
     ["enterprise-selling", "team-enablement", "competitive-evidence"],
   );
   const blob = JSON.stringify(publicStories);
-  // Dollar figures are limited to the owner-approved Truffle deal range (2026-12-01).
-  assert.equal(blob.replace(/\$50K to \$600K ARR, averaging about \$125K/g, "").includes("$"), false);
+  // No dollar figures in public stories (owner decision, 2026-12-03).
+  assert.equal(blob.includes("$"), false);
   assert.equal(/head of sales/i.test(blob), false);
   assert.equal(blob.includes("281"), false);
   const enterprise = publicStories.find((story) => story.id === "enterprise-selling");
