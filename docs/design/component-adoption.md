@@ -655,3 +655,12 @@ Reuse `PageMain`, `CollectionBreadcrumb` and the existing editorial card treatme
 ### Workshop car artwork provenance
 
 The shared car body uses [Innerscene’s original SUV side elevation](https://www.innerscene.com/tools/library/drawings/suv-side-cad-block-571d5198) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The source DXF was checked on December 2, 2026. SHA-256: `1047605d05d036d8d5a23184e3a69079acea2597faf1d7c0556915e88e946d88`. Its five polylines and four circles were converted to SVG geometry, scaled into the existing view box and colored with theme tokens. The source depicts a generic exterior. The four educational overlays are original approximations and do not establish a vehicle layout or service procedure.
+
+## Capabilities, Field Notes and Connect icons (proposed)
+
+- **Source:** installed `lucide-react` (static outline, `aria-hidden`, `focusable="false"`, beside visible text, as on About) and the existing Keyline `ArrowUpRight`. Motion reuses the existing `.nudge-link` class and `group` hover/focus. No new dependency.
+- **Destinations:** `components/capability-icon.tsx` on `/capabilities` cards and capability detail headers; status icons and external-link arrows in `components/editorial/source-and-evidence-panel.tsx`; outline icon in `components/field-notes/playbook-outlines.tsx`; arrow nudge in `components/field-notes/next-step.tsx`; QR and download icons plus arrow nudge in `components/connection-card.tsx`.
+- **Decision:** adapt. The icons help readers scan the capability index and see each evidence block's purpose. "Illustrative model" uses the same flask as the sample-data marker. Source links now announce "(opens in a new tab)". No LinkedIn logo, because Lucide ships no brand marks.
+- **Motion:** arrow nudges only (`.nudge-link`, already off under reduced motion).
+- **Verified (dev server, Chromium):** screenshots of `/capabilities` (1280px), `/capabilities/revenue-strategy` (375px), `/field-notes/ai-in-the-sales-cycle` (1280px), `/field-notes/playbooks` (1280px) and `/connect` with the QR panel open (375px), with no horizontal overflow or page errors. Not yet checked: 768px, 200% zoom, screen reader, and the Playwright site suite.
+- **Rollback:** revert the PR.
