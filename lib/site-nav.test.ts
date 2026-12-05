@@ -7,7 +7,7 @@ import { isActive, menuPanelClass, navCurrent, primaryNav } from "./site-nav.ts"
 test("primary navigation keeps the six public destinations", () => {
   assert.deepEqual(
     primaryNav.map((link) => link.href),
-    ["/", "/about", "/work", "/field-notes", "/side-quests", "/contact"],
+    ["/about", "/experience", "/work", "/field-notes", "/side-quests", "/contact"],
   );
 });
 
@@ -30,8 +30,10 @@ test("case-study URLs highlight the registry kind and leave unclassified paths q
   // Supporting pages highlight the same section their breadcrumb names as parent.
   assert.equal(isActive("/projects", "/side-quests"), true);
   assert.equal(isActive("/account-signal", "/side-quests"), true);
-  assert.equal(isActive("/experience", "/work"), true);
-  assert.equal(isActive("/capabilities/revenue-strategy", "/work"), true);
+  assert.equal(isActive("/experience", "/experience"), true);
+  assert.equal(isActive("/experience", "/work"), false);
+  assert.equal(isActive("/capabilities/revenue-strategy", "/side-quests"), true);
+  assert.equal(isActive("/capabilities/revenue-strategy", "/work"), false);
   assert.equal(isActive("/private-work", "/field-notes"), true);
   assert.equal(isActive("/experience", "/side-quests"), false);
   assert.equal(isActive("/field-notes/multithreading", "/field-notes"), true);

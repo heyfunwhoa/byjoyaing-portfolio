@@ -2,6 +2,36 @@ import { detectors } from "@/lib/portfolio";
 import type { DirectoryPreview } from "@/lib/project-directory";
 
 export function ProjectPreview({ kind, compact = false }: { kind: DirectoryPreview; compact?: boolean }) {
+  if (kind === "atlas" && compact) {
+    // Card-sized sample: the one reviewed row as a list, no sideways scroll.
+    const [reviewed, ...pending] = detectors;
+    const sources = [
+      ["AWS", reviewed.aws],
+      ["GitHub", reviewed.github],
+      ["Slack", reviewed.slack],
+      ["GitLab", reviewed.gitlab],
+      ["GCP", reviewed.gcp],
+    ] as const;
+    return (
+      <div className="w-full min-w-0 rounded-xl border border-border bg-card">
+        <div className="flex items-center justify-between gap-3 border-b border-border px-3 py-2">
+          <p className="text-xs font-medium">Coverage sample · {reviewed.name}</p>
+          <p className="text-[11px] text-muted">Sample data</p>
+        </div>
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 px-3 py-2.5 text-xs">
+          {sources.map(([source, state]) => (
+            <div key={source} className="flex items-center justify-between gap-2">
+              <dt className="font-medium">{source}</dt>
+              <dd className={state === "Covered" ? "text-foreground" : "text-muted"}>{state}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="border-t border-border px-3 py-2 text-[11px] leading-4 text-muted">
+          {pending.map((row) => row.name).join(" and ")}: not evaluated yet.
+        </p>
+      </div>
+    );
+  }
   if (kind === "atlas") {
     return (
       <div role="region" tabIndex={0} aria-label="Scrollable detector coverage comparison" className="w-full min-w-0 max-w-full overflow-x-auto rounded-xl border border-border bg-card">
@@ -74,9 +104,9 @@ export function ProjectPreview({ kind, compact = false }: { kind: DirectoryPrevi
     return (
       <div className="rounded-xl border border-border bg-card p-4">
         <p className="text-sm font-medium text-muted">Research</p>
-        <p className="mt-2 text-sm font-medium">LimaCharlie product overview</p>
-        <p className="mt-2 text-sm leading-6 text-muted">A saved October 2026 source shows which product capabilities the vendor describes and where the researcher’s interpretation begins.</p>
-        {!compact ? <p className="mt-3 text-sm text-muted">The published brief includes the source, capture date and content hash.</p> : null}
+        <p className="mt-2 text-sm font-medium">Evidence-led account research</p>
+        <p className="mt-2 text-sm leading-6 text-muted">A fictional scenario shows how to separate public signals from account hypotheses.</p>
+        {!compact ? <p className="mt-3 text-sm text-muted">The walkthrough emphasizes source provenance and open questions.</p> : null}
       </div>
     );
   }

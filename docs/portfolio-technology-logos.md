@@ -24,9 +24,9 @@ Per-project ids: `lib/portfolio/verified-stacks.ts`.
 `package.json` in this repository depends on Next.js, React, TypeScript, and Tailwind CSS. These pages are that app:
 
 - Secret Scanning Atlas
-- Account Intelligence
-- Competitive Intelligence Engine
-- Customer Feedback Intelligence
+- Account Signals
+- Competitive Field Briefs
+- Voice of the Customer
 - Truffle Camp
 - Partner GTM Engine
 
@@ -34,8 +34,8 @@ Side Quest cards and the project directory show at most four compact 16px marks,
 
 These studies do **not** get logos. Their copy names tools that are planned, absent, or living in a repository that is not public (`gtm-revenue-os` returned 404):
 
-- Product Release Intelligence, Product Prioritization, GTM Campaign Lab, Security Signal Intelligence
-- Revenue Planning Simulator, Revenue Intelligence, GTM Operating Plan
+- Release Enablement, Product Prioritization, GTM Campaign Lab, Security Signal Intelligence
+- Revenue Planning Simulator, Pipeline Health, GTM Operating Plan
 
 Supabase, Exa, Sumble, Claude, Salesforce, Slack, Postgres, Drizzle, and Octokit are not installed here and are not in the project registry.
 

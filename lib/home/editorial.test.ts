@@ -12,7 +12,9 @@ test("the homepage renders one validated cover and keeps the bento in code", () 
   assert.equal(page.headline, "Revenue & GTM Leader.");
   assert.equal(page.headlineAccent, "Curious Builder.");
   assert.equal(page.philosophy, "People first. Problem-driven. Systems-minded.");
-  assert.equal(page.eyebrow, "Enterprise cybersecurity · Revenue & GTM");
+  assert.equal(page.eyebrow, "Enterprise Cybersecurity Sales & GTM Leadership");
+  assert.match(page.body, /Senior Enterprise Account Executive/);
+  assert.doesNotMatch(page.body, /Head of Sales|Founding AE/);
   assert.match(page.body, /I'm Kristen Aing/);
   assert.equal(page.caption, "Curious by nature. Builder by instinct.");
   assert.equal(page.metaDescription, record.metaDescription);
@@ -28,13 +30,14 @@ test("the homepage renders one validated cover and keeps the bento in code", () 
   assert.match(source, /detector-coverage-atlas/);
   assert.match(source, /href="\/work"/);
   assert.match(source, /href="\/about"/);
+  assert.match(source, /href="\/experience"/);
   assert.doesNotMatch(source, /I sell into complex enterprise security decisions/);
   assert.doesNotMatch(source, /Curious by nature/);
 
   const image = read("app/opengraph-image.tsx");
   assert.match(image, /homePage\.eyebrow/);
   assert.match(image, /homePage\.headline/);
-  assert.doesNotMatch(image, /Enterprise cybersecurity · Revenue & GTM/);
+  assert.doesNotMatch(image, /Enterprise Cybersecurity Sales & GTM Leadership/);
 });
 
 test("malformed Home content and missing required fields fail closed", () => {
@@ -68,4 +71,24 @@ test("dark editorial cards hover to navy, not the old green, in both themes", ()
     assert.doesNotMatch(src, /303A32/i, file);
     assert.match(src, /bg-surface-dark [^"]*text-surface-dark-ink [^"]*hover:bg-surface-dark-hover/, file);
   }
+});
+
+test("homepage puts professional evidence before supporting work, in reading order", () => {
+  const source = read("app/page.tsx");
+  const order = [
+    'id="home-title"',
+    'id="experience-title"',
+    'id="leadership-title"',
+    'id="selected-work-title"',
+    "<EditorialBento",
+    'id="build-title"',
+    'id="close-title"',
+  ].map((marker) => source.indexOf(marker));
+  assert.ok(order.every((index) => index > -1), "every homepage section is present");
+  assert.deepEqual([...order].sort((a, b) => a - b), order);
+  assert.match(source, /Open to Strategic Enterprise AE, Founding AE \/ GTM Lead and Head of Sales roles\./);
+  // Claims the evidence audit marks as unconfirmed stay off Home.
+  assert.doesNotMatch(source, /shortened|ramp time|largest|managed a team|direct reports to me/i);
+  // No dollar figures on Home (owner decision, 2026-12-03).
+  assert.equal(source.match(/\$\d[\dK]*/g), null);
 });

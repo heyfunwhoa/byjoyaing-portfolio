@@ -4,10 +4,10 @@ import test from "node:test";
 import { fieldNoteTrail, workCaseTrail } from "./collection-trail.ts";
 
 test("Work and Side Quest trails follow kind, not the /work/ URL", () => {
-  assert.deepEqual(workCaseTrail("competitive-intelligence-engine", "Competitive Intelligence Engine"), [
+  assert.deepEqual(workCaseTrail("competitive-intelligence-engine", "Competitive Field Briefs"), [
     { href: "/", label: "Home" },
     { href: "/work", label: "Work" },
-    { label: "Competitive Intelligence Engine" },
+    { label: "Competitive Field Briefs" },
   ]);
   assert.deepEqual(workCaseTrail("detector-coverage-atlas", "Secret Scanning Atlas"), [
     { href: "/", label: "Home" },
@@ -40,6 +40,8 @@ test("source guard: case templates and Field Notes guides mount the breadcrumb",
     "app/field-notes/multithreading/page.tsx": "FieldNoteBreadcrumb",
     "app/field-notes/enterprise-deal/page.tsx": "FieldNoteBreadcrumb",
     "app/field-notes/build-the-motion/page.tsx": "FieldNoteBreadcrumb",
+    "app/field-notes/close-to-handoff/page.tsx": "FieldNoteBreadcrumb",
+    "app/field-notes/ai-in-the-sales-cycle/page.tsx": "FieldNoteBreadcrumb",
     "app/field-notes/developer-workstations/page.tsx": "FieldNoteBreadcrumb",
   };
   for (const [file, token] of Object.entries(files)) {

@@ -17,21 +17,21 @@ const categories = [
     title: "Enterprise Sales",
     evidenceLabel: "Complex cybersecurity deals",
     description:
-      "Full-cycle enterprise selling at Truffle Security, Darktrace, Rapid7 and Forcepoint: new logos, expansion, greenfield territory and strategic threat-intelligence opportunities.",
+      "Hands-on, full-cycle enterprise selling at Truffle Security, Darktrace, Rapid7 and Forcepoint: new logos, expansion, greenfield territory and strategic threat-intelligence opportunities, through security review, procurement and handoff, with evidence for each stage of the sale.",
     Icon: Crosshair,
   },
   {
     id: "people-leadership",
     title: "People & Leadership",
     evidenceLabel: "Seller coaching and onboarding",
-    description: "I created product training for new hires at Darktrace and Truffle Security. At Truffle, I also coached newer sellers and built discovery guides the sales team adopted.",
+    description: "Player-coach work alongside my own quota: co-leading the Truffle Security sales team with hiring input and onboarding, coaching SDRs, AEs and solution architects, and team lead 1:1s at Forcepoint.",
     Icon: Users,
   },
   {
     id: "gtm-strategy",
     title: "GTM Strategy",
     evidenceLabel: "Playbooks and channel programs",
-    description: "Targeting playbooks at Quantcast, a global channel program at Das Keyboard, threat-intelligence playbooks at Rapid7, and field feedback to Product and Marketing at Truffle.",
+    description: "Targeting playbooks at Quantcast, a global channel program at Das Keyboard, threat-intelligence playbooks at Rapid7, and field feedback to Product and Marketing and AI-assisted selling workflows at Truffle.",
     Icon: Layers,
   },
 ] as const;
@@ -71,7 +71,7 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
             >
               <div
                 data-state={active === id ? "open" : "closed"}
-                className={`${styles.card} relative flex h-full min-h-60 w-full flex-col rounded-2xl border p-5 text-left sm:min-h-72 sm:p-7 ${index === 0 ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
+                className={`${styles.card} relative flex h-full min-h-60 w-full flex-col rounded-2xl border p-5 text-left sm:min-h-72 sm:p-7 ${index === 0 ? `${styles.lead} border-foreground bg-foreground text-background` : "border-border bg-card text-foreground"}`}
               >
                 <span
                   aria-hidden="true"
@@ -84,7 +84,7 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
                 >
                   {title}
                 </h3>
-                <p className={`mt-2 text-sm font-semibold ${index === 0 ? "text-surface-clay" : "text-muted"}`}>
+                <p className={`mt-2 text-sm font-semibold ${index === 0 ? `${styles.leadAccent} text-surface-clay` : "text-muted"}`}>
                   {evidenceLabel}
                 </p>
                 <span className="mt-3 max-w-md text-sm leading-6">
@@ -100,7 +100,7 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
                     <span>{active === id ? "Close story" : "Read story"}<span className="sr-only"> for {title}</span></span>
                     <ChevronDown
                       aria-hidden="true"
-                      className={`${styles.chevron} size-5 shrink-0 ${index === 0 ? "text-surface-clay" : "text-accent"} ${active === id ? "rotate-180" : ""}`}
+                      className={`${styles.chevron} size-5 shrink-0 ${index === 0 ? `${styles.leadAccent} text-surface-clay` : "text-accent"} ${active === id ? "rotate-180" : ""}`}
                     />
                   </button>
                 </Collapsible.Trigger>

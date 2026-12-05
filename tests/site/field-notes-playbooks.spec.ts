@@ -187,12 +187,12 @@ test("the three selected guides lead to sales leadership, execution and coaching
     "Run a discovery call. Coach the next one.", "Sales strategy and deal guides", "Playbook Library", "More published reading", "See the work behind the ideas",
   ]);
   const links = guides.locator("a");
-  await expect(links).toHaveCount(3);
-  for (const task of ["Build a sales motion", "Run an enterprise deal", "Map a buying group"]) {
+  await expect(links).toHaveCount(5);
+  for (const task of ["Build a sales motion", "Run an enterprise deal", "Map a buying group", "Close and hand off", "Use AI in selling"]) {
     await expect(guides.getByText(task, { exact: true })).toBeVisible();
   }
-  await expect(guides.locator('svg[aria-hidden="true"][focusable="false"]')).toHaveCount(3);
-  const expected = ["/field-notes/build-the-motion", "/field-notes/enterprise-deal", "/field-notes/multithreading"];
+  await expect(guides.locator('svg[aria-hidden="true"][focusable="false"]')).toHaveCount(5);
+  const expected = ["/field-notes/build-the-motion", "/field-notes/enterprise-deal", "/field-notes/multithreading", "/field-notes/close-to-handoff", "/field-notes/ai-in-the-sales-cycle"];
   for (let index = 0; index < expected.length; index++) {
     await expect(links.nth(index)).toHaveAttribute("href", expected[index]);
   }
@@ -235,4 +235,23 @@ test("shared and legacy links open the exact outline, while index fragments stay
   await expect(next.getByRole("link", { name: "Explore Side Quests" })).toHaveAttribute("href", "/side-quests");
   await expect(next.getByRole("link", { name: "Request a walkthrough" })).toBeInViewport();
   await expect(page).toHaveURL(/\/field-notes#private$/);
+});
+
+test("long guides show a decorative reading progress bar that fills on scroll", async ({ page }) => {
+  await page.goto("/field-notes/close-to-handoff");
+  const bar = page.locator("[data-reading-progress]");
+  await expect(bar).toHaveCount(1);
+  // The suite runs with reduced motion: the bar stays hidden.
+  const display = () => bar.evaluate((el) => getComputedStyle(el).display);
+  expect(await display()).toBe("none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  expect(await display()).toBe("block");
+  await expect(bar).toHaveAttribute("aria-hidden", "true");
+  const scale = () => bar.evaluate((el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).a);
+  expect(await scale()).toBeLessThan(0.05);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(scale).toBeGreaterThan(0.95);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  await page.goto("/field-notes");
+  await expect(page.locator("[data-reading-progress]")).toHaveCount(0);
 });

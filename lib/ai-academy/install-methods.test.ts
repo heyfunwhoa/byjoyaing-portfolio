@@ -88,7 +88,7 @@ test("other options are documented variations with real sources", () => {
 test("the lab points to the Atlas install guide over https", () => {
   const url = new URL(atlasInstallGuide.url);
   assert.equal(url.protocol, "https:");
-  assert.equal(url.hostname, "detector-coverage-atlas.vercel.app");
+  assert.equal(url.hostname, "secrets.kristenaing.com");
   assert.equal(url.pathname, "/how-it-works");
   assert.equal(url.hash, "#install");
 });
