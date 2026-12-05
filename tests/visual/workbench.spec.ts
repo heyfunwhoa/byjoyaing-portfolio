@@ -150,9 +150,9 @@ test("app filter retains suitable options and avoids portfolio-only recommendati
   );
   await page
     .getByRole("combobox", { name: "Project", exact: true })
-    .selectOption("Secret Scanning Atlas");
+    .selectOption("secret scanning atlas");
   await expect(page.getByRole("status")).toContainText(
-    "Secret Scanning Atlas",
+    "secret scanning atlas",
   );
   await expect(
     page.getByRole("heading", { name: "Compare & triage data" }),

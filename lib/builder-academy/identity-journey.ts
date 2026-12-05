@@ -40,7 +40,7 @@ export const identityJourneys: Record<JourneyKey, Journey> = {
     permission: "Trust and deployment roles must limit repository, environment, branch and allowed actions.",
     lifecycle: "Expire short-lived credentials and remove deploy rights when the workload changes.",
     learning: "OIDC can identify a workload as well as a human; OIDC does not remove the need for restricted permissions.",
-    project: "Builder Academy · DevOps / Secret Scanning Atlas",
+    project: "Builder Academy · DevOps / secret scanning atlas",
   },
   agent: {
     label: "AI agent",

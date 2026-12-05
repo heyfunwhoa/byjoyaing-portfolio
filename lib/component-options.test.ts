@@ -54,7 +54,7 @@ test("search combines purpose, components, project and availability filters", ()
     ["identity"],
   );
   assert.deepEqual(
-    optionsForApp("Secret Scanning Atlas", "column filters", "Candidate").map(
+    optionsForApp("secret scanning atlas", "column filters", "Candidate").map(
       (option) => option.id,
     ),
     ["data"],
@@ -78,7 +78,7 @@ test("visx recommendations stay candidates with focused destination filters", ()
   const visx = componentOptions.filter((option) => option.id.startsWith("visx-"));
   assert.equal(visx.length, 4);
   assert.ok(visx.every((option) => option.availability === "Candidate"));
-  assert.deepEqual(optionsForApp("Secret Scanning Atlas", "heatmap", "Candidate").map((option) => option.id), ["visx-coverage"]);
+  assert.deepEqual(optionsForApp("secret scanning atlas", "heatmap", "Candidate").map((option) => option.id), ["visx-coverage"]);
   assert.equal(optionsForApp("Portfolio", "Heatmap").length, 0);
 });
 
@@ -174,5 +174,5 @@ test("MUI X options stay uninstalled candidates with license tiers stated", () =
     optionsForApp("Channel Territory Mapping", "sankey", "Candidate").map((option) => option.id),
     ["mui-x-sankey"],
   );
-  assert.ok(optionsForApp("Secret Scanning Atlas", "radar").some((option) => option.id === "mui-x-radar"));
+  assert.ok(optionsForApp("secret scanning atlas", "radar").some((option) => option.id === "mui-x-radar"));
 });

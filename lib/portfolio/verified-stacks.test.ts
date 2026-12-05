@@ -24,7 +24,7 @@ const withoutLogos = [
   "security-signal-intelligence",
 ] as const;
 
-test("Secret Scanning Atlas uses the verified portfolio stack plus its public repo", () => {
+test("secret scanning atlas uses the verified portfolio stack plus its public repo", () => {
   assert.deepEqual(verifiedStack("detector-coverage-atlas"), [...portfolioPage, "github"]);
   assert.deepEqual(compactTechnologyIds("detector-coverage-atlas"), portfolioPage);
 });

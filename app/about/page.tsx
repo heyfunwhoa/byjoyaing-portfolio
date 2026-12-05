@@ -16,6 +16,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { OnThisPage } from "@/components/on-this-page";
 import { AtlasMark } from "@/components/atlas-marks";
+import { contactHref } from "@/lib/contact-reasons";
 
 /** The atlas family, as each site describes itself. Only public sites get a link. */
 const atlasSites = [
@@ -30,7 +31,7 @@ const atlasSites = [
   },
   {
     id: "scanning",
-    name: "Secret Scanning Atlas",
+    name: "secret scanning atlas",
     href: "https://secrets.kristenaing.com/",
     status: "Live",
     note: "Which scanner finds which secret: detectors, connectors and matches, each with a source.",
@@ -398,7 +399,7 @@ export default function AboutPage() {
           a technical product find its audience, I&apos;d enjoy comparing notes.
         </p>
         <div className="mt-4 flex flex-wrap gap-4 text-sm font-medium">
-          <Link href="/contact" className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+          <Link href={contactHref("role")} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
             Start a conversation
           </Link>
           <a

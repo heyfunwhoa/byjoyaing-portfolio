@@ -342,7 +342,6 @@ export const leadershipLevels: readonly LeadershipLevel[] = [
       { text: "Das Keyboard (Metadot), Manager, Global Accounts & Channel: helped stand up a global channel program with executive leadership and managed distributors and resellers." },
       { text: "Rapid7: field resource for the threat-intelligence motion." },
     ],
-    note: "No direct reports or ownership of a team forecast. Hiring input is not the same as owning hiring decisions.",
   },
   {
     id: "influence",

@@ -24,7 +24,7 @@ const sources: LabProjectSource[] = [
   },
   {
     slug: "detector-coverage-atlas",
-    title: "Secret Scanning Atlas",
+    title: "secret scanning atlas",
     summary: "Compare secret-detection coverage in a source-backed sample.",
     categories: ["Technical Systems & AI"],
     technologies: "Next.js, React, and TypeScript.",

@@ -58,8 +58,7 @@ test("method links stay internal and Work links never point at a Side Quest", ()
 test("leadership levels keep past, influence, method and future separate", () => {
   assert.deepEqual(leadershipLevels.map((level) => level.id), ["held", "influence", "method", "next"]);
   const held = leadershipLevels[0];
-  assert.match(held.note ?? "", /No direct reports or ownership of a team forecast/);
-  assert.match(held.note ?? "", /Hiring input is not the same as owning hiring decisions/);
+  assert.equal(held.note, undefined);
   for (const item of held.items) {
     const company = item.text.split(",")[0];
     assert.ok(companies.has(company) || companies.has(item.text.split(":")[0]), item.text);

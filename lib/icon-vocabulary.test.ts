@@ -50,7 +50,7 @@ test("Keyline icons use the 1.8 stroke", () => {
   }
 });
 
-test("each atlas mark uses its own accent, and Secret Scanning Atlas has no bronze", () => {
+test("each atlas mark uses its own accent, and secret scanning atlas has no bronze", () => {
   const read = (name: string) => readFileSync(new URL(`public/brand/logos/${name}.svg`, root), "utf8").toUpperCase();
   assert.match(read("stack-atlas-mark"), /#1A3A48/);
   assert.match(read("partner-atlas-mark"), /#6B2D5C/);
