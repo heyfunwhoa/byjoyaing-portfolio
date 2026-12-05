@@ -580,6 +580,7 @@ html.dark .orbit-art-dark { display: block; }
     transform var(--motion-select) var(--motion-ease),
     width var(--motion-select) var(--motion-ease),
     height var(--motion-select) var(--motion-ease);
+}
 
 /* Reading progress on long Field Notes guides (KRU-399). Scroll-linked, not time-based. */
 .reading-progress { display: none; }
