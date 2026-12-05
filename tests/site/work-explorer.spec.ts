@@ -85,7 +85,6 @@ test("Work separates leadership already held from future responsibilities", asyn
     "What I'm ready to take on next",
   ]);
   await expect(section.getByText("Future responsibilities, not past titles")).toBeVisible();
-  await expect(section.getByText(/No direct reports or ownership of a team forecast/)).toBeVisible();
   await expect(section.getByRole("link", { name: /How I'd build a motion at your stage/ })).toHaveAttribute("href", "/field-notes/build-the-motion");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

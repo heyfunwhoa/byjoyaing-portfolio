@@ -118,7 +118,7 @@ const foundations: ComponentLesson[] = [
           "Body text stays charcoal on ivory. Copper is for actions and links.",
       },
       {
-        name: "Secret Scanning Atlas",
+        name: "secret scanning atlas",
         application: "Coverage status needs a word, not a color alone.",
       },
     ],
@@ -760,7 +760,7 @@ const components: ComponentLesson[] = [
       },
     ],
     variants:
-      "Switch between the Secret Scanning Atlas sample and a project that has no screenshot.",
+      "Switch between the secret scanning atlas sample and a project that has no screenshot.",
     accessibility:
       "Use a figure and caption. Let a wide sample scroll inside the card. The project title remains a text link with a visible focus style.",
     projects: [
@@ -889,7 +889,7 @@ const components: ComponentLesson[] = [
       },
     ],
     variants:
-      "The example uses Secret Scanning Atlas. Switch inline, sheet, and the real case-study link.",
+      "The example uses secret scanning atlas. Switch inline, sheet, and the real case-study link.",
     accessibility:
       "Inline sets aria-expanded. The sheet has a title, closes with Escape, and returns focus. The case study is a link, not a button that only looks like navigation.",
     projects: [

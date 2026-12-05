@@ -48,10 +48,10 @@ export default function CredentialRiskPage() {
         <div className="mt-8"><CredentialRiskExplorer /></div>
         <div className="mt-8 flex flex-wrap gap-4 text-sm">
           <Link href="/builder-academy/identity-journey" className="text-accent underline underline-offset-4">Explore identity journeys</Link>
-          <a href="https://github.com/heyfunwhoa/detector-coverage-atlas" className="text-accent underline underline-offset-4">Secret Scanning Atlas</a>
+          <a href="https://github.com/heyfunwhoa/detector-coverage-atlas" className="text-accent underline underline-offset-4">secret scanning atlas</a>
           <a href="https://github.com/heyfunwhoa/security-market-map" className="text-accent underline underline-offset-4">stack atlas</a>
         </div>
-        <p className="mt-6 max-w-3xl text-sm leading-6 text-muted">Secret Scanning Atlas explores detector capabilities and limitations. stack atlas maps the security and engineering market (categories, vendors and evidence) with sources. This lab uses neither project&apos;s live data; its findings are fictional.</p>
+        <p className="mt-6 max-w-3xl text-sm leading-6 text-muted">secret scanning atlas explores detector capabilities and limitations. stack atlas maps the security and engineering market (categories, vendors and evidence) with sources. This lab uses neither project&apos;s live data; its findings are fictional.</p>
       </section>
     </PageMain>
   );

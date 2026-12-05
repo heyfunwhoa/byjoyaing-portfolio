@@ -3,7 +3,7 @@ export const componentApps = [
   "Portfolio",
   "Account Signal Engine",
   "stack atlas",
-  "Secret Scanning Atlas",
+  "secret scanning atlas",
   "Truffle Camp",
   "Interview dashboard",
   "GTM Revenue OS",
@@ -76,7 +76,7 @@ export const componentOptions: ComponentOption[] = [
       "Portfolio",
       "Account Signal Engine",
       "stack atlas",
-      "Secret Scanning Atlas",
+      "secret scanning atlas",
       "Truffle Camp",
       "Interview dashboard",
       "GTM Revenue OS",
@@ -103,7 +103,7 @@ export const componentOptions: ComponentOption[] = [
       "Portfolio",
       "Account Signal Engine",
       "stack atlas",
-      "Secret Scanning Atlas",
+      "secret scanning atlas",
       "Interview dashboard",
       "Channel Territory Mapping",
       "Portfolio Ops Runtime",
@@ -125,7 +125,7 @@ export const componentOptions: ComponentOption[] = [
     "apps": [
       "Account Signal Engine",
       "stack atlas",
-      "Secret Scanning Atlas",
+      "secret scanning atlas",
       "GTM Revenue OS",
       "Channel Territory Mapping",
       "Portfolio Ops Runtime"
@@ -146,7 +146,7 @@ export const componentOptions: ComponentOption[] = [
     "apps": [
       "Account Signal Engine",
       "stack atlas",
-      "Secret Scanning Atlas",
+      "secret scanning atlas",
       "Interview dashboard",
       "Channel Territory Mapping",
       "Portfolio Ops Runtime",
@@ -188,7 +188,7 @@ export const componentOptions: ComponentOption[] = [
       "Portfolio",
       "Account Signal Engine",
       "stack atlas",
-      "Secret Scanning Atlas",
+      "secret scanning atlas",
       "Truffle Camp",
       "Interview dashboard",
       "GTM Revenue OS",
@@ -214,7 +214,7 @@ export const componentOptions: ComponentOption[] = [
     "apps": [
       "Account Signal Engine",
       "stack atlas",
-      "Secret Scanning Atlas",
+      "secret scanning atlas",
       "Interview dashboard",
       "GTM Revenue OS",
       "Channel Territory Mapping",
@@ -236,7 +236,7 @@ export const componentOptions: ComponentOption[] = [
     ],
     "apps": [
       "Account Signal Engine",
-      "Secret Scanning Atlas",
+      "secret scanning atlas",
       "GTM Revenue OS"
     ],
     "source": "https://ui.shadcn.com/docs/components/chart",
@@ -255,7 +255,7 @@ export const componentOptions: ComponentOption[] = [
     "apps": [
       "Portfolio",
       "GTM Revenue OS",
-      "Secret Scanning Atlas"
+      "secret scanning atlas"
     ],
     "source": "https://visx.airbnb.tech/gallery",
     "adoption": "Adapt existing local bars first. Start magnitude bars at zero; stack only additive parts with a shared unit. Retain exact values, source and date. Portfolio feedback bars are already proposed in PR #223; do not duplicate them. No visx dependency installed."
@@ -271,7 +271,7 @@ export const componentOptions: ComponentOption[] = [
       "Evidence details"
     ],
     "apps": [
-      "Secret Scanning Atlas",
+      "secret scanning atlas",
       "stack atlas"
     ],
     "source": "https://visx.airbnb.tech/gallery",
@@ -290,7 +290,7 @@ export const componentOptions: ComponentOption[] = [
     "apps": [
       "Account Signal Engine",
       "GTM Revenue OS",
-      "Secret Scanning Atlas"
+      "secret scanning atlas"
     ],
     "source": "https://visx.airbnb.tech/gallery",
     "adoption": "Require timestamped history and documented aggregation. Missing observations are gaps, not zero. Label modeled Revenue OS series as scenarios. Keep individual signal sources accessible; defer brush/zoom until the data volume warrants it and provide keyboard date controls."
@@ -344,7 +344,7 @@ export const componentOptions: ComponentOption[] = [
       "Portfolio",
       "Account Signal Engine",
       "stack atlas",
-      "Secret Scanning Atlas",
+      "secret scanning atlas",
       "GTM Revenue OS"
     ],
     "source": "https://prestigeui.com/components/illustrations",
@@ -765,7 +765,7 @@ export const componentOptions: ComponentOption[] = [
       "Potential"
     ],
     "apps": [
-      "Secret Scanning Atlas",
+      "secret scanning atlas",
       "stack atlas",
       "Account Signal Engine",
       "Portfolio Ops Runtime",
@@ -1041,7 +1041,7 @@ export const componentOptions: ComponentOption[] = [
     purpose: "Make additions, removals, and reordered workflow or editorial cards understandable without inventing extra state.",
     availability: "Candidate",
     parts: ["List reorder", "Filtered results", "Kanban transition"],
-    apps: ["GTM Revenue OS", "Portfolio", "Account Signal Engine", "Secret Scanning Atlas"],
+    apps: ["GTM Revenue OS", "Portfolio", "Account Signal Engine", "secret scanning atlas"],
     source: "https://github.com/formkit/auto-animate",
     adoption: "MIT candidate. Consider only for a genuine dynamic collection such as Northline's editorial board. Check reduced-motion behavior and React 19 compatibility in a bounded prototype; never animate dense numeric tables or interfere with drag/keyboard focus. Not installed.",
   },
@@ -1264,7 +1264,7 @@ export const componentOptions: ComponentOption[] = [
       "Pagination"
     ],
     "apps": [
-      "Secret Scanning Atlas",
+      "secret scanning atlas",
       "stack atlas",
       "Account Signal Engine",
       "GTM Revenue OS",
@@ -1285,7 +1285,7 @@ export const componentOptions: ComponentOption[] = [
       "Tooltip"
     ],
     "apps": [
-      "Secret Scanning Atlas",
+      "secret scanning atlas",
       "stack atlas"
     ],
     "source": "https://mui.com/x/react-charts/radar/",
@@ -1338,7 +1338,7 @@ export const componentOptions: ComponentOption[] = [
     ],
     "apps": [
       "stack atlas",
-      "Secret Scanning Atlas",
+      "secret scanning atlas",
       "Technical Docs Platform"
     ],
     "source": "https://mui.com/x/react-tree-view/",

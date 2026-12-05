@@ -19,7 +19,7 @@ export function AtlasCase() {
             <ProjectKindLabel slug="detector-coverage-atlas" />
             <span className="inline-flex items-center gap-2 text-sm font-medium">
               <AtlasMark atlas="scanning" size={20} />
-              Secret Scanning Atlas
+              secret scanning atlas
             </span>
           </div>
           <h1 className="font-display text-4xl leading-[1.08] tracking-tight sm:text-5xl">
@@ -120,7 +120,7 @@ export function AtlasCase() {
         <p className="text-sm font-medium text-muted">04 / Open-source attribution and original contribution</p>
         <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">A personal catalog, credited to its upstream source.</h2>
         <p className="mt-4 max-w-2xl leading-7 text-muted">
-          Secret Scanning Atlas is a research and visualization project I build on my own time, separate from my employer. Its detector facts are derived from public TruffleHog source code at pinned revisions; the TruffleHog detector engine and its implementations belong to their upstream project and contributors. This portfolio&apos;s comparison is a small static sample, not the full Atlas ingestion application.
+          secret scanning atlas is a research and visualization project I build on my own time, separate from my employer. Its detector facts are derived from public TruffleHog source code at pinned revisions; the TruffleHog detector engine and its implementations belong to their upstream project and contributors. This portfolio&apos;s comparison is a small static sample, not the full Atlas ingestion application.
         </p>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
           The upstream TruffleHog v3 repository identifies AGPL-3.0 as its license. Reading and attributing source is different from copying or modifying covered code. A future fork could explore Go detectors.
