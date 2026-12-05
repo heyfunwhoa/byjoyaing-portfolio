@@ -656,11 +656,21 @@ Reuse `PageMain`, `CollectionBreadcrumb` and the existing editorial card treatme
 
 The shared car body uses [Innerscene’s original SUV side elevation](https://www.innerscene.com/tools/library/drawings/suv-side-cad-block-571d5198) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The source DXF was checked on December 2, 2026. SHA-256: `1047605d05d036d8d5a23184e3a69079acea2597faf1d7c0556915e88e946d88`. Its five polylines and four circles were converted to SVG geometry, scaled into the existing view box and colored with theme tokens. The source depicts a generic exterior. The four educational overlays are original approximations and do not establish a vehicle layout or service procedure.
 
-## Capabilities, Field Notes and Connect icons (proposed)
+## Capabilities, Field Notes and Connect icons (shipped in #449)
 
 - **Source:** installed `lucide-react` (static outline, `aria-hidden`, `focusable="false"`, beside visible text, as on About) and the existing Keyline `ArrowUpRight`. Motion reuses the existing `.nudge-link` class and `group` hover/focus. No new dependency.
 - **Destinations:** `components/capability-icon.tsx` on `/capabilities` cards and capability detail headers; status icons and external-link arrows in `components/editorial/source-and-evidence-panel.tsx`; outline icon in `components/field-notes/playbook-outlines.tsx`; arrow nudge in `components/field-notes/next-step.tsx`; QR and download icons plus arrow nudge in `components/connection-card.tsx`.
 - **Decision:** adapt. The icons help readers scan the capability index and see each evidence block's purpose. "Illustrative model" uses the same flask as the sample-data marker. Source links now announce "(opens in a new tab)". No LinkedIn logo, because Lucide ships no brand marks.
 - **Motion:** arrow nudges only (`.nudge-link`, already off under reduced motion).
 - **Verified (dev server, Chromium):** screenshots of `/capabilities` (1280px), `/capabilities/revenue-strategy` (375px), `/field-notes/ai-in-the-sales-cycle` (1280px), `/field-notes/playbooks` (1280px) and `/connect` with the QR panel open (375px), with no horizontal overflow or page errors. Not yet checked: 768px, 200% zoom, screen reader, and the Playwright site suite.
+- **Rollback:** revert the PR.
+
+## Revenue side quest icons and motion (shipped in #448)
+
+- **Source:** installed `lucide-react`, reused as in the About interest symbols (static outline beside visible text, `aria-hidden`, `focusable="false"`). Motion copies the existing `.card-lift` timing and the `rise-in` scroll-timeline pattern in `app/globals.css`. No new dependency.
+- **Destinations:** category filter chips in `components/projects-directory.tsx`; workflow tiles in `components/gtm-revenue-system.tsx` (`/projects` and the three GTM Revenue OS profiles); new `components/sample-data-note.tsx` for synthetic figures on directory cards and the Revenue OS box.
+- **Decision:** adapt. Icons help readers scan categories and workflows; the label always carries the meaning. The sample-data label replaces repeated "fixture" prose with one consistent marker.
+- **Motion:** a 1px accent line between Revenue OS tiles draws once (420ms, scroll-linked where `animation-timeline: view()` is supported). It's a decorative pseudo-element, shown only at 768px and up, and present without animation under reduced motion. The card arrow uses the existing `.nudge-link` class, which is already off under reduced motion.
+- **Responsive:** tiles stack with no connector below 768px. Chips wrap as before; the mobile selector has no icons.
+- **Verified (dev server, Chromium):** 375px and 1280px screenshots of `/projects?category=revenue` and `/work/revenue-planning-simulator`, with no horizontal overflow or page errors, and a reduced-motion render. Not yet checked: 768px, 200% zoom, screen reader, and the Playwright site suite (`next build` can't fetch Google Fonts in the agent sandbox).
 - **Rollback:** revert the PR.

@@ -168,7 +168,7 @@ The directory listed 434 registries on 2026-10-11 (350 healthy, 44 degraded, 38 
 | `@diceui` | Healthy, 246 items | Sample item depends on `@base-ui/react`. This project uses Radix. | Do not install. |
 | `@ai-elements` | Degraded, score 94 | Chat and message UI. This site has no assistant surface. | Do not install. |
 | `@kibo-ui` | Healthy, 41 items | Composable extras. The index URL returned an error during this review, so the files were not read. | Do not install until a named component is reviewed. |
-| `@keyline` | Healthy, MIT icons | Stroke icons shipped on main in #57 and live in `components/icons`. | Keep the registry. Do not add more Keyline components here. |
+| `@keyline` | Healthy, MIT icons | Stroke icons shipped on main in #57 and live in `components/icons`. Local change (December 2026): default stroke is 1.8, not the registry's 2, to match the brand guide's icon vocabulary. Re-apply after any registry update. | Keep the registry. Do not add more Keyline components here. |
 | `@logoforge` | Healthy | Logo artwork. Trademarks stay with their owners. Registry registration is a separate pull request. | Do not install logo components. |
 | `@spectrumui` | Healthy, 315 items | Another visual language, with its own motion. The MCP server is a separate pull request. | Do not install components. |
 | Block and theme registries (`@shadcnblocks`, `@shadcn-studio`, and similar) | Mixed, several degraded | Full pages and themes would restyle the editorial site. | Do not install. |
