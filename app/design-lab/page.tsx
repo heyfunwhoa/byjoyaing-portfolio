@@ -15,6 +15,7 @@ import { AccountWorkflowWorkbench } from "@/components/design-lab/account-workfl
 import { FormPatternComparison } from "@/components/design-lab/form-pattern-comparison";
 import { DataDisplayComparison } from "@/components/design-lab/data-display-comparison";
 import { RadarComparison } from "@/components/design-lab/radar-comparison";
+import { IconsAndMarks } from "@/components/design-lab/icons-and-marks";
 import { FunnelComparison } from "@/components/design-lab/funnel-comparison";
 import { SankeyComparison } from "@/components/design-lab/sankey-comparison";
 import { TreeViewComparison } from "@/components/design-lab/tree-view-comparison";
@@ -299,6 +300,8 @@ export default function DesignLabPage() {
             </div>
           </div>
         </section>
+
+        <IconsAndMarks />
 
         <section aria-labelledby="orbits-title">
           <h2 id="orbits-title" className="font-display text-2xl tracking-tight">Orbit artwork</h2>
