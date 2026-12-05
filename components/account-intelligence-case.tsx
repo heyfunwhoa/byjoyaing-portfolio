@@ -1,6 +1,7 @@
 import { CaseStudyContents } from "@/components/case-study-contents";
 import { CommercialIntelligenceLab } from "@/components/commercial-intelligence-lab";
 import { DisclosureSection } from "@/components/disclosure-section";
+import { EvidencePipelineMap } from "@/components/evidence-pipeline-map";
 import { PageMain } from "@/components/page-main";
 import { ProjectKindLabel } from "@/components/project-kind-label";
 import { ProjectTechnologyStack } from "@/components/portfolio/technology-stack";
@@ -106,6 +107,7 @@ export function AccountIntelligenceCase() {
             flags the change for review and keeps the earlier copy.
           </p>
         </div>
+        <EvidencePipelineMap />
       </DisclosureSection>
       <ProjectTechnologyStack slug="account-intelligence" />
       <section
