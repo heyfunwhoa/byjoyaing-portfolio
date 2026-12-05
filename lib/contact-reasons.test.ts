@@ -6,6 +6,7 @@ test("known reasons start the message; unknown or repeated values leave it blank
   assert.match(resolveContactReason("role") ?? "", /role/);
   assert.match(resolveContactReason("project") ?? "", /project/);
   assert.match(resolveContactReason("connect") ?? "", /connect/);
+  assert.match(resolveContactReason("place") ?? "", /^A place you should visit: \nWhat to do there: $/);
   assert.equal(resolveContactReason(undefined), undefined);
   assert.equal(resolveContactReason("toString"), undefined);
   assert.equal(resolveContactReason("<script>"), undefined);

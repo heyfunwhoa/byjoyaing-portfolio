@@ -276,7 +276,7 @@ Local prototype branch; not public or approved for production. `components/desig
 | [Magic UI](https://magicui.design/docs/components) Scroll Progress | Long Field Notes and lessons | **Shipped at named call sites (KRU-399):** the six long Field Notes guides. Native CSS, no Magic UI code; see adoption record below. Lessons not yet adopted |
 | Aceternity Timeline | Experience and personal milestones | Synthetic range scrubber prototype; do not replace chronological text |
 | React Bits Stack, Folder, Accordion Gallery | Beyond Work | Text gallery fixture only; reuse existing Embla for actual drag and approved images |
-| Magic UI Animated Beam, [React Flow](https://reactflow.dev/) | Systems and architecture | Selectable native SVG prototype; no invented connections or constant animation |
+| Magic UI Animated Beam, [React Flow](https://reactflow.dev/) | Systems and architecture | **Shipped at one named call site (KRU-402):** evidence pipeline map on `/work/account-intelligence`, from real code with a source-checking test. Native, no React Flow; see adoption record below |
 | Magic UI Dotted Map, [React Simple Maps](https://www.react-simple-maps.io/) | Personal Atlas | Candidate; approved public destinations, licensed geometry, equivalent destination list |
 | React Bits Circular Gallery, Option Wheel, Spotlight Card, Staggered Menu | Optional experiential experiments | Candidate only; compare against native controls, avoid replacing primary navigation without evidence |
 | Aceternity Expandable Cards, Sticky Scroll Reveal; Magic UI Lens | Work, Projects, architecture stories | Candidate; reuse existing disclosures and media first; never hide essential content on scroll |
@@ -292,6 +292,31 @@ References to compare: React Bits circular gallery, folder, stack and option whe
 ### Advanced tactile patterns
 
 16 further demo entries, 31 total including earlier variants. Includes Radix multi-thumb range, physical pointer split divider, HTML desktop drag sorting and lane movement (button alternative for touch), swipe stack, circular selector and option wheel variants, pointer pan and pinch/zoom, native SVG hotspots and fictional atlas fixture, manual workflow trace, explicit chapter selection, local searchable dialog, branching decision and adjustable timing/easing. Each advanced demo has Preview, Usage, Evaluation and Source inspection views. Circular gallery and option wheel share a prototype; atlas is not actual geography; chapter selection is not scroll-driven, trace is manual, command search does not navigate, and no production data is connected. References are inspiration, not copied packages. Storybook and scoped Playwright regression cases added; execution pending. Preserve prior production gate and review exact source rights before adopting external components.
+
+### Adoption record: Personal Atlas (KRU-403, December 2026)
+
+- **Source:** brand guide "Beyond Work / Personal Atlas experience" and the KRU-392 Atlas prototype spec. Map geometry: Natural Earth 1:110m Admin 0, v4.1.0 (public domain) via world-atlas@2.0.2 (ISC), projected once with d3-geo Equal Earth into `lib/atlas-world.ts`. The tools ran in a scratch folder; nothing was added to `package.json`.
+- **Destination:** `/about/atlas` (`components/personal-atlas.tsx`, data in `lib/atlas.ts`), linked from an About card. Owner: Kristen Aing.
+- **Content:** 14 owner-approved visited countries, country level only (2026-12-02). Want-to-visit and revisit are omitted until supplied. France and Norway shade only their mainland, so French Guiana and Svalbard are not shown as visited; England shades the UK outline, labelled as written.
+- **Accessibility and motion:** the region-grouped list of `aria-pressed` buttons is the control; the SVG is `aria-hidden` and mirrors it; a polite live line names the selection. Only fill colour transitions; reduced motion removes that.
+- **Verification:** unit test checks exactly the approved list and that each place maps to a real shape. Playwright checks list-to-map sync, the About link and no overflow, and the About tab-order test now includes the Atlas link. Axe 0 violations on `/about/atlas` and `/about` at 375/768/1280, light and dark, motion on and off. Not checked: real devices, 200% zoom.
+- **Europe close-up:** Natural Earth 1:50m, conic conformal, framed Iberia to the North Cape (`lib/atlas-europe.ts`), so the small countries are visible and Svalbard and overseas territories fall outside the frame.
+- **Page weight:** full outlines are static, cached base maps per theme in `public/atlas/` (written by `scripts/atlas-base-maps.mjs` from the committed geometry; a unit test checks path counts and theme colours). Only visited countries are drawn inline, and selection highlighting is CSS, so no geometry ships as JavaScript. Page HTML went from 545 KB to 176 KB (47 KB compressed).
+- **Notes:** each place can carry the owner's own note (`story`), shown when selected. None are published yet; a test fails if one appears without being added deliberately.
+- **Suggest a place:** a button links to `/contact?suggest=place`, which pre-fills the existing contact form with a fixed starter. Only that known key resolves; nothing from the URL is echoed. Suggestions arrive privately by the existing email path; nothing is stored or shown publicly.
+- **Rollback:** delete `app/about/atlas`, `public/atlas`, the About card and the sitemap entry; the contact `suggest` parameter is inert without the link.
+
+### Adoption record: selectable evidence pipeline map (KRU-402, December 2026)
+
+- **Pattern and source:** Design Lab "Systems connections" (`components/design-lab/tactile-workbench.tsx`, PR #395); Magic UI Animated Beam and React Flow were references only. No third-party code, no dependency.
+- **Destination and owner:** `components/evidence-pipeline-map.tsx` with data in `lib/account-signal/map.ts`, inside "How evidence review works" on `/work/account-intelligence`. Owner: Kristen Aing.
+- **Status:** shipped at that call site once the PR merges.
+- **Task:** a reader clicks a part of the pipeline and sees what it does, where it leads and the code behind it. Decision: adapt, as a numbered button row plus outcome chips and a detail panel rather than a free-form graph, because the pipeline is linear with branches.
+- **Real connections only:** each step names its file and function; `lib/account-signal/map.test.ts` fails if a named export disappears, a link points nowhere, or the pipeline call order changes.
+- **Tokens and layout:** selected step uses the `--accent` fill; next steps and outcomes get a dashed accent outline (shape, not colour alone). Seven columns on desktop, two on tablet, one on phones.
+- **Accessibility and motion:** native buttons with `aria-pressed`; the detail panel is a polite live region; source link is a 44px target. Only selection colours transition (`--motion-select`); reduced motion removes that. No constant animation.
+- **Verification:** Playwright (desktop, tablet, phone) selects a step by keyboard and checks pressed state, outlined next steps and outcomes, panel heading and source link, and no overflow. Axe 0 violations at 375/768/1280, light and dark, motion on and off. Screenshots checked at 1280 light and dark and 375 light. Not checked: real touch devices, 200% zoom, screen-reader announcement wording.
+- **Rollback:** remove `<EvidencePipelineMap />` from `components/account-intelligence-case.tsx`.
 
 ### Adoption record: sliding selection on the Side Quests category filter (KRU-401, December 2026)
 
