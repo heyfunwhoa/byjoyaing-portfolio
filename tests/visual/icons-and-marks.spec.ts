@@ -13,7 +13,7 @@ test("icons and marks page shows every mark and filters the vocabulary", async (
   // 22 vocabulary entries plus the header row. All are in use since the People, Strategy
   // and Systems icons went live on Home, Work and Field Notes.
   await expect(section.getByRole("table").getByRole("row")).toHaveCount(23);
-  await section.getByRole("button", { name: "In use" }).click();
+  await section.getByRole("button", { name: "In use", exact: true }).click();
   await expect(section.getByRole("table").getByRole("row")).toHaveCount(23);
   await expect(section.getByRole("row", { name: /People.*UsersRound/ })).toBeVisible();
   await section.getByRole("button", { name: "Approved, not yet in use" }).click();
