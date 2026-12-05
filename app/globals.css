@@ -566,3 +566,36 @@ html.dark .page-art-dark { display: block; }
 .orbit-art-dark { display: none; }
 html.dark .orbit-art-light { display: none; }
 html.dark .orbit-art-dark { display: block; }
+
+/* GTM Revenue OS: a decorative line joins the three workflow tiles on wide screens.
+   It is drawn by a pseudo-element, so it carries no meaning and is skipped by
+   assistive tech. Without motion it is simply present. */
+@media (min-width: 768px) {
+  .revenue-os-flow > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.6rem;
+    left: 100%;
+    width: 0.75rem;
+    height: 1px;
+    background: var(--accent);
+    transform-origin: left center;
+  }
+}
+@keyframes revenue-os-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .revenue-os-flow > li:not(:last-child)::after {
+    animation: revenue-os-draw 420ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  .revenue-os-flow > li:nth-child(2)::after { animation-delay: 160ms; }
+  @supports (animation-timeline: view()) {
+    .revenue-os-flow > li:not(:last-child)::after {
+      animation-timeline: view();
+      animation-range: entry 20% cover 35%;
+      animation-delay: 0ms;
+    }
+  }
+}
