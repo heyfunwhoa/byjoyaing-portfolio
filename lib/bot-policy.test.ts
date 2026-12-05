@@ -47,3 +47,9 @@ test("the BotID gate only runs on Vercel and rejects bots before any email", asy
   const client = readFileSync(new URL("../instrumentation-client.ts", import.meta.url), "utf8");
   assert.match(client, /initBotId\(\{ protect: botProtectedRoutes/);
 });
+
+test("BotID client setup only runs on Vercel deployments", () => {
+  // Off Vercel the challenge script path does not exist, so wrapping fetch would break the forms.
+  const source = readFileSync("instrumentation-client.ts", "utf8");
+  assert.match(source, /if \(env\.deployment\) \{\s*try \{\s*initBotId\(/);
+});
