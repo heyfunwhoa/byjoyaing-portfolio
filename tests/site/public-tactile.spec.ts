@@ -65,8 +65,7 @@ test("Workshop readers can open the automotive landing, choose a section, and re
   await expect(main.getByRole("heading", { name: "Garage notes and repair experiences" })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
-  const theme = page.getByRole("switch", { name: "Dark appearance" });
-  await theme.click();
+  await page.getByRole("group", { name: "Color theme" }).getByRole("button", { name: "Dark" }).click();
   await expect(page.locator("html")).toHaveClass(/\bdark\b/);
   await main.getByRole("link", { name: /Back to the Workshop/ }).click();
   await expect(page).toHaveURL(/\/about\/workshop$/);
@@ -105,7 +104,6 @@ test("the atlas list and both maps stay in sync, and visitors can suggest a plac
   await expect(atlas.getByText("Shown on the map as the United Kingdom outline.")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   await page.getByRole("link", { name: "Suggest a place", exact: true }).click();
-  await expect(page).toHaveURL(/\/contact\?suggest=place$/);
-  await expect(page.getByText("Suggesting a place? Tell me where to go and what to do there.")).toBeVisible();
+  await expect(page).toHaveURL(/\/contact\?reason=place$/);
   await expect(page.getByLabel("Message")).toHaveValue("A place you should visit: \nWhat to do there: ");
 });

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { fieldExamples } from "@/lib/work/field-examples";
 
-/** Two employer field examples with their sources. Moved from Account Intelligence into Work. */
+/** Two employer field examples with their sources. Moved from Account Signals into Work. */
 export function FieldExamples() {
   const [id, setId] = useState<string>(fieldExamples[0].id);
   const record =

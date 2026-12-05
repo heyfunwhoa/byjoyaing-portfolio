@@ -44,13 +44,3 @@ test("public professional example identifiers carry only their allowlisted displ
   assert.equal(resolvePlaybookRequest("enterprise-deal"), "Strategic enterprise deal anatomy");
   assert.equal(resolvePlaybookRequest(["enterprise-selling"]), undefined);
 });
-
-test("only the known suggestion key pre-fills the contact message, and nothing is echoed from the URL", async () => {
-  const { resolveMessageStarter } = await import("./playbook-request.ts");
-  const place = resolveMessageStarter("place");
-  assert.ok(place);
-  assert.match(place.starter, /^A place you should visit: \nWhat to do there: $/);
-  for (const value of [undefined, "", "Place", "<script>", ["place"], "toString", "__proto__"]) {
-    assert.equal(resolveMessageStarter(value as string | string[] | undefined), undefined, String(value));
-  }
-});

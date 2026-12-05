@@ -149,11 +149,50 @@ Home retains its approved portrait at `/brand/avatar/home-portrait.webp`. About 
 ### Logo, shapes and imagery
 
 - Use `joy.` as a recognizable **personal signature**, paired with readable “Kristen Aing” where identity clarity matters.
+- **Signature mark (December 2026): the joy. sun.** The original open-orbit ring keeps its bronze dot at the opening and gains five short rays that curve as if turning. Geometry lives in `components/mark.tsx` (24px grid, 1.8 stroke, round caps). The ring and the dot never move. In the header only, the rays make one turn on page load (1.4s) and one more on intentional hover or keyboard focus (0.9s); under `prefers-reduced-motion: reduce` the mark is completely still. The rays never spin continuously, so the mark is never mistaken for a loading indicator. The favicon (`app/icon.tsx`) uses the same sun in bronze on ivory.
+- **Project family.** Independent builds can carry their own mark while sharing the bronze dot, the 1.8 stroke and Geist. The project mark is an open rounded tile with the dot in its open corner and a project symbol inside: **stack atlas** (formerly the Security Market Map) uses three stacked lanes, **secret scanning atlas** a keyhole, and **partner atlas** two overlapping circles. See [Atlas family](#atlas-family). Project names are lowercase; “Kristen Aing” stays capitalized in every endorsement (“by Kristen Aing”). Projects keep their own functional palettes; only the bronze dot is shared, except on secret scanning atlas (see [Atlas family](#atlas-family)).
 - The current topographic/engraved portrait is an existing visual exploration, **not a mandatory future brand asset**.
 - Favor original diagrams, product screenshots, source artifacts, systems maps, and intentional editorial compositions over stock photos or fabricated app mockups.
 - Keep shape language simple: measured rounded panels, fine borders, aligned grids and generous whitespace. Avoid decorative clutter, gratuitous shadows and over-animated transitions.
 - Motion must aid understanding and honor `prefers-reduced-motion`.
 - Institution marks identify education providers. Preserve their supplied proportions and colors, pair them with readable institution and credential text, and retain qualifications such as “in progress.” Their colors belong to the marks, not new joy. palette tokens. See the [education asset provenance](../../public/logos/education/README.md).
+
+### Atlas family
+
+The atlases are kristenaing.com's project sites: **stack atlas** (`heyfunwhoa/security-market-map`), **Secret Scanning Atlas** (`heyfunwhoa/secret-scanning-atlas`, formerly `detector-coverage-atlas`) and **partner atlas** (`heyfunwhoa/channel-territory-mapping`). Each repo keeps a short brand page for its own details. This section holds the rules they share.
+
+- **Shared base:** kristenaing.com's page, text, card, border and dark-mode colors, Geist and Geist Mono, and the System / Light / Dark appearance control.
+- **One accent per atlas:** stack atlas is harbor blue, Secret Scanning Atlas is indigo, partner atlas is plum. An atlas never borrows another's accent.
+- **Mark:** an open rounded tile on the 24px grid with a 1.8 stroke and round caps, a project symbol inside, and a dot (r 1.75) at the open corner. The dot is **bronze** on stack atlas and partner atlas. It appears only in marks and beside the "by Kristen Aing" credit.
+- **Exception, secret scanning atlas:** its dot is midnight ink (the text color), with no bronze anywhere, because bronze sits close to Truffle's Sienna (#7C503A) and this site stays visually independent of Truffle. Owner decision, December 4, 2026 (heyfunwhoa/secret-scanning-atlas#505, closed).
+- **Names:** lowercase in product UI. "Kristen Aing" stays capitalized in every endorsement.
+
+Light bronze is #8a6040 wherever it's used. Dark bronze differs: stack atlas uses `oklch(0.762 0.084 61.8)`, partner atlas uses `oklch(0.804 0.051 66.0)`.
+
+### Icon vocabulary
+
+Interface icons across kristenaing.com and the atlases follow one rule. They use the marks' grammar (24px grid, **1.8 stroke**, round caps and joins) and carry **no signature dot and no open tile**, which stay reserved for identity marks. Icons sit beside visible text and are decorative (`aria-hidden`). The label carries the meaning. Source: the installed `lucide-react` at `strokeWidth={1.8}`, in the current text or accent color. Don't use shapes that echo a family mark: overlapping circles (partner atlas), stacked lanes (stack atlas) or an open ring (the joy. sun). Lucide ships no brand logos, so don't draw third-party logos as icons.
+
+Each meaning gets one icon, and each icon gets one meaning:
+
+| Meaning | Icon | Where | Status |
+| --- | --- | --- | --- |
+| People | `UsersRound` | Anywhere evidence is grouped by People, Strategy, Systems | Approved December 2026, not yet in use |
+| Strategy | `Route` | Same | Approved December 2026, not yet in use |
+| Systems | `Blocks` | Same | Approved December 2026, not yet in use |
+| Sample data / illustrative | `FlaskConical` | Synthetic figures, "Illustrative model" evidence | In use since #448 and #449 |
+| Used in practice | `Briefcase` | Evidence status | In use since #449 |
+| Exploring | `Compass` | Evidence status | In use since #449 |
+| Opens another site | Keyline `ArrowUpRight` | External source links, with "(opens in a new tab)" for screen readers | In use since #449 |
+| Next / go | `→` with `.nudge-link` | Card and section links | In use |
+| Revenue, Accounts, Enablement, Customer, Technical | `ChartLine`, `Building2`, `GraduationCap`, `MessagesSquare`, `Cpu` | Project categories | In use since #448 |
+| Planning, Coverage, Pipeline review | `Calculator`, `Map`, `Funnel` | GTM Revenue OS workflows | In use since #448 |
+| GTM Engineering, Revenue Operations, AI Product and Systems | `Workflow`, `Gauge`, `BrainCircuit` | Capabilities (Revenue Strategy and Sales Enablement reuse `ChartLine` and `GraduationCap`) | In use since #449 |
+| Show a QR code | `QrCode` | Connect card | In use since #449 |
+| Save / download a file | `Download` | Connect card ("Save QR image") | In use since #449 |
+| Outline / checklist | `ListChecks` | Field Notes playbook "View outline" | In use since #449 |
+
+Before adding an icon, check this table. Reuse the existing icon for the same meaning, and don't give a listed icon a second meaning (for example, `Workflow` is GTM Engineering, so it can't also mean Systems). Add new meanings here in the same PR.
 
 ### Celestial geometry
 
@@ -161,13 +200,13 @@ Celestial geometry is a supporting line language. It is not a space theme, a gam
 
 - Use a few static orbital lines, nodes, and simple connectors. They may frame the homepage portrait, sit on the Work tile, or connect projects on `/experience`. They do not replace headlines, evidence, or the bento.
 - Draw them in ivory `#F3EFE6`, midnight ink `#232936`, antique bronze `#8A6040`, or the border `#CFC3B3`. On a midnight surface, a line may use the light bronze highlight as the “Curious Builder.” italic. Do not introduce a green, star field, or planet palette for these marks.
-- Rings do not spin. Nodes do not encode data. If a drawing shows a relationship, a visible sentence and a keyboard link say the same thing.
+- Rings do not spin. The one exception is the signature mark’s rays, which turn as described under Logo; its ring and dot stay still. Nodes do not encode data. If a drawing shows a relationship, a visible sentence and a keyboard link say the same thing.
 - `/brand/avatar/home-portrait.webp` is the approved homepage portrait. The shared `/brand/avatar/illustrated-portrait.png` remains available for approved personal and connection-card placements. About uses transparent orbit artwork without a portrait. Work is text first; other collection headers use the geometric illustrations in the [component inventory](../design/component-inventory.md). Geometry around a portrait does not change the face. Portrait rules stay in [avatar-system.md](./avatar-system.md).
 
 
 ### Orbital editorial rollout (October 14, 2026; review pending)
 
-- **Signature mark:** the open-orbit replacement for the square `Mark` is owned by draft PR #165. Do not copy or independently redefine it on individual pages. Until that PR passes review and merges, the production header/footer continue using their existing shared component.
+- **Signature mark:** the shared `Mark` in `components/mark.tsx` is the only definition (open orbit from PR #165, turning rays added in December 2026). Do not copy or independently redefine it on individual pages.
 - **Existing compositions:** the homepage `CelestialFrame` frames the portrait; About uses `OrbitArtwork` without a portrait and retains `CapabilityOrbit`; Experience has `CareerRail` and `ProjectConstellation`. Preserve their explanatory text and links. No additional hero rings or diagram nodes are justified simply to achieve consistency.
 - **Section cue:** a small static, flat, open circular stroke in `.orbital-section-label` is reserved for occasional editorial section labels. The CSS pseudo-element is decorative and contributes no readable text or meaning. Current proposed locations: About philosophy / approach; Work selected evidence; Side Quests featured builds; Field Notes introductory label. It inherits the bronze token; no image, JS, animation or package is added.
 - **Intentional exceptions:** plain professional cards, screenshots, portrait crops, project-status pills, form controls, active navigation, progress indicators and Builder Academy lesson controls retain their functional shapes. Do not turn them into orbit symbols. Side Quests categories and Experience chronology continue to rely on words, structure and links rather than unlabeled geometry.
@@ -247,6 +286,45 @@ Use the progression: **Do the work → capture what you learned → explain the 
 
 Field Notes remains the public editorial home. Relevant project pages and repository artifacts provide supporting evidence; LinkedIn can introduce a concise insight and link to deeper public material. Do not add a separate Thought Leadership navigation item or self-label as a thought leader. Publication and outreach remain separate actions.
 
+### LinkedIn content journey (December 2026; working plan)
+
+LinkedIn is the entry point, not the archive. Each post introduces one insight and points to something real on the site.
+
+**Flow:** LinkedIn post (one insight, one reader, one decision) → Field Note (the full playbook or framework, with its label) → Work case study or Side Quest (the proof) → Contact.
+
+**Post themes** follow the topic areas above and the People / Strategy / Systems foundation:
+
+| Theme | Foundation | Draws from |
+| --- | --- | --- |
+| Security adoption | Systems | Source-linked research and clearly scoped builds, such as the secret scanning atlas and stack atlas |
+| Technical buying decisions | Strategy | ICP, segmentation, account planning and evaluation examples, public or approved only |
+| People and GTM systems | People | Coaching, onboarding and enablement lessons, qualitative only |
+
+**Editorial angle:** a GTM operator who builds, translating security and agent tech for the people who buy it, sell it and partner on it. This is the LinkedIn editorial angle. It is not a title or a replacement for the site headline.
+
+**Content pillars** extend the three themes above. Each pillar maps to a theme and foundation:
+
+| Pillar | What it covers | Theme / foundation |
+| --- | --- | --- |
+| Translate the tech | Agent identity, non-human identity and secrets, explained in plain language | Security adoption / Systems |
+| Translate the market | Who sells what and where categories overlap, drawing on stack atlas | Technical buying decisions / Strategy |
+| Translate for sellers | How to talk about a concept with a buyer, buying group or partner | Technical buying decisions / Strategy |
+| Build in public | Tools built with AI as a seller, with what worked and what didn't | Security adoption / Systems |
+| What I value | Leadership, coaching, inclusion and access, told through first-hand stories | People and GTM systems / People |
+
+Values posts start once the habit is set (about week 4 or 5) and run about every two weeks. Personal stories are shared only by Kristen's choice. The working topic list and drafts stay in a private planning space, not in this repository.
+
+**Phases:**
+
+1. **Set up the profile.** The headline matches the site positioning (Revenue & GTM Leader · Curious Builder, grounded in enterprise cybersecurity). Featured links to kristenaing.com, one Work case study and one Side Quest.
+2. **Weeks 1–4: build the habit.** Two posts a week, rotating the three themes, each with an original diagram or screenshot and a link to the site.
+3. **Months 2–3: run it as a system.** One new Field Note every two weeks, turned into two or three posts. A short weekly review of which posts drew profile views, comments or conversations from the intended audience. Keep those observations private; do not publish them as metrics.
+4. **Later: assisted drafting.** A drafting workflow can turn an approved Field Note into post drafts in Kristen's voice, once the formats that work are known. Kristen reviews and publishes every post herself.
+
+**Posting while employed:** Follow the employer's social media policy and agree with marketing what can be shared about product, customers and roadmap. Employer topics support that company's buyers; personal builds stay labeled as made outside employer work. A new-role announcement says why the company and problem matter, not internal details.
+
+**Rules carried over from this guide:** no metrics, quota or deal sizes; no implied Head of Sales title; no self-labeling as a thought leader; no confidential customer details; fictional example companies instead of named outside vendors; Field Notes labels (Used in practice, Illustrative model, Exploring) apply to the material a post links to.
+
 ### Audience paths and navigation migration
 
 - **Experience** maps to `/experience`. **Work** maps to `/work`. **Side Quests** maps to `/side-quests`. **Field Notes** maps to `/field-notes`. `/projects` and `/capabilities` are supporting Side Quest routes. These labels are navigational, not claims that every collection is fully populated.
@@ -301,6 +379,6 @@ When a proposed change contradicts this guide, describe the tradeoff in the PR a
 
 ### Daylight and after dusk appearance (proposed rollout)
 
-Use the existing next-themes dependency and CSS semantic tokens. Default to daylight, persist explicit preference locally, and use a sun/moon two-position switch with a 400 ms sliding thumb; reduced motion removes travel. The initial control is in the footer to avoid crowding or breaking the mobile menu focus trap. Dark mode is opt-in until public route, third-party assets, fixed dark panels, dialogs, forms, charts and learning experiences are audited in both themes. Do not invert photography or external logos globally.
+Use the existing next-themes dependency and CSS semantic tokens. Default to **System** (follow the visitor's device setting), persist an explicit choice locally, and use the shared three-choice appearance control (`components/theme-choice.tsx`): **System** (follows the device), **Light** and **Dark**, in a pill track with a raised selected choice; reduced motion removes transitions. The same control is used on the atlas sites. The initial control is in the footer to avoid crowding or breaking the mobile menu focus trap. Visitors whose device prefers dark see dark by default, so every public route, third-party asset, fixed dark panel, dialog, form, chart and learning experience must work in both themes before release. Do not invert photography or external logos globally.
 
 Motion vocabulary: 120 ms immediate feedback, 160 ms selection, 240 ms contextual transitions, 400 ms expressive transitions, 700 ms optional journey reveal; use shared CSS tokens. Signature patterns are orbital connections, progressive discovery and purposeful transitions. Extend the existing Design Lab with comparisons of connection paths, story disclosure, reading progression, systems maps and atlas transitions. Reuse native CSS/SVG, Radix and existing React Flow first. Motion Primitives, React Bits, Magic UI, Aceternity, Motion and Rive remain reference candidates subject to exact rights, compatibility, performance and accessibility review; no blanket installation. Each interaction must communicate a real state change and have a static reduced-motion equivalent. 

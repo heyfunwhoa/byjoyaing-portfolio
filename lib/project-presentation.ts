@@ -77,7 +77,7 @@ export const projectActions: Record<CaseStudySlug, ProjectAction> = {
 export const academyEntry = {
   title: "Builder Academy",
   summary:
-    "Practice AI basics, practical building, research, and verification. The lessons and labs already live in Builder Academy.",
+    "Short lessons and labs on AI basics, practical building, research, and verification.",
   href: "/builder-academy",
   action: "Try the example" as const,
 };

@@ -4,6 +4,7 @@ import { PersonalAtlas } from "@/components/personal-atlas";
 import { completePageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { contactHref } from "@/lib/contact-reasons";
 
 export const metadata: Metadata = completePageMetadata(
   {
@@ -44,7 +45,7 @@ export default function AtlasPage() {
           contact form; nothing is posted on this page.
         </p>
         <Link
-          href="/contact?suggest=place"
+          href={contactHref("place")}
           className="mt-4 inline-flex min-h-11 items-center rounded-md bg-accent px-4 text-sm font-semibold text-accent-foreground"
         >
           Suggest a place

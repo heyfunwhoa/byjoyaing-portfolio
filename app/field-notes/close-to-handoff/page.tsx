@@ -1,4 +1,5 @@
 import { FieldNoteBreadcrumb } from "@/components/collection-breadcrumb";
+import { ReadingProgress } from "@/components/field-notes/reading-progress";
 import { SourceAndEvidencePanel } from "@/components/editorial/source-and-evidence-panel";
 import { FieldNoteNextStep } from "@/components/field-notes/next-step";
 import { PageMain } from "@/components/page-main";
@@ -21,6 +22,7 @@ export const metadata: Metadata = completePageMetadata(
 export default function CloseToHandoffPage() {
   return (
     <PageMain>
+      <ReadingProgress />
       <header className="border-b border-border py-14">
         <FieldNoteBreadcrumb title="From Verbal Yes to Live Customer" />
         <p className="editorial-eyebrow mt-8 text-muted">

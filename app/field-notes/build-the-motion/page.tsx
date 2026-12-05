@@ -1,6 +1,7 @@
 import { salesMotionPhases, stageEntryPoints } from "@/lib/field-notes/sales-motion";
 import { completePageMetadata } from "@/lib/page-metadata";
 import { FieldNoteBreadcrumb } from "@/components/collection-breadcrumb";
+import { ReadingProgress } from "@/components/field-notes/reading-progress";
 import { SourceAndEvidencePanel } from "@/components/editorial/source-and-evidence-panel";
 import { FieldNoteNextStep } from "@/components/field-notes/next-step";
 import { PageMain } from "@/components/page-main";
@@ -21,6 +22,7 @@ export const metadata: Metadata = completePageMetadata(
 export default function BuildTheMotionPage() {
   return (
     <PageMain>
+      <ReadingProgress />
       <header className="border-b border-border py-14">
         <FieldNoteBreadcrumb title="How I'd Build a Motion at Your Stage" />
         <p className="editorial-eyebrow mt-8 text-muted">

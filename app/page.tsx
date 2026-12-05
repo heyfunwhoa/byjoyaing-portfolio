@@ -14,6 +14,7 @@ import { roles, statusCopy } from "@/lib/portfolio";
 import { publicStories } from "@/lib/public-stories";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { contactHref } from "@/lib/contact-reasons";
 
 export const metadata: Metadata = completePageMetadata(
   {
@@ -48,7 +49,7 @@ const storyLinks: Record<string, { anchor: string; action: string }> = {
  */
 const coaching = [
   "Co-led the Truffle Security sales team, with hiring input and onboarding for new hires.",
-  "Coach SDRs, newer AEs and solution architects at Truffle Security; held coaching 1:1s with AEs as team lead at Forcepoint.",
+  "Coached SDRs, newer AEs and solution architects at Truffle Security; held coaching 1:1s with AEs as team lead at Forcepoint.",
   "Product training for new hires at Darktrace and Truffle Security.",
   "Built discovery, ICP, competitive and POC resources the Truffle Security sales team adopted.",
 ];
@@ -135,7 +136,8 @@ export default function Home() {
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
           Four security companies since 2018, each an enterprise selling role. I own the
           opportunity myself, from discovery and technical evaluation to the commercial decision.
-          At Truffle Security, my deals range from $50K to $600K ARR.
+          At Truffle Security, I&apos;ve sold to security, engineering and executive buyers
+          in the same deal.
         </p>
         <ol aria-label="Recent security roles, most recent first" className="mt-7 grid min-w-0 gap-3 sm:grid-cols-2 lg:gap-4">
           {securityRoles.map(({ role, label }, index) => (
@@ -314,7 +316,7 @@ export default function Home() {
         </p>
         <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center">
           <Link
-            href="/contact"
+            href={contactHref("role")}
             className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground hover:bg-foreground"
           >
             Get in touch {" "}

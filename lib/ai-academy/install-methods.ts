@@ -256,7 +256,7 @@ export const installGlossary: readonly GlossaryTerm[] = [
 // commands are copied from TruffleHog's README at the commit Atlas tracks, so
 // it is the copy to trust if TruffleHog changes how it installs.
 export const atlasInstallGuide = {
-  url: "https://detector-coverage-atlas.vercel.app/how-it-works#install",
+  url: "https://secrets.kristenaing.com/how-it-works#install",
   label: "Secret Scanning Atlas install guide",
   text: "Want every step linked to TruffleHog's own code? The Secret Scanning Atlas keeps an evidence-tagged version, with commands copied from TruffleHog's README.",
 } as const;

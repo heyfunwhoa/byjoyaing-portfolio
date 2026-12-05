@@ -166,7 +166,7 @@ export function SiteHeader() {
             ref={brandRef}
             href="/" aria-label="Kristen Aing, home" className="group/brand relative flex min-w-0 items-center gap-2.5 rounded-md text-foreground transition-colors duration-200 hover:text-accent">
             <span className="nav-brand-mark relative shrink-0">
-              <Mark className="text-accent" />
+              <Mark className="size-5 text-accent" />
               <span className="pointer-events-none absolute top-[calc(100%+0.4rem)] left-0 z-40 hidden w-max rounded-md border border-border bg-card px-2 py-1 text-xs font-medium text-foreground group-hover/brand:block group-focus-visible/brand:block">
                 joy.
               </span>

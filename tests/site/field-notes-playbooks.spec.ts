@@ -236,3 +236,22 @@ test("shared and legacy links open the exact outline, while index fragments stay
   await expect(next.getByRole("link", { name: "Request a walkthrough" })).toBeInViewport();
   await expect(page).toHaveURL(/\/field-notes#private$/);
 });
+
+test("long guides show a decorative reading progress bar that fills on scroll", async ({ page }) => {
+  await page.goto("/field-notes/close-to-handoff");
+  const bar = page.locator("[data-reading-progress]");
+  await expect(bar).toHaveCount(1);
+  // The suite runs with reduced motion: the bar stays hidden.
+  const display = () => bar.evaluate((el) => getComputedStyle(el).display);
+  expect(await display()).toBe("none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  expect(await display()).toBe("block");
+  await expect(bar).toHaveAttribute("aria-hidden", "true");
+  const scale = () => bar.evaluate((el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).a);
+  expect(await scale()).toBeLessThan(0.05);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(scale).toBeGreaterThan(0.95);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  await page.goto("/field-notes");
+  await expect(page.locator("[data-reading-progress]")).toHaveCount(0);
+});

@@ -18,8 +18,8 @@ const fieldClass =
 
 export function InquiryForm({
   selectedPlaybook,
-  starter,
-}: { selectedPlaybook?: string; starter?: string } = {}) {
+  startingMessage,
+}: { selectedPlaybook?: string; startingMessage?: string } = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<Partial<Record<ContactField, string>>>({});
@@ -153,8 +153,8 @@ export function InquiryForm({
           minLength={minMessageLength}
           maxLength={EMAIL_MAX.message}
           name="message"
-          key={selectedPlaybook ?? starter ?? "general"}
-          defaultValue={selectedPlaybook ? `I'd like to learn more about ${selectedPlaybook}. ` : starter ?? ""}
+          key={selectedPlaybook ?? "general"}
+          defaultValue={selectedPlaybook ? `I'd like to learn more about ${selectedPlaybook}. ` : (startingMessage ?? "")}
           placeholder="What would you like to discuss?"
           rows={5}
           className="mt-1.5 block w-full rounded-md border border-input bg-background px-3 py-2 text-base text-foreground outline-none focus:border-accent"
