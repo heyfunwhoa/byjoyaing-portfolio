@@ -55,3 +55,15 @@
     animation: none;
   }
 }
+
+/* The lead card is inverted (ink on daylight). In dark mode that inversion
+   turned it cream, so it becomes a dark card marked by an accent border. */
+:global(html.dark) .lead {
+  border-color: var(--accent);
+  background-color: var(--card);
+  color: var(--foreground);
+}
+
+:global(html.dark) .leadAccent {
+  color: var(--accent);
+}
