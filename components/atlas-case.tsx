@@ -7,6 +7,7 @@ import { PageMain } from "@/components/page-main";
 import { WorkCaseBreadcrumb } from "@/components/work-case-breadcrumb";
 import { CaseStudyContents } from "@/components/case-study-contents";
 import { ProjectKindLabel } from "@/components/project-kind-label";
+import { AtlasMark } from "@/components/atlas-marks";
 
 export function AtlasCase() {
   return (
@@ -16,6 +17,10 @@ export function AtlasCase() {
           <WorkCaseBreadcrumb slug="detector-coverage-atlas" />
           <div className="flex flex-wrap items-center gap-3">
             <ProjectKindLabel slug="detector-coverage-atlas" />
+            <span className="inline-flex items-center gap-2 text-sm font-medium">
+              <AtlasMark atlas="scanning" size={20} />
+              Secret Scanning Atlas
+            </span>
           </div>
           <h1 className="font-display text-4xl leading-[1.08] tracking-tight sm:text-5xl">
             Compare coverage without calling a gray cell a gap.

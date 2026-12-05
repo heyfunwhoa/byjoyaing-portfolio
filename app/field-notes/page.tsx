@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Handshake, Route, Sparkles, Users } from "lucide-react";
+import { EditorialThemeLabel } from "@/components/icons/editorial-theme";
 import { MovedPlaybookLinks } from "@/components/field-notes/moved-playbook-links";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { PageMain } from "@/components/page-main";
@@ -19,7 +19,7 @@ const guides = [
     href: "/field-notes/build-the-motion",
     task: "Build a sales motion",
     format: "Planning guide",
-    icon: Route,
+    theme: "Strategy",
     when: "Decide what the first seller needs to prove and when the team is ready to hire.",
   },
   {
@@ -27,7 +27,7 @@ const guides = [
     href: "/field-notes/enterprise-deal",
     task: "Run an enterprise deal",
     format: "Deal walkthrough",
-    icon: Handshake,
+    theme: "Strategy",
     when: "Work through an evaluation where the technology fits and the buying decision is still unclear.",
   },
   {
@@ -35,7 +35,7 @@ const guides = [
     href: "/field-notes/multithreading",
     task: "Map a buying group",
     format: "Interactive exercise",
-    icon: Users,
+    theme: "People",
     when: "See whose perspective is missing when a deal depends on one contact.",
   },
   {
@@ -43,7 +43,7 @@ const guides = [
     href: "/field-notes/close-to-handoff",
     task: "Close and hand off",
     format: "Process guide",
-    icon: Handshake,
+    theme: "Systems",
     when: "Run security review, procurement, negotiation and handoff as one plan that a team can repeat.",
   },
   {
@@ -51,10 +51,10 @@ const guides = [
     href: "/field-notes/ai-in-the-sales-cycle",
     task: "Use AI in selling",
     format: "Workflow guide",
-    icon: Sparkles,
+    theme: "Systems",
     when: "Use AI for research, signal prioritization, notes, competitive work and enablement, with clear checks on what a person reviews.",
   },
-];
+] as const;
 
 const textLink = "inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2";
 
@@ -98,10 +98,11 @@ export default function FieldNotesPage() {
       <section id="featured" aria-labelledby="featured-heading" className="scroll-mt-24 border-b border-border py-8">
         <h2 id="featured-heading" className="font-display text-3xl tracking-tight">Sales strategy and deal guides</h2>
         <div className="mt-5 grid gap-3 md:grid-cols-2">
-          {guides.map(({ icon: Icon, task, title, href, when, format }) => (
+          {guides.map(({ theme, task, title, href, when, format }) => (
             <article key={href} className="card-lift relative min-w-0 rounded-xl border border-border bg-card p-5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring">
-              <p className="flex items-center gap-2 text-sm font-medium text-accent">
-                <Icon size={16} className="shrink-0" aria-hidden="true" focusable="false" />
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-accent">
+                <EditorialThemeLabel theme={theme} />
+                <span aria-hidden="true">·</span>
                 {task}
               </p>
               <h3 className="mt-2 font-display text-xl tracking-tight">
