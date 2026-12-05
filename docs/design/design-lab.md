@@ -271,7 +271,7 @@ Local prototype branch; not public or approved for production. `components/desig
 | Pattern / upstream reference | Intended destination | Status / gate |
 | --- | --- | --- |
 | [Aceternity Compare](https://ui.aceternity.com/components/compare) | Projects, Workshop, Design Lab | Native comparison prototype; use approved images and accessible textual differences; no hover-only controls |
-| [Aceternity Tabs](https://ui.aceternity.com/components/tabs), [React Bits](https://reactbits.dev/) Pill Nav | Field Notes, Projects, Beyond Work | Local sliding selection prototype; validate keyboard, overflow, selected state |
+| [Aceternity Tabs](https://ui.aceternity.com/components/tabs), [React Bits](https://reactbits.dev/) Pill Nav | Field Notes, Projects, Beyond Work | **Shipped at one named call site (KRU-401):** `/projects` category filter. Native, no third-party code; see adoption record below. Field Notes and Beyond Work not adopted |
 | [shadcn Slider](https://ui.shadcn.com/docs/components/slider) | GTM scenarios and Academy | Native range prototype; units, bounds, formula and assumptions required |
 | [Magic UI](https://magicui.design/docs/components) Scroll Progress | Long Field Notes and lessons | **Shipped at named call sites (KRU-399):** the six long Field Notes guides. Native CSS, no Magic UI code; see adoption record below. Lessons not yet adopted |
 | Aceternity Timeline | Experience and personal milestones | Synthetic range scrubber prototype; do not replace chronological text |
@@ -292,6 +292,17 @@ References to compare: React Bits circular gallery, folder, stack and option whe
 ### Advanced tactile patterns
 
 16 further demo entries, 31 total including earlier variants. Includes Radix multi-thumb range, physical pointer split divider, HTML desktop drag sorting and lane movement (button alternative for touch), swipe stack, circular selector and option wheel variants, pointer pan and pinch/zoom, native SVG hotspots and fictional atlas fixture, manual workflow trace, explicit chapter selection, local searchable dialog, branching decision and adjustable timing/easing. Each advanced demo has Preview, Usage, Evaluation and Source inspection views. Circular gallery and option wheel share a prototype; atlas is not actual geography; chapter selection is not scroll-driven, trace is manual, command search does not navigate, and no production data is connected. References are inspiration, not copied packages. Storybook and scoped Playwright regression cases added; execution pending. Preserve prior production gate and review exact source rights before adopting external components.
+
+### Adoption record: sliding selection on the Side Quests category filter (KRU-401, December 2026)
+
+- **Pattern and source:** Design Lab "Sliding selection" (`components/design-lab/tactile-workbench.tsx`, PR #395); Aceternity Tabs and React Bits Pill Nav were references only. No third-party code, no dependency.
+- **Destination and owner:** `components/sliding-indicator.tsx` (hook plus indicator), used by the category group in `components/projects-directory.tsx` on `/projects`. Owner: Kristen Aing.
+- **Status:** shipped at that call site once the PR merges.
+- **Task:** when a reader picks a category, the change of selection is easy to follow. Decision: adapt. The indicator is measured from the selected `aria-pressed` button with fractional geometry and re-measured on chip resize and font load.
+- **Tokens and layout:** `--accent` fill, `--motion-select` (160 ms) with `--motion-ease`; follows the chip across wrapped rows. Unselected chips keep `bg-card`, so the fill passes behind them. Tablet and desktop only; phones keep the existing select.
+- **Accessibility and motion:** indicator is `aria-hidden`; selection is still `aria-pressed` plus chip text colour; keyboard behaviour unchanged. Reduced motion removes travel (global rule). Before hydration or without JavaScript the chip keeps its solid `bg-accent` style.
+- **Verification:** Playwright checks the indicator matches the selected chip within 2px before and after a change, is aria-hidden, and causes no overflow (desktop and tablet; 20/20 on repeat). Axe 0 violations on `/projects` and a filtered view at 375/768/1280, light and dark, motion on and off. Screenshots checked at 1280 light and dark. Not checked: real touch devices, 200% zoom.
+- **Rollback:** remove `<SlidingIndicator>` and the `categoryBox` class switch from `projects-directory.tsx`.
 
 ### Adoption record: reading progress on long Field Notes guides (KRU-399, December 2026)
 
