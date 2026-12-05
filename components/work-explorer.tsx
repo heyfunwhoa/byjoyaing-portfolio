@@ -5,9 +5,8 @@ import { Collapsible } from "radix-ui";
 import {
   ChevronDown,
   Crosshair,
-  Users,
-  Layers,
 } from "lucide-react";
+import { editorialThemeIcons } from "@/components/icons/editorial-theme";
 import { BentoGrid } from "@/components/ui/bento-grid";
 import styles from "./work-explorer.module.css";
 
@@ -25,14 +24,14 @@ const categories = [
     title: "People & Leadership",
     evidenceLabel: "Seller coaching and onboarding",
     description: "Player-coach work alongside my own quota: co-leading the Truffle Security sales team with hiring input and onboarding, coaching SDRs, AEs and solution architects, and team lead 1:1s at Forcepoint.",
-    Icon: Users,
+    Icon: editorialThemeIcons.People,
   },
   {
     id: "gtm-strategy",
     title: "GTM Strategy",
     evidenceLabel: "Playbooks and channel programs",
     description: "Targeting playbooks at Quantcast, a global channel program at Das Keyboard, threat-intelligence playbooks at Rapid7, and field feedback to Product and Marketing and AI-assisted selling workflows at Truffle.",
-    Icon: Layers,
+    Icon: editorialThemeIcons.Strategy,
   },
 ] as const;
 
@@ -77,7 +76,7 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
                   aria-hidden="true"
                   className={`${styles.symbol} mb-4 flex size-12 items-center justify-center sm:mb-6 sm:size-14 rounded-2xl border border-current/25`}
                 >
-                  <Icon className="size-6 sm:size-7" />
+                  <Icon strokeWidth={1.8} focusable="false" className="size-6 sm:size-7" />
                 </span>
                 <h3
                   className={`font-display leading-tight ${index === 0 ? "text-3xl sm:text-4xl" : "text-2xl"}`}

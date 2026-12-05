@@ -177,9 +177,9 @@ Each meaning gets one icon, and each icon gets one meaning:
 
 | Meaning | Icon | Where | Status |
 | --- | --- | --- | --- |
-| People | `UsersRound` | Anywhere evidence is grouped by People, Strategy, Systems | Approved December 2026, not yet in use |
-| Strategy | `Route` | Same | Approved December 2026, not yet in use |
-| Systems | `Blocks` | Same | Approved December 2026, not yet in use |
+| People | `UsersRound` | Home, Work, Field Notes | In use |
+| Strategy | `Route` | Home, Work, Field Notes | In use |
+| Systems | `Blocks` | Field Notes | In use |
 | Sample data / illustrative | `FlaskConical` | Synthetic figures, "Illustrative model" evidence | In use since #448 and #449 |
 | Used in practice | `Briefcase` | Evidence status | In use since #449 |
 | Exploring | `Compass` | Evidence status | In use since #449 |
@@ -191,6 +191,8 @@ Each meaning gets one icon, and each icon gets one meaning:
 | Show a QR code | `QrCode` | Connect card | In use since #449 |
 | Save / download a file | `Download` | Connect card ("Save QR image") | In use since #449 |
 | Outline / checklist | `ListChecks` | Field Notes playbook "View outline" | In use since #449 |
+
+For a calendar entry or an editorial graphic, choose the theme that describes what the reader takes away. Pair its written name with the [portable theme icons](../../public/brand/themes). Use a project mark when the project itself is the subject.
 
 Before adding an icon, check this table. Reuse the existing icon for the same meaning, and don't give a listed icon a second meaning (for example, `Workflow` is GTM Engineering, so it can't also mean Systems). Add new meanings here in the same PR.
 

@@ -7,6 +7,8 @@
 
 ## Page templates
 
+Home and Field Notes use `EditorialThemeLabel` for visible People, Strategy and Systems labels. Work cards use the same theme-to-icon mapping with their existing titles. The About atlas directory and the Secret Scanning Atlas case study use `AtlasMark` with the reviewed light and dark SVGs in `public/brand/logos`.
+
 Templates are compositions of the components below. Do not add a template component until two pages need the same structure.
 
 | Template | Used by | Composition | Build note |

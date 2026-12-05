@@ -2,6 +2,7 @@ import { completePageMetadata } from "@/lib/page-metadata";
 import { KeepPhrases } from "@/components/keep-phrases";
 import { BrandAvatar, homeBrandAvatarPortrait } from "@/components/brand-avatar";
 import { ArrowRight } from "@/components/icons/arrow-right";
+import { EditorialThemeLabel } from "@/components/icons/editorial-theme";
 import { CelestialFrame } from "@/components/celestial-frame";
 import { EditorialBento } from "@/components/editorial-bento";
 import { Marginalia } from "@/components/marginalia";
@@ -186,17 +187,17 @@ export default function Home() {
           take what buyers ask in the field back to Product and Marketing.
         </p>
         <div className="mt-7 grid min-w-0 gap-3 md:grid-cols-2 lg:gap-4">
-          {[
+          {([
             { id: "coaching", eyebrow: "People", title: "Coaching and enablement", items: coaching },
             { id: "gtm", eyebrow: "Strategy", title: "GTM motions and playbooks", items: gtmMotions },
-          ].map((group, index) => (
+          ] as const).map((group, index) => (
             <article
               key={group.id}
               aria-labelledby={`leadership-${group.id}`}
               style={riseIndex(index)}
               className="rise-in min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-6"
             >
-              <p className="editorial-eyebrow text-accent">{group.eyebrow}</p>
+              <p className="editorial-eyebrow text-accent"><EditorialThemeLabel theme={group.eyebrow} /></p>
               <h3 id={`leadership-${group.id}`} className="mt-2 font-display text-xl leading-tight">
                 {group.title}
               </h3>

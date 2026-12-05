@@ -16,9 +16,9 @@ export type VocabularyEntry = {
 };
 
 export const iconVocabulary: readonly VocabularyEntry[] = [
-  { meaning: "People", icon: "UsersRound", source: "lucide", where: "Evidence grouped by People, Strategy, Systems", status: "Approved, not yet in use" },
-  { meaning: "Strategy", icon: "Route", source: "lucide", where: "Evidence grouped by People, Strategy, Systems", status: "Approved, not yet in use" },
-  { meaning: "Systems", icon: "Blocks", source: "lucide", where: "Evidence grouped by People, Strategy, Systems", status: "Approved, not yet in use" },
+  { meaning: "People", icon: "UsersRound", source: "lucide", where: "Home, Work and Field Notes", status: "In use" },
+  { meaning: "Strategy", icon: "Route", source: "lucide", where: "Home, Work and Field Notes", status: "In use" },
+  { meaning: "Systems", icon: "Blocks", source: "lucide", where: "Field Notes", status: "In use" },
   { meaning: "Sample data / illustrative", icon: "FlaskConical", source: "lucide", where: "Synthetic figures, illustrative models", status: "In use", note: "Since #448 and #449" },
   { meaning: "Used in practice", icon: "Briefcase", source: "lucide", where: "Evidence status", status: "In use", note: "Since #449" },
   { meaning: "Exploring", icon: "Compass", source: "lucide", where: "Evidence status", status: "In use", note: "Since #449" },
