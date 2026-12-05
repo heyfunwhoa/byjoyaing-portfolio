@@ -1,13 +1,12 @@
 import { CaseStudyContents } from "@/components/case-study-contents";
+import { CommercialIntelligenceLab } from "@/components/commercial-intelligence-lab";
 import { DisclosureSection } from "@/components/disclosure-section";
 import { EvidencePipelineMap } from "@/components/evidence-pipeline-map";
 import { PageMain } from "@/components/page-main";
-import { PortfolioExample } from "@/components/portfolio-example";
 import { ProjectKindLabel } from "@/components/project-kind-label";
 import { ProjectTechnologyStack } from "@/components/portfolio/technology-stack";
 import { RelatedWork } from "@/components/related-work";
 import { WorkCaseBreadcrumb } from "@/components/work-case-breadcrumb";
-import { portfolioExamples } from "@/lib/portfolio-examples";
 import Link from "next/link";
 
 export function AccountIntelligenceCase() {
@@ -17,7 +16,7 @@ export function AccountIntelligenceCase() {
         <WorkCaseBreadcrumb slug="account-intelligence" />
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <ProjectKindLabel slug="account-intelligence" />
-          <p className="text-sm font-medium text-muted">Account Intelligence</p>
+          <p className="text-sm font-medium text-muted">Account Signals</p>
         </div>
         <h1
           id="problem-title"
@@ -26,7 +25,7 @@ export function AccountIntelligenceCase() {
           A signal feed for the accounts a seller owns
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-8">
-          An independent design for one seller: sync assigned accounts, classify
+          A personal design for one seller: sync assigned accounts, classify
           public signals such as funding, leadership changes and hiring, and draft
           outreach that cites the specific event. It is a workflow design with a
           synthetic walkthrough, not employer software.
@@ -43,20 +42,51 @@ export function AccountIntelligenceCase() {
         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
           <a
             className="inline-flex min-h-11 items-center rounded-md bg-accent px-4 text-accent-foreground"
-            href="#guided-example"
+            href="#commercial-workflow"
           >
-            See the example
+            Try the workflow
           </a>
         </div>
       </header>
       <CaseStudyContents
         sections={[
-          { id: "guided-example", label: "See the example" },
+          { id: "commercial-workflow", label: "Interactive workflow" },
+          { id: "leadership", label: "Leadership and measurement" },
           { id: "architecture", label: "How evidence review works" },
           { id: "connected-title", label: "Related work" },
         ]}
       />
-      <PortfolioExample example={portfolioExamples["account-intelligence"]} />
+      <CommercialIntelligenceLab />
+      <section id="leadership" aria-labelledby="leadership-title" className="scroll-mt-24 border-b border-border py-10">
+        <p className="text-sm font-medium text-muted">Leadership and measurement</p>
+        <h2 id="leadership-title" className="mt-2 font-display text-3xl tracking-tight">From individual execution to team capability</h2>
+        <p className="mt-3 max-w-2xl leading-7 text-muted">The same research discipline can support a seller’s account plan or a leader’s repeatable coaching and resource allocation process. I’ve co-led sales teams alongside management; this is how I’d run the model as the owner.</p>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          {[
+            ["Research accounts", "Define ICP and evidence standards"],
+            ["Identify stakeholders", "Coach persona mapping and discovery"],
+            ["Prioritize opportunities", "Allocate team capacity and review tradeoffs"],
+            ["Validate hypotheses", "Coach qualification and inspect pipeline quality"],
+            ["Capture buyer feedback", "Refine positioning and field playbooks"],
+          ].map(([seller, leader]) => (
+            <div key={seller} className="rounded-xl border border-border bg-card p-4 text-sm leading-6">
+              <p className="text-muted">Seller: {seller}</p><p className="mt-1 font-medium">Leader: {leader}</p>
+            </div>
+          ))}
+        </div>
+        <h3 className="mt-8 font-display text-2xl">How I would measure value</h3>
+        <p className="mt-2 text-sm text-muted">Proposed measures only. Establish a baseline and compare equivalent account cohorts before attributing improvements.</p>
+        <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+          {[
+            ["Research time", "How long it takes to research an account well enough to act."],
+            ["Evidence quality", "How many claims in a sample hold up against their source."],
+            ["Conversion", "How many researched accounts become qualified opportunities."],
+            ["Adoption", "How many sellers on the team actually use the workflow."],
+          ].map(([label, detail]) => (
+            <div key={label} className="rounded-lg border border-border p-4"><dt className="font-semibold">{label}</dt><dd className="mt-1 text-sm leading-6 text-muted">{detail}</dd></div>
+          ))}
+        </dl>
+      </section>
       <DisclosureSection
         id="architecture"
         title="How evidence review works"

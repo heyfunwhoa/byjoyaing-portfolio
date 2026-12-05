@@ -89,6 +89,6 @@ test("homepage puts professional evidence before supporting work, in reading ord
   assert.match(source, /Open to Strategic Enterprise AE, Founding AE \/ GTM Lead and Head of Sales roles\./);
   // Claims the evidence audit marks as unconfirmed stay off Home.
   assert.doesNotMatch(source, /shortened|ramp time|largest|managed a team|direct reports to me/i);
-  // The only dollar figure is the owner-approved Truffle deal range (2026-12-01).
-  assert.deepEqual(source.match(/\$\d[\dK]*/g), ["$50K", "$600K"]);
+  // No dollar figures on Home (owner decision, 2026-12-03).
+  assert.equal(source.match(/\$\d[\dK]*/g), null);
 });

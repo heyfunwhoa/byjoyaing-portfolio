@@ -2,7 +2,7 @@
 export const componentApps = [
   "Portfolio",
   "Account Signal Engine",
-  "Security Market Map",
+  "stack atlas",
   "Secret Scanning Atlas",
   "Truffle Camp",
   "Interview dashboard",
@@ -56,7 +56,7 @@ export const componentOptions: ComponentOption[] = [
     ],
     "apps": [
       "Portfolio",
-      "Security Market Map",
+      "stack atlas",
       "Truffle Camp",
       "Interview dashboard"
     ],
@@ -75,7 +75,7 @@ export const componentOptions: ComponentOption[] = [
     "apps": [
       "Portfolio",
       "Account Signal Engine",
-      "Security Market Map",
+      "stack atlas",
       "Secret Scanning Atlas",
       "Truffle Camp",
       "Interview dashboard",
@@ -102,7 +102,7 @@ export const componentOptions: ComponentOption[] = [
     "apps": [
       "Portfolio",
       "Account Signal Engine",
-      "Security Market Map",
+      "stack atlas",
       "Secret Scanning Atlas",
       "Interview dashboard",
       "Channel Territory Mapping",
@@ -124,7 +124,7 @@ export const componentOptions: ComponentOption[] = [
     ],
     "apps": [
       "Account Signal Engine",
-      "Security Market Map",
+      "stack atlas",
       "Secret Scanning Atlas",
       "GTM Revenue OS",
       "Channel Territory Mapping",
@@ -145,7 +145,7 @@ export const componentOptions: ComponentOption[] = [
     ],
     "apps": [
       "Account Signal Engine",
-      "Security Market Map",
+      "stack atlas",
       "Secret Scanning Atlas",
       "Interview dashboard",
       "Channel Territory Mapping",
@@ -187,7 +187,7 @@ export const componentOptions: ComponentOption[] = [
     "apps": [
       "Portfolio",
       "Account Signal Engine",
-      "Security Market Map",
+      "stack atlas",
       "Secret Scanning Atlas",
       "Truffle Camp",
       "Interview dashboard",
@@ -213,7 +213,7 @@ export const componentOptions: ComponentOption[] = [
     ],
     "apps": [
       "Account Signal Engine",
-      "Security Market Map",
+      "stack atlas",
       "Secret Scanning Atlas",
       "Interview dashboard",
       "GTM Revenue OS",
@@ -272,7 +272,7 @@ export const componentOptions: ComponentOption[] = [
     ],
     "apps": [
       "Secret Scanning Atlas",
-      "Security Market Map"
+      "stack atlas"
     ],
     "source": "https://visx.airbnb.tech/gallery",
     "adoption": "Use the existing semantic comparison table as the foundation. Categorical evidence states require explicit text, not a numeric heat scale. Unknown, not evaluated and unsupported remain distinct. Cells link to evidence; chart density must not imply detection effectiveness or market leadership."
@@ -306,7 +306,7 @@ export const componentOptions: ComponentOption[] = [
       "Category detail"
     ],
     "apps": [
-      "Security Market Map",
+      "stack atlas",
       "Portfolio"
     ],
     "source": "https://visx.airbnb.tech/gallery",
@@ -343,7 +343,7 @@ export const componentOptions: ComponentOption[] = [
     "apps": [
       "Portfolio",
       "Account Signal Engine",
-      "Security Market Map",
+      "stack atlas",
       "Secret Scanning Atlas",
       "GTM Revenue OS"
     ],
@@ -766,7 +766,7 @@ export const componentOptions: ComponentOption[] = [
     ],
     "apps": [
       "Secret Scanning Atlas",
-      "Security Market Map",
+      "stack atlas",
       "Account Signal Engine",
       "Portfolio Ops Runtime",
       "Technical Docs Platform"
@@ -1051,7 +1051,7 @@ export const componentOptions: ComponentOption[] = [
     purpose: "Present expandable evidence or decision details without hiding essential status and next action.",
     availability: "Candidate",
     parts: ["Animated disclosure", "Content preview", "Progress feedback"],
-    apps: ["Portfolio", "GTM Revenue OS", "Security Market Map", "Interview dashboard"],
+    apps: ["Portfolio", "GTM Revenue OS", "stack atlas", "Interview dashboard"],
     source: "https://github.com/ibelick/motion-primitives",
     adoption: "Source candidate; exact-source license remains unresolved in this review. Review and pin exact source and licensing before adapting a single component, preserve local semantics and styling, and respect reduced-motion. Start with native details/accordion or existing workbench patterns. No copy or Motion dependency added.",
   },
@@ -1068,7 +1068,7 @@ export const componentOptions: ComponentOption[] = [
     "apps": [
       "GTM Revenue OS",
       "Portfolio",
-      "Security Market Map"
+      "stack atlas"
     ],
     "source": "https://github.com/ibelick/motion-primitives/blob/main/components/core/animated-background.tsx",
     "adoption": "Reference only: inspected blob ae0a1ffc5b375ee59744089c83527cdbe6acec8b imports motion/react and adds click/hover handlers, not complete tab semantics. Preserve the consumer's aria-selected and keyboard model; do not overwrite handlers. License file was not resolved in this review, so do not copy until exact-source licensing is verified. Static selected state under reduced motion."
@@ -1251,6 +1251,115 @@ export const componentOptions: ComponentOption[] = [
       "Portfolio",
       "Account Signal Engine"
     ]
+  },
+  {
+    "id": "mui-x-data-grid",
+    "name": "MUI X: Data Grid",
+    "purpose": "Work through large record sets with sorting, quick search, header filters and pagination in one grid.",
+    "availability": "Candidate",
+    "parts": [
+      "Data Grid",
+      "Header filters",
+      "Quick search",
+      "Pagination"
+    ],
+    "apps": [
+      "Secret Scanning Atlas",
+      "stack atlas",
+      "Account Signal Engine",
+      "GTM Revenue OS",
+      "Channel Territory Mapping",
+      "Portfolio Ops Runtime"
+    ],
+    "source": "https://mui.com/x/react-data-grid/",
+    "adoption": "Compare with the shadcn data table first (catalog `data`). The free Community package (MIT) covers sorting, filtering, column resizing and pagination. Row grouping, pivoting, charts integration, undo/redo and the AI assistant are Premium (commercial license). MUI X brings Material UI and Emotion styling into a Tailwind app, so adopt only when a grid need outgrows the existing table, and map tokens before shipping."
+  },
+  {
+    "id": "mui-x-radar",
+    "name": "MUI X: radar chart",
+    "purpose": "Compare two or more profiles across the same set of scored dimensions, such as scanner coverage by category.",
+    "availability": "Candidate",
+    "parts": [
+      "Radar chart",
+      "Multi-series overlay",
+      "Tooltip"
+    ],
+    "apps": [
+      "Secret Scanning Atlas",
+      "stack atlas"
+    ],
+    "source": "https://mui.com/x/react-charts/radar/",
+    "adoption": "Community package (@mui/x-charts, MIT). Use for a small number of series and dimensions only; filled areas exaggerate differences, so always pair it with a table of the exact values and source. No Pro license needed. A plain SVG baseline with fictional data lives in the Design Lab (components/design-lab/radar-comparison.tsx) for comparison; MUI is still not installed."
+  },
+  {
+    "id": "mui-x-sankey",
+    "name": "MUI X: Sankey flow",
+    "purpose": "Show how volume moves between stages or groups, such as partners to territories to accounts.",
+    "availability": "Candidate",
+    "parts": [
+      "Sankey chart",
+      "Node and link highlight",
+      "Tooltip"
+    ],
+    "apps": [
+      "Channel Territory Mapping",
+      "GTM Revenue OS"
+    ],
+    "source": "https://mui.com/x/react-charts/sankey/",
+    "adoption": "Pro plan (commercial license, about $299 per developer per year at the time of review). Price an MIT alternative such as visx or d3-sankey first. Keep a text or table summary of each flow; color alone must not carry meaning. Use fictional or approved data in demos. A plain SVG baseline with fictional data lives in the Design Lab (components/design-lab/sankey-comparison.tsx); MUI is still not installed."
+  },
+  {
+    "id": "mui-x-funnel",
+    "name": "MUI X: funnel chart",
+    "purpose": "Show stage-to-stage conversion for a pipeline or campaign with the drop-off between each step.",
+    "availability": "Candidate",
+    "parts": [
+      "Funnel chart",
+      "Stage labels",
+      "Tooltip"
+    ],
+    "apps": [
+      "GTM Revenue OS",
+      "Account Signal Engine"
+    ],
+    "source": "https://mui.com/x/react-charts/funnel/",
+    "adoption": "Pro plan (commercial license). A labeled horizontal bar chart from the free package often answers the same question. Show counts and conversion rates as text, define each stage, and never invent figures in demos. A plain SVG baseline with fictional data lives in the Design Lab (components/design-lab/funnel-comparison.tsx); MUI is still not installed."
+  },
+  {
+    "id": "mui-x-rich-tree-view",
+    "name": "MUI X: Rich Tree View",
+    "purpose": "Browse and reorganize a nested taxonomy, such as vendor categories, detector families or doc sections.",
+    "availability": "Candidate",
+    "parts": [
+      "Rich Tree View",
+      "Drag-and-drop reorder",
+      "Label editing",
+      "Selection"
+    ],
+    "apps": [
+      "stack atlas",
+      "Secret Scanning Atlas",
+      "Technical Docs Platform"
+    ],
+    "source": "https://mui.com/x/react-tree-view/",
+    "adoption": "Rich Tree View with drag-and-drop and label editing is in the Community package (MIT). Virtualization and lazy-loaded children are Pro. Overlaps catalog `visx-hierarchy`, which visualizes a tree; this one is for navigating and editing it. Verify keyboard arrows, type-ahead and focus return. A native WAI-ARIA tree baseline with fictional categories lives in the Design Lab (components/design-lab/tree-view-comparison.tsx); MUI is still not installed."
+  },
+  {
+    "id": "mui-x-scheduler",
+    "name": "MUI X: Scheduler (alpha)",
+    "purpose": "Plan events against people or resources in day, week, month and agenda views.",
+    "availability": "Candidate",
+    "parts": [
+      "Event calendar",
+      "Agenda view",
+      "Event timeline"
+    ],
+    "apps": [
+      "Interview dashboard",
+      "GTM Revenue OS"
+    ],
+    "source": "https://mui.com/x/react-scheduler/",
+    "adoption": "Released as an alpha in MUI X v9 (April 2026); MUI targeted a stable release for July 2026, so confirm current status before use. The event calendar (day, week, month, agenda, drag to move and resize) is Community. The event timeline and recurring events are Premium. Overlaps catalog `schedule`. A scheduler view is not calendar sync; define time zone and all-day behavior before connecting real calendars. A native week-grid and agenda baseline with fictional events lives in the Design Lab (components/design-lab/scheduler-comparison.tsx); MUI is still not installed."
   },
 ];
 export function optionsForApp(

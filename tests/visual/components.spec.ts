@@ -17,7 +17,7 @@ test("avatar fallback and card match baselines", async ({ page }) => {
   await expect(page.getByText("KA")).toBeVisible();
   await expect(page.locator("#storybook-root")).toHaveScreenshot("avatar-initials.png");
   await page.goto(story("design-system-card--default"));
-  await expect(page.getByText("Account Intelligence")).toBeVisible();
+  await expect(page.getByText("Account Signals")).toBeVisible();
   await expect(page.locator("#storybook-root")).toHaveScreenshot("card-default.png");
 });
 test("carousel supports navigation and reduced motion", async ({ page }) => {

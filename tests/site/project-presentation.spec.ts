@@ -55,9 +55,9 @@ test("side quests offers one academy entry and no status pills; the revenue syst
   await expect(page.getByRole("heading", { name: "GTM Revenue OS" })).toHaveCount(0);
   const academy = page.getByRole("link", { name: "Open Builder Academy" });
   await expect(academy).toHaveAttribute("href", "/builder-academy");
-  await expect(page.getByRole("heading", { name: "Account Intelligence" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Account Signals" })).toBeVisible();
   await expect(page.getByText("Problem:").first()).toBeVisible();
-  await expect(page.getByText("Intended value:").first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "All featured" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Browse all side quests" })).toHaveAttribute("href", "/projects#directory");
   await expect(page.getByText("Prototype", { exact: true })).toHaveCount(0);
   await expect(page.locator("a[href*='gtm-revenue-os'], a[href*='vercel.app']")).toHaveCount(0);
@@ -96,20 +96,20 @@ test("side quests offers one academy entry and no status pills; the revenue syst
 });
 
 
-test("featured Side Quests distinguish interactive examples, case studies, and source links", async ({ page }) => {
+test("featured Side Quests distinguish interactive examples and case studies", async ({ page }) => {
   await page.goto("/side-quests");
   const links = page.getByRole("list", { name: "Featured builds", exact: true });
   const examples = links.getByRole("link", { name: /^Try the interactive example for / });
   await expect(examples).toHaveCount(2);
-  const destinations = ["/work/account-intelligence#guided-example", "/work/detector-coverage-atlas#guided-example"];
-  for (const [index, href] of destinations.entries()) {
-    await expect(examples.nth(index)).toHaveAttribute("href", href);
-    await examples.nth(index).press("Enter");
-    await expect(page.locator("#guided-example")).toHaveAttribute("open", "");
-    await page.goBack();
-  }
+  await expect(examples.nth(0)).toHaveAttribute("href", "/work/account-intelligence#commercial-workflow");
+  await examples.nth(0).press("Enter");
+  await expect(page.locator("#commercial-workflow")).toBeVisible();
+  await page.goBack();
+  await expect(examples.nth(1)).toHaveAttribute("href", "/work/detector-coverage-atlas#guided-example");
+  await examples.nth(1).press("Enter");
+  await expect(page.locator("#guided-example")).toHaveAttribute("open", "");
+  await page.goBack();
   await expect(links.getByRole("link", { name: /^Read the case study for / })).toHaveAttribute("href", "/work/a-keys-day");
-  await expect(page.getByRole("link", { name: /View Security Market Map source on GitHub/ })).toHaveAttribute("target", "_blank");
 });
 
 

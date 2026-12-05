@@ -26,7 +26,7 @@ test("Work shows the Rapid7 and Truffle field examples with their sources", asyn
   await expect(workflow.getByRole("button", { name: "LimaCharlie" })).toHaveCount(0);
 });
 
-test("Account Intelligence is a personal design and points to the field work in Work", async ({ page }) => {
+test("Account Signals is a personal design and points to the field work in Work", async ({ page }) => {
   await page.goto("/work/account-intelligence");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("A signal feed for the accounts a seller owns");
   await expect(page.locator("#workflow")).toHaveCount(0);

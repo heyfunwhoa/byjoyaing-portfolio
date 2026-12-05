@@ -1,4 +1,5 @@
 import { contactFieldError, contactFields } from "@/lib/contact-fields";
+import { rejectIfAutomated } from "@/lib/bot-check";
 import { acceptMessageAndConfirm } from "@/lib/email-delivery";
 import {
   EMAIL_MAX,
@@ -27,6 +28,8 @@ export async function POST(request: Request) {
   const record = body as Record<string, unknown>;
   const blocked = rejectIfBot(request, record);
   if (blocked) return blocked;
+  const automated = await rejectIfAutomated();
+  if (automated) return automated;
 
   const name = typeof record.name === "string" ? record.name.trim() : "";
   const email = typeof record.email === "string" ? record.email.trim() : "";

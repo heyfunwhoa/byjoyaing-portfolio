@@ -4,7 +4,7 @@ test("filters preserve focus, scroll and an open matching preview without route 
   await page.goto("/projects?category=customer#directory");
   await page.evaluate(() => document.fonts.ready);
   const card = page.locator("#directory article").filter({
-    has: page.getByRole("heading", { name: "Customer Feedback Intelligence", exact: true }),
+    has: page.getByRole("heading", { name: "Voice of the Customer", exact: true }),
   });
   const preview = card.locator("details");
   await preview.locator("summary").click();
@@ -97,4 +97,28 @@ test("directory sorting is shareable and preserves category, search, and focus",
   await sort.selectOption("featured");
   expect(new URL(page.url()).searchParams.has("sort")).toBe(false);
   await expect(sort).toBeFocused();
+});
+
+test("category selection slides a decorative indicator under the chosen filter", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "site-mobile", "Category buttons are hidden at phone width; the select is used instead.");
+  await page.goto("/projects#directory");
+  const group = page.getByRole("group", { name: "Project categories" });
+  const indicator = group.locator("[data-sliding-indicator]");
+  await expect(indicator).toHaveCount(1);
+  await expect(indicator).toHaveAttribute("aria-hidden", "true");
+  const boxOf = async (name: string) => (await group.getByRole("button", { name, exact: true }).boundingBox())!;
+  const near = async (name: string) => {
+    const target = await boxOf(name);
+    await expect.poll(async () => {
+      const box = (await indicator.boundingBox())!;
+      return Math.abs(box.x - target.x) + Math.abs(box.y - target.y) + Math.abs(box.width - target.width);
+    }).toBeLessThan(2);
+  };
+  await near("All projects");
+  const next = group.getByRole("button").nth(1);
+  const nextName = (await next.textContent())!.trim();
+  await next.click();
+  await expect(next).toHaveAttribute("aria-pressed", "true");
+  await near(nextName);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
