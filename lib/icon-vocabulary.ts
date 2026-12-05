@@ -40,7 +40,7 @@ export const iconVocabulary: readonly VocabularyEntry[] = [
 /** Project and identity marks in public/brand/logos, plus the joy. sun (drawn in code). */
 export const brandMarks = [
   { id: "stack-atlas", name: "stack atlas", symbol: "Three stacked lanes", file: "stack-atlas-mark" },
-  { id: "secret-scanning-atlas", name: "Secret Scanning Atlas", symbol: "A key", file: "secret-scanning-atlas-mark", note: "Dot not yet bronze in its own repo (secret-scanning-atlas#505)" },
+  { id: "secret-scanning-atlas", name: "Secret Scanning Atlas", symbol: "A keyhole", file: "secret-scanning-atlas-mark", note: "Ink dot, no bronze: kept visually independent of Truffle" },
   { id: "partner-atlas", name: "partner atlas", symbol: "Two overlapping circles", file: "partner-atlas-mark" },
   { id: "account-signals", name: "account signals", symbol: "Signal arcs", file: "account-signals-mark", note: "Proposed December 2026; review before wider use" },
 ] as const;

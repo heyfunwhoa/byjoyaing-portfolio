@@ -49,3 +49,13 @@ test("Keyline icons use the 1.8 stroke", () => {
     assert.match(source, /strokeWidth=\{1\.8\}/, `${name} should default to a 1.8 stroke`);
   }
 });
+
+test("each atlas mark uses its own accent, and Secret Scanning Atlas has no bronze", () => {
+  const read = (name: string) => readFileSync(new URL(`public/brand/logos/${name}.svg`, root), "utf8").toUpperCase();
+  assert.match(read("stack-atlas-mark"), /#1A3A48/);
+  assert.match(read("partner-atlas-mark"), /#6B2D5C/);
+  const ssa = read("secret-scanning-atlas-mark");
+  assert.match(ssa, /#384593/);
+  assert.doesNotMatch(ssa, /#1A3A48|#2F7D5B|#8A6040/);
+  assert.doesNotMatch(read("secret-scanning-atlas-mark-dark"), /#D9A67A|#D6B99D/);
+});

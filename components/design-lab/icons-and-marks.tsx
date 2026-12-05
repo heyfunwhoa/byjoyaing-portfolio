@@ -65,7 +65,7 @@ export function IconsAndMarks() {
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
           Everything in one place: the identity marks, the Keyline interface icons and the approved
           Lucide vocabulary. The brand guide&apos;s icon table is the source of truth; this page shows it.
-          Marks carry the bronze dot and open tile. Interface icons never do.
+          Marks carry the signature dot and open tile. Interface icons never do.
         </p>
       </div>
 
