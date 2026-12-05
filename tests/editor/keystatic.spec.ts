@@ -31,6 +31,7 @@ test("edit and save the singleton, render the change, then roll back through the
     const reader = await context.newPage();
     await reader.goto("/builder-academy");
     await reader.getByText(/^Explore learning paths \(\d+\)$/).click();
+    await reader.getByRole("button", { name: /^Show \d+ more paths$/ }).click();
     await reader
       .getByRole("button", {
         name: "Start this path: Verify an AI output",
@@ -53,6 +54,7 @@ test("edit and save the singleton, render the change, then roll back through the
       .toBe(original.summary);
     await reader.reload();
     await reader.getByText(/^Explore learning paths \(\d+\)$/).click();
+    await reader.getByRole("button", { name: /^Show \d+ more paths$/ }).click();
     await reader
       .getByRole("button", {
         name: "Start this path: Verify an AI output",

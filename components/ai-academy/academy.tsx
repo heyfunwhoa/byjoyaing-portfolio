@@ -187,8 +187,24 @@ export function Academy({ resources }: { resources?: ReactNode }) {
                 className="rounded-xl border border-border bg-card p-4"
               >
                 <p className="text-sm font-semibold">{selectedPath.title}</p>
+                {/* Step indicator (USWDS pattern): one segment per lesson.
+                    Reviewed lessons fill, the open lesson is outlined. The
+                    list below carries the same state for assistive tech. */}
+                <ol aria-hidden="true" className="mt-3 flex gap-1">
+                  {selectedPath.slugs.map((slug) => (
+                    <li
+                      key={slug}
+                      className={`h-2 flex-1 rounded-full border ${reviewed.includes(slug) ? "border-accent bg-accent" : active === slug ? "border-accent bg-background" : "border-border bg-background"}`}
+                    />
+                  ))}
+                </ol>
                 <p className="mt-2 text-xs text-muted">
-                  Lesson {position + 1} of {sequence.length}
+                  Lesson {position + 1} of {sequence.length} ·{" "}
+                  {
+                    selectedPath.slugs.filter((slug) => reviewed.includes(slug))
+                      .length
+                  }{" "}
+                  reviewed
                 </p>
                 <ol className="mt-3 max-h-[min(55vh,28rem)] space-y-2 overflow-y-auto overscroll-contain p-1">
                   {selectedPath.slugs.map((slug, index) => {
