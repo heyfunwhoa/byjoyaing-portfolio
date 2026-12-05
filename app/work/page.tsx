@@ -8,6 +8,7 @@ import { ProfessionalCaseStudy } from "@/components/editorial/professional-case-
 import { WorkExplorer } from "@/components/work-explorer";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { contactHref } from "@/lib/contact-reasons";
 import { riseIndex } from "@/lib/motion";
 import { PageMain } from "@/components/page-main";
 import { portfolioEntries } from "@/lib/portfolio-registry";
@@ -174,7 +175,7 @@ export default function WorkPage() {
           Side Quests.
         </p>
         <Link
-          href="/contact"
+          href={contactHref("role")}
           className="mt-4 mr-6 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Get in touch →

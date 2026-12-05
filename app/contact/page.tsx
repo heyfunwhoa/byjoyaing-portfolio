@@ -1,5 +1,6 @@
 import { completePageMetadata } from "@/lib/page-metadata";
 import { resolvePlaybookRequest } from "@/lib/playbook-request";
+import { resolveContactReason } from "@/lib/contact-reasons";
 import { InquiryForm } from "@/app/inquiry-form";
 import { PageMain } from "@/components/page-main";
 import type { Metadata } from "next";
@@ -22,10 +23,12 @@ export default async function ContactPage({
   searchParams: Promise<{
     playbook?: string | string[];
     example?: string | string[];
+    reason?: string | string[];
   }>;
 }) {
-  const { playbook, example } = await searchParams;
+  const { playbook, example, reason } = await searchParams;
   const selectedPlaybook = resolvePlaybookRequest(example ?? playbook);
+  const startingMessage = selectedPlaybook ? undefined : resolveContactReason(reason);
   return (
     <PageMain>
       <section className="grid gap-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start lg:gap-16">
@@ -45,7 +48,7 @@ export default async function ContactPage({
             <OrbitStudyIllustration variant="contact" />
           </div>
         </div>
-        <InquiryForm selectedPlaybook={selectedPlaybook} />
+        <InquiryForm selectedPlaybook={selectedPlaybook} startingMessage={startingMessage} />
       </section>
     </PageMain>
   );

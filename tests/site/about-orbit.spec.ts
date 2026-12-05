@@ -98,9 +98,10 @@ for (const width of [375, 640, 768, 1280]) {
       }
       await expect(details).toHaveCount(2);
       for (const item of await details.all()) await expect(item).not.toHaveAttribute("open");
-      const work = page.getByRole("link", { name: "Professional Work", exact: true });
+      // Start from the last link before the workshop: the atlas note's "Professional Work",
+      // then its "Side Quests" link, then the workshop link.
+      const work = page.getByRole("link", { name: "Professional Work", exact: true }).last();
       await work.focus();
-      await page.keyboard.press("Tab");
       await page.keyboard.press("Tab");
       await page.keyboard.press("Tab");
       const workshop = section.getByRole("region", { name: "Learning by doing", exact: true });

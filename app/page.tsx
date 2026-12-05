@@ -14,6 +14,7 @@ import { roles, statusCopy } from "@/lib/portfolio";
 import { publicStories } from "@/lib/public-stories";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { contactHref } from "@/lib/contact-reasons";
 
 export const metadata: Metadata = completePageMetadata(
   {
@@ -315,7 +316,7 @@ export default function Home() {
         </p>
         <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center">
           <Link
-            href="/contact"
+            href={contactHref("role")}
             className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground hover:bg-foreground"
           >
             Get in touch {" "}

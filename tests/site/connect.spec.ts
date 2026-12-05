@@ -40,6 +40,14 @@ test("QR landing keeps confirmation deliberate and destination fixed", async ({
     "href",
     "https://www.linkedin.com/in/kristenaing",
   );
+  await expect(
+    main.getByRole("link", { name: "Save contact" }),
+  ).toHaveAttribute("download", "kristen-aing.vcf");
+  const card = await request.get("/kristen-aing.vcf");
+  expect(card.status()).toBe(200);
+  const vcard = await card.text();
+  expect(vcard).toContain("FN:Kristen Aing");
+  expect(vcard).not.toMatch(/^(EMAIL|TEL|ADR)/m);
   await expect(main.locator("form")).toHaveCount(0);
   expect(
     await page.evaluate(

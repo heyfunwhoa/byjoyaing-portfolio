@@ -80,7 +80,7 @@ const sources: DirectorySource[] = [
     stack: ["nextjs", "react", "typescript"],
     featuredOrder: 3,
     preview: "atlas",
-    demoUrl: "https://detector-coverage-atlas.vercel.app/",
+    demoUrl: "https://secrets.kristenaing.com/",
     githubUrl: "https://github.com/heyfunwhoa/byjoyaing-portfolio",
   },
   {
