@@ -44,7 +44,7 @@ export default function SideQuestsPage() {
   return (
     <PageMain>
       <section className="grid items-center gap-10 border-b border-border py-12 sm:py-16 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
-        <div className="order-2 mx-auto w-full max-w-[9rem] lg:order-1 lg:mx-0 lg:max-w-[14rem]">
+        <div className="order-2 mx-auto hidden w-full max-w-[9rem] lg:order-1 lg:mx-0 lg:block lg:max-w-[14rem]">
           <OrbitStudyIllustration variant="side-quests" />
         </div>
         <div className="order-1 lg:order-2">

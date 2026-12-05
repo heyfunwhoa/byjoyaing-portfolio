@@ -2,6 +2,36 @@ import { detectors } from "@/lib/portfolio";
 import type { DirectoryPreview } from "@/lib/project-directory";
 
 export function ProjectPreview({ kind, compact = false }: { kind: DirectoryPreview; compact?: boolean }) {
+  if (kind === "atlas" && compact) {
+    // Card-sized sample: the one reviewed row as a list, no sideways scroll.
+    const [reviewed, ...pending] = detectors;
+    const sources = [
+      ["AWS", reviewed.aws],
+      ["GitHub", reviewed.github],
+      ["Slack", reviewed.slack],
+      ["GitLab", reviewed.gitlab],
+      ["GCP", reviewed.gcp],
+    ] as const;
+    return (
+      <div className="w-full min-w-0 rounded-xl border border-border bg-card">
+        <div className="flex items-center justify-between gap-3 border-b border-border px-3 py-2">
+          <p className="text-xs font-medium">Coverage sample · {reviewed.name}</p>
+          <p className="text-[11px] text-muted">Sample data</p>
+        </div>
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 px-3 py-2.5 text-xs">
+          {sources.map(([source, state]) => (
+            <div key={source} className="flex items-center justify-between gap-2">
+              <dt className="font-medium">{source}</dt>
+              <dd className={state === "Covered" ? "text-foreground" : "text-muted"}>{state}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="border-t border-border px-3 py-2 text-[11px] leading-4 text-muted">
+          {pending.map((row) => row.name).join(" and ")}: not evaluated yet.
+        </p>
+      </div>
+    );
+  }
   if (kind === "atlas") {
     return (
       <div role="region" tabIndex={0} aria-label="Scrollable detector coverage comparison" className="w-full min-w-0 max-w-full overflow-x-auto rounded-xl border border-border bg-card">

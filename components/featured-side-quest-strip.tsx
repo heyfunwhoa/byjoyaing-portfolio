@@ -173,7 +173,9 @@ export function FeaturedSideQuestStrip({
                     {card.problem}
                   </p>
                   {card.preview === "note" ? null : (
-                    <div className="mt-3 min-w-0">
+                    // Samples stretch to fill the card so every card's
+                    // action sits right under its sample, not after a gap.
+                    <div className="mt-3 flex min-w-0 flex-1 flex-col [&>figure]:flex [&>figure]:flex-1 [&>figure]:flex-col [&>figure>:first-child]:flex-1">
                       <ProjectEvidence kind={card.preview} compact />
                     </div>
                   )}
