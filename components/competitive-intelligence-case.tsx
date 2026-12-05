@@ -122,7 +122,7 @@ export function CompetitiveIntelligenceCase() {
           <div>
             <p className="text-sm font-medium text-muted">Competitive Field Briefs</p>
             <h1 className="mt-2 font-display text-4xl leading-[1.08] tracking-tight sm:text-5xl">
-              Know what changed. Understand why it matters. Act with confidence.
+              Know what changed, and why it matters.
             </h1>
           </div>
           <p className="max-w-xl text-base leading-7 text-muted">
@@ -144,7 +144,7 @@ export function CompetitiveIntelligenceCase() {
             </a>
           </div>
         </div>
-        <div className="rounded-2xl border border-border bg-card p-5">
+        <div className="rounded-2xl border border-border bg-card p-5 lg:self-center">
           <div className="flex items-center justify-between gap-3">
             <p className="text-xs font-medium tracking-wide text-muted">Intelligence workspace</p>
             <p className="text-[11px] text-muted">Example data</p>
