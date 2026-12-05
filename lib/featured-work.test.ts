@@ -80,8 +80,7 @@ test("source guard: Side Quests mounts a snap strip, not Embla", () => {
   assert.match(strip, /Previous featured build/);
   assert.match(strip, /Next featured build/);
   assert.match(strip, /Problem:/);
-  assert.match(strip, /Contribution:/);
-  assert.match(strip, /Intended value:/);
+  assert.doesNotMatch(strip, /Contribution:|Intended value:|Filter featured builds/);
   assert.match(strip, /prefers-reduced-motion/);
   assert.doesNotMatch(strip, /@\/components\/ui\/carousel|embla-carousel-react|data-slot="carousel-previous"|ProjectStatusPill/);
 });
