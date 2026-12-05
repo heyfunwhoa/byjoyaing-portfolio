@@ -17,7 +17,7 @@ export function GtmRevenueSystem({ current }: { current?: string }) {
         GTM Revenue OS
       </h2>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-        Planning, coverage, and pipeline review for one fictional company. The figures are planning fixtures. These workflows belong to the same system, and each write-up stays on its own page.
+        Planning, coverage, and pipeline review for one fictional company. The figures are planning fixtures.
       </p>
       <ul className="mt-5 grid gap-3 md:grid-cols-3">
         {gtmRevenueWorkflows.map((workflow) => {
@@ -43,7 +43,7 @@ export function GtmRevenueSystem({ current }: { current?: string }) {
         })}
       </ul>
       <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
-        The working planner is a separate app. These pages explain the decisions. They do not save a scenario, export a file, or open that app.
+        The planner is a separate app. These pages explain the decisions.
       </p>
       <Link
         href={walkthroughAction.href}
