@@ -180,14 +180,17 @@ Each meaning gets one icon, and each icon gets one meaning:
 | People | `UsersRound` | Anywhere evidence is grouped by People, Strategy, Systems | Approved December 2026, not yet in use |
 | Strategy | `Route` | Same | Approved December 2026, not yet in use |
 | Systems | `Blocks` | Same | Approved December 2026, not yet in use |
-| Sample data / illustrative | `FlaskConical` | Synthetic figures, "Illustrative model" evidence | In use since #448; more uses proposed in #449 |
-| Used in practice | `Briefcase` | Evidence status | Proposed in #449 |
-| Exploring | `Compass` | Evidence status | Proposed in #449 |
-| Opens another site | Keyline `ArrowUpRight` | External source links, with "(opens in a new tab)" for screen readers | Proposed in #449 |
+| Sample data / illustrative | `FlaskConical` | Synthetic figures, "Illustrative model" evidence | In use since #448 and #449 |
+| Used in practice | `Briefcase` | Evidence status | In use since #449 |
+| Exploring | `Compass` | Evidence status | In use since #449 |
+| Opens another site | Keyline `ArrowUpRight` | External source links, with "(opens in a new tab)" for screen readers | In use since #449 |
 | Next / go | `→` with `.nudge-link` | Card and section links | In use |
 | Revenue, Accounts, Enablement, Customer, Technical | `ChartLine`, `Building2`, `GraduationCap`, `MessagesSquare`, `Cpu` | Project categories | In use since #448 |
 | Planning, Coverage, Pipeline review | `Calculator`, `Map`, `Funnel` | GTM Revenue OS workflows | In use since #448 |
-| GTM Engineering, Revenue Operations, AI Product and Systems | `Workflow`, `Gauge`, `BrainCircuit` | Capabilities (Revenue Strategy and Sales Enablement reuse `ChartLine` and `GraduationCap`) | Proposed in #449 |
+| GTM Engineering, Revenue Operations, AI Product and Systems | `Workflow`, `Gauge`, `BrainCircuit` | Capabilities (Revenue Strategy and Sales Enablement reuse `ChartLine` and `GraduationCap`) | In use since #449 |
+| Show a QR code | `QrCode` | Connect card | In use since #449 |
+| Save / download a file | `Download` | Connect card ("Save QR image") | In use since #449 |
+| Outline / checklist | `ListChecks` | Field Notes playbook "View outline" | In use since #449 |
 
 Before adding an icon, check this table. Reuse the existing icon for the same meaning, and don't give a listed icon a second meaning (for example, `Workflow` is GTM Engineering, so it can't also mean Systems). Add new meanings here in the same PR.
 
