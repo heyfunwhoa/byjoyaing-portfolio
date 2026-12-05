@@ -10,7 +10,7 @@ test("icons and marks page shows every mark and filters the vocabulary", async (
     await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
   }
 
-  await expect(section.getByRole("table").getByRole("row")).toHaveCount(20);
+  await expect(section.getByRole("table").getByRole("row")).toHaveCount(23);
   await section.getByRole("button", { name: "Approved, not yet in use" }).click();
   await expect(section.getByRole("table").getByRole("row")).toHaveCount(4);
   await expect(section.getByRole("row", { name: /People.*UsersRound/ })).toBeVisible();

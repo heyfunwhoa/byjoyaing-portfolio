@@ -1,3 +1,4 @@
+import { Download, QrCode } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { BrandAvatar } from "@/components/brand-avatar";
@@ -103,6 +104,7 @@ export function ConnectionCard({
         ) : null}
         <details className="group w-full rounded-xl border border-border bg-card text-left">
           <summary className="min-h-12 cursor-pointer rounded-xl px-5 py-3 text-center font-medium">
+            <QrCode aria-hidden="true" focusable="false" strokeWidth={1.8} className="mr-2 inline-block size-4 align-[-0.15em]" />
             Show my QR code
           </summary>
           <div className="flex flex-col items-center gap-3 px-4 pb-5 text-center">
@@ -125,8 +127,9 @@ export function ConnectionCard({
             <a
               href={qrPath}
               download={work ? "kristen-aing-work-qr.png" : "kristen-aing-qr.png"}
-              className="inline-flex min-h-11 items-center rounded-md px-3 font-medium text-accent underline underline-offset-4"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-3 font-medium text-accent underline underline-offset-4"
             >
+              <Download aria-hidden="true" focusable="false" strokeWidth={1.8} className="size-4 shrink-0" />
               Save QR image
             </a>
           </div>
@@ -138,10 +141,10 @@ export function ConnectionCard({
         ) : (
           <Link
             href="/work"
-            className="inline-flex min-h-11 items-center rounded-md px-3 text-sm text-accent underline underline-offset-4"
+            className="group inline-flex min-h-11 items-center rounded-md px-3 text-sm text-accent underline underline-offset-4"
           >
             Explore my work{" "}
-            <span aria-hidden="true" className="ml-2">
+            <span aria-hidden="true" className="nudge-link ml-2 inline-block">
               →
             </span>
           </Link>
