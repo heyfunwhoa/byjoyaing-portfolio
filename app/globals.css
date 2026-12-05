@@ -567,6 +567,31 @@ html.dark .page-art-dark { display: block; }
 html.dark .orbit-art-light { display: none; }
 html.dark .orbit-art-dark { display: block; }
 
+/* Reading progress on long Field Notes guides (KRU-399). Scroll-linked, not time-based. */
+.reading-progress { display: none; }
+@keyframes reading-progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: scroll()) {
+  .reading-progress {
+    display: block;
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 45;
+    height: 3px;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    pointer-events: none;
+    animation: reading-progress-fill linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+/* With reduced motion the global rule removes animation, so hide the bar rather than show an empty one. */
+@media print, (prefers-reduced-motion: reduce) { .reading-progress { display: none; } }
+
 /* GTM Revenue OS: a decorative line joins the three workflow tiles on wide screens.
    It is drawn by a pseudo-element, so it carries no meaning and is skipped by
    assistive tech. Without motion it is simply present. */
