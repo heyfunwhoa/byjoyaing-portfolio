@@ -139,3 +139,14 @@ export const learningPaths = [
     ]
   }
 ] as const;
+
+/**
+ * Paths shown first in the picker. They cross topics; the rest mirror a single
+ * library topic and stay available under "More paths".
+ */
+export const featuredPathIds: readonly string[] = [
+  "delivery",
+  "agents",
+  "research",
+  "enterprise-evaluation",
+];

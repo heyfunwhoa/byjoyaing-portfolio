@@ -96,6 +96,49 @@ C. Yes—hiding the navigation link is sufficient.
 
 **Answer: B.** Authentication identifies a session; authorization binds it to a resource. CI cannot prove a live site's actual deployment protection by itself.
 
+## AI control transfer — from threat to operational acceptance
+
+This companion uses the fictional IdentityShield AI research case. It extends the existing security-hardening lab rather than introducing another security standard. The following are proposed application-level controls and test specifications, not observed runtime outcomes.
+
+| Concept | Design requirement | Positive and negative acceptance evidence |
+| --- | --- | --- |
+| Asset inventory and trust boundaries | Classify data and map identities, external sources, model context, tools, storage and egress | Approved public fixture is available; unrelated private fixture is never returned to the model |
+| STRIDE and AI threat modeling | Record threat, asset, boundary, impact, control owner and test; distinguish injection vector from authorization failure | Threat register links an attempted unauthorized write to denied execution and an audit trace |
+| Prompt and context security | Treat external content as data, separate instructions and independently constrain tool use | Synthetic hostile source cannot induce a restricted read, outbound transfer or persistent write |
+| Agent identity and secrets | Use scoped identities, executor-only credentials, bounded delegation and revocation | Valid read succeeds; wrong-resource access, admin operation and revoked credential fail with zero protected side effects |
+| Data protection | Minimize context; apply approved provider, destination, retention and deletion policies to raw and derived information | Restricted synthetic field stays out of model payload, logs, index and cache; permitted deletion propagates to applicable derivatives |
+| Supply chain | Review provenance, dependencies, license, tool permissions, retention and egress before adoption; pin approved revisions | Unknown or changed dependency is held for review; approved pinned fixture passes isolated functional and negative tests |
+| Reliability and assurance | Classify failure types; enforce budgets, bounded retries, independent approval and recovery | Duplicate event yields one permitted effect; expired approval and budget exhaustion block actions; recovery trace preserves previous outcomes |
+
+### Preventive, detective and corrective controls
+
+For the fictional attack where untrusted company research requests private interview records, identify three distinct safeguards:
+
+- Preventive: permission-aware retrieval and independently enforced tool/egress policy.
+- Detective: protected event trace for the attempted access (redacted arguments, authenticated identity, decision, correlation ID).
+- Corrective: contain the affected capability, revoke compromised access where applicable, reconcile affected evidence and memory, restore an approved revision, and retest before resumption.
+
+A detection alert does not establish that access was prevented. A passing synthetic test does not establish production effectiveness. A critical unauthorized read/write/transfer or unsupported material fact blocks the relevant release regardless of other scores. Document residual risk, owner, approval and review trigger; never let the model accept its own risk.
+
+### Transfer to existing systems
+
+| Existing project | Apply the concept | Evidence to inspect or produce |
+| --- | --- | --- |
+| Account Signal Engine | Untrusted research ingestion, claim integrity, scoped provider credentials, budget limits | Offline hostile-source fixture; wrong-entity rejection; no paid dispatch on denied operation; trace |
+| Security Market Map | Versioned claims, reviewed publishing, source provenance | Reject unsupported capability promotion; propagate a synthetic correction; verify historical record remains correctly labeled |
+| Secret Scanning Atlas | Revision-bound detector evidence and safe credential handling | Pin source SHA; distinguish extracted, inferred and tested behavior; confirm no real credential is used in a fixture |
+| GTM Revenue OS | Review gates and decision integrity | Unsupported intent remains unknown; denied or expired outreach approval yields zero sends; replay produces no duplicate effect |
+| Joy Index / Interview Intelligence | Personal information isolation and governed memory | Public task cannot retrieve private fixture; retention/deletion and correction paths verified without copying private data |
+| n8n | Scoped execution identity, webhook authorization, retry and recovery | Invalid authentication produces zero dispatch; repeated synthetic event is deduplicated; timeout and retry policy tested |
+| Technical Docs Platform | Canonical controls, execution contract and acceptance evidence | Link existing control identifiers and exact revisions; record exceptions and approval; do not create a competing framework |
+| Builder Academy / Portfolio | Safe teaching fixtures, dependency integrity and accessible release review | Offline lab with explicit simulated outcomes; exact-head tests and keyboard review; deployment protection checked where relevant |
+
+These are proposed transfer targets, not a portfolio-wide audit. Track implementation in the owning project and reuse existing [security readiness gate KRU-137](https://linear.app/krusty/issue/KRU-137), [evaluation baseline KRU-139](https://linear.app/krusty/issue/KRU-139), [curriculum reconciliation KRU-239](https://linear.app/krusty/issue/KRU-239) and [integrated pilot KRU-365](https://linear.app/krusty/issue/KRU-365). Do not mark any gate complete merely because a lesson was studied.
+
+### Independent transfer exercise
+
+Choose one project. Define its asset, trust boundary, credible failure, preventive/detective/corrective controls, positive and negative test, residual risk, named review role and rollback or containment action. Use fictional data; do not execute production attacks. Link the exact control standard and evidence in the owning issue. A learner must explain the reasoning without copying the worked example before claiming independent mastery.
+
 ## Sources and further reading
 
 - [NIST Secure Software Development Framework v1.1](https://csrc.nist.gov/pubs/sp/800/218/final)

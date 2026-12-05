@@ -25,6 +25,7 @@ const atlasSites = [
     href: "https://stack.kristenaing.com/",
     status: "Live",
     note: "The security and engineering world, mapped with sources: domains, categories and product profiles.",
+    why: "Security and engineering keep merging, and I wanted one place to see that whole world with a source behind every claim.",
     caseStudy: null,
   },
   {
@@ -33,6 +34,7 @@ const atlasSites = [
     href: "https://secrets.kristenaing.com/",
     status: "Live",
     note: "Which scanner finds which secret: detectors, connectors and matches, each with a source.",
+    why: "Every secrets scanner claims coverage, and no two lists match. I built this to compare them on the same terms.",
     caseStudy: "/work/detector-coverage-atlas",
   },
   {
@@ -41,6 +43,7 @@ const atlasSites = [
     href: null,
     status: "Internal pilot",
     note: "Who covers which account, mapped with sources. It runs on made-up data, so there is no public link yet.",
+    why: "Built so the AE who owns an account can share what matters with a partner’s reps, after a review step.",
     caseStudy: null,
   },
 ] as const;
@@ -291,6 +294,9 @@ export default function AboutPage() {
                   <span className="text-xs font-medium text-muted">{site.status}</span>
                 </h3>
                 <p className="max-w-2xl text-sm leading-6 text-muted">{site.note}</p>
+                <p className="mt-1 max-w-2xl text-sm leading-6">
+                  <span className="font-medium">Why I built it:</span> {site.why}
+                </p>
                 {site.caseStudy ? (
                   <Link href={site.caseStudy} className="group mt-1 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">
                     How I built it
@@ -365,6 +371,17 @@ export default function AboutPage() {
                 </details>
               ))}
             </div>
+          </section>
+          <section aria-labelledby="atlas-heading" className="rounded-xl border border-border bg-card p-6 lg:col-span-2">
+            <p className="editorial-eyebrow text-accent">Atlas</p>
+            <h3 id="atlas-heading" className="mt-2 font-display text-2xl">Places I&apos;ve been</h3>
+            <p className="mt-3 text-sm leading-6 text-muted">Fourteen countries across Asia, North America and Europe.</p>
+            <Link
+              href="/about/atlas"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
+            >
+              See the atlas →
+            </Link>
           </section>
         </div>
         <p className="mt-8 text-sm leading-6 text-muted">

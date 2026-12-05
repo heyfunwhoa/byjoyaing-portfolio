@@ -500,6 +500,14 @@ Phone retains stacked cards/select controls, tablet the existing two-column brea
 - **Verification:** `lib/academy/topics.test.ts` (every lesson and non-planned lab in exactly one topic; no lesson before its prerequisite). Site specs academy-navigation, academy-foundation, follow-one-click, frontend-lesson, keystatic-pilot and portfolio pass against `next dev`; screenshots at 1280px and 375px in the PR. Production build, 768px, 200% zoom, screen reader and real-device checks not yet run.
 - **Rollback:** Revert PR #387. No brand-foundation change.
 
+### Academy featured paths and path progress (2026-11-29, KRU-385 / PR #388; proposed)
+
+- **Task:** Pick one of four cross-topic paths without reading nine cards, and see progress while inside a path. All nine paths remain; the reconciled catalog and the KRU-75 Keystatic walkthrough are unchanged apart from one extra click.
+- **Source / decision:** `featuredPathIds` in `lib/academy/learning-paths.ts` selects Start here, Skills and agents, Research and Enterprise evaluation, shown two-up. The other five appear behind a **Show 5 more paths** button (`aria-expanded`, `aria-controls`) instead of a disclosure nested inside the path disclosure, following [GOV.UK Accordion](https://design-system.service.gov.uk/components/accordion/) guidance (MIT). The selected-path panel adds a segment bar adapted from the [USWDS Step indicator](https://designsystem.digital.gov/components/step-indicator/) (public domain): reviewed lessons fill, the open lesson is outlined; the bar is `aria-hidden` because the step list carries the same state, with Reviewed text described on each step. No dependency or token.
+- **Responsive / accessibility:** Featured cards stack on phones and pair from the small breakpoint. The show/hide button and steps keep 44px targets and the existing focus outline. "Reviewed" reflects the self-reported session review, not quiz or practice results.
+- **Verification:** `lib/academy/topics.test.ts` checks featured ids exist and include the recommended path. Site specs that start a non-featured path open **Show 5 more paths** first; 63 pass against `next dev`. `tests/editor/keystatic.spec.ts` updated, not run. Production build, zoom and real-device checks not yet run.
+- **Rollback:** Revert PR #388; #387 is unaffected.
+
 ## Page jobs (2026-11-07)
 
 - **Owner / destination:** portfolio maintainer. Home, Work, Field Notes, Side Quests, `/builder-academy`, and project pages at `/work/[slug]` plus `FieldAssetCase`.

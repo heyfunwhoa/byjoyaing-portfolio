@@ -10,6 +10,7 @@ export const indexableStaticPaths = [
   "/",
   "/about",
   "/about/workshop",
+  "/about/atlas",
   "/experience",
   "/work",
   "/side-quests",
