@@ -639,3 +639,18 @@ html.dark .orbit-art-dark { display: block; }
     }
   }
 }
+
+/* Scroll-linked fade-ins only resolve for sections that reach the viewport, so a
+   printed or saved page could keep later cards at opacity 0. Print shows everything. */
+@media print {
+  .rise-in,
+  .section-enter,
+  .page-art,
+  .art-nudge .page-art,
+  .lifeline-marker-intro,
+  .lifeline-labels-intro {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
