@@ -14,15 +14,36 @@ import {
 import { projectActions } from "@/lib/project-presentation";
 import { salesFor } from "@/lib/sales";
 import type { LifecyclePhase } from "@/lib/portfolio";
+import {
+  Building2,
+  ChartLine,
+  Cpu,
+  GraduationCap,
+  LayoutGrid,
+  MessagesSquare,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
+import { SampleDataNote } from "@/components/sample-data-note";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { SlidingIndicator, useSlidingIndicator } from "@/components/sliding-indicator";
 
 
 // "Work" means professional evidence in the site nav, so the empty filter
 // reads "All projects" here while its value (and URL) stays "All work".
 const categoryLabel = (item: DirectoryCategory) =>
   item === "All work" ? "All projects" : item;
+
+/** Decorative category symbols for the filter chips; the label carries the meaning. */
+const categoryIcons: Record<DirectoryCategory, LucideIcon> = {
+  "All work": LayoutGrid,
+  "Revenue Strategy & Operations": ChartLine,
+  "Account & Market Intelligence": Building2,
+  "Sales Enablement & Productivity": GraduationCap,
+  "Customer & Product Intelligence": MessagesSquare,
+  "Technical Systems & AI": Cpu,
+};
 
 export function ProjectsDirectory({
   initialCategory = "All work",
@@ -51,6 +72,7 @@ export function ProjectsDirectory({
     setPreviousUrlQuery(urlQuery);
     setQuery(urlQuery);
   }
+  const [categoryGroupRef, categoryBox] = useSlidingIndicator(category);
   const hasFilters = category !== "All work" || stage !== "All" || query.length > 0;
   const projects = useMemo(() => {
     const matching = filterDirectoryProjects(category, stage, query);
@@ -147,12 +169,15 @@ export function ProjectsDirectory({
           </label>
         </div>
         <div
+          ref={categoryGroupRef}
           role="group"
           aria-label="Project categories"
-          className="hidden min-w-0 flex-wrap gap-2 sm:flex"
+          className="relative hidden min-w-0 flex-wrap gap-2 sm:flex"
         >
+          <SlidingIndicator box={categoryBox} />
           {directoryCategories.map((item) => {
             const selected = category === item;
+            const Icon = categoryIcons[item];
             return (
               <button
                 key={item}
@@ -161,10 +186,11 @@ export function ProjectsDirectory({
                 onClick={() => updateFilters(item, stage)}
                 className={
                   selected
-                    ? "min-h-11 shrink-0 rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-foreground"
-                    : "min-h-11 shrink-0 rounded-md border border-border bg-card px-3 py-2 text-sm font-medium hover:border-accent"
+                    ? `relative z-10 inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-accent-foreground ${categoryBox ? "bg-transparent" : "bg-accent"}`
+                    : "relative z-10 inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border border-border bg-card px-3 py-2 text-sm font-medium hover:border-accent"
                 }
               >
+                <Icon aria-hidden="true" focusable="false" className="size-4 shrink-0" strokeWidth={1.8} />
                 {categoryLabel(item)}
               </button>
             );
@@ -248,7 +274,7 @@ export function ProjectsDirectory({
                   <div className="hidden sm:block">
                     <ProjectEvidence kind={project.preview} compact />
                     {project.sampleNote ? (
-                      <p className="mt-2 text-xs leading-5 text-muted">{project.sampleNote}</p>
+                      <SampleDataNote className="mt-2">{project.sampleNote}</SampleDataNote>
                     ) : null}
                   </div>
                 )}
@@ -274,7 +300,7 @@ export function ProjectsDirectory({
                     <p className="text-foreground"><span className="font-medium">Contribution: </span>{project.role}</p>
                     <p>{project.technologies}</p>
                     {project.sampleNote && project.preview === "note" ? (
-                      <p className="text-xs leading-5">{project.sampleNote}</p>
+                      <SampleDataNote>{project.sampleNote}</SampleDataNote>
                     ) : null}
                     <p>Recorded stage: {directoryStatus(project.status).label}. Lifecycle: {project.phase}.</p>
                     <p>{project.scope}</p>
@@ -290,10 +316,10 @@ export function ProjectsDirectory({
                 </details>
                 <Link
                   href={href}
-                  className="inline-flex min-h-11 items-center justify-between gap-3 rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="group inline-flex min-h-11 items-center justify-between gap-3 rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <span>{action.label}<span className="sr-only">: {project.title}</span></span>
-                  <span aria-hidden="true">→</span>
+                  <span aria-hidden="true" className="nudge-link">→</span>
                 </Link>
               </article>
             </li>

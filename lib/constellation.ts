@@ -12,7 +12,7 @@ export const constellationNotes = [
   {
     from: "competitive-intelligence-engine",
     to: "detector-coverage-atlas",
-    text: "Competitive Intelligence Engine and Secret Scanning Atlas both answer a coverage question. The atlas provides a separate coverage example alongside the field briefs.",
+    text: "Competitive Field Briefs and Secret Scanning Atlas both answer a coverage question. The atlas provides a separate coverage example alongside the field briefs.",
   },
   {
     from: "detector-coverage-atlas",
@@ -22,6 +22,6 @@ export const constellationNotes = [
   {
     from: "truffle-camp",
     to: "competitive-intelligence-engine",
-    text: "Truffle Camp and Competitive Intelligence Engine both support enablement. Camp is not a deployment of the competitive briefs.",
+    text: "Truffle Camp and Competitive Field Briefs both support enablement. Camp is not a deployment of the competitive briefs.",
   },
 ] as const;

@@ -1,4 +1,3 @@
-import { limaCharlieRecord } from "./account-intelligence-records.ts";
 import {
   demoChange,
   hypothesis,
@@ -85,14 +84,14 @@ export const portfolioExamples: Record<string, PortfolioExample> = {
     ],
   },
   "account-intelligence": {
-    title: "How I read LimaCharlie’s product overview",
-    label: "Published research brief",
-    limitation: "This personal research, done outside employer work, is based on the public product overview saved on October 10, 2026.",
+    title: "Turning a public signal into a discovery question",
+    label: "Synthetic walkthrough",
+    limitation: "Fictional security account scenario, not a real company or customer result.",
     steps: [
-      { title: "Start with the source", body: limaCharlieRecord.context, source: limaCharlieRecord.source },
-      { title: "Record the capabilities", body: "The overview describes how teams can bring telemetry together, write detection rules and automate responses. I recorded those as LimaCharlie’s description of its product." },
-      { title: "Label the interpretation", body: "My reading was that a team with its own detection workflows might use the platform to assemble its security operations. The brief labels that as my interpretation." },
-      { title: "Leave the open questions", body: "That page identifies neither a specific buyer nor a purchase. I left customer adoption, funding and headcount open in the brief so the next reader could see where the evidence ends." },
+      { title: "Start with the source", body: "Imagine a public engineering update describes an expansion of cloud infrastructure. Record the source and date." },
+      { title: "Record the facts", body: "Capture what the update actually states without assuming a security gap or buying intent." },
+      { title: "Label the interpretation", body: "The expansion might increase the need for consistent security controls. Treat this as a hypothesis." },
+      { title: "Leave the open questions", body: "Ask how the team manages visibility and ownership across environments. Budget, urgency and buyer identity remain unknown." },
     ],
   },
   "customer-feedback-intelligence": {

@@ -1,6 +1,7 @@
-import { salesMotionPhases } from "@/lib/field-notes/sales-motion";
+import { salesMotionPhases, stageEntryPoints } from "@/lib/field-notes/sales-motion";
 import { completePageMetadata } from "@/lib/page-metadata";
 import { FieldNoteBreadcrumb } from "@/components/collection-breadcrumb";
+import { ReadingProgress } from "@/components/field-notes/reading-progress";
 import { SourceAndEvidencePanel } from "@/components/editorial/source-and-evidence-panel";
 import { FieldNoteNextStep } from "@/components/field-notes/next-step";
 import { PageMain } from "@/components/page-main";
@@ -13,7 +14,7 @@ export const metadata: Metadata = completePageMetadata(
     openGraph: { url: "/field-notes/build-the-motion" },
     title: "How I'd Build a Motion at Your Stage",
     description:
-      "A sell-first plan for building an early sales motion and the team behind it: prove the deal, make it repeatable, then scale what is proven.",
+      "A sell-first plan for building a sales motion and the team behind it, adapted to founder-led sales, early repeatability or scaling established demand.",
   },
   "/field-notes/build-the-motion",
 );
@@ -21,6 +22,7 @@ export const metadata: Metadata = completePageMetadata(
 export default function BuildTheMotionPage() {
   return (
     <PageMain>
+      <ReadingProgress />
       <header className="border-b border-border py-14">
         <FieldNoteBreadcrumb title="How I'd Build a Motion at Your Stage" />
         <p className="editorial-eyebrow mt-8 text-muted">
@@ -40,11 +42,51 @@ export default function BuildTheMotionPage() {
           deals rather than a slide.
         </p>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          <strong>Use this when:</strong> an early team needs its first
-          repeatable sales motion and a plan for the team that will run it.
+          <strong>Use this when:</strong> a team needs a repeatable sales
+          motion and a plan for the people who will run it, whether the founder
+          is still selling, the first segment is starting to repeat, or demand
+          is outgrowing the team.
         </p>
-        <a href="#first-90-days" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">See the worked 90-day plan</a>
+        <div className="mt-3 flex flex-wrap gap-x-6">
+          <a href="#your-stage" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">Start from your stage</a>
+          <a href="#first-90-days" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">See the worked 90-day plan</a>
+        </div>
       </header>
+      <section
+        id="your-stage"
+        className="scroll-mt-24 border-b border-border py-10"
+        aria-labelledby="your-stage-title"
+      >
+        <h2 id="your-stage-title" className="font-display text-2xl">
+          Where you are decides where I start.
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
+          The same three phases apply, but I join at the one your company is
+          already in. In every case I carry a number, so the playbook comes
+          from deals I am working.
+        </p>
+        <ol className="mt-6 grid gap-5 md:grid-cols-3">
+          {stageEntryPoints.map((entry) => {
+            const phase = salesMotionPhases.find((item) => item.id === entry.phase);
+            return (
+              <li key={entry.id} className="rounded-2xl border border-border bg-card p-6">
+                <h3 className="font-display text-xl">{entry.title}</h3>
+                <dl className="mt-4 space-y-3 text-sm leading-6">
+                  <div><dt className="font-semibold">You have</dt><dd className="text-muted">{entry.youHave}</dd></div>
+                  <div><dt className="font-semibold">Where I start</dt><dd className="text-muted">{entry.whereIStart}</dd></div>
+                  <div><dt className="font-semibold">What I carry</dt><dd className="text-muted">{entry.iCarry}</dd></div>
+                  <div><dt className="font-semibold">What I build first</dt><dd className="text-muted">{entry.firstBuild}</dd></div>
+                </dl>
+                {phase ? (
+                  <p className="mt-4 border-t border-border pt-4 text-sm leading-6">
+                    <strong>Joins at:</strong> {phase.title}
+                  </p>
+                ) : null}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
       <section
         id="phases"
         className="scroll-mt-24 py-10"
@@ -132,7 +174,7 @@ export default function BuildTheMotionPage() {
       </section>
       <SourceAndEvidencePanel
         status="illustrative"
-        limitations="A proposed operating approach; timelines flex with stage, market and existing pipeline. Verified selling outcomes are in Work."
+        limitations="A proposed operating approach, not a record of past roles; timelines flex with stage, market and existing pipeline. Verified selling, coaching and GTM contributions are in Work."
       />
       <FieldNoteNextStep href="/work#gtm-strategy">
         See how I built playbooks and channel programs

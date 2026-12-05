@@ -26,7 +26,7 @@ export const navigationPatternOptions = [
     purpose: "Switch between peer views of the same record or workflow.",
     best: "A compact set of closely related views within one page.",
     tradeoff: "Not a replacement for global navigation or sequential steps.",
-    projects: "Security Market Map evidence and GTM Revenue OS campaign detail",
+    projects: "stack atlas evidence and GTM Revenue OS campaign detail",
   },
 ] as const;
 

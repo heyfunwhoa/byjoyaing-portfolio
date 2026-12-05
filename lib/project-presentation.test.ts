@@ -49,9 +49,10 @@ test("card summaries do not lead with implementation refusals", () => {
   }
 });
 
-test("Side Quests mounts one Academy entry and the revenue system", () => {
+test("Side Quests mounts one Academy entry; the revenue system map appears once, in the directory", () => {
   const page = readFileSync(new URL("app/side-quests/page.tsx", root), "utf8");
-  assert.match(page, /GtmRevenueSystem/);
+  assert.doesNotMatch(page, /GtmRevenueSystem/);
+  assert.match(readFileSync(new URL("app/projects/page.tsx", root), "utf8"), /<GtmRevenueSystem \/>/);
   assert.match(page, /academyEntry/);
   assert.doesNotMatch(page, /ProjectStatusPill/);
   const strip = readFileSync(new URL("components/featured-side-quest-strip.tsx", root), "utf8");
