@@ -3,7 +3,15 @@ import {
   projectActions,
   walkthroughAction,
 } from "@/lib/project-presentation";
+import { Calculator, Funnel, Map as MapIcon } from "lucide-react";
 import Link from "next/link";
+import { SampleDataNote } from "@/components/sample-data-note";
+
+const workflowIcons = {
+  "revenue-planning-simulator": Calculator,
+  "gtm-operating-plan": MapIcon,
+  "revenue-intelligence": Funnel,
+} as const;
 
 /**
  * One system story for the three public revenue write-ups.
@@ -17,15 +25,23 @@ export function GtmRevenueSystem({ current }: { current?: string }) {
         GTM Revenue OS
       </h2>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-        Planning, coverage, and pipeline review for one fictional company. The figures are planning fixtures. These workflows belong to the same system, and each write-up stays on its own page.
+        Planning, coverage, and pipeline review for one fictional company.
       </p>
-      <ul className="mt-5 grid gap-3 md:grid-cols-3">
+      <SampleDataNote className="mt-2">The figures are planning fixtures, not results.</SampleDataNote>
+      <ul className="revenue-os-flow mt-5 grid gap-3 md:grid-cols-3">
         {gtmRevenueWorkflows.map((workflow) => {
           const action = projectActions[workflow.slug];
           const here = workflow.slug === current;
+          const Icon = workflowIcons[workflow.slug];
           return (
-            <li key={workflow.slug} className="rounded-xl border border-border bg-background p-4">
-              <p className="text-xs font-medium text-muted">{workflow.name}</p>
+            <li
+              key={workflow.slug}
+              className={`relative rounded-xl border bg-background p-4 ${here ? "border-accent" : "border-border"}`}
+            >
+              <p className="flex items-center gap-2 text-xs font-medium text-muted">
+                <Icon aria-hidden="true" focusable="false" className="size-4 shrink-0" strokeWidth={1.8} />
+                {workflow.name}
+              </p>
               <p className="mt-2 text-sm leading-6">{workflow.detail}</p>
               {here ? (
                 <p className="mt-3 text-sm font-medium">You are on this workflow.</p>
@@ -43,7 +59,7 @@ export function GtmRevenueSystem({ current }: { current?: string }) {
         })}
       </ul>
       <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
-        The working planner is a separate app. These pages explain the decisions. They do not save a scenario, export a file, or open that app.
+        The planner is a separate app. These pages explain the decisions.
       </p>
       <Link
         href={walkthroughAction.href}

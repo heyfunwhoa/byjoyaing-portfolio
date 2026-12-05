@@ -273,7 +273,7 @@ Local prototype branch; not public or approved for production. `components/desig
 | [Aceternity Compare](https://ui.aceternity.com/components/compare) | Projects, Workshop, Design Lab | Native comparison prototype; use approved images and accessible textual differences; no hover-only controls |
 | [Aceternity Tabs](https://ui.aceternity.com/components/tabs), [React Bits](https://reactbits.dev/) Pill Nav | Field Notes, Projects, Beyond Work | **Shipped at one named call site (KRU-401):** `/projects` category filter. Native, no third-party code; see adoption record below. Field Notes and Beyond Work not adopted |
 | [shadcn Slider](https://ui.shadcn.com/docs/components/slider) | GTM scenarios and Academy | Native range prototype; units, bounds, formula and assumptions required |
-| [Magic UI](https://magicui.design/docs/components) Scroll Progress | Long Field Notes and lessons | Candidate; use existing chapter nav and native scroll position first; no mastery claim |
+| [Magic UI](https://magicui.design/docs/components) Scroll Progress | Long Field Notes and lessons | **Shipped at named call sites (KRU-399):** the six long Field Notes guides. Native CSS, no Magic UI code; see adoption record below. Lessons not yet adopted |
 | Aceternity Timeline | Experience and personal milestones | Synthetic range scrubber prototype; do not replace chronological text |
 | React Bits Stack, Folder, Accordion Gallery | Beyond Work | Text gallery fixture only; reuse existing Embla for actual drag and approved images |
 | Magic UI Animated Beam, [React Flow](https://reactflow.dev/) | Systems and architecture | Selectable native SVG prototype; no invented connections or constant animation |
@@ -303,3 +303,14 @@ References to compare: React Bits circular gallery, folder, stack and option whe
 - **Accessibility and motion:** indicator is `aria-hidden`; selection is still `aria-pressed` plus chip text colour; keyboard behaviour unchanged. Reduced motion removes travel (global rule). Before hydration or without JavaScript the chip keeps its solid `bg-accent` style.
 - **Verification:** Playwright checks the indicator matches the selected chip within 2px before and after a change, is aria-hidden, and causes no overflow (desktop and tablet; 20/20 on repeat). Axe 0 violations on `/projects` and a filtered view at 375/768/1280, light and dark, motion on and off. Screenshots checked at 1280 light and dark. Not checked: real touch devices, 200% zoom.
 - **Rollback:** remove `<SlidingIndicator>` and the `categoryBox` class switch from `projects-directory.tsx`.
+
+### Adoption record: reading progress on long Field Notes guides (KRU-399, December 2026)
+
+- **Pattern and source:** Design Lab "Reading progression" (`components/design-lab/tactile-extras.tsx`, PR #395); Magic UI Scroll Progress was a reference only. No third-party code copied, no dependency.
+- **Destination and owner:** `components/field-notes/reading-progress.tsx`, used on `/field-notes/enterprise-deal`, `/multithreading`, `/build-the-motion`, `/close-to-handoff`, `/ai-in-the-sales-cycle` and `/developer-workstations`. Owner: Kristen Aing.
+- **Status:** shipped at those named call sites once the PR merges. Not adopted on Academy lessons.
+- **Task:** on a long guide, a reader sees how far through it they are. Decision: adapt (native CSS scroll-driven animation, matching the existing `section-enter` precedent).
+- **Tokens and layout:** `--accent` fill, 3px, fixed to the top of the viewport above the sticky header (z 45), same at phone, tablet and desktop. No layout shift; `pointer-events: none`.
+- **Accessibility and motion:** `aria-hidden`, no focus stop; decorative because position is also visible from the scrollbar and it is not a measure of understanding. Scroll-linked, not time-based. Hidden with `prefers-reduced-motion: reduce` (the global rule removes animation) and in print. Browsers without `animation-timeline: scroll()` render nothing.
+- **Verification:** unit guard (six guides only, decorative CSS, no client JavaScript); Playwright fill from about 0 to 1 on scroll, hidden with reduced motion, absent on `/field-notes`, no horizontal overflow; axe 0 violations on three guides at 375/768/1280 in light and dark, with motion on and off. Screenshots checked at 375 light and 1280 dark. Not checked: Safari and Firefox on real devices, 200% zoom.
+- **Rollback:** remove `<ReadingProgress />` from the six pages, or delete the `.reading-progress` CSS block.

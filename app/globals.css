@@ -430,7 +430,9 @@ body:has([data-connect-page]) [data-site-chrome] {
     .rise-in {
       animation-delay: 0s;
       animation-timeline: view();
-      animation-range: entry calc(var(--rise-i, 0) * 6%) cover calc(18% + var(--rise-i, 0) * 6%);
+      /* Finish by the time the card is fully on screen. Ending inside `cover` left cards
+         near the bottom of short pages stuck half-faded, because they could never scroll far enough. */
+      animation-range: entry calc(var(--rise-i, 0) * 8%) entry 100%;
     }
   }
 
@@ -578,4 +580,61 @@ html.dark .orbit-art-dark { display: block; }
     transform var(--motion-select) var(--motion-ease),
     width var(--motion-select) var(--motion-ease),
     height var(--motion-select) var(--motion-ease);
+
+/* Reading progress on long Field Notes guides (KRU-399). Scroll-linked, not time-based. */
+.reading-progress { display: none; }
+@keyframes reading-progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: scroll()) {
+  .reading-progress {
+    display: block;
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 45;
+    height: 3px;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    pointer-events: none;
+    animation: reading-progress-fill linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+/* With reduced motion the global rule removes animation, so hide the bar rather than show an empty one. */
+@media print, (prefers-reduced-motion: reduce) { .reading-progress { display: none; } }
+
+/* GTM Revenue OS: a decorative line joins the three workflow tiles on wide screens.
+   It is drawn by a pseudo-element, so it carries no meaning and is skipped by
+   assistive tech. Without motion it is simply present. */
+@media (min-width: 768px) {
+  .revenue-os-flow > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.6rem;
+    left: 100%;
+    width: 0.75rem;
+    height: 1px;
+    background: var(--accent);
+    transform-origin: left center;
+  }
+}
+@keyframes revenue-os-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .revenue-os-flow > li:not(:last-child)::after {
+    animation: revenue-os-draw 420ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  .revenue-os-flow > li:nth-child(2)::after { animation-delay: 160ms; }
+  @supports (animation-timeline: view()) {
+    .revenue-os-flow > li:not(:last-child)::after {
+      animation-timeline: view();
+      animation-range: entry 20% cover 35%;
+      animation-delay: 0ms;
+    }
+  }
 }
