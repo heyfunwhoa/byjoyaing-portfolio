@@ -74,7 +74,7 @@ export const guidedExercises: readonly GuidedExercise[] = [
     suggested: "sheet",
     why: "A sheet is often appropriate for lengthy inspection. Short details may work inline. A modal is better for a bounded, consequential decision.",
     test: "Open the side sheet, navigate with Tab, press Escape, and verify focus returns. Distinguish observation, inference and unknown.",
-    project: "Account Signal Engine / Security Market Map",
+    project: "Account Signal Engine / stack atlas",
     destination: "guided-detail-patterns",
     followUp: "Neither sheet nor dialog verifies a source or enforces permissions. The application must handle those separately.",
   },

@@ -75,7 +75,7 @@ Footer:  About · Experience · Work · Field Notes · Side Quests · Builder Ac
   ├─ /work/competitive-intelligence-engine
   └─ Next steps: Get in touch, Side Quests
 /field-notes/*             (unchanged structure)
-/side-quests               Side Quests: Independent Projects
+/side-quests               Side Quests: Projects and Builds
   ├─ /projects             All Side Quests: Project Directory (keeps the GTM system map)
   │    └─ /work/[side-quest]   breadcrumb Home › Side Quests › All side quests › title
   ├─ /capabilities/*       Capabilities: Side Quests by Skill; breadcrumb under Side Quests
@@ -93,7 +93,7 @@ Footer:  About · Experience · Work · Field Notes · Side Quests · Builder Ac
 | Experience | No breadcrumb, matching the other header destinations; H1 "Enterprise security sales, role by role."; title and description name the employers; employer links point only to Work; side-quest list and constellation replaced by "Where to go next" | `app/experience/page.tsx` |
 | Work | Title "Work: Enterprise Sales, Coaching & GTM"; H1 "Enterprise selling, coaching and GTM work."; intro links to Experience; "Related field systems" → "More professional evidence"; ends with Get in touch | `app/work/page.tsx` |
 | About | Title "About: Background, Values & Approach"; description states the page's purpose | `app/about/page.tsx`, `content/about/page.json` |
-| Side Quests | Title "Side Quests: Independent Projects"; intro says these are independent and links to Work; duplicate GTM system map removed; adds "Browse side quests by skill" | `app/side-quests/page.tsx` |
+| Side Quests | Title "Side Quests: Projects and Builds"; intro says these are built on her own time, not employer deployments, and links to Work; duplicate GTM system map removed; adds "Browse side quests by skill" | `app/side-quests/page.tsx` |
 | Projects | Title "All Side Quests: Project Directory"; H1 "Every side quest, in one directory."; crumb label "All side quests" everywhere | `app/projects/page.tsx`, `lib/collection-trail.ts`, `components/work-case-breadcrumb.tsx`, `components/project-case-navigation.tsx`, `components/featured-side-quest-strip.tsx` |
 | Capabilities | Under Side Quests in breadcrumb and nav; title and intro say it groups side quests by skill | `app/capabilities/page.tsx`, `app/capabilities/[slug]/page.tsx` |
 | Field Notes | "Sales Coaching & Onboarding" title case | `app/field-notes/sales-coaching/page.tsx` |

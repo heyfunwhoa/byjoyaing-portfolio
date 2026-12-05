@@ -96,7 +96,7 @@ export function DetailPatternComparison() {
         <div className="rounded-xl border border-border p-4"><h3 className="font-semibold">Tradeoff</h3><p className="mt-2 text-sm leading-6">{current.tradeoff}</p></div>
       </div>
       <p className="text-xs leading-5 text-muted">
-        Apply to Account Signal Engine evidence inspection, Security Market Map citations,
+        Apply to Account Signal Engine evidence inspection, stack atlas citations,
         and GTM Revenue OS opportunity detail. This demo does not verify evidence or authorize access.
         Try Escape, Tab, close, and returning to the triggering button.
       </p>

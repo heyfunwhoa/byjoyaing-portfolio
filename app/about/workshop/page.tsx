@@ -4,6 +4,7 @@ import { WorkshopCar } from "@/components/workshop-car";
 import { completePageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 
 export const metadata: Metadata = completePageMetadata(
   {
@@ -17,27 +18,32 @@ export const metadata: Metadata = completePageMetadata(
 export default function WorkshopPage() {
   return (
     <PageMain>
-      <section className="border-b border-border py-12">
-        <CollectionBreadcrumb
-          items={[
-            { href: "/", label: "Home" },
-            { href: "/about", label: "About" },
-            { label: "The workshop" },
-          ]}
-        />
-        <p className="editorial-eyebrow mt-6 text-accent">
-          Beyond work · The workshop
-        </p>
-        <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[1.08] tracking-tight sm:text-5xl">
-          Learning by doing.
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-          I work in tech, and I like having hobbies that get me away from a
-          screen and give me something practical to figure out with my hands.
-          I’m learning to do more for myself, recognize when it makes sense to
-          get professional help, and share the resources and experiences that
-          have helped me.
-        </p>
+      <section className="grid items-center gap-8 border-b border-border py-12 md:grid-cols-[minmax(0,1fr)_12rem]">
+        <div className="min-w-0">
+          <CollectionBreadcrumb
+            items={[
+              { href: "/", label: "Home" },
+              { href: "/about", label: "About" },
+              { label: "The workshop" },
+            ]}
+          />
+          <p className="editorial-eyebrow mt-6 text-accent">
+            Beyond work · The workshop
+          </p>
+          <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[1.08] tracking-tight sm:text-5xl">
+            Learning by doing.
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
+            I work in tech, and I like having hobbies that get me away from a
+            screen and give me something practical to figure out with my hands.
+            I’m learning to do more for myself, recognize when it makes sense to
+            get professional help, and share the resources and experiences that
+            have helped me.
+          </p>
+        </div>
+        <div aria-hidden="true" className="hidden md:block">
+          <OrbitStudyIllustration variant="workshop" />
+        </div>
       </section>
 
       <section aria-labelledby="automotive-heading" className="py-8 sm:py-10">
