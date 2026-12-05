@@ -1,0 +1,17 @@
+import { expect, test } from "@playwright/test";
+
+test("icons and marks page shows every mark and filters the vocabulary", async ({ page }) => {
+  await page.goto("/iframe.html?id=design-lab-icons-and-marks--library&viewMode=story");
+  const section = page.locator("#icons-and-marks");
+  await expect(section.getByText("partner atlas", { exact: true })).toBeVisible();
+  const images = section.locator("img");
+  await expect(images).toHaveCount(8);
+  for (const image of await images.all()) {
+    await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  }
+
+  await expect(section.getByRole("table").getByRole("row")).toHaveCount(20);
+  await section.getByRole("button", { name: "Approved, not yet in use" }).click();
+  await expect(section.getByRole("table").getByRole("row")).toHaveCount(4);
+  await expect(section.getByRole("row", { name: /People.*UsersRound/ })).toBeVisible();
+});

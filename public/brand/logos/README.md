@@ -8,3 +8,4 @@ Minimum size 16px; don't recolor or move the dot. Each mark has a `-dark` partne
 | stack-atlas-mark.svg | stack atlas (repo: security-market-map) |
 | secret-scanning-atlas-mark.svg | secret scanning atlas |
 | account-signals-mark.svg | account signals (proposed Dec 2026: signal arcs in slate; review before wider use) |
+| partner-atlas-mark.svg | partner atlas (repo: channel-territory-mapping). Copied from that repo's `components/brand-mark.tsx` at 3dc8abe, with its `--brand-*` tokens converted to hex (plum #6B2D5C / dark #E0A6D0; its dark bronze is #D6B99D, as the brand guide notes). |
