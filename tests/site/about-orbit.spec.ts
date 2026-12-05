@@ -138,7 +138,10 @@ for (const width of [375, 640, 768, 1280]) {
       await page.keyboard.press("Space");
       await expect(details.nth(1)).not.toHaveAttribute("open");
       await page.keyboard.press("Tab");
+      await expect(page.getByRole("link", { name: "See the atlas →", exact: true })).toBeFocused();
+      await page.keyboard.press("Tab");
       await expect(page.getByRole("link", { name: "Start a conversation", exact: true })).toBeFocused();
+      await page.keyboard.press("Shift+Tab");
       await page.keyboard.press("Shift+Tab");
       await expect(secondSummary).toBeFocused();
     });

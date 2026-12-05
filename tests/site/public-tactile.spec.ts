@@ -70,3 +70,40 @@ test("Workshop readers can open the automotive landing, choose a section, and re
   await main.getByRole("link", { name: /Back to the Workshop/ }).click();
   await expect(page).toHaveURL(/\/about\/workshop$/);
 });
+
+test("the atlas list and both maps stay in sync, and visitors can suggest a place", async ({ page }) => {
+  await page.goto("/about");
+  await expect(page.getByRole("link", { name: /See the atlas/ })).toHaveAttribute("href", "/about/atlas");
+  await page.goto("/about/atlas");
+  const atlas = page.locator("[data-personal-atlas]");
+  await expect(atlas.locator("svg[aria-hidden='true']")).toHaveCount(2);
+  await expect(atlas.locator('[data-atlas-map="world"] path[data-visited]')).toHaveCount(14);
+  await expect(atlas.locator('[data-atlas-map="europe"] path[data-visited]')).toHaveCount(9);
+  const fill = (map: string, country: string) =>
+    atlas.locator(`[data-atlas-map="${map}"] path[data-country="${country}"]`).evaluate((el) => getComputedStyle(el).fill);
+  const accent = await page.evaluate(() => {
+    const probe = document.createElement("span");
+    probe.style.color = "var(--accent)";
+    document.body.append(probe);
+    const value = getComputedStyle(probe).color;
+    probe.remove();
+    return value;
+  });
+  const belgium = atlas.getByRole("button", { name: "Belgium", exact: true });
+  await belgium.focus();
+  await page.keyboard.press("Enter");
+  await expect(belgium).toHaveAttribute("aria-pressed", "true");
+  await expect(atlas).toHaveAttribute("data-selected", "Belgium");
+  await expect.poll(() => fill("europe", "Belgium")).toBe(accent);
+  await expect.poll(() => fill("world", "Belgium")).toBe(accent);
+  await expect(atlas.getByText("Belgium: visited, Europe.")).toBeVisible();
+  await atlas.getByRole("button", { name: "England", exact: true }).click();
+  await expect(atlas).toHaveAttribute("data-selected", "England");
+  await expect.poll(() => fill("europe", "United Kingdom")).toBe(accent);
+  await expect.poll(() => fill("europe", "Belgium")).not.toBe(accent);
+  await expect(atlas.getByText("Shown on the map as the United Kingdom outline.")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  await page.getByRole("link", { name: "Suggest a place", exact: true }).click();
+  await expect(page).toHaveURL(/\/contact\?reason=place$/);
+  await expect(page.getByLabel("Message")).toHaveValue("A place you should visit: \nWhat to do there: ");
+});
