@@ -179,13 +179,13 @@ Each meaning gets one icon, and each icon gets one meaning:
 | People | `UsersRound` | Anywhere evidence is grouped by People, Strategy, Systems | Approved December 2026, not yet in use |
 | Strategy | `Route` | Same | Approved December 2026, not yet in use |
 | Systems | `Blocks` | Same | Approved December 2026, not yet in use |
-| Sample data / illustrative | `FlaskConical` | Synthetic figures, "Illustrative model" evidence | Proposed in #448 and #449 |
+| Sample data / illustrative | `FlaskConical` | Synthetic figures, "Illustrative model" evidence | In use since #448; more uses proposed in #449 |
 | Used in practice | `Briefcase` | Evidence status | Proposed in #449 |
 | Exploring | `Compass` | Evidence status | Proposed in #449 |
 | Opens another site | Keyline `ArrowUpRight` | External source links, with "(opens in a new tab)" for screen readers | Proposed in #449 |
 | Next / go | `→` with `.nudge-link` | Card and section links | In use |
-| Revenue, Accounts, Enablement, Customer, Technical | `ChartLine`, `Building2`, `GraduationCap`, `MessagesSquare`, `Cpu` | Project categories | Proposed in #448 |
-| Planning, Coverage, Pipeline review | `Calculator`, `Map`, `Funnel` | GTM Revenue OS workflows | Proposed in #448 |
+| Revenue, Accounts, Enablement, Customer, Technical | `ChartLine`, `Building2`, `GraduationCap`, `MessagesSquare`, `Cpu` | Project categories | In use since #448 |
+| Planning, Coverage, Pipeline review | `Calculator`, `Map`, `Funnel` | GTM Revenue OS workflows | In use since #448 |
 
 | GTM Engineering, Revenue Operations, AI Product and Systems | `Workflow`, `Gauge`, `BrainCircuit` | Capabilities (Revenue Strategy and Sales Enablement reuse `ChartLine` and `GraduationCap`) | Proposed in #449 |
 
