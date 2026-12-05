@@ -1,3 +1,4 @@
+import { ListChecks } from "lucide-react";
 import Link from "next/link";
 import { resolvePlaybookConnections, type PlaybookOutline } from "@/lib/field-notes/playbook-links";
 
@@ -10,6 +11,7 @@ export function PlaybookOutlines({ playbooks }: { playbooks: readonly PlaybookOu
           <p className="mt-3 text-sm leading-6 text-muted">{playbook.purpose}</p>
           <details className="mt-3">
             <summary className="min-h-11 cursor-pointer content-center rounded-sm py-3 text-sm font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+              <ListChecks aria-hidden="true" focusable="false" strokeWidth={1.8} className="mr-1.5 inline-block size-4 align-[-0.2em]" />
               View outline
               <span className="sr-only"> for {playbook.title}</span>
             </summary>

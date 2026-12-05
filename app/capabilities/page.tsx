@@ -6,6 +6,7 @@ import { capabilityViews } from "@/lib/capabilities";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
+import { CapabilityIcon } from "@/components/capability-icon";
 
 export const metadata: Metadata = completePageMetadata(
   {
@@ -47,14 +48,15 @@ export default function CapabilitiesPage() {
           <li key={view.slug} style={riseIndex(index)} className="rise-in">
             <Link
               href={`/capabilities/${view.slug}`}
-              className="card-lift flex h-full flex-col gap-3 rounded-2xl border border-border bg-card p-5 hover:border-accent"
+              className="group card-lift flex h-full flex-col gap-3 rounded-2xl border border-border bg-card p-5 hover:border-accent"
             >
+              <CapabilityIcon slug={view.slug} />
               <h2 className="text-xl font-semibold tracking-tight">
                 {view.title}
               </h2>
               <p className="text-sm leading-6 text-muted">{view.summary}</p>
               <span className="mt-auto text-sm font-medium text-accent">
-                Explore the evidence →
+                Explore the evidence <span aria-hidden="true" className="nudge-link inline-block">→</span>
               </span>
             </Link>
           </li>
