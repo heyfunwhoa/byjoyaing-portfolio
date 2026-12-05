@@ -21,7 +21,7 @@ export function DealJourney() {
         validate. Real buying groups may revisit earlier decisions.
       </p>
       <div className="mt-5 rounded-xl border border-border bg-surface-mist p-4 sm:p-5">
-        <p className="text-xs font-semibold tracking-wide text-accent uppercase">
+        <p className="text-xs font-semibold tracking-wide text-primary-hover uppercase">
           Fictional scenario
         </p>
         <p className="mt-2 max-w-3xl text-sm leading-6">

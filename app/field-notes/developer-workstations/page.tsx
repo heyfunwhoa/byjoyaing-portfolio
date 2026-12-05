@@ -1,5 +1,6 @@
 import { completePageMetadata } from "@/lib/page-metadata";
 import { FieldNoteBreadcrumb } from "@/components/collection-breadcrumb";
+import { ReadingProgress } from "@/components/field-notes/reading-progress";
 import { SourceAndEvidencePanel } from "@/components/editorial/source-and-evidence-panel";
 import { RelatedWork } from "@/components/editorial/related-work";
 import { PageMain } from "@/components/page-main";
@@ -53,6 +54,7 @@ const signals = [
 export default function DeveloperWorkstationsPage() {
   return (
     <PageMain>
+      <ReadingProgress />
       <header className="border-b border-border py-14">
         <FieldNoteBreadcrumb title="The Developer Workstation Is the New Soft Target" />
         <p className="editorial-eyebrow mt-8 text-muted">
