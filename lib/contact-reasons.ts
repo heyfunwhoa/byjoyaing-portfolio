@@ -7,6 +7,7 @@ const contactReasons = {
   role: "I'd like to talk about a role. ",
   project: "I have a question about one of your projects. ",
   connect: "Great to connect. ",
+  place: "A place you should visit: \nWhat to do there: ",
 } as const;
 
 export type ContactReason = keyof typeof contactReasons;

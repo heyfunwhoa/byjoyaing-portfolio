@@ -372,6 +372,17 @@ export default function AboutPage() {
               ))}
             </div>
           </section>
+          <section aria-labelledby="atlas-heading" className="rounded-xl border border-border bg-card p-6 lg:col-span-2">
+            <p className="editorial-eyebrow text-accent">Atlas</p>
+            <h3 id="atlas-heading" className="mt-2 font-display text-2xl">Places I&apos;ve been</h3>
+            <p className="mt-3 text-sm leading-6 text-muted">Fourteen countries across Asia, North America and Europe.</p>
+            <Link
+              href="/about/atlas"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
+            >
+              See the atlas →
+            </Link>
+          </section>
         </div>
         <p className="mt-8 text-sm leading-6 text-muted">
           <span className="font-medium text-foreground">{aboutPage.valuesLabel}:</span>{" "}
