@@ -186,7 +186,6 @@ Each meaning gets one icon, and each icon gets one meaning:
 | Next / go | `→` with `.nudge-link` | Card and section links | In use |
 | Revenue, Accounts, Enablement, Customer, Technical | `ChartLine`, `Building2`, `GraduationCap`, `MessagesSquare`, `Cpu` | Project categories | In use since #448 |
 | Planning, Coverage, Pipeline review | `Calculator`, `Map`, `Funnel` | GTM Revenue OS workflows | In use since #448 |
-
 | GTM Engineering, Revenue Operations, AI Product and Systems | `Workflow`, `Gauge`, `BrainCircuit` | Capabilities (Revenue Strategy and Sales Enablement reuse `ChartLine` and `GraduationCap`) | Proposed in #449 |
 
 Before adding an icon, check this table. Reuse the existing icon for the same meaning, and don't give a listed icon a second meaning (for example, `Workflow` is GTM Engineering, so it can't also mean Systems). Add new meanings here in the same PR.
