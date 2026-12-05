@@ -103,7 +103,7 @@ export default function FieldNotesPage() {
               <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-accent">
                 <EditorialThemeLabel theme={theme} />
                 <span aria-hidden="true">·</span>
-                {task}
+                <span>{task}</span>
               </p>
               <h3 className="mt-2 font-display text-xl tracking-tight">
                 <Link href={href} className="underline decoration-current/40 underline-offset-4 after:absolute after:inset-0 after:rounded-xl">{title}</Link>
