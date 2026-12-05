@@ -1,8 +1,8 @@
 {
-  "summary": "Read how I built threat-intelligence playbooks at Rapid7 and evaluation guides at Truffle Security, then inspect my independent LimaCharlie research brief.",
+  "summary": "An independent design for a seller's signal feed: classify public account signals, separate facts from interpretation, and draft outreach that cites the event.",
   "owner": "Kristen Aing",
   "reviewer": "Pending human review of the CMS move",
-  "contentVersion": 3,
+  "contentVersion": 4,
   "reviewDue": "2026-11-15",
   "classification": "public",
   "publicationStatus": "review"

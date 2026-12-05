@@ -49,7 +49,7 @@ export const orbitPillars: readonly OrbitPillar[] = [
     summary: "Create alignment, own commercial execution, coach and develop people, move complex decisions forward.",
     evidence: [
       {
-        text: "At Truffle Security, coach SDRs and newer sellers and support onboarding across sales, solutions architecture, and customer success.",
+        text: "At Truffle Security, coached SDRs and newer sellers and supported onboarding across sales, solutions architecture, and customer success.",
         source: "employer",
       },
       {
@@ -73,7 +73,7 @@ export const orbitPillars: readonly OrbitPillar[] = [
         source: "employer",
       },
       {
-        text: "On my own: independent builds and research live in Side Quests. They are not employer deployments.",
+        text: "On my own: personal builds and research live in Side Quests. They are not employer deployments.",
         source: "independent",
       },
     ],

@@ -75,10 +75,10 @@ for (const width of [375, 640, 768, 1280]) {
     test(`About hero and interests at ${width}px with motion ${reducedMotion}`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== "site-desktop", "Explicit viewport matrix runs once.");
       await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ reducedMotion });
+      await page.emulateMedia({ reducedMotion, colorScheme: "light" });
       await page.goto("/about");
       const hero = page.locator("main > section").first();
-      const image = hero.locator("img");
+      const image = hero.locator("img:visible");
       await expect(image).toHaveCount(1);
       await expect(image).toHaveAttribute("alt", "");
       await expect(image).toHaveAttribute("src", /orbit-filled-nodes/);
@@ -93,15 +93,22 @@ for (const width of [375, 640, 768, 1280]) {
       const firstSummary = cabinet.locator("summary").first();
       const secondSummary = cabinet.locator("summary").nth(1);
       await expect(section).toContainText("traveling");
-      for (const title of ["Travel", "Electronic music", "Making and fixing things", "Creative exploration", "Learning to wrench", "Places & perspectives", "Learning by doing"]) {
+      for (const title of ["Travel", "Electronic music", "Making and fixing things", "Creative exploration", "Learning by doing"]) {
         await expect(section.getByRole("heading", { name: title, exact: true })).toBeVisible();
       }
       await expect(details).toHaveCount(2);
       for (const item of await details.all()) await expect(item).not.toHaveAttribute("open");
-      const work = page.getByRole("link", { name: "Professional Work", exact: true });
+      // Start from the last link before the workshop: the atlas note's "Professional Work",
+      // then its "Side Quests" link, then the workshop link.
+      const work = page.getByRole("link", { name: "Professional Work", exact: true }).last();
       await work.focus();
       await page.keyboard.press("Tab");
       await page.keyboard.press("Tab");
+      const workshop = section.getByRole("region", { name: "Learning by doing", exact: true });
+      const workshopLink = workshop.getByRole("link", { name: "See what I'm learning in the workshop →", exact: true });
+      await expect(workshopLink).toHaveAttribute("href", "/about/workshop");
+      await expect(workshopLink).toBeFocused();
+      await expect(workshop.getByRole("button")).toHaveCount(0);
       await page.keyboard.press("Tab");
       await expect(firstSummary).toBeFocused();
       expect(await firstSummary.evaluate((element) => {
@@ -230,6 +237,7 @@ test("About in-page navigation reaches real sections with keyboard links", async
     ["Beyond work", "beyond-work"],
   ] as const;
   for (const [label, id] of sections) {
+    await nav.locator("summary").press("Enter");
     const link = nav.getByRole("link", { name: label, exact: true });
     await expect(link).toHaveAttribute("href", `#${id}`);
     await link.focus();
@@ -237,8 +245,40 @@ test("About in-page navigation reaches real sections with keyboard links", async
     await link.press("Enter");
     await expect(page).toHaveURL(new RegExp(`#${id}$`));
     const destination = page.locator(`#${id}`);
+    await expect(destination).toBeFocused();
+    await expect(nav.locator("details")).not.toHaveAttribute("open", "");
     await expect(destination).toHaveCount(1);
     await expect(destination).toBeInViewport();
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("Workshop page previews automotive and returns to About", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "site-desktop", "Run once.");
+  await page.goto("/about/workshop");
+  await expect(page.getByRole("heading", { level: 1, name: "Learning by doing." })).toBeVisible();
+  await expect(page.getByRole("link", { name: "About", exact: true }).first()).toHaveAttribute("aria-current", /page|true/);
+  const card = page.getByRole("region", { name: "Automotive Maintenance & DIY" });
+  await expect(card.locator("svg")).toBeVisible();
+  await expect(card.getByRole("link", { name: /Explore Automotive/ })).toHaveAttribute("href", "/about/workshop/automotive");
+  await expect(page.getByRole("button", { name: /Inspect Engine/ })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "← Back to About", exact: true })).toHaveAttribute("href", "/about#beyond-work");
+});
+
+test("About orbit switches artwork with the explicit theme", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/about");
+  const hero = page.locator("main > section").first();
+  await expect(hero.locator("img:visible")).toHaveCount(1);
+  await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-filled-nodes/);
+  const theme = page.getByRole("group", { name: "Color theme" });
+  await theme.getByRole("button", { name: "Dark" }).click();
+  await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+  await expect(hero.locator("img:visible")).toHaveCount(1);
+  await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-outlined-nodes-on-charcoal/);
+  await hero.locator("img:visible").scrollIntoViewIfNeeded();
+  await expect.poll(() => hero.locator("img:visible").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0), { timeout: 20_000 }).toBe(true);
+  await theme.getByRole("button", { name: "Light" }).click();
+  await expect(page.locator("html")).not.toHaveClass(/\bdark\b/);
+  await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-filled-nodes/);
 });

@@ -26,6 +26,7 @@ test("the three commercial stories stay qualitative", () => {
     ["enterprise-selling", "team-enablement", "competitive-evidence"],
   );
   const blob = JSON.stringify(publicStories);
+  // No dollar figures in public stories (owner decision, 2026-12-03).
   assert.equal(blob.includes("$"), false);
   assert.equal(/head of sales/i.test(blob), false);
   assert.equal(blob.includes("281"), false);

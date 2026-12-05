@@ -27,7 +27,7 @@ export function AtlasCase() {
           <a href="#comparison" className="inline-flex h-11 w-fit items-center justify-center rounded-md bg-accent px-5 text-sm font-medium text-accent-foreground">
             Try the example
           </a>
-          <a href="https://detector-coverage-atlas.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 w-fit items-center text-sm font-semibold text-accent underline underline-offset-4">
+          <a href="https://secrets.kristenaing.com/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 w-fit items-center text-sm font-semibold text-accent underline underline-offset-4">
             Open the live catalog<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span>
           </a>
           <p className="text-sm leading-6 text-muted">The live catalog links detector and analyzer facts to pinned source. The comparison below is a fixed teaching example.</p>
@@ -36,6 +36,7 @@ export function AtlasCase() {
 
       <CaseStudyContents
         sections={[
+          { id: "guided-example", label: "See the example" },
           { id: "comparison", label: "Compare coverage" },
           { id: "read-the-cell", label: "Read a cell" },
           { id: "attribution", label: "Sources and attribution" },
@@ -112,9 +113,9 @@ export function AtlasCase() {
 
       <section id="attribution" className="scroll-mt-24 border-b border-border py-12">
         <p className="text-sm font-medium text-muted">04 / Open-source attribution and original contribution</p>
-        <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">Independent catalog, credited upstream source.</h2>
+        <h2 className="mt-3 font-display text-3xl tracking-tight sm:text-4xl">A personal catalog, credited to its upstream source.</h2>
         <p className="mt-4 max-w-2xl leading-7 text-muted">
-          Secret Scanning Atlas is my independent research and visualization project. Its detector facts are derived from public TruffleHog source code at pinned revisions; the TruffleHog detector engine and its implementations belong to their upstream project and contributors. This portfolio&apos;s comparison is a small static sample, not the full Atlas ingestion application.
+          Secret Scanning Atlas is a research and visualization project I build on my own time, separate from my employer. Its detector facts are derived from public TruffleHog source code at pinned revisions; the TruffleHog detector engine and its implementations belong to their upstream project and contributors. This portfolio&apos;s comparison is a small static sample, not the full Atlas ingestion application.
         </p>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
           The upstream TruffleHog v3 repository identifies AGPL-3.0 as its license. Reading and attributing source is different from copying or modifying covered code. A future fork could explore Go detectors.
@@ -122,7 +123,7 @@ export function AtlasCase() {
         <div className="mt-5 flex flex-wrap gap-5 text-sm">
           <a href="https://github.com/trufflesecurity/trufflehog" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-accent underline">Original TruffleHog project ↗</a>
           <a href="https://github.com/trufflesecurity/trufflehog/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-accent underline">Upstream license ↗</a>
-          <a href="https://detector-coverage-atlas.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-accent underline">Live Atlas catalog ↗</a>
+          <a href="https://secrets.kristenaing.com/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-accent underline">Live Atlas catalog ↗</a>
         </div>
       </section>
 
@@ -138,7 +139,7 @@ export function AtlasCase() {
             <li>A browser filter. Unreviewed cells stay gray.</li>
           </ul>
           <p className="mt-3 text-base leading-7 text-muted">
-            The table reflects a fixed set of reviewed examples, maintained independently from Truffle Security.
+            The table reflects a fixed set of reviewed examples, maintained on my own time, separate from my work at Truffle Security.
           </p>
         </details>
         <RelatedWork slug="detector-coverage-atlas" />

@@ -105,7 +105,6 @@ test("installed primitives are present and public adoption stays explicitly scop
     "components/stakeholder-map/stakeholder-detail.tsx": ["@/components/ui/card"],
     // About education list: shadcn Item + Badge (MIT), scoped to this one wrapper.
     "components/education-credentials.tsx": ["@/components/ui/badge", "@/components/ui/item"],
-    "components/experience-timeline.tsx": ["@/components/ui/item"],
     // Academy lesson library: Badge for Start here / practice / Reviewed cues (KRU-382).
     "components/ai-academy/lesson-library.tsx": ["@/components/ui/badge"],
     "app/capabilities/[slug]/page.tsx": ["@/components/ui/item"],

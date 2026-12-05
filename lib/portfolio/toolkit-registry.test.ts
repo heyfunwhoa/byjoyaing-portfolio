@@ -136,7 +136,7 @@ test("workflow examples link to existing evidence with truthful practice labels"
   }
   assert.match(
     toolkitSections.find((item) => item.id === "build")!.status,
-    /Independent/,
+    /Personal build/,
   );
   assert.match(
     toolkitSections.find((item) => item.id === "ai")!.status,

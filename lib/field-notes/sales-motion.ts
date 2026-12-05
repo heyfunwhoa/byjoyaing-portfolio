@@ -33,3 +33,37 @@ export const salesMotionPhases = [
     team: "A small pod (AEs, an SE, outbound support) on one playbook, with me still carrying a number and owning the forecast.",
   },
 ] as const;
+
+/**
+ * Where a company is decides where I start. Illustrative methodology, not a past result.
+ * Each entry point maps to the phase in `salesMotionPhases` the company is already in.
+ */
+export const stageEntryPoints = [
+  {
+    id: "founder-led",
+    title: "Founder-led sales",
+    phase: "prove",
+    youHave: "A founder still closing most deals, a few customers and little written down.",
+    whereIStart: "Take over the full cycle on accounts the founder hands off, and write down why the early customers bought.",
+    iCarry: "The first quota, with the founder still on strategic deals.",
+    firstBuild: "A discovery and evaluation guide drawn from the founder's wins and losses.",
+  },
+  {
+    id: "early-repeatability",
+    title: "Early repeatability",
+    phase: "repeat",
+    youHave: "A first segment that closes, one or two sellers and deal reviews that vary by person.",
+    whereIStart: "Run the same playbook as the team, agree one qualification standard and coach to it in deal reviews.",
+    iCarry: "A full quota alongside the team.",
+    firstBuild: "A shared playbook, a weekly pipeline review and the first ramp plan.",
+  },
+  {
+    id: "scaling-demand",
+    title: "Scaling established demand",
+    phase: "scale",
+    youHave: "Proven or inbound demand, a growing team and pressure to add headcount.",
+    whereIStart: "Segment the demand, set territory and account coverage, and hire against the bottleneck the pipeline shows.",
+    iCarry: "Strategic accounts, while the team carries the core segment.",
+    firstBuild: "Territory and account plans, a forecast rhythm and onboarding against the written playbook.",
+  },
+] as const;

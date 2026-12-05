@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { portfolioExamples } from "./portfolio-examples.ts";
-import { accountRecords, limaCharlieRecord } from "./account-intelligence-records.ts";
+import { fieldExamples as accountRecords } from "./work/field-examples.ts";
 import { demoChange } from "./competitive-intelligence-demo.ts";
 import { feedbackRecords } from "./customer-feedback-demo.ts";
 import { learningPaths } from "./academy/learning-paths.ts";
@@ -9,9 +9,9 @@ import { lessons } from "./ai-academy.ts";
 
 test("guided examples retain fixture provenance and do not invent real observations", () => {
   const research = portfolioExamples["account-intelligence"];
-  assert.equal(research.steps[0].body, limaCharlieRecord.context);
-  assert.equal(research.steps[0].source?.href, limaCharlieRecord.source.href);
-  assert.equal(research.label, "Published research brief");
+  assert.equal(research.label, "Synthetic walkthrough");
+  assert.match(research.limitation, /Fictional/);
+  assert.ok(research.steps.every((step) => !step.source));
   assert.ok(
     portfolioExamples["competitive-intelligence-engine"].limitation.includes(
       demoChange.detected,
@@ -40,13 +40,13 @@ test("guided examples retain fixture provenance and do not invent real observati
   }
 });
 
-test("the account examples distinguish employer work from independent research and link both kinds of evidence", () => {
-  assert.deepEqual(accountRecords.map((item) => item.kind), ["Field work", "Field work", "Independent research"]);
+test("the Work field examples retain only employer field work and link evidence", () => {
+  assert.deepEqual(accountRecords.map((item) => item.kind), ["Field work", "Field work"]);
   for (const record of accountRecords) {
     assert.match(record.source.href, /^https:/);
     assert.match(record.artifact.href, /^\//);
   }
-  assert.equal(limaCharlieRecord.artifact.href, "/account-signal");
+  assert.deepEqual(accountRecords.map((item) => item.id), ["rapid7", "truffle"]);
 });
 
 test("Camp feedback distinguishes a finding from validity and impact", () => {

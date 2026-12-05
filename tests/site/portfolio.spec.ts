@@ -17,6 +17,8 @@ const routes = [
   "/capabilities/sales-enablement",
   "/field-notes/enterprise-deal",
   "/field-notes/multithreading",
+  "/field-notes/close-to-handoff",
+  "/field-notes/ai-in-the-sales-cycle",
   "/work/truffle-camp",
   "/work/a-keys-day",
   "/work/competitive-intelligence-engine",
@@ -133,7 +135,7 @@ test("contact rejects empty and invalid-email submissions without calling the AP
   expect(submissions).toBe(0);
   await expect(page.locator("form")).toHaveCount(1);
   await expect(page.getByRole("combobox")).toHaveCount(0);
-  await expect(page.getByText(/Submitting this form does not unlock private files/)).toBeVisible();
+  await expect(page.getByText(/I review requests for work examples individually/)).toBeVisible();
 });
 
 test("legacy About redirect and unknown-page status remain correct", async ({
@@ -158,7 +160,14 @@ for (const slug of [
     await expect(architecture).toHaveAttribute("open", "");
     await architecture.locator(":scope > summary").click();
     await expect(architecture).not.toHaveAttribute("open", "");
-    await page.locator('a[href="#architecture"]').first().click();
+    const contents = page.getByRole("navigation", { name: "Case study contents" });
+    const menu = contents.locator("summary");
+    if (await menu.isVisible()) await menu.press("Enter");
+    await contents.getByRole("link", { name: "Architecture", exact: false }).or(
+      contents.getByRole("link", { name: "How the brief works", exact: true }),
+    ).or(
+      contents.getByRole("link", { name: "How evidence review works", exact: true }),
+    ).click();
     await expect(architecture).toHaveAttribute("open", "");
   });
 }
@@ -223,7 +232,6 @@ test("the mobile menu confines focus and restores it on Escape", async ({
 for (const slug of [
   "detector-coverage-atlas",
   "competitive-intelligence-engine",
-  "account-intelligence",
   "customer-feedback-intelligence",
   "truffle-camp",
 ]) {
@@ -284,15 +292,15 @@ test("professional requests retain context without granting private access", asy
 }) => {
   await page.goto("/work#people-leadership");
   const story = page.getByRole("article", {
-    name: "Turning field knowledge into resources teammates use",
+    name: "Player-coach: coaching sellers while carrying a number",
     exact: true,
   });
   await expect(
-    story.getByText("Scope of responsibility", { exact: true }),
+    story.getByText("My role", { exact: true }),
   ).toBeVisible();
   await expect(
     story.getByText(
-      "Peer coaching, onboarding and resource creation alongside my own enterprise selling, across my security roles.",
+      "Co-leading the Truffle Security sales team (hiring input and onboarding), team lead coaching at Forcepoint, and peer coaching and enablement at Websense and Darktrace, all alongside my own quota.",
       { exact: true },
     ),
   ).toBeVisible();

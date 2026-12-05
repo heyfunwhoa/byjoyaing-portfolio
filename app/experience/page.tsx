@@ -1,10 +1,9 @@
-import { CollectionBreadcrumb } from "@/components/collection-breadcrumb";
 import { completePageMetadata } from "@/lib/page-metadata";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { ExperienceTimeline } from "@/components/experience-timeline";
+import { domainsAndBuyers, industriesSold } from "@/lib/work/domains";
 import { MaterialsInvitation } from "@/components/materials-invitation";
 import { PageMain } from "@/components/page-main";
-import { ProjectConstellation } from "@/components/project-constellation";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -12,46 +11,44 @@ export const metadata: Metadata = completePageMetadata(
   {
   alternates: { canonical: "/experience" },
   openGraph: { url: "/experience" },
-  title: "Experience",
+  title: "Experience: Career Timeline",
   description:
-    "Technical enterprise sales, sales-lead coaching, and the product narrative behind the field.",
+    "Kristen Aing's career timeline: enterprise security sales roles at Truffle Security, Darktrace, Rapid7, Forcepoint and Websense, plus earlier GTM and channel roles at Das Keyboard and Quantcast.",
 },
   "/experience",
 );
 
+/** Each employer links only to professional Work. Independent builds live in Side Quests. */
 const related: Record<string, { href: string; label: string }[]> = {
   "Truffle Security": [
-    { href: "/work#people-leadership", label: "Professional coaching and enablement" },
-    { href: "/work/competitive-intelligence-engine", label: "Competitive briefs",
-    },
-    { href: "/work/customer-feedback-intelligence", label: "Sales-to-product loop",
-    },
-    { href: "/work/product-release-intelligence", label: "Release questions" },
+    { href: "/work#enterprise-sales", label: "Enterprise selling at Truffle" },
+    { href: "/work#people-leadership", label: "Coaching and enablement" },
+    { href: "/work/competitive-intelligence-engine", label: "Competitive briefs" },
   ],
-  Rapid7: [{ href: "/work#enterprise-sales", label: "Professional enterprise selling" },
-  ],
-  Darktrace: [{ href: "/work#people-leadership", label: "Professional coaching approach" },
-  ],
-  Forcepoint: [{ href: "/work#enterprise-sales", label: "Professional enterprise selling" },{ href: "/work/competitive-intelligence-engine", label: "Discovery templates",
-    },
-  ],
-  "Das Keyboard (Metadot)": [{ href: "/work/partner-gtm-engine", label: "Partner design, not the Metadot program",
-    },
-  ],
+  Darktrace: [{ href: "/work#people-leadership", label: "Coaching newer sellers" }],
+  Rapid7: [{ href: "/work#gtm-strategy", label: "Threat-intelligence playbooks" }],
+  Forcepoint: [{ href: "/work#enterprise-sales", label: "Enterprise selling" }],
+  "Das Keyboard (Metadot)": [{ href: "/work#gtm-strategy", label: "Global channel program" }],
 };
+
+const nextSteps = [
+  { href: "/work", label: "Work", detail: "What I did in these roles, case by case." },
+  { href: "/field-notes", label: "Field Notes", detail: "How I approach discovery, deals and coaching." },
+  { href: "/contact", label: "Contact", detail: "Talk about a role or the team you are building." },
+] as const;
 
 export default function ExperiencePage() {
   return (
     <PageMain>
       <section className="grid items-center gap-8 border-b border-border py-12 sm:py-16 md:grid-cols-[minmax(0,1fr)_12rem]">
         <div className="min-w-0">
-          <CollectionBreadcrumb items={[{"href":"/","label":"Home"},{"href":"/work","label":"Work"},{"label":"Experience"}]} />
           <p className="editorial-eyebrow text-accent">Experience</p>
-          <h1 className="editorial-title mt-3 max-w-[16ch]">
-            Selling technical security, and teaching the story.
+          <h1 className="editorial-title mt-3 max-w-[18ch]">
+            Enterprise security sales, role by role.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-            Hands-on enterprise selling, coaching newer sellers and translating field knowledge into reusable guidance. Each role shows the contribution first; related independent projects are labeled separately.
+            Employers, titles, dates and responsibilities, most recent first. For what I did in
+            these roles, see <Link href="/work" className="font-semibold text-accent underline underline-offset-4">Work</Link>.
           </p>
         </div>
         <div className="mx-auto w-full max-w-[12rem]">
@@ -59,40 +56,48 @@ export default function ExperiencePage() {
           <p className="editorial-eyebrow mt-3 text-center text-muted">Leader / Experience</p>
         </div>
       </section>
-      <ExperienceTimeline related={related} />
-      <details className="my-6 rounded-2xl border border-border bg-card p-5">
-        <summary className="cursor-pointer py-1 text-lg font-semibold">
-          Explore related independent systems
-        </summary>
+      <section aria-labelledby="domains-title" className="border-b border-border py-10">
+        <h2 id="domains-title" className="font-display text-2xl">Domains and buyers</h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          These links are portfolio evidence. They are not employer deployments. Revenue Planning, Revenue Intelligence, and the GTM Operating Plan run in gtm-revenue-os on a fictional book. A POC tracker is not in this portfolio.
+          The security domains I have sold and the people I sold to, most recent first.
+          Industries I have sold into: {industriesSold.join(", ")}.
         </p>
-        <ul className="mt-6 divide-y divide-border border-y border-border text-sm">
-          {[
-            ["Enterprise account strategy", "Account Intelligence", "/work/account-intelligence",
-            ],
-            ["Competitive positioning", "Competitive Intelligence Engine", "/work/competitive-intelligence-engine",
-            ],
-            ["Technical evaluations", "Secret Scanning Atlas", "/work/detector-coverage-atlas",
-            ],
-            ["Onboarding and mentoring", "Truffle Camp", "/work/truffle-camp"],
-            ["Customer and product feedback", "Customer Feedback Intelligence", "/work/customer-feedback-intelligence",
-            ],
-            ["Partner strategy", "Partner GTM Engine", "/work/partner-gtm-engine",
-            ],
-            ["Planning and capacity", "Revenue Planning Simulator", "/work/revenue-planning-simulator",
-            ],
-            ["Pipeline review", "Revenue Intelligence", "/work/revenue-intelligence",
-            ],
-          ].map(([motion, project, href]) => (
-            <li key={motion} className="grid gap-1 py-3 sm:grid-cols-2">
-              <span>{motion}</span>
-              <Link href={href} className="inline-flex min-h-11 items-center font-medium text-accent sm:min-h-6">{project}</Link>
+        <ul className="mt-5 grid gap-3 md:grid-cols-2">
+          {domainsAndBuyers.map((row) => (
+            <li key={row.company} className="min-w-0 rounded-xl border border-border bg-card p-4">
+              <p className="flex flex-wrap items-baseline gap-x-3 text-sm">
+                <span className="font-semibold">{row.company}</span>
+                <span className="tabular-nums text-accent">{row.years}</span>
+              </p>
+              <dl className="mt-2 grid gap-1 text-sm leading-6">
+                <div><dt className="sr-only">Domain</dt><dd>{row.domain}</dd></div>
+                <div><dt className="inline font-medium text-muted">Buyers: </dt><dd className="inline text-muted">{row.buyers}</dd></div>
+              </dl>
             </li>
           ))}
         </ul>
-        <ProjectConstellation />
-      </details>
+      </section>
+      <ExperienceTimeline related={related} />
+      <nav aria-labelledby="experience-next-title" className="my-6 rounded-2xl border border-border bg-card p-5 sm:p-6">
+        <h2 id="experience-next-title" className="text-lg font-semibold">Where to go next</h2>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+          {nextSteps.map((step) => (
+            <li key={step.href}>
+              <Link
+                href={step.href}
+                className="flex min-h-12 flex-col justify-center rounded-lg border border-border bg-background px-4 py-3 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                <span className="text-sm font-semibold text-accent">{step.label} →</span>
+                <span className="mt-1 text-xs leading-5 text-muted">{step.detail}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm leading-6 text-muted">
+          Independent builds made outside employer work are in{" "}
+          <Link href="/side-quests" className="font-semibold text-accent underline underline-offset-4">Side Quests</Link>.
+        </p>
+      </nav>
       <MaterialsInvitation tone="work" />
     </PageMain>
   );

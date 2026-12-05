@@ -4,6 +4,7 @@ import { ProjectReturnLink, ProjectSequence } from "@/components/project-case-na
 import { MaterialsInvitation } from "@/components/materials-invitation";
 import { projectActions } from "@/lib/project-presentation";
 import { directoryProjects } from "@/lib/project-directory";
+import { capabilityViews } from "@/lib/capabilities";
 import Link from "next/link";
 
 const relatedBySlug: Record<string, string[]> = {
@@ -23,6 +24,12 @@ const relatedBySlug: Record<string, string[]> = {
   "product-prioritization-simulator": ["customer-feedback-intelligence", "product-release-intelligence"],
 };
 
+/** The professional work behind a build, from the reviewed capability mapping. */
+function fieldWorkFor(slug: string) {
+  const view = capabilityViews.find((item) => (item.slugs as readonly string[]).includes(slug));
+  return view ? { href: view.professionalHref, label: view.professionalLabel } : undefined;
+}
+
 export function RelatedWork({ slug }: { slug: string }) {
   const items = (relatedBySlug[slug] ?? [])
     .flatMap((relatedSlug) => {
@@ -34,7 +41,7 @@ export function RelatedWork({ slug }: { slug: string }) {
   return (
     <section className="border-t border-border py-16">
       <Suspense fallback={null}><ProjectSequence slug={slug} /></Suspense>
-      <MaterialsInvitation tone="build" />
+      <MaterialsInvitation tone="build" fieldWork={fieldWorkFor(slug)} />
       {items.length === 0 ? null : (
         <>
           <h2 className="mt-8 text-lg font-semibold">Explore related work</h2>

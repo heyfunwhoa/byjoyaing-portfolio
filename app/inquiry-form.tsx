@@ -1,10 +1,13 @@
 "use client";
 
+import { contactFieldError, contactFields, EMAIL_MAX, minMessageLength, minNameLength, type ContactField } from "@/lib/contact-fields";
+import { CircleAlert, CircleCheck, Mail } from "lucide-react";
 import { linkedinProfile } from "@/lib/portfolio/external-links";
 import {
   useEffect,
   useRef,
   useState,
+  type ChangeEvent,
   type FormEvent,
 } from "react";
 
@@ -15,9 +18,11 @@ const fieldClass =
 
 export function InquiryForm({
   selectedPlaybook,
-}: { selectedPlaybook?: string } = {}) {
+  startingMessage,
+}: { selectedPlaybook?: string; startingMessage?: string } = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<Partial<Record<ContactField, string>>>({});
   const startedAt = useRef(0);
   const submitting = useRef(false);
 
@@ -25,12 +30,42 @@ export function InquiryForm({
     startedAt.current = Date.now();
   }, []);
 
+  function fieldFeedback(field: ContactField) {
+    return {
+      "aria-invalid": errors[field] ? true : undefined,
+      "aria-describedby": [field !== "email" && `contact-${field}-hint`, errors[field] && `contact-${field}-error`].filter(Boolean).join(" ") || undefined,
+      onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        if (!errors[field]) return;
+        const error = contactFieldError(field, event.currentTarget.value);
+        setErrors((previous) => ({ ...previous, [field]: error }));
+      },
+    };
+  }
+
+  function errorMessage(field: ContactField) {
+    return errors[field] && <p id={`contact-${field}-error`} className="mt-1 text-sm font-medium text-foreground">{errors[field]}</p>;
+  }
+
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitting.current) return;
     const form = event.currentTarget;
     const data = new FormData(form);
     const note = String(data.get("message") ?? "");
+
+    const nextErrors: Partial<Record<ContactField, string>> = {};
+    for (const field of contactFields) {
+      const error = contactFieldError(field, String(data.get(field) ?? ""));
+      if (error) nextErrors[field] = error;
+    }
+    setErrors(nextErrors);
+    const firstInvalid = contactFields.find((field) => nextErrors[field]);
+    if (firstInvalid) {
+      setStatus("idle");
+      setMessage("");
+      requestAnimationFrame(() => (form.elements.namedItem(firstInvalid) as HTMLElement)?.focus());
+      return;
+    }
 
     submitting.current = true;
     setStatus("sending");
@@ -49,10 +84,15 @@ export function InquiryForm({
         }),
       });
       const payload = (await response.json()) as { error?: string;
-        confirmationAccepted?: boolean;
+        field?: ContactField;
       };
 
       if (!response.ok) {
+        if (payload.field && contactFields.includes(payload.field) && payload.error) {
+          const field = payload.field;
+          setErrors({ [field]: payload.error });
+          requestAnimationFrame(() => (form.elements.namedItem(field) as HTMLElement)?.focus());
+        }
         setStatus("error");
         setMessage(payload.error ?? "Something went wrong.");
         return;
@@ -74,11 +114,17 @@ export function InquiryForm({
   return (
     <form
       id="write"
+      method="post"
       onSubmit={onSubmit}
+      noValidate
       data-ph-no-autocapture=""
       className="relative scroll-mt-24 flex max-w-xl flex-col gap-4 lg:max-w-none"
     >
-      <h2 id="access" className="scroll-mt-24 text-xl font-semibold">Send a message</h2>
+      <h2 id="access" className="flex scroll-mt-24 items-center gap-2 text-xl font-semibold">
+        <Mail size={20} className="shrink-0 text-accent" aria-hidden="true" />
+        Send a message
+      </h2>
+      <p className="text-sm text-muted">All fields are required.</p>
       <div className="hidden" aria-hidden="true">
         <label>
           Website
@@ -86,28 +132,36 @@ export function InquiryForm({
         </label>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="flex flex-col gap-1.5 text-sm">
-          <span className="font-medium text-foreground">Name</span>
-          <input required name="name" autoComplete="name" className={fieldClass} />
-        </label>
-        <label className="flex flex-col gap-1.5 text-sm">
-          <span className="font-medium text-foreground">Email</span>
-          <input required name="email" type="email" autoComplete="email" className={fieldClass} />
-        </label>
+        <div>
+          <label htmlFor="contact-name" className="text-sm font-medium">Name</label>
+          <input id="contact-name" required minLength={minNameLength} maxLength={EMAIL_MAX.name} name="name" autoComplete="name" className={`${fieldClass} mt-1.5 block w-full`} {...fieldFeedback("name")} />
+          <p id="contact-name-hint" className="mt-1 text-sm text-muted">{minNameLength} to {EMAIL_MAX.name} characters.</p>
+          {errorMessage("name")}
+        </div>
+        <div className="min-w-0">
+          <label htmlFor="contact-email" className="text-sm font-medium">Email</label>
+          <input id="contact-email" required maxLength={EMAIL_MAX.email} name="email" type="email" autoComplete="email" className={`${fieldClass} mt-1.5 block w-full`} {...fieldFeedback("email")} />
+          {errorMessage("email")}
+        </div>
       </div>
-      <label className="flex flex-col gap-1.5 text-sm">
-        <span className="font-medium text-foreground">Message</span>
+      <div>
+        <label htmlFor="contact-message" className="text-sm font-medium">Message</label>
+        <p id="contact-message-hint" className="mt-1 text-sm text-muted">{minMessageLength} to {EMAIL_MAX.message.toLocaleString("en-US")} characters.</p>
         <textarea
+          id="contact-message"
           required
-          minLength={8}
+          minLength={minMessageLength}
+          maxLength={EMAIL_MAX.message}
           name="message"
           key={selectedPlaybook ?? "general"}
-          defaultValue={selectedPlaybook ? `I'd like to learn more about ${selectedPlaybook}. ` : ""}
+          defaultValue={selectedPlaybook ? `I'd like to learn more about ${selectedPlaybook}. ` : (startingMessage ?? "")}
           placeholder="What would you like to discuss?"
           rows={5}
-          className="rounded-md border border-input bg-background px-3 py-2 text-base text-foreground outline-none focus:border-accent"
+          className="mt-1.5 block w-full rounded-md border border-input bg-background px-3 py-2 text-base text-foreground outline-none focus:border-accent"
+          {...fieldFeedback("message")}
         />
-      </label>
+        {errorMessage("message")}
+      </div>
       <button
         type="submit"
         aria-disabled={status === "sending"}
@@ -120,7 +174,7 @@ export function InquiryForm({
         </span>
       </button>
       <p className="text-xs leading-5 text-muted">
-        Work-example requests are reviewed individually. Submitting this form does not unlock private files.
+        I review requests for work examples individually.
       </p>
       <div
         role="status"
@@ -130,7 +184,9 @@ export function InquiryForm({
       >
         {message ? (
           <>
-            <p className="font-medium text-foreground">
+            <p className="flex items-center gap-2 font-medium text-foreground">
+              {status === "error" && <CircleAlert size={18} className="shrink-0 text-accent" aria-hidden="true" />}
+              {status === "sent" && <CircleCheck size={18} className="shrink-0 text-accent" aria-hidden="true" />}
               {status === "error" ? "Message not sent" : status === "sent" ? "Message sent" : "Sending"}
             </p>
             <p className="mt-1 text-muted">{message}</p>
@@ -139,8 +195,9 @@ export function InquiryForm({
       </div>
       <a
         href={linkedinProfile.href}
-        className="inline-flex min-h-11 items-center self-start rounded-sm text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className="inline-flex min-h-11 items-center gap-2 self-start rounded-sm text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
+        <span aria-hidden="true" className="size-[18px] shrink-0 bg-current" style={{ mask: "url(/logos/social/linkedin.svg) center / contain no-repeat", WebkitMask: "url(/logos/social/linkedin.svg) center / contain no-repeat" }} />
         Message me on LinkedIn
       </a>
     </form>

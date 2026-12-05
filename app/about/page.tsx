@@ -15,6 +15,35 @@ import { Headphones, Palette, Plane, Wrench } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OnThisPage } from "@/components/on-this-page";
+import { AtlasMark } from "@/components/atlas-marks";
+
+/** The atlas family, as each site describes itself. Only public sites get a link. */
+const atlasSites = [
+  {
+    id: "stack",
+    name: "stack atlas",
+    href: "https://stack.kristenaing.com/",
+    status: "Live",
+    note: "The security and engineering world, mapped with sources: domains, categories and product profiles.",
+    caseStudy: null,
+  },
+  {
+    id: "scanning",
+    name: "Secret Scanning Atlas",
+    href: "https://secrets.kristenaing.com/",
+    status: "Live",
+    note: "Which scanner finds which secret: detectors, connectors and matches, each with a source.",
+    caseStudy: "/work/detector-coverage-atlas",
+  },
+  {
+    id: "partner",
+    name: "partner atlas",
+    href: null,
+    status: "Internal pilot",
+    note: "Who covers which account, mapped with sources. It runs on made-up data, so there is no public link yet.",
+    caseStudy: null,
+  },
+] as const;
 
 const interestIcons = new Map([
   ["travel", Plane],
@@ -27,7 +56,7 @@ export const metadata: Metadata = completePageMetadata(
   {
     alternates: { canonical: "/about" },
     openGraph: { url: "/about" },
-    title: "About: Cybersecurity Sales & GTM",
+    title: "About: Background, Values & Approach",
     description: aboutPage.metaDescription,
   },
   "/about",
@@ -62,12 +91,14 @@ export default function AboutPage() {
       </section>
 
       <OnThisPage
+        compact
         items={[
           { id: "philosophy", label: "Philosophy" },
           { id: "how-i-work", label: "How I work" },
           { id: "career-progression", label: "Career & education" },
           { id: "technologies", label: "Tools & systems" },
           { id: "work-and-writing", label: "Work & writing" },
+          { id: "atlases", label: "The atlases" },
           { id: "beyond-work", label: "Beyond work" },
         ]}
       />
@@ -225,10 +256,63 @@ export default function AboutPage() {
               href="/side-quests"
               className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
             >
-              Independent experiments
+              Builds and experiments
             </Link>
           </li>
         </ul>
+      </section>
+
+      <section
+        id="atlases"
+        aria-labelledby="atlases-heading"
+        className="section-enter scroll-mt-24 border-b border-border py-8"
+      >
+        <h2 id="atlases-heading" className="font-display text-2xl">
+          The atlases
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
+          Research sites I built on my own time, in the same family as this one. Every claim links to its source.
+        </p>
+        <ul className="mt-5 divide-y divide-border border-y border-border">
+          {atlasSites.map((site) => (
+            <li key={site.name} className="flex gap-3 py-4">
+              <span className="mt-2.5">
+                <AtlasMark atlas={site.id} />
+              </span>
+              <div className="min-w-0">
+                <h3 className="flex flex-wrap items-center gap-x-3 text-base font-semibold">
+                  {site.href ? (
+                    <a href={site.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+                      {site.name}
+                    </a>
+                  ) : (
+                    <span className="inline-flex min-h-11 items-center">{site.name}</span>
+                  )}
+                  <span className="text-xs font-medium text-muted">{site.status}</span>
+                </h3>
+                <p className="max-w-2xl text-sm leading-6 text-muted">{site.note}</p>
+                {site.caseStudy ? (
+                  <Link href={site.caseStudy} className="group mt-1 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">
+                    How I built it
+                    <span aria-hidden="true" className="nudge-link ml-1.5 inline-block">→</span>
+                    <span className="sr-only">: {site.name}</span>
+                  </Link>
+                ) : null}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 max-w-2xl text-sm leading-7 text-muted">
+          Came here from an atlas? The selling and coaching behind them is in{" "}
+          <Link href="/work" className="font-medium text-accent underline underline-offset-4">
+            Professional Work
+          </Link>
+          , and the rest of what I build is in{" "}
+          <Link href="/side-quests" className="font-medium text-accent underline underline-offset-4">
+            Side Quests
+          </Link>
+          .
+        </p>
       </section>
 
       <section
@@ -242,14 +326,6 @@ export default function AboutPage() {
         </h2>
         <p className="mt-3 max-w-2xl text-base leading-7 text-muted">{aboutPage.beyondIntro}</p>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
-          <article className="rounded-xl border border-border bg-card p-6 md:col-span-2">
-            <p className="editorial-eyebrow text-accent">Current chapter</p>
-            <h3 className="mt-2 font-display text-2xl">Learning to wrench</h3>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-              Exploring automotive maintenance, learning how mechanical systems work,
-              and getting more comfortable with hands-on repairs.
-            </p>
-          </article>
           {aboutPage.interests.map((interest) => {
             const InterestIcon = interestIcons.get(interest.id);
             return (
@@ -263,37 +339,16 @@ export default function AboutPage() {
           })}
         </div>
         <div className="mt-8 grid gap-6 border-t border-border pt-8 lg:grid-cols-2">
-          <section aria-labelledby="atlas-heading" className="rounded-xl border border-border bg-card p-6 lg:col-span-2">
-            <p className="editorial-eyebrow text-accent">Personal atlas</p>
-            <h3 id="atlas-heading" className="mt-2 font-display text-2xl">Places &amp; perspectives</h3>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-              A collection of travel memories and places I would love to explore.
-            </p>
-            <div className="mt-5 grid gap-3 sm:grid-cols-3">
-              {[
-                ["Places I've been", "Past experiences and memories."],
-                ["Where to next?", "Destinations I am curious about."],
-                ["Places to revisit", "Experiences worth returning to."],
-              ].map(([title, description]) => (
-                <div key={title} className="rounded-lg border border-border bg-background p-4">
-                  <h4 className="font-semibold">{title}</h4>
-                  <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-5 text-sm leading-6 text-muted">
-              Travel stories and locations will appear here as I choose to share them.
-            </p>
-          </section>
           <section aria-labelledby="workshop-heading" className="rounded-xl border border-border bg-card p-6">
             <p className="editorial-eyebrow text-accent">The workshop</p>
             <h3 id="workshop-heading" className="mt-2 font-display text-2xl">Learning by doing</h3>
             <p className="mt-3 text-sm leading-6 text-muted">Learning how things work through automotive maintenance, DIY and creative projects.</p>
-            <ul className="mt-4 space-y-2 text-sm leading-6">
-              <li>Understanding mechanical systems and tools</li>
-              <li>Practicing troubleshooting and hands-on repair</li>
-              <li>Knowing when to seek professional help</li>
-            </ul>
+            <Link
+              href="/about/workshop"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
+            >
+              See what I&apos;m learning in the workshop →
+            </Link>
           </section>
           <section aria-labelledby="curiosity-heading" className="rounded-xl border border-border bg-card p-6">
             <p className="editorial-eyebrow text-accent">Curiosity cabinet</p>

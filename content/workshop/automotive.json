@@ -1,0 +1,31 @@
+{
+  "description": "What I've learned from maintaining cars, researching repairs, and deciding when to do the work myself or ask for help.",
+  "origin": [
+    "Toward the tail end of the pandemic, between jobs and moving to Philly, I realized my car was getting older. My partner had the same model from a different year, and most of my family's cars were around 5–10 years old.",
+    "I figured you're either going to pay someone to do it or learn how to do it yourself. With all the resources and tools available today, why not give it a shot?",
+    "I started with YouTube videos and tracking maintenance schedules. That gradually progressed into researching parts, building out my tool collection, understanding mechanical systems and tackling more complex repairs. ChatGPT also became a helpful tool for organizing my research, creating to-do lists, planning repairs and figuring out what questions to ask.",
+    "Working in tech, I've grown to appreciate functional hobbies that get me away from a screen, working with my hands and developing practical life skills. That also means learning my limits and knowing when a job is better left to a professional.",
+    "The Workshop is my way of consolidating what I've learned, sharing the resources that have helped me and hopefully making it easier for others to do the same.",
+    "I'm still learning as I go, and that's part of the fun."
+  ],
+  "sections": [
+    {
+      "topic": "maintenance",
+      "paragraphs": [
+        "I start with the maintenance guide for the car's model year and configuration. I write down what the guide calls for, what has actually been done, and what I still need to confirm. A dated mileage reading helps me put those notes in order."
+      ]
+    },
+    {
+      "topic": "diy-decisions",
+      "paragraphs": [
+        "Before starting a job, I check whether I understand the problem, have the right tools and a place to work, and know how I'll check the result. When I compare doing it myself with a shop quote, I look at the same scope of work and include tools, supplies and any follow-up in the comparison."
+      ]
+    }
+  ],
+  "owner": "Kristen Aing",
+  "reviewer": "Pending owner review",
+  "contentVersion": 1,
+  "reviewDue": "2026-12-15",
+  "classification": "public",
+  "publicationStatus": "review"
+}

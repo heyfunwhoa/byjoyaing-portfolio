@@ -256,9 +256,8 @@ export const roles = [
     category: "Developer security, secrets, machine identity",
     points: [
       "Full-cycle enterprise sales for developer-first secrets detection, across security, engineering, and executive buyers.",
-      "Created product training for new hires. Coached newer sellers and helped onboard teammates across sales, solutions architecture, and customer success.",
-      "Created discovery templates and co-wrote setup guides with solution architects.",
-      "The sales team adopted my discovery, ICP, competitive and POC resources. I brought field feedback to Product and Marketing.",
+      "Co-led the sales team, with hiring input and onboarding for new hires across sales, solutions architecture, and customer success. Created product training for new hires and coached SDRs, newer AEs, and solution architects.",
+      "The sales team adopted my discovery, ICP, competitive and POC resources, and I co-wrote setup guides with solution architects. I brought field feedback to Product and Marketing.",
     ],
   },
   {
@@ -268,8 +267,7 @@ export const roles = [
     category: "Threat intelligence and network / AI security",
     points: [
       "Greenfield territory, and a coach for newer sellers on discovery, competitive positioning, and value-based selling.",
-      "Created product training for new hires. Built industry training and onboarding resources that shortened new-rep ramp.",
-      "Created discovery templates for sellers and wrote setup guides with solution architects.",
+      "Built product and industry training and onboarding resources for new reps.",
     ],
   },
   {
@@ -278,7 +276,7 @@ export const roles = [
     title: "Enterprise Account Executive, Strategic",
     category: "Threat intelligence, cloud, and application security",
     points: [
-      "Full-cycle strategic sales across complex enterprise accounts, including significant threat-intelligence opportunities.",
+      "Full-cycle strategic sales across complex enterprise accounts, including threat-intelligence opportunities.",
       "Wrote threat-intelligence playbooks the portfolio team used, and served as the field resource for that motion.",
     ],
   },
@@ -289,6 +287,7 @@ export const roles = [
     category: "Web security and data protection",
     points: [
       "Mid-Atlantic and Southeast enterprise: new logo, expansion, and a field lead for discovery and account strategy.",
+      "As team lead, held coaching 1:1s with AEs and helped train SDRs.",
       "Closed strategic web-security opportunities and supported broader field execution.",
       "Co-created discovery templates the team used and worked with solution architects to write setup guides.",
     ],
@@ -300,6 +299,7 @@ export const roles = [
     category: "Channel, partners, and new-category GTM",
     points: [
       "Helped stand up a global channel program with executive leadership, including national distributors.",
+      "Managed distributor and reseller relationships.",
     ],
   },
   {
@@ -372,7 +372,7 @@ export const projects: Project[] = [
       job: "Answer a detector-coverage question with provenance, confidence, and a path to the source.",
     },
     evidence:
-      "Independent research built from public TruffleHog OSS source. The live catalog links detector and analyzer facts to a pinned commit and exposes an ingestion-health record. Uncertainty remains visible in a review queue. This is an unofficial project, with no live credential checks.",
+      "Personal research built from public TruffleHog OSS source. The live catalog links detector and analyzer facts to a pinned commit and exposes an ingestion-health record. Uncertainty remains visible in a review queue. This is an unofficial project, with no live credential checks.",
     goals: [
       "Preserve source names and pin every import to a commit SHA.",
       "Normalize to canonical secret types without deleting source terminology.",
@@ -463,7 +463,7 @@ export const projects: Project[] = [
   },
   {
     slug: "product-release-intelligence",
-    title: "Product Release Intelligence",
+    title: "Release Enablement",
     phase: "Launch",
     careerSignal: "Product GTM, Product Commercialization, Product Operations",
     status: "designed",
@@ -481,7 +481,7 @@ export const projects: Project[] = [
       job: "When something ships, identify the customer problem, persona, technology, commercial moment, and next action without reconstructing it independently.",
     },
     evidence:
-      "A detector, verification, analyzer, or integration change still leaves the field to invent why it matters. The PRD’s six questions: what changed, why we built it, who cares, why it matters, how the field uses it, and what not to overpromise. Gainsight is the future CS context layer — not the release source of truth.",
+      "A product change can still leave the field to invent why it matters. The design answers six questions: what changed, why it was built, who cares, why it matters, how the field uses it, and what not to overpromise. A customer success platform could add context later; it is not the release source of truth.",
     goals: [
       "Tier releases: GTM-impacting, customer-impacting, technical/maintenance.",
       "Tag technology and match accounts with confidence: confirmed, observed, customer-reported, inferred.",
@@ -491,7 +491,7 @@ export const projects: Project[] = [
     nonGoals: [
       "A prettier public changelog.",
       "Perfect technographics or autonomous outreach.",
-      "Replacing Product/Engineering release systems, Salesforce, or Gainsight.",
+      "Replacing Product/Engineering release systems, Salesforce, or a customer success platform.",
       "Treating inferred stack data as fact.",
     ],
     mvp: {
@@ -556,17 +556,17 @@ export const projects: Project[] = [
       "If release-to-field translation is faster and account relevance is accurate, field readiness, follow-up, adoption, and revenue influence should improve. Hypothesis until usage data exists.",
     tradeoffs: [
       "Explainable rules before ranking models.",
-      "Salesforce as the operational layer vs. Gainsight as future CS context.",
+      "Salesforce as the operational layer vs. a customer success platform as future context.",
       "Batch digest vs. event-triggered alerts.",
       "High-confidence matches vs. broad matching.",
       "Human approval vs. automated outreach.",
     ],
     prototype:
-      "PRD and operating model. Next exercise: 5–10 historical or synthetic releases against a small account set. Ask: who cares, why, which accounts, what should we do?",
+      "Design brief and operating model. Next exercise: 5–10 historical or synthetic releases against a small account set. Ask: who cares, why, which accounts, what should we do?",
     next: [
       "Standardize the internal release template and tags.",
       "Manual Salesforce / CS / POC matching for Tier 1.",
-      "Design so Gainsight can attach health, renewal, and adoption later without a rebuild.",
+      "Design so a customer success platform can attach health, renewal, and adoption later without a rebuild.",
     ],
     businessValue: [
       "Faster field readiness",
@@ -782,7 +782,7 @@ export const projects: Project[] = [
   },
   {
     slug: "competitive-intelligence-engine",
-    title: "Competitive Intelligence Engine",
+    title: "Competitive Field Briefs",
     phase: "Discover",
     careerSignal: "Competitive Strategy, Market Intelligence, Product GTM",
     status: "field",
@@ -876,7 +876,7 @@ export const projects: Project[] = [
   },
   {
     slug: "customer-feedback-intelligence",
-    title: "Customer Feedback Intelligence",
+    title: "Voice of the Customer",
     phase: "Discover",
     careerSignal: "Product Strategy, Product Operations, Product Management",
     status: "designed",
@@ -1024,11 +1024,9 @@ export const projects: Project[] = [
     careerSignal: "Partner Strategy, Ecosystem GTM, Strategic Programs",
     status: "designed",
     problem: {
-      summary:
-        "Partners send account lists in inconsistent formats. Domain is often missing even though it is the matching key — so ownership, whitespace, and conflicts stay invisible.",
-      why: "There is no reliable view of who owns what across partners and the internal book, or which unclaimed accounts are worth pursuing.",
-      without:
-        "Co-sell stays goodwill. Conflicts have no partner context. Whitespace is not scored.",
+      summary: "Partners send account lists in different formats, often without the domain that matches them, so ownership, whitespace, and conflicts stay hidden.",
+      why: "No one can see who owns what across partners and the internal book, or which unclaimed accounts are worth chasing.",
+      without: "Co-sell runs on goodwill, conflicts lack partner context, and whitespace goes unscored.",
     },
     users: {
       primary:
@@ -1042,7 +1040,7 @@ export const projects: Project[] = [
     goals: [
       "Ownership classes: internal_only, single_partner, multi_partner_conflict, unclaimed.",
       "Score unclaimed/internal-only accounts (100 pts: tech 30, employees 25, ICP 25, funding 20).",
-      "Sync assignments and scores to Account Intelligence via API/webhook.",
+      "Sync assignments and scores to Account Signals via API/webhook.",
     ],
     nonGoals: [
       "Salesforce IDs, map viz, live Nooks/Outreach, multi-rep admin, Clay (Sumble + Exa only).",
@@ -1060,7 +1058,7 @@ export const projects: Project[] = [
       "Classify ownership",
       "Enrich and score whitespace",
       "Export partner-safe lists",
-      "Sync assignments to Account Intelligence",
+      "Sync assignments to Account Signals",
     ],
     systemPlain: [
       "Partner sheets",
@@ -1108,7 +1106,7 @@ export const projects: Project[] = [
       "Search-backed domain deduction vs. model recall.",
     ],
     prototype:
-      "Working build of Channel Territory Mapping: upload a partner workbook, review matches row by row, nothing written to the CRM. Includes a reseller guide for secrets conversations. Companion: Account Intelligence, no shared database. Neither has a public repository.",
+      "Working build of Channel Territory Mapping: upload a partner workbook, review matches row by row, nothing written to the CRM. Includes a reseller guide for secrets conversations. Companion: Account Signals, no shared database. Neither has a public repository.",
     next: [
       "Partner-auth’d enablement packs (battlecards + per-account messaging) in v2.",
       "Keep Clay out of this build.",
@@ -1122,7 +1120,7 @@ export const projects: Project[] = [
   },
   {
     slug: "account-intelligence",
-    title: "Account Intelligence",
+    title: "Account Signals",
     phase: "Distribute",
     careerSignal: "GTM Systems, Product GTM, Growth",
     status: "designed",
@@ -1222,54 +1220,46 @@ export const projects: Project[] = [
     careerSignal: "Revenue Operations, GTM Systems",
     status: "prototype",
     problem: {
-      summary:
-        "An ending ARR target does not say whether the company gets there by keeping the book, expanding it, or hiring.",
-      why: "Hiring dates and pipeline targets never meet the bridge when retention, expansion, and new business stay in separate plans.",
-      without:
-        "The team debates a single ending number and cannot see which lever is supposed to produce it.",
+      summary: "An ending ARR target doesn't say whether you get there by keeping the book, expanding it, or hiring.",
+      why: "Retention, expansion, and new business live in separate plans, so hiring dates and pipeline targets never meet.",
+      without: "The team debates one ending number without knowing which lever should produce it.",
     },
     users: {
       primary: "CRO or RevOps leader editing the plan",
       secondary: "Finance partner checking that December matches the annual bridge",
       job: "Tell whether a target is a retention plan, an expansion plan, or a new-logo capacity plan.",
     },
-    evidence:
-      "Synthetic default book: $10M opening ARR, 95% GRR, $1M expansion, $20M ending target. Required new ARR is what remains after retention and expansion. On that fixture, GRR retains $9.5M and the residual new-business requirement is $9.5M. These are planning assumptions, not a result.",
+    evidence: "Synthetic book: $10M opening ARR, 95% GRR, $1M expansion, $20M target. These are planning assumptions, not results.",
     goals: [
       "Show required new ARR after retention and expansion.",
-      "Convert quota and attainment into productive ARR per ramped AE.",
-      "Turn the new-ARR residual into pipeline dollars from win rate, shifted back by the sales cycle.",
+      "Turn that residual into ramped AE capacity and pipeline, shifted back by the sales cycle.",
     ],
     nonGoals: [
       "A forecast of a real company.",
-      "Letting capacity or hiring rewrite GRR or expansion.",
-      "Using a language model to calculate the outputs.",
+      "A language model calculating the outputs.",
     ],
     mvp: {
-      version:
-        "One editable planning year. Assumptions, ARR bridge, capacity, ramp, pipeline, monthly and quarterly views, saved scenarios, and export to Markdown, CSV, or JSON.",
+      version: "One editable planning year: assumptions, ARR bridge, capacity, ramp, pipeline, saved scenarios, and export.",
       question: "If required new ARR is already zero, does the plan stop recommending more AEs?",
     },
     workflow: [
       "Enter assumptions",
       "Read the bridge",
-      "See ramped capacity and the hiring calendar",
-      "Shift pipeline creation back by the sales cycle",
-      "Save or compare a scenario",
+      "Check capacity and hiring",
+      "Time the pipeline",
+      "Save a scenario",
     ],
     systemPlain: [
       "Assumptions",
-      "Validation",
       "ARR bridge",
-      "Capacity and ramp",
+      "Capacity",
       "Pipeline",
-      "Monthly plan",
     ],
     systemTechnical: [
       "Next.js",
       "TypeScript",
-      "Deterministic formulas with unit tests",
-      "Scenario rows in Postgres",
+      "Unit-tested formulas",
+      "Scenarios in Postgres",
     ],
     dataModel: [
       "Planning assumptions",
@@ -1278,24 +1268,23 @@ export const projects: Project[] = [
       "Saved scenario",
     ],
     metrics: {
-      operational: ["Every major output recomputes from a named formula"],
+      operational: [
+        "Every output recomputes from a named formula",
+      ],
       behavioral: ["Scenarios saved and compared"],
       business: [
         "Hypothesis: the hiring date and the pipeline number come from the same bridge",
       ],
     },
-    hypothesis:
-      "A plan a person can recompute changes the hiring date and the pipeline number together. No claim that a team performed.",
+    hypothesis: "A plan someone can recompute moves the hiring date and the pipeline number together.",
     tradeoffs: [
-      "Straight-line monthly churn, so the year reconciles and seasonality is ignored.",
-      "Linear ramp. Real ramps are lumpy.",
-      "Expansion is a dollar input, so the model does not loop.",
-      "Win rate is the rate on opportunities created, not coverage on a live open-pipeline snapshot.",
+      "Straight-line churn, so the year reconciles and seasonality is ignored.",
+      "Linear ramp, though real ramps are lumpy.",
+      "Win rate is on opportunities created, not an open-pipeline snapshot.",
     ],
-    prototype:
-      "Implementation: gtm-revenue-os. In-year new logos do not churn inside the planning year, so December matches the annual bridge. Gross retention above 100% is rejected.",
+    prototype: "Built in gtm-revenue-os. December matches the annual bridge, and GRR above 100% is rejected.",
     next: [
-      "The operating plan can already copy AE count, quota, attainment, ramp, and ending target into this model. That copy changes planned capacity only.",
+      "Keep the roster copy to planned capacity, never bookings.",
     ],
     businessValue: [
       "The residual is visible: retention, expansion, or new business",
@@ -1305,56 +1294,50 @@ export const projects: Project[] = [
   },
   {
     slug: "revenue-intelligence",
-    title: "Revenue Intelligence",
+    title: "Pipeline Health",
     phase: "Measure",
     careerSignal: "Revenue Operations, Analytics",
     status: "prototype",
     problem: {
-      summary:
-        "Pipeline reviews read the current stage, so win rate and sales cycle describe the snapshot instead of the history.",
-      why: "The current stage column is a convenience. Historical win rate and cycle have to come from the stage transition that closed the deal.",
-      without:
-        "A lost deal whose current stage was edited still counts as open, and the pipeline requirement moves with it.",
+      summary: "Pipeline reviews read the current stage, so win rate and cycle describe today's snapshot, not history.",
+      why: "Historical win rate and cycle have to come from the stage change that closed the deal.",
+      without: "A lost deal with an edited stage still counts as open, and the pipeline requirement moves with it.",
     },
     users: {
       primary: "CRO or sales director in a pipeline review",
       secondary: "RevOps checking a forecast submission against bookings",
       job: "Read pipeline health from stage history, then compare the plan with bookings and what is still required.",
     },
-    evidence:
-      "Synthetic book for the same fictional company: accounts, contacts, reps, territories, opportunities, stage history, activities, targets, and forecast submissions. One seeded loss still shows Negotiation on the opportunity row, so a win rate taken from the current stage would be wrong.",
+    evidence: "A synthetic book for the same fictional company. One seeded loss still shows Negotiation, so a current-stage win rate would be wrong.",
     goals: [
-      "Report pipeline by stage, territory, and rep from Postgres.",
-      "Calculate win rate and sales cycle from the history row that closed the deal.",
-      "Compare planned new ARR, actual bookings, the latest forecast commit, and pipeline still required.",
+      "Report pipeline by stage, territory, and rep.",
+      "Take win rate and cycle from the close.",
+      "Compare plan, bookings, forecast commit, and pipeline still required.",
     ],
     nonGoals: [
-      "Treating account potential as pipeline or bookings.",
-      "Calculating history from opportunities.stage.",
-      "Presenting the seeded attainment as a measured result.",
+      "Counting account potential as pipeline.",
+      "Calculating history from the current stage.",
     ],
     mvp: {
-      version:
-        "Dashboard with date, territory, rep, segment, and stage filters. The stage filter does not rewrite historical win rate. Moving an open stage leaves the historical win rate unchanged.",
+      version: "A dashboard filtered by date, territory, rep, segment, and stage. Moving an open deal's stage leaves historical win rate unchanged.",
       question:
         "Does the required-pipeline number change when win rate is taken from closes instead of the current stage?",
     },
     workflow: [
-      "Choose the window and the cut",
-      "Resolve each opportunity's stage as of that date",
-      "Read coverage, win rate, cycle, aging, slippage, and attainment",
-      "Compare the plan with bookings and the forecast commit",
+      "Pick the window",
+      "Resolve each deal's stage on that date",
+      "Read coverage, win rate, cycle, and slippage",
+      "Compare the plan with bookings",
     ],
     systemPlain: [
       "Filters",
       "Stage as of a date",
-      "Metric queries",
-      "Plan versus execution",
+      "Metrics",
+      "Plan vs. execution",
     ],
     systemTechnical: [
       "Next.js",
       "PostgreSQL",
-      "SQL in lib/intelligence/sql.ts",
       "Stage history as the source of truth",
     ],
     dataModel: [
@@ -1370,23 +1353,20 @@ export const projects: Project[] = [
     ],
     metrics: {
       operational: [
-        "Win rate and cycle cite the close event",
-        "Queries are explained on the SQL lesson in the app",
+        "Win rate and cycle cite the close",
       ],
       behavioral: ["Filters used in a review"],
       business: [
-        "Hypothesis: the gap that matters is planned versus booked versus still required",
+        "Hypothesis: the gap that matters is planned vs. booked vs. still required",
       ],
     },
-    hypothesis:
-      "A win rate taken from the close event changes the pipeline a team thinks it still needs. The seeded book is a fixture.",
+    hypothesis: "Taking win rate from the close changes how much pipeline a team thinks it still needs.",
     tradeoffs: [
-      "A stage-history table costs writes on every move. Reporting off the current stage would be shorter and wrong.",
+      "Stage history costs a write on every move. Reading the current stage is shorter, and wrong.",
     ],
-    prototype:
-      "Implementation: gtm-revenue-os. Account potential is excluded from the plan-versus-execution comparison.",
+    prototype: "Built in gtm-revenue-os. Account potential stays out of plan vs. execution.",
     next: [
-      "When a CRM sync arrives, keep stage history as the source of truth. Do not backfill win rate from the latest stage.",
+      "A CRM sync.",
     ],
     businessValue: [
       "Open pipeline, historical win rate, and cycle can be read from the same book",
@@ -1401,54 +1381,49 @@ export const projects: Project[] = [
     careerSignal: "GTM Systems, Revenue Operations",
     status: "prototype",
     problem: {
-      summary:
-        "Territory potential and AE headcount get narrated as revenue before anyone has booked it.",
-      why: "The operating model and the revenue model live in different files, so coverage math and capacity math never meet.",
-      without:
-        "Unassigned potential gets added to the forecast, and a hiring scenario is read as bookings.",
+      summary: "Territory potential and AE headcount get described as revenue before anything is booked.",
+      why: "The operating model and the revenue model live in different files, so coverage and capacity math never meet.",
+      without: "Unassigned potential lands in the forecast, and a hiring scenario reads as bookings.",
     },
     users: {
       primary: "CRO or GTM strategy lead scaling a plan from $10M to $25M ARR",
       secondary: "A manager assigning accounts to territories",
       job: "See whether the plan is a coverage plan or a capacity plan, and keep potential out of bookings.",
     },
-    evidence:
-      "Same fictional company. Seeded ICP criteria, territories, accounts, and two scenarios: the current synthetic roster, and an illustrative scale case toward $25M ARR. The $25M view is capacity math, not an outcome the company achieved.",
+    evidence: "Same fictional company: seeded ICP criteria, territories, accounts, and two scenarios, including an illustrative path to $25M ARR.",
     goals: [
       "Suggest ICP fit from stored criteria.",
-      "Show territory coverage, unassigned accounts, and potential as an estimate.",
-      "Push AE count, quota, attainment, ramp, and ending target into the revenue planner without creating bookings.",
+      "Show coverage and unassigned potential as estimates.",
+      "Send the roster to the planner without creating bookings.",
     ],
     nonGoals: [
-      "Assuming territory potential converts to ARR.",
-      "Claiming this company reached $25M.",
+      "Treating potential as ARR.",
       "CRM writeback.",
     ],
     mvp: {
-      version:
-        "Create a territory, assign an account, read unassigned potential, compare headcount scenarios, and apply the roster to the planner. SDR:AE and SE:AE ratios and partner-sourced pipeline are coverage, not revenue.",
+      version: "Create a territory, assign accounts, compare headcount scenarios, and send the roster to the planner. Ratios and partner-sourced pipeline count as coverage, not revenue.",
       question:
         "When AE headcount changes, does planned capacity change while bookings stay still?",
     },
     workflow: [
       "Set ICP criteria",
-      "Assign territory and owner",
-      "Read coverage and ratios",
-      "Push the roster into the revenue plan",
-      "Review the $10M to $25M case",
+      "Assign territories",
+      "Read coverage",
+      "Send the roster to the planner",
+      "Review the $25M case",
     ],
     systemPlain: [
       "ICP",
-      "Territory assignment",
+      "Territories",
       "Capacity",
-      "Coverage ratios",
+      "Coverage",
       "Planning bridge",
     ],
     systemTechnical: [
       "Next.js",
       "PostgreSQL",
-      "Same capacity formulas as the revenue planner",
-      "Reviewed-account intake at /data",
+      "Shared capacity formulas",
+      "Reviewed-account intake",
     ],
     dataModel: [
       "ICP criteria",
@@ -1461,26 +1436,23 @@ export const projects: Project[] = [
     ],
     metrics: {
       operational: [
-        "An accepted review creates an unassigned account and no opportunity",
-        "A rejected review leaves the account book unchanged",
+        "An accepted review adds an unassigned account, not an opportunity",
       ],
-      behavioral: ["Territories assigned", "Roster applied to the planner"],
+      behavioral: [
+        "Roster applied to the planner",
+      ],
       business: [
-        "Hypothesis: separating capacity, coverage, and potential stops a hiring plan from being read as a bookings result",
+        "Hypothesis: separating capacity, coverage, and potential keeps a hiring plan from reading as bookings",
       ],
     },
-    hypothesis:
-      "Headcount changes capacity. It does not create bookings. Potential on an account stays an estimate.",
+    hypothesis: "Headcount changes capacity, not bookings. Potential stays an estimate.",
     tradeoffs: [
-      "Suggested ICP fit is a rule on stored criteria, not a model score.",
-      "Human assignment stays separate from intake.",
-      "The research feed and this revenue database stay separate so either can be down.",
+      "ICP fit is a rule on stored criteria, not a model score.",
+      "The research feed and the revenue database stay separate.",
     ],
-    prototype:
-      "Implementation: gtm-revenue-os. Accepting Larkspur Regional Health, a synthetic review, creates an unassigned account with $380,000 potential and does not insert an opportunity.",
+    prototype: "Built in gtm-revenue-os. Accepting a synthetic review adds an unassigned account with estimated potential and no opportunity.",
     next: [
-      "Receive only reviewed accounts that include a source note.",
-      "Leave live signal polling and sequencer push on the Account Intelligence design.",
+      "Live signal polling stays with Account Signals.",
     ],
     businessValue: [
       "Unassigned potential stays visible and unlabeled as pipeline",

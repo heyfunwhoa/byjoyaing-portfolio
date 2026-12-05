@@ -93,7 +93,8 @@ test("the two guides render one record and leave routes, labels, and the registr
   assert.doesNotMatch(dealPage, /A field-to-leadership view/);
   assert.match(threadPage, /Explore the example/);
   assert.doesNotMatch(threadPage, /Map the people behind the decision/);
-  assert.match(index, /salesPlaybooks/);
+  assert.match(index, /href="\/field-notes\/playbooks#sales-playbooks"/);
+  assert.match(read("app/field-notes/playbooks/page.tsx"), /salesPlaybooks/);
   assert.match(registry, /Account Signal Engine/);
   assert.doesNotMatch(registry, /fieldNoteBodies/);
   assert.match(read("keystatic.config.ts"), /kind: "local"/);
@@ -165,4 +166,20 @@ test("a changed id, new href, or empty sentence fails closed", () => {
   });
   assert.equal(edited.standfirst, "Edited.");
   assert.equal(edited.links.deal.href, "/field-notes/enterprise-deal");
+});
+
+test("reading progress appears on the six long guides only, and is decorative CSS", () => {
+  const guides = ["ai-in-the-sales-cycle", "build-the-motion", "close-to-handoff", "developer-workstations", "enterprise-deal", "multithreading"];
+  const dirs = readdirSync(new URL("../../app/field-notes/", import.meta.url), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+  for (const dir of dirs) {
+    let page = "";
+    try { page = readFileSync(new URL(`../../app/field-notes/${dir}/page.tsx`, import.meta.url), "utf8"); } catch { continue; }
+    assert.equal(page.includes("<ReadingProgress />"), guides.includes(dir), dir);
+  }
+  const component = readFileSync(new URL("../../components/field-notes/reading-progress.tsx", import.meta.url), "utf8");
+  assert.match(component, /aria-hidden="true"/);
+  assert.doesNotMatch(component, /use client|useEffect|addEventListener/);
+  const css = readFileSync(new URL("../../app/globals.css", import.meta.url), "utf8");
+  assert.match(css, /\.reading-progress \{ display: none; \}/);
+  assert.match(css, /@supports \(animation-timeline: scroll\(\)\) \{\s*\.reading-progress/);
 });

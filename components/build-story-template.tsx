@@ -26,7 +26,7 @@ function StoryList({ items }: { items: string[] }) {
 export function BuildStoryTemplate({ story, children }: { story: BuildStory; children?: ReactNode }) {
   return (
     <article className="editorial-panel min-w-0 bg-surface-mist px-5 py-8 sm:px-9 sm:py-12">
-      <p className="editorial-eyebrow">Independent build / {story.stage}</p>
+      <p className="editorial-eyebrow">Build / {story.stage}</p>
       <h2 className="editorial-section-title mt-3">{story.title}</h2>
       <p className="editorial-intro mt-4">{story.problem}</p>
       <p className="mt-6 max-w-[68ch] border-l border-accent pl-4 text-base leading-7">

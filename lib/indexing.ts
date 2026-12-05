@@ -9,6 +9,7 @@
 export const indexableStaticPaths = [
   "/",
   "/about",
+  "/about/workshop",
   "/experience",
   "/work",
   "/side-quests",
@@ -16,9 +17,14 @@ export const indexableStaticPaths = [
   "/projects",
   "/capabilities",
   "/field-notes",
+  "/field-notes/discovery-notebook",
+  "/field-notes/playbooks",
+  "/field-notes/sales-coaching",
   "/field-notes/enterprise-deal",
   "/field-notes/multithreading",
   "/field-notes/build-the-motion",
+  "/field-notes/close-to-handoff",
+  "/field-notes/ai-in-the-sales-cycle",
   "/field-notes/developer-workstations",
   "/builder-academy/systems",
   "/builder-academy/identity-journey",
@@ -27,6 +33,7 @@ export const indexableStaticPaths = [
 ] as const;
 
 export const noindexPaths = [
+  "/about/workshop/automotive",
   "/builder-academy/journeys/follow-one-click",
   "/builder-academy/programming",
   "/builder-academy/playground",

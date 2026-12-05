@@ -67,6 +67,8 @@ test("About section menu stays in view and marks the section being read", async 
   const nav = page.getByRole("navigation", { name: "On this page", exact: true });
   await page.evaluate(() => document.getElementById("career-progression")?.scrollIntoView({ block: "start" }));
   await expect(nav).toBeInViewport();
+  const menu = nav.locator("summary");
+  if (await menu.isVisible()) await menu.press("Enter");
   await expect(nav.getByRole("link", { name: "Career & education", exact: true })).toHaveAttribute("aria-current", "location");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
@@ -81,7 +83,7 @@ test("phone menu opens as a sheet and keeps Escape and focus behaviour", async (
   const box = await panel.boundingBox();
   const width = page.viewportSize()?.width ?? 0;
   expect(box && Math.round(box.x + box.width)).toBe(width);
-  await expect(panel.getByRole("link", { name: "Home", exact: true })).toBeFocused();
+  await expect(panel.getByRole("link", { name: "About", exact: true })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(panel).toBeHidden();
   await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeFocused();

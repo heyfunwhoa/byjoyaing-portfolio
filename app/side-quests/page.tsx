@@ -2,8 +2,6 @@ import { completePageMetadata } from "@/lib/page-metadata";
 import { riseIndex } from "@/lib/motion";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { FeaturedSideQuestStrip } from "@/components/featured-side-quest-strip";
-import { GtmRevenueSystem } from "@/components/gtm-revenue-system";
-import { BuildNotes } from "@/components/tools-map";
 import { PageMain } from "@/components/page-main";
 import { featuredSideQuestSlides } from "@/lib/featured-work";
 import { academyEntry } from "@/lib/project-presentation";
@@ -12,28 +10,31 @@ import Link from "next/link";
 
 export const metadata: Metadata = completePageMetadata(
   {
-  alternates: { canonical: "/side-quests" },
-  openGraph: { url: "/side-quests" },
-  title: "Side Quests",
-  description:
-    "Projects and learning experiences, including Builder Academy. Each one leads with the problem, the contribution, and a next step. Projects are not employer deployments.",
-},
+    alternates: { canonical: "/side-quests" },
+    openGraph: { url: "/side-quests" },
+    title: "Side Quests: Projects and Builds",
+    description:
+      "Projects and learning experiences Kristen Aing builds on her own time, including Builder Academy. Each one leads with the problem and a next step. None are employer deployments.",
+  },
   "/side-quests",
 );
 
 const focusLinks = [
   {
     label: "GTM & Revenue Systems",
+    art: "revenue-systems" as const,
     detail: "Planning, coverage, and pipeline review in one system",
     href: "/projects?category=revenue",
   },
   {
     label: "Security & Market Intelligence",
+    art: "market-intelligence" as const,
     detail: "Account signals and security research",
     href: "/projects?category=accounts",
   },
   {
     label: "Technical Systems & AI",
+    art: "technical-systems" as const,
     detail: "Detection and developer-focused experiments",
     href: "/projects?category=technical",
   },
@@ -43,61 +44,68 @@ export default function SideQuestsPage() {
   return (
     <PageMain>
       <section className="grid items-center gap-10 border-b border-border py-12 sm:py-16 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
-        <div className="order-2 mx-auto w-full max-w-[9rem] lg:order-1 lg:mx-0 lg:max-w-[14rem]">
+        <div className="order-2 mx-auto hidden w-full max-w-[9rem] lg:order-1 lg:mx-0 lg:block lg:max-w-[14rem]">
           <OrbitStudyIllustration variant="side-quests" />
         </div>
         <div className="order-1 lg:order-2">
           <p className="editorial-eyebrow text-accent">Side Quests / Builds</p>
-          <h1 className="font-display mt-3 text-4xl leading-[1.16] tracking-normal sm:text-5xl">
+          <h1 className="mt-3 font-display text-4xl leading-[1.16] tracking-normal sm:text-5xl">
             Curiosity, put to work.
           </h1>
           <p className="mt-4 max-w-2xl leading-7 text-muted">
-            Projects and learning experiences from cybersecurity and go-to-market work.
-            These are not employer deployments. Builder Academy holds the deeper lessons.
-            Start with an example, then open the project for the decision behind it.
+            Projects I build on my own time around cybersecurity and
+            go-to-market problems. They aren&apos;t employer deployments; my
+            professional work is in{" "}
+            <Link
+              href="/work"
+              className="font-semibold text-accent underline underline-offset-4"
+            >
+              Work
+            </Link>
+            .
           </p>
         </div>
       </section>
 
-      <section aria-labelledby="featured-quests-title" className="section-enter min-w-0 overflow-x-clip border-b border-border py-12">
-        <p className="orbital-section-label editorial-eyebrow text-accent">Featured builds</p>
+      <section
+        aria-labelledby="featured-quests-title"
+        className="section-enter min-w-0 overflow-x-clip border-b border-border py-12"
+      >
+        <p className="orbital-section-label editorial-eyebrow text-accent">
+          Featured builds
+        </p>
         <h2 id="featured-quests-title" className="mt-2 font-display text-3xl">
           Selected examples
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-          Start with an account conversation, a source-backed coverage comparison, or a short interactive lesson.
-          The project directory below lists every project.
+          Three good places to start.
         </p>
         <FeaturedSideQuestStrip slides={featuredSideQuestSlides()} />
       </section>
 
-      <div className="border-b border-border py-12">
-        <GtmRevenueSystem />
-      </div>
-
-      <section aria-labelledby="academy-entry-title" className="border-b border-border py-12">
-        <p className="editorial-eyebrow text-accent">Learning experiences</p>
-        <h2 id="academy-entry-title" className="mt-2 font-display text-3xl">Builder Academy</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">{academyEntry.summary}</p>
-        <Link
-          href="/builder-academy"
-          className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
-        >
-          Open Builder Academy
-        </Link>
-      </section>
-
       <section
-        id="how-its-built"
-        aria-labelledby="how-its-built-title"
-        className="scroll-mt-24 border-b border-border py-12"
+        aria-labelledby="academy-entry-title"
+        className="border-b border-border py-12"
       >
-        <p className="editorial-eyebrow text-accent">Behind the builds</p>
-        <h2 id="how-its-built-title" className="mt-2 font-display text-3xl">
-          How I build
-        </h2>
-        <div className="mt-6">
-          <BuildNotes />
+        <div className="flex items-start gap-5">
+          <span aria-hidden="true" className="art-nudge hidden w-16 shrink-0 sm:block">
+            <OrbitStudyIllustration variant="academy" />
+          </span>
+          <div>
+            <p className="editorial-eyebrow text-accent">Learning experiences</p>
+            <h2 id="academy-entry-title" className="mt-2 font-display text-3xl">
+              Builder Academy
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+              {academyEntry.summary}
+            </p>
+            <Link
+              href="/builder-academy"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
+            >
+              Open Builder Academy
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -107,11 +115,11 @@ export default function SideQuestsPage() {
         className="scroll-mt-24 py-12"
       >
         <h2 id="look-closer-title" className="font-display text-3xl">
-          All projects
+          All side quests
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          The directory lists every project with its status, sample,
-          and limits. Not all of them are active priorities.
+          Every project, with its status and limits. Pick a focus or see them
+          all.
         </p>
         <nav
           aria-label="Explore projects by focus"
@@ -124,9 +132,16 @@ export default function SideQuestsPage() {
               style={riseIndex(index)}
               className="card-lift rise-in rounded-xl border border-border bg-card p-4 hover:border-accent"
             >
+              <span aria-hidden="true" className="art-nudge mb-3 block w-14">
+                <OrbitStudyIllustration variant={item.art} />
+              </span>
               <span className="block font-display text-xl">{item.label}</span>
-              <span className="mt-2 block text-sm leading-6 text-muted">{item.detail}</span>
-              <span className="mt-3 block text-sm font-medium text-accent">Explore →</span>
+              <span className="mt-2 block text-sm leading-6 text-muted">
+                {item.detail}
+              </span>
+              <span className="mt-3 block text-sm font-medium text-accent">
+                Explore →
+              </span>
             </Link>
           ))}
         </nav>
@@ -135,24 +150,14 @@ export default function SideQuestsPage() {
             href="/projects#directory"
             className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
           >
-            Explore the project directory →
+            Browse all side quests →
           </Link>
-          <a
-            href="https://github.com/heyfunwhoa/security-market-map"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center text-accent underline"
+          <Link
+            href="/capabilities"
+            className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
           >
-            Security Market Map (research repo) ↗
-          </a>
-          <a
-            href="https://github.com/heyfunwhoa/technical-docs-platform"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center text-accent underline"
-          >
-            Technical Documentation Foundation (repo) ↗
-          </a>
+            Browse by skill →
+          </Link>
         </div>
       </section>
     </PageMain>

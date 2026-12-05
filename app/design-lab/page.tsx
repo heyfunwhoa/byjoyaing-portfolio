@@ -1,3 +1,4 @@
+import { TactileWorkbench } from "@/components/design-lab/tactile-workbench";
 import { CreativeRecipes } from "@/components/design-lab/creative-recipes";
 import { AcademyBreadcrumb } from "@/components/academy-breadcrumb";
 import { completePageMetadata } from "@/lib/page-metadata";
@@ -13,6 +14,12 @@ import { FeedbackPatternComparison } from "@/components/design-lab/feedback-patt
 import { AccountWorkflowWorkbench } from "@/components/design-lab/account-workflow-workbench";
 import { FormPatternComparison } from "@/components/design-lab/form-pattern-comparison";
 import { DataDisplayComparison } from "@/components/design-lab/data-display-comparison";
+import { RadarComparison } from "@/components/design-lab/radar-comparison";
+import { IconsAndMarks } from "@/components/design-lab/icons-and-marks";
+import { FunnelComparison } from "@/components/design-lab/funnel-comparison";
+import { SankeyComparison } from "@/components/design-lab/sankey-comparison";
+import { TreeViewComparison } from "@/components/design-lab/tree-view-comparison";
+import { SchedulerComparison } from "@/components/design-lab/scheduler-comparison";
 import { DashboardCompositionComparison } from "@/components/design-lab/dashboard-composition-comparison";
 import { NavigationPatternComparison } from "@/components/design-lab/navigation-pattern-comparison";
 import { ProjectDiscoveryComparison } from "@/components/design-lab/project-discovery-comparison";
@@ -179,10 +186,15 @@ export default function DesignLabPage() {
         <div id="guided-data-display" className="scroll-mt-24">
           <DataDisplayComparison />
         </div>
+        <RadarComparison />
+        <FunnelComparison />
+        <SankeyComparison />
         <div id="guided-dashboard" className="scroll-mt-24">
           <DashboardCompositionComparison />
         </div>
         <NavigationPatternComparison />
+        <TreeViewComparison />
+        <SchedulerComparison />
         <AccountWorkflowWorkbench />
         <div id="guided-detail-patterns" className="scroll-mt-24">
           <DetailPatternComparison />
@@ -253,7 +265,7 @@ export default function DesignLabPage() {
               items={[
                 { href: "/", label: "Home" },
                 { href: "/work", label: "Work" },
-                { label: "Competitive Intelligence Engine" },
+                { label: "Competitive Field Briefs" },
               ]}
             />
           </div>
@@ -289,6 +301,8 @@ export default function DesignLabPage() {
           </div>
         </section>
 
+        <IconsAndMarks />
+
         <section aria-labelledby="orbits-title">
           <h2 id="orbits-title" className="font-display text-2xl tracking-tight">Orbit artwork</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
@@ -305,10 +319,10 @@ export default function DesignLabPage() {
                 <OrbitPortrait surface="ivory" decorative />
               </div>
             </figure>
-            <figure className="min-w-0 rounded-2xl bg-foreground p-5 text-background">
+            <figure className="min-w-0 rounded-2xl bg-surface-dark p-5 text-surface-dark-ink">
               <figcaption className="text-sm font-semibold">Charcoal plate · decoration only</figcaption>
               <p className="mt-1 text-sm leading-6 text-[#D4CEC4]">
-                This plate is <code className="font-mono text-xs">rgb(30, 34, 31)</code>, a few steps from charcoal <code className="font-mono text-xs">#1B211D</code>. It is not placed on ivory.
+                The plate has a transparent background, so it takes the color of the dark card. Its light lines need a dark surface, so it is not placed on ivory.
               </p>
               <OrbitArtwork treatment="charcoal" surface="charcoal" sizes="(min-width: 1024px) 24rem, 90vw" className="mx-auto mt-4 max-w-sm" />
             </figure>
@@ -373,6 +387,8 @@ export default function DesignLabPage() {
           </ul>
           <ProjectConstellation />
         </section>
+
+        <TactileWorkbench />
 
         <section aria-labelledby="interactions-title">
           <h2 id="interactions-title" className="font-display text-2xl tracking-tight">Interactions</h2>

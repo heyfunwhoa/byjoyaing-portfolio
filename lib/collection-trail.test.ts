@@ -4,10 +4,10 @@ import test from "node:test";
 import { fieldNoteTrail, workCaseTrail } from "./collection-trail.ts";
 
 test("Work and Side Quest trails follow kind, not the /work/ URL", () => {
-  assert.deepEqual(workCaseTrail("competitive-intelligence-engine", "Competitive Intelligence Engine"), [
+  assert.deepEqual(workCaseTrail("competitive-intelligence-engine", "Competitive Field Briefs"), [
     { href: "/", label: "Home" },
     { href: "/work", label: "Work" },
-    { label: "Competitive Intelligence Engine" },
+    { label: "Competitive Field Briefs" },
   ]);
   assert.deepEqual(workCaseTrail("detector-coverage-atlas", "Secret Scanning Atlas"), [
     { href: "/", label: "Home" },
@@ -38,8 +38,10 @@ test("source guard: case templates and Field Notes guides mount the breadcrumb",
     "components/field-asset-case.tsx": "WorkCaseBreadcrumb",
     "components/editorial/editorial-article.tsx": "FieldNoteBreadcrumb",
     "app/field-notes/multithreading/page.tsx": "FieldNoteBreadcrumb",
-    "app/field-notes/enterprise-deal/page.tsx": "EditorialArticle",
+    "app/field-notes/enterprise-deal/page.tsx": "FieldNoteBreadcrumb",
     "app/field-notes/build-the-motion/page.tsx": "FieldNoteBreadcrumb",
+    "app/field-notes/close-to-handoff/page.tsx": "FieldNoteBreadcrumb",
+    "app/field-notes/ai-in-the-sales-cycle/page.tsx": "FieldNoteBreadcrumb",
     "app/field-notes/developer-workstations/page.tsx": "FieldNoteBreadcrumb",
   };
   for (const [file, token] of Object.entries(files)) {
@@ -60,7 +62,7 @@ test("homepage does not retell the Work field practice; Field Notes does not fak
   assert.match(home, /A side quest/);
   const notes = readFileSync(new URL("../app/field-notes/page.tsx", import.meta.url), "utf8");
   assert.match(notes, /id="featured"/);
-  assert.match(notes, /Exploring · Playbook outlines/);
+  assert.match(notes, /Playbook Library/);
   assert.doesNotMatch(notes, /Browse the collections/);
   assert.doesNotMatch(notes, /publicStories/);
   assert.doesNotMatch(notes, /href="\/field-notes\/strategic-account/);

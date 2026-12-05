@@ -1,5 +1,27 @@
 # Component adoption
 
+## Portfolio navigation and feedback cues (proposed)
+
+Side Quests pairs Lucide file, play and external-link icons with destination-specific actions. Interactive cards jump to the existing guided example disclosure. Academy reuses its path order, named lesson navigation and session review state. The practice mission uses a check for its existing passed-check result. Experience reuses its timeline rail and applies role, company and dates in the same order. Contact keeps its existing live status region and pairs the written result with a success or error icon. All status and action icons are supplementary to visible text.
+
+## Work story cues (proposed)
+
+Work reuses its three Radix disclosure cards and existing Lucide symbols. Each card uses one evidence label. The expanded story uses the existing responsibility text under My role and the existing evidence under What changed. The section remains in the same reading order and uses the existing evidence panel. Card labels wrap on phones, and the keyboard disclosure and return focus use the existing controls. Verification and preview are recorded in the adopting PR.
+
+## Field Notes and the Playbook Library (November 29, 2026, proposed)
+
+The Field Notes hub keeps three guide cards, two reading links and the walkthrough request. Its two collection links lead to one library. The library reuses the shared breadcrumb, sticky section navigation and native outline disclosure. Each of the 15 original records supplies its own title, purpose, steps and public work references. Its fragment link opens the outline directly. Old hub bookmarks forward to the library and expose an ordinary link when scripting is disabled. These changes supersede the earlier compact/full split and the sticky menu on the Field Notes hub.
+
+The guide cards pair existing Lucide outline icons with visible task labels. The library derives collection counts from the playbook records and shows the active section in the shared sticky navigation, including the collapsed mobile menu. Expanded native disclosures use a copper border and present Before, During and After in an ordered vertical sequence.
+
+## Portfolio usability and keyboard access (November 29, 2026, proposed)
+
+- Work keeps the Radix disclosure and its full-card click area. A heading now introduces each story, and a single named button announces its action. Featured Field Notes cards use a heading link with a stretched click area.
+- Field Notes and About reuse `OnThisPage`. Below 640px a native disclosure lists the section links. Enter activates the anchor and moves focus to the destination. Escape returns focus to the disclosure. Wider layouts keep the sticky link row. Case studies keep their existing navigation.
+- Builder Academy places the tab-panel role on a wrapper around the named lesson article. Contact shows its existing limits and keeps validation feedback next to the field, using the same validation rules as the endpoint.
+- The changes use existing portfolio tokens, interactions and dependencies. Browser checks cover responsive layouts, keyboard focus and reduced motion. Native screen-reader speech remains a separate manual check.
+
+
 ## Sales and marketing outlines in Field Notes (November 2026, proposed)
 
 - Owner: portfolio maintainer. Destinations: `/field-notes#sales-playbooks` and `/field-notes#marketing-playbooks`.
@@ -25,6 +47,7 @@ No new runtime dependency. Geist Sans and Geist Mono stay loaded through `next/f
 - Motion: reuses existing `.rise-in` (staggered via `riseIndex`), `.section-enter` and `.card-lift`. No new keyframes or timing tokens. Applied to About sections and cards, Work related/demo cards, Experience role entries, Projects directory/systems sections, capability related-project cards (with `.card-lift`) and Work case-study sections. Left still on purpose: page heroes, Contact (single hero + form), anything inside a `details` disclosure (AI Academy resources, Experience related systems), Design Lab and `/prototype`. The About orbit already animates its own panel changes. All gated by `prefers-reduced-motion: no-preference`; the global reduce rule removes it.
 - Keyboard: no new interactive controls. Card lift on Work cards follows existing hover/focus-within behavior.
 - Follow-up in the same PR: `Item` also adopted for `/experience` earlier-career roles (as `li` via `asChild`, existing per-role disclosure kept) and `/capabilities/[slug]` related-project cards (header/content/footer; card title corrected to h3 under the section h2; link gains the existing `.nudge-link` arrow and a screen-reader project name). `.card-lift` added to whole-card links: Side Quests "more" links, About orbit evidence links and case-study previous/next. Design Lab-only cards (`EditorialProjectCard`, `ProjectCard`) left unchanged.
+- Visual pass (later PR): sections stop sharing one boxed-card look. Experience earlier-career roles become a divided list with a years column (no `Item`, removed from the scope list). Education degrees render open, without boxes; certifications sit together on one `--surface-sage` panel. Capability project cards stay boxed because they are links: the whole card is clickable via the link's `::after`, with hairline-divided label, body and footer rows and a copper rule on the "I built…" line.
 - Rollback: revert the PR. The old inline education list returns from `app/about/page.tsx`.
 
 ## Standards already in the site
@@ -622,3 +645,40 @@ Follow-up: theme bars now act as 44px review buttons opening the existing decisi
 The homepage adapts the Build the Motion guide’s ordered phases into a static sequence and highlights the first hiring decision. Both pages use `lib/field-notes/sales-motion.ts`. The homepage link continues to the full Field Note. The stages stack on phones and sit side by side from the small breakpoint.
 
 A Key’s Day uses the existing `ProjectEvidence` and `ProjectPreview` slots. The preview paraphrases the public case study’s fictional Detect and Verify steps in selectable text. It needs no image download, external lesson access or interaction. Builder Academy uses the existing lesson anchor with a decorative down arrow. The source material, verification results and release state are recorded in the implementation PR.
+
+## Field Notes discovery and coaching
+
+The discovery notebook pairs a numbered contents list with keyboard-operable tabs and a ruled writing area. A native disclosure holds the index on phones. The accepted Field Notes notebook uses its original local stylesheet and embedded-font licenses. The coaching page uses the portfolio breadcrumb, page shell, editorial headings and native disclosure. Both entries use the same fictional buyer. The coaching handoff opens a separate tab and uses a fixed public address. Call text stays in the open document until the visitor copies or downloads it.
+
+## Field Notes index and Playbook Library
+
+The index starts with the seller’s notebook and the manager’s coaching exercise for the same fictional call. Three task-based guide cards follow. The Playbook Library holds the sales and marketing outlines and both planning calculators. More published reading and professional work follow the library links on the index.
+
+Adapted the Field Notes portion of PR #386 for the current notebook and coaching routes. The index uses the collection illustration, existing color tokens, a paired mobile-first panel and native links. The library uses the existing section menu and native disclosures. Each outline has a shareable fragment. Legacy fragments on the index forward to the library and expose ordinary links without JavaScript. The calculator inputs and calculations are unchanged.
+
+## Workshop automotive landing · KRU-397 (proposed)
+
+Reuse `PageMain`, `CollectionBreadcrumb` and the existing editorial card treatment for the Workshop entry and the automotive reading page. Adapt the existing Field Notes `OnThisPage` pattern for populated automotive sections and place `WorkshopExplorer` on the automotive route. The parent card uses the same car artwork as a decorative illustration. The explorer connects each numbered hotspot to a simplified component outline and a plain-language explanation. Labeled buttons provide the same selection by touch and keyboard. The reading order borrows the purpose, context and decision structure of a guide. It includes no repair procedures. The body stays in one reading column with a two-column system explainer on wide screens and stacked content on phones. Mobile section navigation uses the existing keyboard-accessible disclosure. The theme tokens and reduced-motion behavior come from the existing components. There are no remote loading or authenticated states.
+
+### Workshop car artwork provenance
+
+The shared car body uses [Innerscene’s original SUV side elevation](https://www.innerscene.com/tools/library/drawings/suv-side-cad-block-571d5198) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The source DXF was checked on December 2, 2026. SHA-256: `1047605d05d036d8d5a23184e3a69079acea2597faf1d7c0556915e88e946d88`. Its five polylines and four circles were converted to SVG geometry, scaled into the existing view box and colored with theme tokens. The source depicts a generic exterior. The four educational overlays are original approximations and do not establish a vehicle layout or service procedure.
+
+## Capabilities, Field Notes and Connect icons (shipped in #449)
+
+- **Source:** installed `lucide-react` (static outline, `aria-hidden`, `focusable="false"`, beside visible text, as on About) and the existing Keyline `ArrowUpRight`. Motion reuses the existing `.nudge-link` class and `group` hover/focus. No new dependency.
+- **Destinations:** `components/capability-icon.tsx` on `/capabilities` cards and capability detail headers; status icons and external-link arrows in `components/editorial/source-and-evidence-panel.tsx`; outline icon in `components/field-notes/playbook-outlines.tsx`; arrow nudge in `components/field-notes/next-step.tsx`; QR and download icons plus arrow nudge in `components/connection-card.tsx`.
+- **Decision:** adapt. The icons help readers scan the capability index and see each evidence block's purpose. "Illustrative model" uses the same flask as the sample-data marker. Source links now announce "(opens in a new tab)". No LinkedIn logo, because Lucide ships no brand marks.
+- **Motion:** arrow nudges only (`.nudge-link`, already off under reduced motion).
+- **Verified (dev server, Chromium):** screenshots of `/capabilities` (1280px), `/capabilities/revenue-strategy` (375px), `/field-notes/ai-in-the-sales-cycle` (1280px), `/field-notes/playbooks` (1280px) and `/connect` with the QR panel open (375px), with no horizontal overflow or page errors. Not yet checked: 768px, 200% zoom, screen reader, and the Playwright site suite.
+- **Rollback:** revert the PR.
+
+## Revenue side quest icons and motion (shipped in #448)
+
+- **Source:** installed `lucide-react`, reused as in the About interest symbols (static outline beside visible text, `aria-hidden`, `focusable="false"`). Motion copies the existing `.card-lift` timing and the `rise-in` scroll-timeline pattern in `app/globals.css`. No new dependency.
+- **Destinations:** category filter chips in `components/projects-directory.tsx`; workflow tiles in `components/gtm-revenue-system.tsx` (`/projects` and the three GTM Revenue OS profiles); new `components/sample-data-note.tsx` for synthetic figures on directory cards and the Revenue OS box.
+- **Decision:** adapt. Icons help readers scan categories and workflows; the label always carries the meaning. The sample-data label replaces repeated "fixture" prose with one consistent marker.
+- **Motion:** a 1px accent line between Revenue OS tiles draws once (420ms, scroll-linked where `animation-timeline: view()` is supported). It's a decorative pseudo-element, shown only at 768px and up, and present without animation under reduced motion. The card arrow uses the existing `.nudge-link` class, which is already off under reduced motion.
+- **Responsive:** tiles stack with no connector below 768px. Chips wrap as before; the mobile selector has no icons.
+- **Verified (dev server, Chromium):** 375px and 1280px screenshots of `/projects?category=revenue` and `/work/revenue-planning-simulator`, with no horizontal overflow or page errors, and a reduced-motion render. Not yet checked: 768px, 200% zoom, screen reader, and the Playwright site suite (`next build` can't fetch Google Fonts in the agent sandbox).
+- **Rollback:** revert the PR.

@@ -110,7 +110,7 @@ const layers = [
     nodes: [
       { title: "Product status updates", detail: "Local status only. Not a release.", state: "demo" as const,
       },
-      { title: "Release information", detail: "Planned join to Product Release Intelligence.", state: "planned" as const,
+      { title: "Release information", detail: "Planned join to Release Enablement.", state: "planned" as const,
       },
       { title: "Account owner review", detail: "Designed step. No owner inbox here.", state: "planned" as const,
       },
@@ -131,7 +131,7 @@ export function CustomerFeedbackCase() {
             <Label index="01">Product and GTM systems</Label>
           </div>
           <div>
-            <p className="text-sm font-medium text-muted">Customer Feedback Intelligence</p>
+            <p className="text-sm font-medium text-muted">Voice of the Customer</p>
             <h1 className="mt-2 font-display text-4xl leading-[1.08] tracking-tight sm:text-6xl">
               Turn customer conversations into product decisions.
             </h1>
@@ -181,11 +181,12 @@ export function CustomerFeedbackCase() {
 
       <CaseStudyContents
         sections={[
+          { id: "guided-example", label: "See the example" },
+          { id: "outcomes-title", label: "Proposed measures" },
           { id: "problem-title", label: "Problem" },
           { id: "workflow", label: "Workflow" },
           { id: "architecture", label: "Architecture" },
           { id: "design-decisions", label: "Decisions" },
-          { id: "outcomes-title", label: "Outcomes" },
         ]}
       />
 

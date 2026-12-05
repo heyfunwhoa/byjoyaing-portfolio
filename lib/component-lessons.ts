@@ -220,7 +220,7 @@ const foundations: ComponentLesson[] = [
           "A campaign screen can lead with one save or review action.",
       },
       {
-        name: "Security Market Map",
+        name: "stack atlas",
         application: "A comparison can offer one next step after the summary.",
       },
     ],
@@ -322,7 +322,7 @@ const foundations: ComponentLesson[] = [
           "Project summaries can wrap as cards inside the page column.",
       },
       {
-        name: "Security Market Map",
+        name: "stack atlas",
         application:
           "Comparison cards can line up when there is room and stack when there is not.",
       },
@@ -456,7 +456,7 @@ const components: ComponentLesson[] = [
       "Each control needs a name and a pressed or selected state. The shown panel should follow the control in reading order.",
     projects: [
       {
-        name: "Security Market Map",
+        name: "stack atlas",
         application: "Switch buyer, vendor, and evidence views.",
       },
       {
@@ -678,7 +678,7 @@ const components: ComponentLesson[] = [
       "The menu has a visible label. The selected value is also written beside it, so the choice is not only inside the closed control.",
     projects: [
       {
-        name: "Security Market Map",
+        name: "stack atlas",
         application: "Select the vendor category.",
       },
       { name: "GTM Revenue OS", application: "Choose a campaign stage." },
@@ -786,7 +786,7 @@ const components: ComponentLesson[] = [
     why: "A cover can introduce one project well. The same size for every project makes the page a wall of equal panels.",
     useCases: [
       "The one Side Quest on the homepage",
-      "A selected independent build",
+      "A selected build",
       "A professional story that needs more than a title",
     ],
     when: "One project should lead, and the reader should see the problem before the implementation.",

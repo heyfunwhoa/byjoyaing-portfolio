@@ -135,8 +135,8 @@ test("connection page rejects pageviews and all browser events", () => {
     for (const pathname of [
       "/connect",
       "/connect/",
-      "/connect/truffle",
-      "/connect/truffle/",
+      "/connect/work",
+      "/connect/work/",
     ]) {
       Object.defineProperty(globalThis, "window", {
         configurable: true,

@@ -262,3 +262,55 @@ Sources checked November 6, 2026 (America/Chicago): [MDN aria-invalid](https://d
 **Catalog stop rule:** there is now enough coverage for a first implementation cycle. Add another entry only for a demonstrated task not served by existing summaries, disclosure, context, feedback, selection, progress or data patterns. Prefer implementing and validating a small candidate before increasing inventory. Defer magnetic cursors, tilt on data cards, animated financial numbers, repeated shimmer and decorative background loops.
 
 Suggested first consumer slice: discovery validation plus confirmed copy feedback. Keep loading feedback tied to an existing request; keep workflow traces in learning/demos. Candidate status is not proof of implementation or accessibility. The visual count expectation is updated to 30; browser execution remains separate.
+
+
+## Tactile & exploratory interactions (November 30, 2026)
+
+Local prototype branch; not public or approved for production. `components/design-lab/tactile-workbench.tsx` adds native range-based comparison, sliding segmented controls, modeled automation economics, timeline scrubbing, button-driven gallery fixtures and selectable systems connections. Use existing semantic tokens in both themes and honor reduced motion. No new dependencies or private records.
+
+| Pattern / upstream reference | Intended destination | Status / gate |
+| --- | --- | --- |
+| [Aceternity Compare](https://ui.aceternity.com/components/compare) | Projects, Workshop, Design Lab | Native comparison prototype; use approved images and accessible textual differences; no hover-only controls |
+| [Aceternity Tabs](https://ui.aceternity.com/components/tabs), [React Bits](https://reactbits.dev/) Pill Nav | Field Notes, Projects, Beyond Work | **Shipped at one named call site (KRU-401):** `/projects` category filter. Native, no third-party code; see adoption record below. Field Notes and Beyond Work not adopted |
+| [shadcn Slider](https://ui.shadcn.com/docs/components/slider) | GTM scenarios and Academy | Native range prototype; units, bounds, formula and assumptions required |
+| [Magic UI](https://magicui.design/docs/components) Scroll Progress | Long Field Notes and lessons | **Shipped at named call sites (KRU-399):** the six long Field Notes guides. Native CSS, no Magic UI code; see adoption record below. Lessons not yet adopted |
+| Aceternity Timeline | Experience and personal milestones | Synthetic range scrubber prototype; do not replace chronological text |
+| React Bits Stack, Folder, Accordion Gallery | Beyond Work | Text gallery fixture only; reuse existing Embla for actual drag and approved images |
+| Magic UI Animated Beam, [React Flow](https://reactflow.dev/) | Systems and architecture | Selectable native SVG prototype; no invented connections or constant animation |
+| Magic UI Dotted Map, [React Simple Maps](https://www.react-simple-maps.io/) | Personal Atlas | Candidate; approved public destinations, licensed geometry, equivalent destination list |
+| React Bits Circular Gallery, Option Wheel, Spotlight Card, Staggered Menu | Optional experiential experiments | Candidate only; compare against native controls, avoid replacing primary navigation without evidence |
+| Aceternity Expandable Cards, Sticky Scroll Reveal; Magic UI Lens | Work, Projects, architecture stories | Candidate; reuse existing disclosures and media first; never hide essential content on scroll |
+
+No copied third-party code in this pass. References are design candidates; exact source/license and dependency checks precede adoption. Tests: keyboard range increments, comparison endpoints, selection state, calculation, scrubber, gallery navigation, connections, responsive containment, both themes and reduced motion. Use Storybook and existing browser suites; passing build alone is not usability evidence. Private Joy Index remains isolated from the public portfolio.
+
+### Expanded tactile workbench
+
+Nine additional local examples in `components/design-lab/tactile-extras.tsx`: Embla draggable gallery (synthetic slides), range window with constrained minimum/maximum, adjustable split panes, magnification lens, accessible reorder buttons, curiosity folders, radial topic selection, actual scroll-position progress, and Radix expandable story dialogs. Together with the initial six, this yields 15 demonstrations (some compare variants of the same task). Reorder is intentionally button-based, not a drag-and-drop implementation. Range window uses two native inputs rather than a multi-thumb track. Split and zoom use explicit sliders, not unrestricted drag or pinch. Radial selection uses buttons, not a rotating wheel. No claims of copied upstream source.
+
+References to compare: React Bits circular gallery, folder, stack and option wheel; Magic UI Lens, Scroll Progress and Animated Beam; Aceternity expandable cards and compare; shadcn slider, resizable, accordion and dialog; existing Embla and Radix. Reuse current primitives before dependency evaluation. Do not add redundant decorative motion. No actual map, photographs, drag-reordering, production adoption or external-source license clearance in this slice. Verify keyboard, touch, reduced motion, contrast, focus return, small-width containment and scroll bounds before release. 
+
+### Advanced tactile patterns
+
+16 further demo entries, 31 total including earlier variants. Includes Radix multi-thumb range, physical pointer split divider, HTML desktop drag sorting and lane movement (button alternative for touch), swipe stack, circular selector and option wheel variants, pointer pan and pinch/zoom, native SVG hotspots and fictional atlas fixture, manual workflow trace, explicit chapter selection, local searchable dialog, branching decision and adjustable timing/easing. Each advanced demo has Preview, Usage, Evaluation and Source inspection views. Circular gallery and option wheel share a prototype; atlas is not actual geography; chapter selection is not scroll-driven, trace is manual, command search does not navigate, and no production data is connected. References are inspiration, not copied packages. Storybook and scoped Playwright regression cases added; execution pending. Preserve prior production gate and review exact source rights before adopting external components.
+
+### Adoption record: sliding selection on the Side Quests category filter (KRU-401, December 2026)
+
+- **Pattern and source:** Design Lab "Sliding selection" (`components/design-lab/tactile-workbench.tsx`, PR #395); Aceternity Tabs and React Bits Pill Nav were references only. No third-party code, no dependency.
+- **Destination and owner:** `components/sliding-indicator.tsx` (hook plus indicator), used by the category group in `components/projects-directory.tsx` on `/projects`. Owner: Kristen Aing.
+- **Status:** shipped at that call site once the PR merges.
+- **Task:** when a reader picks a category, the change of selection is easy to follow. Decision: adapt. The indicator is measured from the selected `aria-pressed` button with fractional geometry and re-measured on chip resize and font load.
+- **Tokens and layout:** `--accent` fill, `--motion-select` (160 ms) with `--motion-ease`; follows the chip across wrapped rows. Unselected chips keep `bg-card`, so the fill passes behind them. Tablet and desktop only; phones keep the existing select.
+- **Accessibility and motion:** indicator is `aria-hidden`; selection is still `aria-pressed` plus chip text colour; keyboard behaviour unchanged. Reduced motion removes travel (global rule). Before hydration or without JavaScript the chip keeps its solid `bg-accent` style.
+- **Verification:** Playwright checks the indicator matches the selected chip within 2px before and after a change, is aria-hidden, and causes no overflow (desktop and tablet; 20/20 on repeat). Axe 0 violations on `/projects` and a filtered view at 375/768/1280, light and dark, motion on and off. Screenshots checked at 1280 light and dark. Not checked: real touch devices, 200% zoom.
+- **Rollback:** remove `<SlidingIndicator>` and the `categoryBox` class switch from `projects-directory.tsx`.
+
+### Adoption record: reading progress on long Field Notes guides (KRU-399, December 2026)
+
+- **Pattern and source:** Design Lab "Reading progression" (`components/design-lab/tactile-extras.tsx`, PR #395); Magic UI Scroll Progress was a reference only. No third-party code copied, no dependency.
+- **Destination and owner:** `components/field-notes/reading-progress.tsx`, used on `/field-notes/enterprise-deal`, `/multithreading`, `/build-the-motion`, `/close-to-handoff`, `/ai-in-the-sales-cycle` and `/developer-workstations`. Owner: Kristen Aing.
+- **Status:** shipped at those named call sites once the PR merges. Not adopted on Academy lessons.
+- **Task:** on a long guide, a reader sees how far through it they are. Decision: adapt (native CSS scroll-driven animation, matching the existing `section-enter` precedent).
+- **Tokens and layout:** `--accent` fill, 3px, fixed to the top of the viewport above the sticky header (z 45), same at phone, tablet and desktop. No layout shift; `pointer-events: none`.
+- **Accessibility and motion:** `aria-hidden`, no focus stop; decorative because position is also visible from the scrollbar and it is not a measure of understanding. Scroll-linked, not time-based. Hidden with `prefers-reduced-motion: reduce` (the global rule removes animation) and in print. Browsers without `animation-timeline: scroll()` render nothing.
+- **Verification:** unit guard (six guides only, decorative CSS, no client JavaScript); Playwright fill from about 0 to 1 on scroll, hidden with reduced motion, absent on `/field-notes`, no horizontal overflow; axe 0 violations on three guides at 375/768/1280 in light and dark, with motion on and off. Screenshots checked at 375 light and 1280 dark. Not checked: Safari and Firefox on real devices, 200% zoom.
+- **Rollback:** remove `<ReadingProgress />` from the six pages, or delete the `.reading-progress` CSS block.

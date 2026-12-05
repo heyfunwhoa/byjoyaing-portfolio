@@ -1,10 +1,11 @@
+import { contactFieldError, contactFields } from "@/lib/contact-fields";
+import { rejectIfAutomated } from "@/lib/bot-check";
 import { acceptMessageAndConfirm } from "@/lib/email-delivery";
 import {
   EMAIL_MAX,
   createResend,
   escapeHtml,
   getMailConfig,
-  isEmail,
   missingMailConfigResponse,
   rejectIfBot,
   rejectIfRateLimited,
@@ -27,6 +28,8 @@ export async function POST(request: Request) {
   const record = body as Record<string, unknown>;
   const blocked = rejectIfBot(request, record);
   if (blocked) return blocked;
+  const automated = await rejectIfAutomated();
+  if (automated) return automated;
 
   const name = typeof record.name === "string" ? record.name.trim() : "";
   const email = typeof record.email === "string" ? record.email.trim() : "";
@@ -35,26 +38,15 @@ export async function POST(request: Request) {
   const message =
     typeof record.message === "string" ? record.message.trim() : "";
 
-  if (name.length < 2 || name.length > EMAIL_MAX.name) {
-    return Response.json({ error: "Please enter your name." }, { status: 400 });
-  }
-  if (!isEmail(email) || email.length > EMAIL_MAX.email) {
-    return Response.json(
-      { error: "Please enter a valid email." },
-      { status: 400 },
-    );
+  const fields = { name, email, message };
+  for (const field of contactFields) {
+    const error = contactFieldError(field, fields[field]);
+    if (error) return Response.json({ error, field }, { status: 400 });
   }
   if (company.length > EMAIL_MAX.company) {
     return Response.json({ error: "That company name is too long." }, { status: 400 },
     );
   }
-  if (message.length < 8 || message.length > EMAIL_MAX.message) {
-    return Response.json(
-      { error: "Please write a short message." },
-      { status: 400 },
-    );
-  }
-
   const limited = rejectIfRateLimited(request, email);
   if (limited) return limited;
 
