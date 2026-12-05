@@ -1,7 +1,7 @@
 "use client";
 
-// Shared appearance control for kristenaing.com and the atlas sites (stack atlas, Secret Scanning Atlas, partner atlas).
-// Three choices like Secret Scanning Atlas: System follows the device, Light and Dark stay put. Built on next-themes.
+// Shared appearance control for kristenaing.com and the atlas sites (stack atlas, secret scanning atlas, partner atlas).
+// Three choices like secret scanning atlas: System follows the device, Light and Dark stay put. Built on next-themes.
 
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";

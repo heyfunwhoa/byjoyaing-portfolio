@@ -216,7 +216,7 @@ export const proof = [
   {
     value: "1 public catalog",
     label:
-      "Secret Scanning Atlas — public catalog you can inspect. Gray is not evaluated, never a confirmed gap.",
+      "secret scanning atlas — public catalog you can inspect. Gray is not evaluated, never a confirmed gap.",
   },
   {
     value: "1 field system",
@@ -353,7 +353,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "detector-coverage-atlas",
-    title: "Secret Scanning Atlas",
+    title: "secret scanning atlas",
     phase: "Build",
     careerSignal: "Product Strategy, Technical Product Management, Product GTM",
     status: "prototype",

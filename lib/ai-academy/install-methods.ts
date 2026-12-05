@@ -252,13 +252,13 @@ export const installGlossary: readonly GlossaryTerm[] = [
   { term: "Checksum and cosign", meaning: "A checksum is a fingerprint of a download. cosign checks that the fingerprint was signed by the project, so you know the file wasn't swapped." },
 ];
 
-// Kristen's Secret Scanning Atlas keeps an evidence-tagged version of this guide. Its
+// Kristen's secret scanning atlas keeps an evidence-tagged version of this guide. Its
 // commands are copied from TruffleHog's README at the commit Atlas tracks, so
 // it is the copy to trust if TruffleHog changes how it installs.
 export const atlasInstallGuide = {
   url: "https://secrets.kristenaing.com/how-it-works#install",
-  label: "Secret Scanning Atlas install guide",
-  text: "Want every step linked to TruffleHog's own code? The Secret Scanning Atlas keeps an evidence-tagged version, with commands copied from TruffleHog's README.",
+  label: "secret scanning atlas install guide",
+  text: "Want every step linked to TruffleHog's own code? The secret scanning atlas keeps an evidence-tagged version, with commands copied from TruffleHog's README.",
 } as const;
 
 export function findInstallMethod(id: InstallMethodId): InstallMethod {
