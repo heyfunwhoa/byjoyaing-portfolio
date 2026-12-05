@@ -276,7 +276,7 @@ Local prototype branch; not public or approved for production. `components/desig
 | [Magic UI](https://magicui.design/docs/components) Scroll Progress | Long Field Notes and lessons | **Shipped at named call sites (KRU-399):** the six long Field Notes guides. Native CSS, no Magic UI code; see adoption record below. Lessons not yet adopted |
 | Aceternity Timeline | Experience and personal milestones | Synthetic range scrubber prototype; do not replace chronological text |
 | React Bits Stack, Folder, Accordion Gallery | Beyond Work | Text gallery fixture only; reuse existing Embla for actual drag and approved images |
-| Magic UI Animated Beam, [React Flow](https://reactflow.dev/) | Systems and architecture | Selectable native SVG prototype; no invented connections or constant animation |
+| Magic UI Animated Beam, [React Flow](https://reactflow.dev/) | Systems and architecture | **Shipped at one named call site (KRU-402):** evidence pipeline map on `/work/account-intelligence`, from real code with a source-checking test. Native, no React Flow; see adoption record below |
 | Magic UI Dotted Map, [React Simple Maps](https://www.react-simple-maps.io/) | Personal Atlas | Candidate; approved public destinations, licensed geometry, equivalent destination list |
 | React Bits Circular Gallery, Option Wheel, Spotlight Card, Staggered Menu | Optional experiential experiments | Candidate only; compare against native controls, avoid replacing primary navigation without evidence |
 | Aceternity Expandable Cards, Sticky Scroll Reveal; Magic UI Lens | Work, Projects, architecture stories | Candidate; reuse existing disclosures and media first; never hide essential content on scroll |
@@ -305,6 +305,18 @@ References to compare: React Bits circular gallery, folder, stack and option whe
 - **Notes:** each place can carry the owner's own note (`story`), shown when selected. None are published yet; a test fails if one appears without being added deliberately.
 - **Suggest a place:** a button links to `/contact?suggest=place`, which pre-fills the existing contact form with a fixed starter. Only that known key resolves; nothing from the URL is echoed. Suggestions arrive privately by the existing email path; nothing is stored or shown publicly.
 - **Rollback:** delete `app/about/atlas`, `public/atlas`, the About card and the sitemap entry; the contact `suggest` parameter is inert without the link.
+
+### Adoption record: selectable evidence pipeline map (KRU-402, December 2026)
+
+- **Pattern and source:** Design Lab "Systems connections" (`components/design-lab/tactile-workbench.tsx`, PR #395); Magic UI Animated Beam and React Flow were references only. No third-party code, no dependency.
+- **Destination and owner:** `components/evidence-pipeline-map.tsx` with data in `lib/account-signal/map.ts`, inside "How evidence review works" on `/work/account-intelligence`. Owner: Kristen Aing.
+- **Status:** shipped at that call site once the PR merges.
+- **Task:** a reader clicks a part of the pipeline and sees what it does, where it leads and the code behind it. Decision: adapt, as a numbered button row plus outcome chips and a detail panel rather than a free-form graph, because the pipeline is linear with branches.
+- **Real connections only:** each step names its file and function; `lib/account-signal/map.test.ts` fails if a named export disappears, a link points nowhere, or the pipeline call order changes.
+- **Tokens and layout:** selected step uses the `--accent` fill; next steps and outcomes get a dashed accent outline (shape, not colour alone). Seven columns on desktop, two on tablet, one on phones.
+- **Accessibility and motion:** native buttons with `aria-pressed`; the detail panel is a polite live region; source link is a 44px target. Only selection colours transition (`--motion-select`); reduced motion removes that. No constant animation.
+- **Verification:** Playwright (desktop, tablet, phone) selects a step by keyboard and checks pressed state, outlined next steps and outcomes, panel heading and source link, and no overflow. Axe 0 violations at 375/768/1280, light and dark, motion on and off. Screenshots checked at 1280 light and dark and 375 light. Not checked: real touch devices, 200% zoom, screen-reader announcement wording.
+- **Rollback:** remove `<EvidencePipelineMap />` from `components/account-intelligence-case.tsx`.
 
 ### Adoption record: sliding selection on the Side Quests category filter (KRU-401, December 2026)
 

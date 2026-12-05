@@ -579,6 +579,14 @@ html.dark .orbit-art-dark { display: block; }
 .atlas-marker { fill: var(--accent); stroke: var(--card); stroke-width: 1.25; cursor: pointer; }
 .atlas-ring { display: none; fill: none; stroke: var(--foreground); stroke-width: 1.25; }
 
+/* Selectable evidence pipeline map (KRU-402). Selection styling only; no constant motion. */
+.pipeline-node {
+  transition:
+    background-color var(--motion-select) var(--motion-ease),
+    border-color var(--motion-select) var(--motion-ease),
+    color var(--motion-select) var(--motion-ease);
+}
+
 /* Atlas family marks (components/atlas-marks.tsx). Values come from each atlas repo's
    own tokens (converted from oklch to hex) so the marks match their sites in light and dark mode. */
 .atlas-mark {
