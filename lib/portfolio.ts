@@ -1024,11 +1024,9 @@ export const projects: Project[] = [
     careerSignal: "Partner Strategy, Ecosystem GTM, Strategic Programs",
     status: "designed",
     problem: {
-      summary:
-        "Partners send account lists in inconsistent formats. Domain is often missing even though it is the matching key — so ownership, whitespace, and conflicts stay invisible.",
-      why: "There is no reliable view of who owns what across partners and the internal book, or which unclaimed accounts are worth pursuing.",
-      without:
-        "Co-sell stays goodwill. Conflicts have no partner context. Whitespace is not scored.",
+      summary: "Partners send account lists in different formats, often without the domain that matches them, so ownership, whitespace, and conflicts stay hidden.",
+      why: "No one can see who owns what across partners and the internal book, or which unclaimed accounts are worth chasing.",
+      without: "Co-sell runs on goodwill, conflicts lack partner context, and whitespace goes unscored.",
     },
     users: {
       primary:
@@ -1222,54 +1220,46 @@ export const projects: Project[] = [
     careerSignal: "Revenue Operations, GTM Systems",
     status: "prototype",
     problem: {
-      summary:
-        "An ending ARR target does not say whether the company gets there by keeping the book, expanding it, or hiring.",
-      why: "Hiring dates and pipeline targets never meet the bridge when retention, expansion, and new business stay in separate plans.",
-      without:
-        "The team debates a single ending number and cannot see which lever is supposed to produce it.",
+      summary: "An ending ARR target doesn't say whether you get there by keeping the book, expanding it, or hiring.",
+      why: "Retention, expansion, and new business live in separate plans, so hiring dates and pipeline targets never meet.",
+      without: "The team debates one ending number without knowing which lever should produce it.",
     },
     users: {
       primary: "CRO or RevOps leader editing the plan",
       secondary: "Finance partner checking that December matches the annual bridge",
       job: "Tell whether a target is a retention plan, an expansion plan, or a new-logo capacity plan.",
     },
-    evidence:
-      "Synthetic default book: $10M opening ARR, 95% GRR, $1M expansion, $20M ending target. Required new ARR is what remains after retention and expansion. On that fixture, GRR retains $9.5M and the residual new-business requirement is $9.5M. These are planning assumptions, not a result.",
+    evidence: "Synthetic book: $10M opening ARR, 95% GRR, $1M expansion, $20M target. These are planning assumptions, not results.",
     goals: [
       "Show required new ARR after retention and expansion.",
-      "Convert quota and attainment into productive ARR per ramped AE.",
-      "Turn the new-ARR residual into pipeline dollars from win rate, shifted back by the sales cycle.",
+      "Turn that residual into ramped AE capacity and pipeline, shifted back by the sales cycle.",
     ],
     nonGoals: [
       "A forecast of a real company.",
-      "Letting capacity or hiring rewrite GRR or expansion.",
-      "Using a language model to calculate the outputs.",
+      "A language model calculating the outputs.",
     ],
     mvp: {
-      version:
-        "One editable planning year. Assumptions, ARR bridge, capacity, ramp, pipeline, monthly and quarterly views, saved scenarios, and export to Markdown, CSV, or JSON.",
+      version: "One editable planning year: assumptions, ARR bridge, capacity, ramp, pipeline, saved scenarios, and export.",
       question: "If required new ARR is already zero, does the plan stop recommending more AEs?",
     },
     workflow: [
       "Enter assumptions",
       "Read the bridge",
-      "See ramped capacity and the hiring calendar",
-      "Shift pipeline creation back by the sales cycle",
-      "Save or compare a scenario",
+      "Check capacity and hiring",
+      "Time the pipeline",
+      "Save a scenario",
     ],
     systemPlain: [
       "Assumptions",
-      "Validation",
       "ARR bridge",
-      "Capacity and ramp",
+      "Capacity",
       "Pipeline",
-      "Monthly plan",
     ],
     systemTechnical: [
       "Next.js",
       "TypeScript",
-      "Deterministic formulas with unit tests",
-      "Scenario rows in Postgres",
+      "Unit-tested formulas",
+      "Scenarios in Postgres",
     ],
     dataModel: [
       "Planning assumptions",
@@ -1278,24 +1268,23 @@ export const projects: Project[] = [
       "Saved scenario",
     ],
     metrics: {
-      operational: ["Every major output recomputes from a named formula"],
+      operational: [
+        "Every output recomputes from a named formula",
+      ],
       behavioral: ["Scenarios saved and compared"],
       business: [
         "Hypothesis: the hiring date and the pipeline number come from the same bridge",
       ],
     },
-    hypothesis:
-      "A plan a person can recompute changes the hiring date and the pipeline number together. No claim that a team performed.",
+    hypothesis: "A plan someone can recompute moves the hiring date and the pipeline number together.",
     tradeoffs: [
-      "Straight-line monthly churn, so the year reconciles and seasonality is ignored.",
-      "Linear ramp. Real ramps are lumpy.",
-      "Expansion is a dollar input, so the model does not loop.",
-      "Win rate is the rate on opportunities created, not coverage on a live open-pipeline snapshot.",
+      "Straight-line churn, so the year reconciles and seasonality is ignored.",
+      "Linear ramp, though real ramps are lumpy.",
+      "Win rate is on opportunities created, not an open-pipeline snapshot.",
     ],
-    prototype:
-      "Implementation: gtm-revenue-os. In-year new logos do not churn inside the planning year, so December matches the annual bridge. Gross retention above 100% is rejected.",
+    prototype: "Built in gtm-revenue-os. December matches the annual bridge, and GRR above 100% is rejected.",
     next: [
-      "The operating plan can already copy AE count, quota, attainment, ramp, and ending target into this model. That copy changes planned capacity only.",
+      "Keep the roster copy to planned capacity, never bookings.",
     ],
     businessValue: [
       "The residual is visible: retention, expansion, or new business",
@@ -1310,51 +1299,45 @@ export const projects: Project[] = [
     careerSignal: "Revenue Operations, Analytics",
     status: "prototype",
     problem: {
-      summary:
-        "Pipeline reviews read the current stage, so win rate and sales cycle describe the snapshot instead of the history.",
-      why: "The current stage column is a convenience. Historical win rate and cycle have to come from the stage transition that closed the deal.",
-      without:
-        "A lost deal whose current stage was edited still counts as open, and the pipeline requirement moves with it.",
+      summary: "Pipeline reviews read the current stage, so win rate and cycle describe today's snapshot, not history.",
+      why: "Historical win rate and cycle have to come from the stage change that closed the deal.",
+      without: "A lost deal with an edited stage still counts as open, and the pipeline requirement moves with it.",
     },
     users: {
       primary: "CRO or sales director in a pipeline review",
       secondary: "RevOps checking a forecast submission against bookings",
       job: "Read pipeline health from stage history, then compare the plan with bookings and what is still required.",
     },
-    evidence:
-      "Synthetic book for the same fictional company: accounts, contacts, reps, territories, opportunities, stage history, activities, targets, and forecast submissions. One seeded loss still shows Negotiation on the opportunity row, so a win rate taken from the current stage would be wrong.",
+    evidence: "A synthetic book for the same fictional company. One seeded loss still shows Negotiation, so a current-stage win rate would be wrong.",
     goals: [
-      "Report pipeline by stage, territory, and rep from Postgres.",
-      "Calculate win rate and sales cycle from the history row that closed the deal.",
-      "Compare planned new ARR, actual bookings, the latest forecast commit, and pipeline still required.",
+      "Report pipeline by stage, territory, and rep.",
+      "Take win rate and cycle from the close.",
+      "Compare plan, bookings, forecast commit, and pipeline still required.",
     ],
     nonGoals: [
-      "Treating account potential as pipeline or bookings.",
-      "Calculating history from opportunities.stage.",
-      "Presenting the seeded attainment as a measured result.",
+      "Counting account potential as pipeline.",
+      "Calculating history from the current stage.",
     ],
     mvp: {
-      version:
-        "Dashboard with date, territory, rep, segment, and stage filters. The stage filter does not rewrite historical win rate. Moving an open stage leaves the historical win rate unchanged.",
+      version: "A dashboard filtered by date, territory, rep, segment, and stage. Moving an open deal's stage leaves historical win rate unchanged.",
       question:
         "Does the required-pipeline number change when win rate is taken from closes instead of the current stage?",
     },
     workflow: [
-      "Choose the window and the cut",
-      "Resolve each opportunity's stage as of that date",
-      "Read coverage, win rate, cycle, aging, slippage, and attainment",
-      "Compare the plan with bookings and the forecast commit",
+      "Pick the window",
+      "Resolve each deal's stage on that date",
+      "Read coverage, win rate, cycle, and slippage",
+      "Compare the plan with bookings",
     ],
     systemPlain: [
       "Filters",
       "Stage as of a date",
-      "Metric queries",
-      "Plan versus execution",
+      "Metrics",
+      "Plan vs. execution",
     ],
     systemTechnical: [
       "Next.js",
       "PostgreSQL",
-      "SQL in lib/intelligence/sql.ts",
       "Stage history as the source of truth",
     ],
     dataModel: [
@@ -1370,23 +1353,20 @@ export const projects: Project[] = [
     ],
     metrics: {
       operational: [
-        "Win rate and cycle cite the close event",
-        "Queries are explained on the SQL lesson in the app",
+        "Win rate and cycle cite the close",
       ],
       behavioral: ["Filters used in a review"],
       business: [
-        "Hypothesis: the gap that matters is planned versus booked versus still required",
+        "Hypothesis: the gap that matters is planned vs. booked vs. still required",
       ],
     },
-    hypothesis:
-      "A win rate taken from the close event changes the pipeline a team thinks it still needs. The seeded book is a fixture.",
+    hypothesis: "Taking win rate from the close changes how much pipeline a team thinks it still needs.",
     tradeoffs: [
-      "A stage-history table costs writes on every move. Reporting off the current stage would be shorter and wrong.",
+      "Stage history costs a write on every move. Reading the current stage is shorter, and wrong.",
     ],
-    prototype:
-      "Implementation: gtm-revenue-os. Account potential is excluded from the plan-versus-execution comparison.",
+    prototype: "Built in gtm-revenue-os. Account potential stays out of plan vs. execution.",
     next: [
-      "When a CRM sync arrives, keep stage history as the source of truth. Do not backfill win rate from the latest stage.",
+      "A CRM sync.",
     ],
     businessValue: [
       "Open pipeline, historical win rate, and cycle can be read from the same book",
@@ -1401,54 +1381,49 @@ export const projects: Project[] = [
     careerSignal: "GTM Systems, Revenue Operations",
     status: "prototype",
     problem: {
-      summary:
-        "Territory potential and AE headcount get narrated as revenue before anyone has booked it.",
-      why: "The operating model and the revenue model live in different files, so coverage math and capacity math never meet.",
-      without:
-        "Unassigned potential gets added to the forecast, and a hiring scenario is read as bookings.",
+      summary: "Territory potential and AE headcount get described as revenue before anything is booked.",
+      why: "The operating model and the revenue model live in different files, so coverage and capacity math never meet.",
+      without: "Unassigned potential lands in the forecast, and a hiring scenario reads as bookings.",
     },
     users: {
       primary: "CRO or GTM strategy lead scaling a plan from $10M to $25M ARR",
       secondary: "A manager assigning accounts to territories",
       job: "See whether the plan is a coverage plan or a capacity plan, and keep potential out of bookings.",
     },
-    evidence:
-      "Same fictional company. Seeded ICP criteria, territories, accounts, and two scenarios: the current synthetic roster, and an illustrative scale case toward $25M ARR. The $25M view is capacity math, not an outcome the company achieved.",
+    evidence: "Same fictional company: seeded ICP criteria, territories, accounts, and two scenarios, including an illustrative path to $25M ARR.",
     goals: [
       "Suggest ICP fit from stored criteria.",
-      "Show territory coverage, unassigned accounts, and potential as an estimate.",
-      "Push AE count, quota, attainment, ramp, and ending target into the revenue planner without creating bookings.",
+      "Show coverage and unassigned potential as estimates.",
+      "Send the roster to the planner without creating bookings.",
     ],
     nonGoals: [
-      "Assuming territory potential converts to ARR.",
-      "Claiming this company reached $25M.",
+      "Treating potential as ARR.",
       "CRM writeback.",
     ],
     mvp: {
-      version:
-        "Create a territory, assign an account, read unassigned potential, compare headcount scenarios, and apply the roster to the planner. SDR:AE and SE:AE ratios and partner-sourced pipeline are coverage, not revenue.",
+      version: "Create a territory, assign accounts, compare headcount scenarios, and send the roster to the planner. Ratios and partner-sourced pipeline count as coverage, not revenue.",
       question:
         "When AE headcount changes, does planned capacity change while bookings stay still?",
     },
     workflow: [
       "Set ICP criteria",
-      "Assign territory and owner",
-      "Read coverage and ratios",
-      "Push the roster into the revenue plan",
-      "Review the $10M to $25M case",
+      "Assign territories",
+      "Read coverage",
+      "Send the roster to the planner",
+      "Review the $25M case",
     ],
     systemPlain: [
       "ICP",
-      "Territory assignment",
+      "Territories",
       "Capacity",
-      "Coverage ratios",
+      "Coverage",
       "Planning bridge",
     ],
     systemTechnical: [
       "Next.js",
       "PostgreSQL",
-      "Same capacity formulas as the revenue planner",
-      "Reviewed-account intake at /data",
+      "Shared capacity formulas",
+      "Reviewed-account intake",
     ],
     dataModel: [
       "ICP criteria",
@@ -1461,26 +1436,23 @@ export const projects: Project[] = [
     ],
     metrics: {
       operational: [
-        "An accepted review creates an unassigned account and no opportunity",
-        "A rejected review leaves the account book unchanged",
+        "An accepted review adds an unassigned account, not an opportunity",
       ],
-      behavioral: ["Territories assigned", "Roster applied to the planner"],
+      behavioral: [
+        "Roster applied to the planner",
+      ],
       business: [
-        "Hypothesis: separating capacity, coverage, and potential stops a hiring plan from being read as a bookings result",
+        "Hypothesis: separating capacity, coverage, and potential keeps a hiring plan from reading as bookings",
       ],
     },
-    hypothesis:
-      "Headcount changes capacity. It does not create bookings. Potential on an account stays an estimate.",
+    hypothesis: "Headcount changes capacity, not bookings. Potential stays an estimate.",
     tradeoffs: [
-      "Suggested ICP fit is a rule on stored criteria, not a model score.",
-      "Human assignment stays separate from intake.",
-      "The research feed and this revenue database stay separate so either can be down.",
+      "ICP fit is a rule on stored criteria, not a model score.",
+      "The research feed and the revenue database stay separate.",
     ],
-    prototype:
-      "Implementation: gtm-revenue-os. Accepting Larkspur Regional Health, a synthetic review, creates an unassigned account with $380,000 potential and does not insert an opportunity.",
+    prototype: "Built in gtm-revenue-os. Accepting a synthetic review adds an unassigned account with estimated potential and no opportunity.",
     next: [
-      "Receive only reviewed accounts that include a source note.",
-      "Leave live signal polling and sequencer push on the Account Signals design.",
+      "Live signal polling stays with Account Signals.",
     ],
     businessValue: [
       "Unassigned potential stays visible and unlabeled as pipeline",

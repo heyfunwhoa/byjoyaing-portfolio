@@ -71,7 +71,7 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
             >
               <div
                 data-state={active === id ? "open" : "closed"}
-                className={`${styles.card} relative flex h-full min-h-60 w-full flex-col rounded-2xl border p-5 text-left sm:min-h-72 sm:p-7 ${index === 0 ? "border-foreground bg-foreground text-background" : "border-border bg-card text-foreground"}`}
+                className={`${styles.card} relative flex h-full min-h-60 w-full flex-col rounded-2xl border p-5 text-left sm:min-h-72 sm:p-7 ${index === 0 ? `${styles.lead} border-foreground bg-foreground text-background` : "border-border bg-card text-foreground"}`}
               >
                 <span
                   aria-hidden="true"
@@ -84,7 +84,7 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
                 >
                   {title}
                 </h3>
-                <p className={`mt-2 text-sm font-semibold ${index === 0 ? "text-surface-clay" : "text-muted"}`}>
+                <p className={`mt-2 text-sm font-semibold ${index === 0 ? `${styles.leadAccent} text-surface-clay` : "text-muted"}`}>
                   {evidenceLabel}
                 </p>
                 <span className="mt-3 max-w-md text-sm leading-6">
@@ -100,7 +100,7 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
                     <span>{active === id ? "Close story" : "Read story"}<span className="sr-only"> for {title}</span></span>
                     <ChevronDown
                       aria-hidden="true"
-                      className={`${styles.chevron} size-5 shrink-0 ${index === 0 ? "text-surface-clay" : "text-accent"} ${active === id ? "rotate-180" : ""}`}
+                      className={`${styles.chevron} size-5 shrink-0 ${index === 0 ? `${styles.leadAccent} text-surface-clay` : "text-accent"} ${active === id ? "rotate-180" : ""}`}
                     />
                   </button>
                 </Collapsible.Trigger>
