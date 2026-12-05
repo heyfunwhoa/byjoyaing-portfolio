@@ -1,23 +1,20 @@
-import Image from "next/image";
 import { completePageMetadata } from "@/lib/page-metadata";
 import { riseIndex } from "@/lib/motion";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { FeaturedSideQuestStrip } from "@/components/featured-side-quest-strip";
-import { BuildNotes } from "@/components/tools-map";
 import { PageMain } from "@/components/page-main";
 import { featuredSideQuestSlides } from "@/lib/featured-work";
 import { academyEntry } from "@/lib/project-presentation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
 
 export const metadata: Metadata = completePageMetadata(
   {
     alternates: { canonical: "/side-quests" },
     openGraph: { url: "/side-quests" },
-    title: "Side Quests: Independent Projects",
+    title: "Side Quests: Projects and Builds",
     description:
-      "Independent projects and learning experiences Kristen Aing built on her own time, including Builder Academy. Each one leads with the problem, the contribution and a next step. None are employer deployments.",
+      "Projects and learning experiences Kristen Aing builds on her own time, including Builder Academy. Each one leads with the problem and a next step. None are employer deployments.",
   },
   "/side-quests",
 );
@@ -56,16 +53,16 @@ export default function SideQuestsPage() {
             Curiosity, put to work.
           </h1>
           <p className="mt-4 max-w-2xl leading-7 text-muted">
-            Independent projects and learning experiences, built on my own time
-            around cybersecurity and go-to-market problems. None of them are
-            employer deployments; professional contributions are in{" "}
+            Projects I build on my own time around cybersecurity and
+            go-to-market problems. They aren&apos;t employer deployments; my
+            professional work is in{" "}
             <Link
               href="/work"
               className="font-semibold text-accent underline underline-offset-4"
             >
               Work
             </Link>
-            . Builder Academy holds the deeper lessons.
+            .
           </p>
         </div>
       </section>
@@ -81,9 +78,7 @@ export default function SideQuestsPage() {
           Selected examples
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-          Start with an account conversation, a source-backed coverage
-          comparison, or a short interactive lesson. The project directory below
-          lists every project.
+          Three good places to start.
         </p>
         <FeaturedSideQuestStrip slides={featuredSideQuestSlides()} />
       </section>
@@ -92,32 +87,25 @@ export default function SideQuestsPage() {
         aria-labelledby="academy-entry-title"
         className="border-b border-border py-12"
       >
-        <p className="editorial-eyebrow text-accent">Learning experiences</p>
-        <h2 id="academy-entry-title" className="mt-2 font-display text-3xl">
-          Builder Academy
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          {academyEntry.summary}
-        </p>
-        <Link
-          href="/builder-academy"
-          className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
-        >
-          Open Builder Academy
-        </Link>
-      </section>
-
-      <section
-        id="how-its-built"
-        aria-labelledby="how-its-built-title"
-        className="scroll-mt-24 border-b border-border py-12"
-      >
-        <p className="editorial-eyebrow text-accent">Behind the builds</p>
-        <h2 id="how-its-built-title" className="mt-2 font-display text-3xl">
-          How I build
-        </h2>
-        <div className="mt-6">
-          <BuildNotes />
+        <div className="flex items-start gap-5">
+          <span aria-hidden="true" className="art-nudge hidden w-16 shrink-0 sm:block">
+            <OrbitStudyIllustration variant="academy" />
+          </span>
+          <div>
+            <p className="editorial-eyebrow text-accent">Learning experiences</p>
+            <h2 id="academy-entry-title" className="mt-2 font-display text-3xl">
+              Builder Academy
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+              {academyEntry.summary}
+            </p>
+            <Link
+              href="/builder-academy"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
+            >
+              Open Builder Academy
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -130,8 +118,8 @@ export default function SideQuestsPage() {
           All side quests
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          The directory lists every project with its status, sample, and limits.
-          Not all of them are active priorities.
+          Every project, with its status and limits. Pick a focus or see them
+          all.
         </p>
         <nav
           aria-label="Explore projects by focus"
@@ -162,69 +150,14 @@ export default function SideQuestsPage() {
             href="/projects#directory"
             className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
           >
-            Explore the full directory →
+            Browse all side quests →
           </Link>
           <Link
             href="/capabilities"
             className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
           >
-            Browse side quests by skill →
+            Browse by skill →
           </Link>
-          <a
-            href="https://github.com/heyfunwhoa/security-market-map"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative inline-flex min-h-11 items-center gap-2 text-accent underline underline-offset-4"
-          >
-            <span aria-hidden="true" className="inline-flex w-5 shrink-0">
-              <Image
-                src="/brand/logos/stack-atlas-mark.svg"
-                alt=""
-                width={20}
-                height={20}
-                unoptimized
-                className="page-art-light h-5 w-5"
-              />
-              <Image
-                src="/brand/logos/stack-atlas-mark-dark.svg"
-                alt=""
-                width={20}
-                height={20}
-                unoptimized
-                className="page-art-dark h-5 w-5"
-              />
-            </span>
-            <span>
-              View stack atlas source on GitHub
-              <span className="block text-xs font-normal text-muted no-underline">
-                Security and engineering, mapped with sources
-              </span>
-              <span className="sr-only"> (opens in a new tab)</span>
-            </span>
-            <ExternalLink
-              size={16}
-              className="shrink-0"
-              aria-hidden="true"
-              focusable="false"
-            />
-          </a>
-          <a
-            href="https://github.com/heyfunwhoa/technical-docs-platform"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative inline-flex min-h-11 items-center gap-2 text-accent underline underline-offset-4"
-          >
-            <span>
-              View Technical Documentation Foundation source on GitHub
-              <span className="sr-only"> (opens in a new tab)</span>
-            </span>
-            <ExternalLink
-              size={16}
-              className="shrink-0"
-              aria-hidden="true"
-              focusable="false"
-            />
-          </a>
         </div>
       </section>
     </PageMain>

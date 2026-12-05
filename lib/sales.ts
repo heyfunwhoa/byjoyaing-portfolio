@@ -210,28 +210,21 @@ const salesProfiles: Array<Omit<SalesProfile, keyof CapabilityFacts>> = [
   {
     slug: "partner-gtm-engine",
     useCase: "workflow",
-    salesQuestion:
-      "Which accounts does this partner actually share with me, who owns them, and where is the whitespace — once the spreadsheets disagree?",
-    userMoment:
-      "A rep or channel manager reading a partner list before a joint-account conversation.",
-    intake:
-      "Partner spreadsheets with different columns. Domain is the match key. If the domain is missing, I want a search plus a human review, not a guess from memory.",
-    produces:
-      "An ownership class — only us, one partner, a conflict, or unclaimed — a whitespace rank, and an export that partner can see of their own accounts.",
+    salesQuestion: "Which accounts does this partner really share with me, who owns them, and where's the whitespace?",
+    userMoment: "A rep or channel manager reading a partner list before a joint-account call.",
+    intake: "Partner spreadsheets with different columns, matched on domain. A missing domain gets a search and a human review, not a guess.",
+    produces: "An ownership class (only us, one partner, conflict, or unclaimed), a whitespace rank, and a partner-safe export.",
     decision:
       "Whether to co-sell, resolve a conflict, or leave the account alone until the domain is confirmed.",
-    myRole:
-      "At Metadot I was the global channel account manager and helped stand up a channel program. This engine is the system I would want for that motion.",
-    maturityDetail:
-      "Designed. The Metadot channel program is history from that job. It is not usage of this design.",
+    myRole: "At Metadot I was the global channel account manager and helped stand up a channel program. This is the system I'd want for that motion.",
+    maturityDetail: "Designed. The Metadot program is past work, not usage of this design.",
     fieldAsset:
       "The Metadot channel motion, and the judgment that came from matching partner lists by hand.",
-    proposedSoftware:
-      "Documented workflow for domain matching, partner overlap, conflict review and scored whitespace.",
+    proposedSoftware: "Domain matching, partner overlap, conflict review, and scored whitespace.",
     links: [],
     result: {
       kind: "to-test",
-      text: "Metric to test: a partner sheet with a missing domain is either matched to a cited source or left in human review, and a conflict view names who to call.",
+      text: "Metric to test: a sheet with a missing domain gets a cited match or stays in human review, and the conflict view names who to call.",
     },
     related: ["account-intelligence"],
   },
@@ -338,24 +331,18 @@ const salesProfiles: Array<Omit<SalesProfile, keyof CapabilityFacts>> = [
     useCase: "workflow",
     salesQuestion:
       "Is this ending ARR a retention plan, an expansion plan, or a new-logo capacity plan?",
-    userMoment:
-      "A CRO or RevOps lead editing one planning year for the fictional company Northline Security.",
-    intake:
-      "Opening ARR, gross retention, expansion dollars, an ending target, quota, attainment, ramp, and a hiring calendar. Every dollar is a synthetic fixture.",
-    produces:
-      "Required new ARR after retention and expansion, productive ARR per ramped AE, and pipeline dollars shifted back by the sales cycle.",
-    decision:
-      "Whether the residual is already covered, or the plan still needs capacity and pipeline.",
-    myRole:
-      "I built the planner in gtm-revenue-os. It is not a plan I ran at Truffle, Rapid7, Forcepoint, or Darktrace.",
-    maturityDetail:
-      "A separate application with tested planning formulas. This page explains the workflow.",
+    userMoment: "A CRO or RevOps lead editing one planning year for a fictional company.",
+    intake: "ARR, retention, expansion, target, quota, attainment, ramp, and hiring dates. All synthetic.",
+    produces: "Required new ARR, productive ARR per ramped AE, and pipeline timed to the sales cycle.",
+    decision: "Whether the residual is covered, or the plan still needs capacity and pipeline.",
+    myRole: "I built the planner in gtm-revenue-os. It isn't a plan I ran at an employer.",
+    maturityDetail: "A separate app with tested formulas.",
     fieldAsset: null,
     proposedSoftware: null,
     links: [],
     result: {
       kind: "to-test",
-      text: "On the default fixture, GRR retains $9.5M and the residual new-business requirement is $9.5M. That is a planning assumption, not a result.",
+      text: "On the default fixture, retention keeps $9.5M and $9.5M has to come from new business. An assumption, not a result.",
     },
     related: ["gtm-operating-plan", "revenue-intelligence"],
   },
@@ -364,24 +351,18 @@ const salesProfiles: Array<Omit<SalesProfile, keyof CapabilityFacts>> = [
     useCase: "workflow",
     salesQuestion:
       "Does the pipeline we still need change when win rate comes from the close, not the current stage?",
-    userMoment:
-      "A pipeline review on the same fictional book. One seeded loss still shows Negotiation on the opportunity row.",
-    intake:
-      "Accounts, contacts, reps, territories, opportunities, stage history, activities, targets, and forecast submissions. All synthetic.",
-    produces:
-      "Pipeline by stage, territory, and rep. Win rate and cycle from the history row that closed the deal. Planned new ARR, bookings, forecast commit, and pipeline still required.",
-    decision:
-      "What is still required after bookings, without treating a stale stage as open pipeline.",
-    myRole:
-      "I built the queries in gtm-revenue-os. The seeded attainment is a fixture, not a measured result.",
-    maturityDetail:
-      "A separate application with tested SQL queries. This page explains the workflow.",
+    userMoment: "A pipeline review on the same fictional book.",
+    intake: "Synthetic accounts, reps, territories, opportunities, stage history, targets, and forecasts.",
+    produces: "Pipeline by stage, territory, and rep; win rate and cycle from the close; plan vs. bookings vs. still required.",
+    decision: "What's still required after bookings, without counting a stale stage as open.",
+    myRole: "I wrote the queries in gtm-revenue-os.",
+    maturityDetail: "A separate app with tested SQL.",
     fieldAsset: null,
     proposedSoftware: null,
     links: [],
     result: {
       kind: "to-test",
-      text: "A win rate taken from the current stage would be wrong on the seeded loss. No claim that a team booked this pipeline.",
+      text: "On the seeded loss, a current-stage win rate would be wrong. Fixture data, not booked pipeline.",
     },
     related: ["revenue-planning-simulator", "gtm-operating-plan"],
   },
@@ -390,18 +371,13 @@ const salesProfiles: Array<Omit<SalesProfile, keyof CapabilityFacts>> = [
     useCase: "workflow",
     salesQuestion:
       "When headcount changes, does planned capacity move while bookings stay still?",
-    userMoment:
-      "A GTM lead comparing the current synthetic roster with an illustrative path from $10M to $25M ARR.",
-    intake:
-      "ICP criteria, territories, accounts, and a roster. The $25M view is capacity math.",
-    produces:
-      "Coverage, unassigned potential, and a roster copy into the planner. Potential is not pipeline. Headcount is not bookings.",
+    userMoment: "A GTM lead comparing today's synthetic roster with a path to $25M ARR.",
+    intake: "ICP criteria, territories, accounts, and a roster.",
+    produces: "Coverage, unassigned potential, and a roster for the planner.",
     decision:
       "Whether the plan is a coverage plan or a capacity plan.",
-    myRole:
-      "I built the operating plan in gtm-revenue-os. It is not an employer deployment.",
-    maturityDetail:
-      "A separate application for account review. Accepting a synthetic review creates an unassigned account and no opportunity.",
+    myRole: "I built the operating plan in gtm-revenue-os. Not an employer deployment.",
+    maturityDetail: "A separate app with account review.",
     fieldAsset: null,
     proposedSoftware: null,
     links: [],
@@ -469,34 +445,22 @@ const capabilityFacts: Record<string, CapabilityFacts> = {
     implementedTech: "Next.js renders field examples and an illustrative research walkthrough.",
   },
   "revenue-planning-simulator": {
-    pipeline:
-      "Assumptions → validation → ARR bridge → ramped capacity → pipeline shifted by the sales cycle. Formulas only.",
-    workingToday:
-      "A Next.js and Postgres application in gtm-revenue-os, documented here through its workflow and source.",
-    plannedNext:
-      "The operating plan can copy AE count, quota, attainment, ramp, and ending target. That copy changes planned capacity only.",
-    implementedTech:
-      "Next.js, TypeScript, and Postgres in gtm-revenue-os. Deterministic formulas with unit tests.",
+    pipeline: "Assumptions → ARR bridge → ramped capacity → pipeline timing.",
+    workingToday: "Runs on Next.js and Postgres in gtm-revenue-os.",
+    plannedNext: "The operating plan can copy its roster in. That changes planned capacity only.",
+    implementedTech: "Next.js, TypeScript, and Postgres. Deterministic, unit-tested formulas.",
   },
   "revenue-intelligence": {
-    pipeline:
-      "Filters → stage as of a date from history → win rate and cycle from the close → plan versus bookings versus still required.",
-    workingToday:
-      "A Next.js and Postgres application in gtm-revenue-os. SQL lives in lib/intelligence/sql.ts.",
-    plannedNext:
-      "If a CRM sync arrives, keep stage history as the source of truth. Do not backfill win rate from the latest stage.",
-    implementedTech:
-      "Next.js and PostgreSQL in gtm-revenue-os. A language model does not calculate the results.",
+    pipeline: "Filters → stage as of a date → win rate from the close → plan vs. bookings.",
+    workingToday: "Runs on Next.js and Postgres in gtm-revenue-os.",
+    plannedNext: "If a CRM sync arrives, stage history stays the source of truth.",
+    implementedTech: "Next.js and PostgreSQL. No language model calculates the results.",
   },
   "gtm-operating-plan": {
-    pipeline:
-      "ICP criteria → territory assignment → coverage and ratios → roster copied into the revenue plan. Bookings stay still.",
-    workingToday:
-      "A Next.js and Postgres application in gtm-revenue-os, documented here through its workflow and source.",
-    plannedNext:
-      "Reviewed accounts with a source note. Live signal polling stays on the Account Signals design.",
-    implementedTech:
-      "Next.js and PostgreSQL in gtm-revenue-os. Same capacity formulas as the revenue planner.",
+    pipeline: "ICP → territories → coverage → roster sent to the planner.",
+    workingToday: "Runs on Next.js and Postgres in gtm-revenue-os.",
+    plannedNext: "Accept only reviewed accounts that include a source note.",
+    implementedTech: "Next.js and PostgreSQL, sharing the planner's capacity formulas.",
   },
   "security-signal-intelligence": {
     pipeline:
@@ -559,12 +523,10 @@ const capabilityFacts: Record<string, CapabilityFacts> = {
   "partner-gtm-engine": {
     pipeline:
       "Workbook upload → staged source rows → company matching and human review. Salesforce is checked only when an account export is attached.",
-    workingToday:
-      "The separate partner-book implementation stages workbooks for row review without writing Salesforce or the account store. The fictional match on this page illustrates the decision rule.",
+    workingToday: "A separate build stages workbooks for row review without writing to Salesforce. The fictional match here shows the rule.",
     plannedNext:
       "Review representative partner workbooks and keep uncertain company matches open for a person.",
-    implementedTech:
-      "A separate workbook-review build; the portfolio presents a documented workflow and fictional match.",
+    implementedTech: "A separate workbook-review build. This page shows the workflow and a fictional match.",
   },
   "customer-feedback-intelligence": {
     pipeline:

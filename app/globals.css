@@ -430,7 +430,9 @@ body:has([data-connect-page]) [data-site-chrome] {
     .rise-in {
       animation-delay: 0s;
       animation-timeline: view();
-      animation-range: entry calc(var(--rise-i, 0) * 6%) cover calc(18% + var(--rise-i, 0) * 6%);
+      /* Finish by the time the card is fully on screen. Ending inside `cover` left cards
+         near the bottom of short pages stuck half-faded, because they could never scroll far enough. */
+      animation-range: entry calc(var(--rise-i, 0) * 8%) entry 100%;
     }
   }
 
@@ -491,37 +493,37 @@ details[open] > summary:not(:has(svg, [aria-hidden="true"]))::after {
   transform: translateY(.1em) rotate(-135deg);
 }
 
-/* Celestial appearance control: a two-state switch, not a continuous slider. */
-.theme-track {
-  position: relative;
+/* Appearance control shared by kristenaing.com and the atlas sites: System, Light, Dark. */
+.theme-choice {
   display: inline-flex;
   align-items: center;
-  width: 62px;
-  height: 30px;
+  gap: 2px;
+  padding: 2px;
   border: 1px solid var(--input);
   border-radius: 999px;
   background: var(--surface-dusk);
-  transition: background-color var(--motion-expressive) var(--motion-ease);
 }
-.theme-track svg { position: absolute; width: 15px; height: 15px; color: var(--foreground); z-index: 1; }
-.theme-sun { left: 7px; }
-.theme-moon { right: 7px; }
-.theme-thumb {
-  position: absolute; left: 3px; top: 3px; width: 22px; height: 22px;
-  border-radius: 50%; background: var(--card); border: 1px solid var(--input);
-  transition: transform var(--motion-expressive) var(--motion-ease), background-color var(--motion-standard) ease;
+.theme-choice-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  transition: background-color var(--motion-standard) var(--motion-ease), color var(--motion-standard) ease;
 }
-.theme-switch { touch-action: pan-y; cursor: grab; }
-.theme-switch[data-dragging="true"] { cursor: grabbing; }
-.theme-switch[aria-checked="true"] .theme-thumb { transform: translateX(32px); }
-.theme-switch[data-dragging="true"] .theme-thumb {
-  transform: translateX(var(--theme-drag-x));
-  transition: none;
+.theme-choice-option svg { width: 16px; height: 16px; }
+.theme-choice-option:hover { color: var(--foreground); }
+.theme-choice-option[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 0 0 1px var(--input);
 }
-.theme-track, .theme-track * { pointer-events: none; }
-.theme-switch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.theme-choice-option:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.theme-choice-option:disabled { cursor: default; }
 @media (prefers-reduced-motion: reduce) {
-  .theme-track, .theme-thumb { transition: none !important; }
+  .theme-choice-option { transition: none !important; }
 }
 
 /* Collection artwork uses the active site theme. */
@@ -584,4 +586,77 @@ html.dark .atlas-mark {
   --atlas-plum: #e0a6d0;
   --atlas-plum-soft: #3b2838;
   --atlas-bronze: #d9a67a;
+}
+
+/* Sliding selection under the selected filter (KRU-401). 160 ms selection token. */
+.sliding-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 0.375rem;
+  background: var(--accent);
+  pointer-events: none;
+  transition:
+    transform var(--motion-select) var(--motion-ease),
+    width var(--motion-select) var(--motion-ease),
+    height var(--motion-select) var(--motion-ease);
+}
+
+/* Reading progress on long Field Notes guides (KRU-399). Scroll-linked, not time-based. */
+.reading-progress { display: none; }
+@keyframes reading-progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: scroll()) {
+  .reading-progress {
+    display: block;
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 45;
+    height: 3px;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    pointer-events: none;
+    animation: reading-progress-fill linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+/* With reduced motion the global rule removes animation, so hide the bar rather than show an empty one. */
+@media print, (prefers-reduced-motion: reduce) { .reading-progress { display: none; } }
+
+/* GTM Revenue OS: a decorative line joins the three workflow tiles on wide screens.
+   It is drawn by a pseudo-element, so it carries no meaning and is skipped by
+   assistive tech. Without motion it is simply present. */
+@media (min-width: 768px) {
+  .revenue-os-flow > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.6rem;
+    left: 100%;
+    width: 0.75rem;
+    height: 1px;
+    background: var(--accent);
+    transform-origin: left center;
+  }
+}
+@keyframes revenue-os-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .revenue-os-flow > li:not(:last-child)::after {
+    animation: revenue-os-draw 420ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  .revenue-os-flow > li:nth-child(2)::after { animation-delay: 160ms; }
+  @supports (animation-timeline: view()) {
+    .revenue-os-flow > li:not(:last-child)::after {
+      animation-timeline: view();
+      animation-range: entry 20% cover 35%;
+      animation-delay: 0ms;
+    }
+  }
 }

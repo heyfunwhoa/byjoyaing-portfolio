@@ -15,7 +15,7 @@ export const metadata: Metadata = completePageMetadata(
   {
   title: "All Side Quests: Project Directory",
   description:
-    "Every independent project Kristen Aing has built or designed outside employer work, with filters by focus and stage. Revenue, account, enablement, customer and technical GTM examples.",
+    "Every project Kristen Aing has built or designed outside employer work, with filters by focus and stage. Revenue, account, enablement, customer and technical GTM examples.",
 },
   "/projects",
 );
@@ -39,7 +39,7 @@ export default async function ProjectsPage({
           Every side quest, in one directory.
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-          Independent projects I built or designed on my own time: systems for how a revenue team plans, sells and learns. None of them are employer deployments. For professional contributions, see <Link href="/work" className="font-semibold text-accent underline underline-offset-4">Work</Link>.
+          Projects I built or designed on my own time: systems for how a revenue team plans, sells and learns. None are employer deployments. For professional contributions, see <Link href="/work" className="font-semibold text-accent underline underline-offset-4">Work</Link>.
         </p>
         </div>
         <div className="mx-auto w-full max-w-[8rem] md:max-w-[12rem]"><OrbitStudyIllustration variant="projects" /><p className="editorial-eyebrow mt-3 text-center text-muted">Builder / Side Quests</p>
