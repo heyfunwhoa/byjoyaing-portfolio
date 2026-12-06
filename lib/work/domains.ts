@@ -6,7 +6,7 @@
 export const domainsAndBuyers = [
   {
     company: "Truffle Security",
-    years: "2024–present",
+    years: "2024–",
     domain: "Developer security, secrets detection, machine identity",
     buyers: "Security leadership, AppSec and product security, engineering and R&D",
   },
