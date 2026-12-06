@@ -35,6 +35,10 @@ Recorded from `app/globals.css` on `94495d9`. This is the contract a future test
 
 Fallbacks: `ui-sans-serif, system-ui, sans-serif`.
 
+## Update, 2026-12-06: where the font files come from
+
+Geist Sans and Geist Mono now load from Vercel's `geist` npm package (SIL Open Font License 1.1) instead of `next/font/google`. The families, the `--font-geist-sans` and `--font-geist-mono` variables, and every row of the table above are unchanged. Only the source of the font files moved: they ship with the site, so builds no longer need to reach Google Fonts and visitors' browsers don't request them from Google. This is not a family change.
+
 ## Consequences
 
 Implementation pull requests that touch type must diff against this table. A change to a clamp or a weight is in scope when the pull request says so. A new `@import` or `next/font` family is out of scope.

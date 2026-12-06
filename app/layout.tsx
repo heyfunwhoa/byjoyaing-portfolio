@@ -8,19 +8,15 @@ import { SocialLinks } from "@/components/social-links";
 import { socialProfiles } from "@/lib/portfolio/external-links";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import Link from "next/link";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+// Geist ships with the site from Vercel's `geist` package (SIL OFL 1.1), so builds don't fetch Google Fonts.
+// It sets the same --font-geist-sans and --font-geist-mono variables the stylesheet already uses.
+const geistSans = GeistSans;
+const geistMono = GeistMono;
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicSiteOrigin),

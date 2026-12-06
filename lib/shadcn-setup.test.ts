@@ -88,9 +88,11 @@ test("installed primitives are present and public adoption stays explicitly scop
 
   const layout = read("app/layout.tsx");
   assert.match(layout, /TooltipProvider/);
-  assert.match(layout, /Geist,/);
+  // Geist ships with the site from the geist package since 2026-12-06 (ADR 0001 update): same families, no Google fetch.
+  assert.match(layout, /from "geist\/font\/sans"/);
+  assert.match(layout, /from "geist\/font\/mono"/);
+  assert.equal(layout.includes("next/font/google"), false);
   assert.equal(layout.includes("Instrument_Serif"), false);
-  assert.equal(layout.includes('from "geist"'), false);
   assert.match(layout, /<ThemeProvider attribute="class"/);
 
   // Public adoption is reviewed per component and page rather than globally banned.
@@ -137,7 +139,7 @@ test("bento adoption is scoped to Work; lifeline stays in the lab", () => {
   assert.equal(read("components/experience-timeline.tsx").includes("lifeline"), false);
 
   const packageJson = read("package.json");
-  assert.equal(packageJson.includes('"geist"'), false);
+  assert.equal(packageJson.includes('"geist"'), true); // fonts only; see ADR 0001
   assert.equal(packageJson.includes("react-bits"), false);
   assert.equal(packageJson.includes('"motion"'), false);
 

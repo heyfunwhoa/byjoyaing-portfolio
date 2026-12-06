@@ -39,7 +39,7 @@ Keyword stuffing is not a problem. The homepage title already says the positioni
 
 | Topic | What the code shows | Unmeasured |
 | --- | --- | --- |
-| Fonts | Geist Sans and Geist Mono via `next/font/google` in `app/layout.tsx`. No `geist` npm package in the layout. | Font swap and LCP |
+| Fonts | Geist Sans and Geist Mono from the `geist` npm package (self-hosted through `next/font/local`) in `app/layout.tsx`, since 2026-12-06. Previously `next/font/google`. | Font swap and LCP |
 | Images | Avatar path remains `/avatar.png` by brand rule. Technology logos are vendored SVGs. | Byte size and CLS |
 | Client JS | Public pages avoid `@/components/ui` except `TooltipProvider` in the root layout (shadcn adoption test). Design-lab demos are unmounted. | Bundle analyzer |
 | Rendering | App Router. Project pages are server components with a few dedicated case components. | TTFB, INP |

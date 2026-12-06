@@ -36,7 +36,7 @@ The guide cards pair existing Lucide outline icons with visible task labels. The
 **Branch base:** `main` at `4a491b6`. The editorial redesign is already merged. This pass does not revive `feat/editorial-portfolio-experience`.  
 **Typography:** [ADR 0001](../decisions/0001-preserve-geist-typography.md)
 
-No new runtime dependency. Geist Sans and Geist Mono stay loaded through `next/font/google` in `app/layout.tsx`.
+No new runtime dependency. Geist Sans and Geist Mono load in `app/layout.tsx` (from the `geist` package since 2026-12-06; see ADR 0001).
 
 ## About education credentials and page-entry motion (November 2026, proposed)
 
