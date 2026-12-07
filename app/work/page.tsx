@@ -93,7 +93,7 @@ export default function WorkPage() {
                         <p className="text-sm font-medium text-accent">Professional experience</p>
                         <h4 id="field-examples-title" className="mt-1 font-display text-xl">Two field examples, with sources</h4>
                         <p className="mt-2 mb-4 max-w-2xl text-sm leading-6 text-muted">
-                          Rapid7 and Truffle Security were my employers. The company links give product context; the career entries describe my contribution.
+                          I&apos;ve worked at Rapid7 and Truffle Security. The company links give product context; the career entries describe my contribution.
                         </p>
                         <FieldExamples />
                       </section>
