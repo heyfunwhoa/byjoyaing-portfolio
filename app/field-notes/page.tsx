@@ -132,6 +132,10 @@ export default function FieldNotesPage() {
             <Link className={textLink} href="https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/docs/enterprise-evaluation/case-study.md">From Technical Evaluation to Buying Decision (GitHub)</Link>
             <p className="max-w-2xl text-sm leading-6 text-muted">A fictional buying decision with an executive brief, an evaluation scorecard, and a mutual action plan.</p>
           </li>
+          <li>
+            <Link className={textLink} href="/field-notes/rotation-audit">What a rotation-guide audit taught me about evidence</Link>
+            <p className="max-w-2xl text-sm leading-6 text-muted">How I check whether remediation guidance fits the credential and action in front of me.</p>
+          </li>
           <li><Link className={textLink} href="/field-notes/developer-workstations">The Developer Workstation Is the New Soft Target</Link><p className="max-w-2xl text-sm leading-6 text-muted">A security market perspective on who owns workstation risk and where a sales team could test demand.</p></li>
         </ul>
       </section>

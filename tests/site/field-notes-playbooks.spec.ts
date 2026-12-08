@@ -197,7 +197,11 @@ test("the three selected guides lead to sales leadership, execution and coaching
     await expect(links.nth(index)).toHaveAttribute("href", expected[index]);
   }
   await expect(page.getByRole("heading", { name: "More published reading" })).toBeVisible();
-  await expect(page.locator("#more-reading").locator("..").getByRole("link")).toHaveCount(2);
+  const moreReading = page.getByRole("region", { name: "More published reading" });
+  await expect(moreReading.getByRole("link")).toHaveCount(3);
+  await expect(
+    moreReading.getByRole("link", { name: "What a rotation-guide audit taught me about evidence" }),
+  ).toHaveAttribute("href", "/field-notes/rotation-audit");
   await expect(page.locator("main details")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Request a walkthrough" })).toHaveAttribute("href", "/contact");
   for (const category of ["sales", "marketing"]) {
