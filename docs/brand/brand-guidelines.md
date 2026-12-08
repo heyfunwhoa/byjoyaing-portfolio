@@ -327,6 +327,14 @@ Values posts start once the habit is set (about week 4 or 5) and run about every
 
 **Rules carried over from this guide:** no metrics, quota or deal sizes; no implied Head of Sales title; no self-labeling as a thought leader; no confidential customer details; fictional example companies instead of named outside vendors; Field Notes labels (Used in practice, Illustrative model, Exploring) apply to the material a post links to.
 
+### Evidence-led editorial pilot
+
+Use the existing editorial calendar for planning and the portfolio CMS for Field Notes. Start with one series, one reader and one decision per piece. Choose Field Notes or LinkedIn as the primary channel and adapt the piece once if the second channel serves a clear reader need. Treat the cadence above as a flexible guide. Ask a genuine reader question and use feedback to assess usefulness and decide whether to correct, maintain or archive the piece.
+
+For an article response, read the original in full where permitted. Record the author, date, link, thesis and claims being addressed. Represent the strongest point fairly. Check material factual claims against primary evidence appropriate to their consequence, look for counterevidence and record scope and limitations. Attribute claims precisely, quote minimally within applicable rights and label personal interpretation, uncertainty and provisional conclusions. For a retrospective, write from actual experience and describe what the evidence supports in your own voice.
+
+Before publication, check attribution, permissions, privacy and accessibility. Use public or explicitly approved evidence and keep private reflections and confidential material out of drafts intended for publication. Kristen reviews every piece and approves any correction or publication. Publishing is manual.
+
 ### Audience paths and navigation migration
 
 - **Experience** maps to `/experience`. **Work** maps to `/work`. **Side Quests** maps to `/side-quests`. **Field Notes** maps to `/field-notes`. `/projects` and `/capabilities` are supporting Side Quest routes. These labels are navigational, not claims that every collection is fully populated.
