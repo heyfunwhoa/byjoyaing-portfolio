@@ -329,7 +329,7 @@ Values posts start once the habit is set (about week 4 or 5) and run about every
 
 ### Evidence-led editorial pilot
 
-Use the existing editorial calendar for planning and the portfolio CMS for Field Notes. Start with one series, one reader and one decision per piece. Choose Field Notes or LinkedIn as the primary channel and adapt the piece once if the second channel serves a clear reader need. Treat the cadence above as a flexible guide. Ask a genuine reader question and use feedback to assess usefulness and decide whether to correct, maintain or archive the piece.
+Use the existing editorial calendar for planning and the portfolio CMS for Field Notes. Start with one series, one reader and one decision per piece. Choose Field Notes or LinkedIn as the primary channel and adapt the piece once if the second channel serves a clear reader need. For this pilot, the flexible editorial calendar takes precedence over the LinkedIn schedule above. Use that schedule for ideas about sequencing and set publication dates based on evidence, readiness and capacity. Ask a genuine reader question and use feedback to assess usefulness and decide whether to correct, maintain or archive the piece.
 
 For an article response, read the original in full where permitted. Record the author, date, link, thesis and claims being addressed. Represent the strongest point fairly. Check material factual claims against primary evidence appropriate to their consequence, look for counterevidence and record scope and limitations. Attribute claims precisely, quote minimally within applicable rights and label personal interpretation, uncertainty and provisional conclusions. For a retrospective, write from actual experience and describe what the evidence supports in your own voice.
 
