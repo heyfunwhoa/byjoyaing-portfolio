@@ -173,43 +173,44 @@ test("outlines remain useful with JavaScript disabled", async ({ browser, baseUR
   }
 });
 
-test("the three selected guides lead to sales leadership, execution and coaching", async ({ page }) => {
+test("the index leads from the paired exercise to original writing, guides and the library", async ({ page }) => {
   await page.goto("/field-notes");
-  const guides = page.locator("#featured");
-  await expect(page.getByRole("link", { name: "Explore featured guides", exact: true })).toHaveAttribute("href", "#featured");
-  await page.getByRole("link", { name: "Browse playbooks", exact: true }).press("Enter");
+  await expect(page.locator("main section > h2")).toHaveText([
+    "Run a discovery call. Coach the next one.", "Notes from the field", "Sales guides",
+    "Playbooks and calculators", "See the work behind the ideas",
+  ]);
+  const practice = page.locator("#discovery-practice");
+  await expect(practice.getByRole("link")).toHaveText(["Open the notebook", "Coach this call"]);
+  const writing = page.getByRole("region", { name: "Notes from the field" });
+  for (const [title, href] of [
+    ["What a rotation-guide audit taught me about evidence", "/field-notes/rotation-audit"],
+    ["The Developer Workstation Is the New Soft Target", "/field-notes/developer-workstations"],
+  ]) {
+    const link = writing.getByRole("link", { name: title });
+    await expect(link).toHaveAttribute("href", href);
+    await link.press("Enter");
+    await expect(page).toHaveURL((url) => url.pathname === href);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.goBack();
+  }
+
+  const guides = page.getByRole("region", { name: "Sales guides" });
+  for (const [name, slug] of [
+    ["Build a sales motion", "build-the-motion"], ["Run an enterprise deal", "enterprise-deal"],
+    ["Map a buying group", "multithreading"], ["Close and hand off", "close-to-handoff"],
+    ["Use AI in selling", "ai-in-the-sales-cycle"],
+  ]) {
+    await expect(guides.getByRole("link", { name })).toHaveAttribute("href", "/field-notes/" + slug);
+  }
+  await expect(guides.getByRole("link", { name: /buying decision.*GitHub/ })).toHaveAttribute(
+    "href", "https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/docs/enterprise-evaluation/case-study.md",
+  );
+  const library = page.getByRole("region", { name: "Playbooks and calculators" });
+  await expect(library.getByRole("link")).toHaveCount(1);
+  await library.getByRole("link", { name: "Browse the Playbook Library" }).press("Enter");
   await expect(page).toHaveURL(/\/field-notes\/playbooks$/);
   await page.getByRole("link", { name: "Back to Field Notes" }).click();
-  for (const format of ["Planning guide", "Deal walkthrough", "Interactive exercise"]) {
-    await expect(guides.getByText(format, { exact: true })).toBeVisible();
-  }
-  expect(await page.locator("main section > h2").allTextContents()).toEqual([
-    "Run a discovery call. Coach the next one.", "Sales strategy and deal guides", "Playbook Library", "More published reading", "See the work behind the ideas",
-  ]);
-  const links = guides.locator("a");
-  await expect(links).toHaveCount(5);
-  for (const task of ["Build a sales motion", "Run an enterprise deal", "Map a buying group", "Close and hand off", "Use AI in selling"]) {
-    await expect(guides.getByText(task, { exact: true })).toBeVisible();
-  }
-  await expect(guides.locator('svg[aria-hidden="true"][focusable="false"]')).toHaveCount(5);
-  const expected = ["/field-notes/build-the-motion", "/field-notes/enterprise-deal", "/field-notes/multithreading", "/field-notes/close-to-handoff", "/field-notes/ai-in-the-sales-cycle"];
-  for (let index = 0; index < expected.length; index++) {
-    await expect(links.nth(index)).toHaveAttribute("href", expected[index]);
-  }
-  await expect(page.getByRole("heading", { name: "More published reading" })).toBeVisible();
-  const moreReading = page.getByRole("region", { name: "More published reading" });
-  await expect(moreReading.getByRole("link")).toHaveCount(3);
-  await expect(
-    moreReading.getByRole("link", { name: "What a rotation-guide audit taught me about evidence" }),
-  ).toHaveAttribute("href", "/field-notes/rotation-audit");
-  await expect(page.locator("main details")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Request a walkthrough" })).toHaveAttribute("href", "/contact");
-  for (const category of ["sales", "marketing"]) {
-    await page.getByRole("link", { name: `Browse ${category} playbooks` }).click();
-    await expect(page).toHaveURL(new RegExp("/field-notes/playbooks#" + category + "-playbooks$"));
-    await expect(page.locator("#" + category + "-playbooks-heading")).toBeInViewport();
-    await page.getByRole("link", { name: "Back to Field Notes" }).click();
-  }
 });
 
 test("shared and legacy links open the exact outline, while index fragments stay on the index", async ({ page }) => {

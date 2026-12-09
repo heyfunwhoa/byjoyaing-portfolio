@@ -49,6 +49,6 @@ test("collection openers state their jobs", () => {
   assert.match(source("app/work/page.tsx"), /Enterprise selling, coaching and GTM work/);
   assert.match(source("app/experience/page.tsx"), /Employers, titles, dates and responsibilities/);
   assert.match(source("app/projects/page.tsx"), /Every side quest, in one directory/);
-  assert.match(source("app/field-notes/page.tsx"), /A working notebook on how I sell and coach/);
+  assert.match(source("app/field-notes/page.tsx"), /A working notebook on how I sell, coach, and make sense of security markets/);
   assert.match(source("app/contact/page.tsx"), /talk about the work/);
 });

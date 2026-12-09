@@ -93,7 +93,7 @@ test("the two guides render one record and leave routes, labels, and the registr
   assert.doesNotMatch(dealPage, /A field-to-leadership view/);
   assert.match(threadPage, /Explore the example/);
   assert.doesNotMatch(threadPage, /Map the people behind the decision/);
-  assert.match(index, /href="\/field-notes\/playbooks#sales-playbooks"/);
+  assert.match(index, /href="\/field-notes\/playbooks"/);
   assert.match(read("app/field-notes/playbooks/page.tsx"), /salesPlaybooks/);
   assert.match(registry, /Account Signal Engine/);
   assert.doesNotMatch(registry, /fieldNoteBodies/);
