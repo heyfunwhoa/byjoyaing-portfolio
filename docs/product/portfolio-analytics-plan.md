@@ -1,6 +1,6 @@
 # Portfolio analytics — bounded rollout
 
-**Status:** PostHog page analytics is implemented but disabled by default and not production-verified. No baseline exists. Vercel Web Analytics is mounted with the same public-route allowlist and query stripping; dashboard activation and collected results are not verified. [Tracking issue #74](https://github.com/heyfunwhoa/byjoyaing-portfolio/issues/74).
+**Status:** PostHog page analytics is implemented but disabled by default and not production-verified. No baseline exists. Vercel Web Analytics is mounted with the same public-route allowlist and query stripping; production page views were verified on December 9, 2026. [Tracking issue #74](https://github.com/heyfunwhoa/byjoyaing-portfolio/issues/74).
 
 ## Purpose and limits
 
@@ -18,7 +18,9 @@ Click autocapture, pageleave, replay, heatmaps, surveys and performance capture 
 
 Ingestion uses the configured PostHog host directly. The proposed `/relay` rewrite and global trailing-slash proxy were removed during reconciliation; site redirects and security headers stay unchanged. No additional PostHog SDK change is needed because main already includes PostHog.
 
-Vercel Web Analytics is a separate aggregate pageview path. `components/vercel-analytics.tsx` mounts `<Analytics />` from `@vercel/analytics/next` in the root layout. `beforeSend` admits only the reviewed origins and paths above, rebuilds the URL without a query string or fragment, and drops custom events. The script does not collect in development. Preview hosts are rejected by the origin allowlist. Enabling the Vercel project dashboard, reviewing the public notice, and recording a real payload remain separate from this mount.
+Vercel Web Analytics records aggregate page views and two visible-time events on the same six reviewed pages. `kristenaing.com` and `byjoyaing.com` redirect to `www.kristenaing.com` and share the `byjoyaing-portfolio` dashboard. Select Production, then open `page_visible_30s` or `page_visible_60s` under Events and group by `page`. Divide each count by page views for the same path and date range. Each milestone fires once per visit and pauses in a hidden tab. A visible tab can be idle.
+
+The Vercel filter checks the origin, path and browser opt-out, strips the query and fragment, and rebuilds each allowed event with only the page pathname. Visiting `/?dontcountme=1` opts this browser out. Visiting `/?dontcountme=0` resumes counting.
 
 ## Activation and verification
 
