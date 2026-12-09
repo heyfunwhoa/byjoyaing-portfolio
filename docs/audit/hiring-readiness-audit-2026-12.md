@@ -123,7 +123,7 @@ The gaps above are not merge blockers: the site makes no claim it cannot support
 
 | Item | Owner answer | Published as |
 | --- | --- | --- |
-| Co-led sales team | Truffle Security: hiring input and onboarding. Keep it general. | "Co-led the sales team, with hiring input and onboarding for new hires across sales, solutions architecture and customer success." No team size or hire counts. |
+| Truffle sales team coaching | Clarified by Kristen on 2026-12-09. She contributed to hiring, helped onboard teammates and coached peers as an individual contributor. | "Coached SDRs, newer AEs, and solution architects while carrying my own quota." |
 | Forcepoint "Lead" | Coaching and 1:1s with AEs, and SDR training | "As team lead, held coaching 1:1s with AEs and helped train SDRs." |
 | Das Keyboard "Manager" | Managed distributors and resellers | "Managed distributor and reseller relationships." Partner management, not direct reports. |
 | Proof of size | Truffle deal sizes $50K to $600K ARR, average $125K | Experience (Truffle role), Enterprise Sales story outcome, the Closing stage, and the homepage Experience intro (range only). |

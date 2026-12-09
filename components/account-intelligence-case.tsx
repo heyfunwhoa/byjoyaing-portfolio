@@ -60,7 +60,7 @@ export function AccountIntelligenceCase() {
       <section id="leadership" aria-labelledby="leadership-title" className="scroll-mt-24 border-b border-border py-10">
         <p className="text-sm font-medium text-muted">Leadership and measurement</p>
         <h2 id="leadership-title" className="mt-2 font-display text-3xl tracking-tight">From individual execution to team capability</h2>
-        <p className="mt-3 max-w-2xl leading-7 text-muted">The same research discipline can support a seller’s account plan or a leader’s repeatable coaching and resource allocation process. I’ve co-led sales teams alongside management; this is how I’d run the model as the owner.</p>
+        <p className="mt-3 max-w-2xl leading-7 text-muted">The same research discipline can support a seller’s account plan or a leader’s repeatable coaching and resource allocation process. I’ve coached sellers while carrying my own quota. Here’s how I’d use this approach with a team.</p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {[
             ["Research accounts", "Define ICP and evidence standards"],
