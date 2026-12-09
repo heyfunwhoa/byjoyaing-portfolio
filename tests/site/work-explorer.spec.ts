@@ -49,8 +49,8 @@ test("Work cards open, switch and close evidence with focus return", async ({ pa
   await expect(peopleStory).toBeVisible();
   const areas = peopleStory.getByRole("region", { name: "Coaching and enablement, area by area" });
   await expect(areas.locator("h5")).toHaveText([
-    "Supporting a growing sales team",
     "Coaching and developing sellers",
+    "Giving input on sales hires",
     "Onboarding and enablement",
     "Improving discovery and qualification",
     "Working with technical teams",

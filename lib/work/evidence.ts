@@ -164,18 +164,6 @@ const enterpriseSellingStages: readonly EvidenceItem[] = [
 
 const peopleLeadershipAreas: readonly EvidenceItem[] = [
   {
-    id: "sales-team-support",
-    title: "Supporting a growing sales team",
-    need: "Sales leaders need the field team’s perspective on candidates and help getting new teammates up to speed.",
-    record: [
-      { company: "Truffle Security", text: "Gave input on sales hires and helped onboard teammates across sales, solutions architecture, and customer success." },
-      { company: "Forcepoint", text: "As team lead, held coaching 1:1s with AEs and helped train SDRs." },
-    ],
-    withWhom: "Sales leadership, new hires, AEs and SDRs.",
-    relevance: "I could share what I was hearing in live deals while new teammates learned the product.",
-    method: { label: "How I'd choose the first hires", href: "/field-notes/build-the-motion#first-hire", category: "Field Notes" },
-  },
-  {
     id: "coaching",
     title: "Coaching and developing sellers",
     need: "Newer sellers need help running discovery, positioning against competitors and talking about value, from someone who is still in live deals.",
@@ -187,6 +175,18 @@ const peopleLeadershipAreas: readonly EvidenceItem[] = [
     withWhom: "SDRs, newer AEs and solution architects.",
     relevance: "Coaching from inside live deals is the core of a player-coach role: the advice comes from what is working this quarter.",
     method: { label: "Sales coaching exercise", href: "/field-notes/sales-coaching", category: "Field Notes" },
+  },
+  {
+    id: "sales-team-support",
+    title: "Giving input on sales hires",
+    need: "Sales leaders need the field team’s perspective on candidates and help getting new teammates up to speed.",
+    record: [
+      { company: "Truffle Security", text: "Gave input on sales hires and helped onboard teammates across sales, solutions architecture, and customer success." },
+      { company: "Forcepoint", text: "As team lead, held coaching 1:1s with AEs and helped train SDRs." },
+    ],
+    withWhom: "Sales leadership, new hires, AEs and SDRs.",
+    relevance: "I could share what I was hearing in live deals while new teammates learned the product.",
+    method: { label: "How I'd choose the first hires", href: "/field-notes/build-the-motion#first-hire", category: "Field Notes" },
   },
   {
     id: "onboarding",
@@ -337,7 +337,7 @@ export const leadershipLevels: readonly LeadershipLevel[] = [
     title: "Responsibilities I have held",
     label: "From my career record",
     items: [
-      { text: "Truffle Security, Senior Enterprise Account Executive (hiring input and onboarding support)." },
+      { text: "Truffle Security, Senior Enterprise Account Executive. Coached teammates, gave input on sales hires, and helped onboard new hires." },
       { text: "Forcepoint, Senior Account Executive, Lead: coaching 1:1s with AEs, SDR training, and field lead for discovery and account strategy." },
       { text: "Das Keyboard (Metadot), Manager, Global Accounts & Channel: helped stand up a global channel program with executive leadership and managed distributors and resellers." },
       { text: "Rapid7: field resource for the threat-intelligence motion." },
