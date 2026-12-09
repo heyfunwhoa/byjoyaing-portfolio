@@ -269,7 +269,7 @@ export const roles = [
     category: "Developer security, secrets, machine identity",
     points: [
       "Full-cycle enterprise sales for developer-first secrets detection, across security, engineering, and executive buyers.",
-      "Co-led the sales team, with hiring input and onboarding for new hires across sales, solutions architecture, and customer success. Created product training for new hires and coached SDRs, newer AEs, and solution architects.",
+      "Gave input on sales hires and helped onboard teammates across sales, solutions architecture, and customer success. Created product training and coached SDRs, newer AEs, and solution architects.",
       "The sales team adopted my discovery, ICP, competitive and POC resources, and I co-wrote setup guides with solution architects. I brought field feedback to Product and Marketing.",
     ],
   },
