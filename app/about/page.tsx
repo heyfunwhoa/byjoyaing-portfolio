@@ -323,7 +323,7 @@ export default function AboutPage() {
           <section aria-labelledby="workshop-heading" className="rounded-xl border border-border bg-card p-6">
             <p className="editorial-eyebrow text-accent">The workshop</p>
             <h3 id="workshop-heading" className="mt-2 font-display text-2xl">Learning by doing</h3>
-            <p className="mt-3 text-sm leading-6 text-muted">Learning how things work through automotive maintenance, DIY and creative projects.</p>
+            <p className="mt-3 text-sm leading-6 text-muted">I started with my car’s maintenance schedule and YouTube. Now I share how I decide which repairs to try myself and when to call a mechanic.</p>
             <Link
               href="/about/workshop"
               className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
