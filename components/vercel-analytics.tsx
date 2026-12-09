@@ -1,9 +1,25 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import { Analytics } from "@vercel/analytics/next";
-import { filterVercelPageview } from "@/lib/vercel-analytics";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
+import { isReviewedPublicPage } from "@/lib/analytics-routes";
+import { observePageEngagement } from "@/lib/page-engagement";
+import { filterVercelEvent, isOptedOut } from "@/lib/vercel-analytics";
 
-/** Aggregate Web Analytics. The filter runs in the browser and renders nothing. */
 export function VercelAnalytics() {
-  return <Analytics beforeSend={(event) => filterVercelPageview(event)} />;
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!pathname || !isReviewedPublicPage(url)) return;
+    return observePageEngagement(pathname, (seconds) => {
+      if (!isOptedOut(new URL(window.location.href))) {
+        track(`page_visible_${seconds}s`, { page: pathname });
+      }
+    });
+  }, [pathname]);
+
+  return <Analytics beforeSend={(event) => filterVercelEvent(event)} />;
 }
