@@ -33,6 +33,8 @@ test("Work cards open, switch and close evidence with focus return", async ({ pa
   await expect(stages.getByRole("link", { name: /Discovery practice/ })).toHaveAttribute("href", "/field-notes#discovery-practice");
   const deal = salesStory.getByRole("region", { name: "One deal, start to finish" });
   await expect(deal).toBeVisible();
+  await expect(salesStory.locator("article > section").first()).toHaveAttribute("id", "anonymized-deal");
+  await expect(deal.locator("dt").first()).toHaveText("Outcome");
   await expect(deal.getByText("Manufacturing", { exact: true })).toBeVisible();
   await expect(deal.getByText("Won as a new customer, then expanded.")).toBeVisible();
   await expect(stages.getByRole("link", { name: /MEDDPICC decision packet/ })).toHaveAttribute("href", "/field-notes/enterprise-deal#decision-packet");
@@ -66,6 +68,7 @@ for (const width of [375, 768, 1280]) {
     await expect(page.locator("#gtm-strategy button")).toHaveAttribute("aria-expanded", "true");
     const story = page.getByRole("region", { name: "GTM Strategy evidence", exact: true });
     await expect(story).toBeVisible();
+    await expect(story.locator("article > section").first()).toHaveAttribute("id", "field-examples");
     for (const heading of sevenParts) {
       await expect(story.getByText(heading, { exact: true })).toBeVisible();
     }

@@ -42,8 +42,8 @@ test("homepage evidence and Field Notes next steps open their destinations", asy
   test.skip(testInfo.project.name !== "site-desktop", "This journey checks each direct link once.");
   for (const [label, id] of [
     ["See how I coach sellers", "people-leadership"],
-    ["See how I run enterprise deals", "enterprise-sales"],
-    ["See how I build a GTM motion", "gtm-strategy"],
+    ["Read the deal story", "enterprise-sales"],
+    ["See the playbooks in practice", "gtm-strategy"],
   ]) {
     await page.goto("/");
     await page.getByRole("link", { name: new RegExp(label) }).press("Enter");
