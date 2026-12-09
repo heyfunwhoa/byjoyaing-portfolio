@@ -198,7 +198,7 @@ export default function AboutPage() {
         </p>
         <details className="mt-6 rounded-xl border border-border bg-card p-4">
           <summary className="flex min-h-11 cursor-pointer items-center py-2 font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-            See the tools and systems I use
+            Browse tools by category
           </summary>
           <div className="mt-4">
             <ToolsMap withBuildNotes={false} />
