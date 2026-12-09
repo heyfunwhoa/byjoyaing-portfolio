@@ -15,6 +15,51 @@ export type Lesson = {
 };
 export const lessons: Lesson[] = [
 {
+  "slug": "gke-terraform-sensor-rollout",
+  "title": "How a Hush sensor runs on Google Kubernetes Engine",
+  "track": "Builder",
+  "minutes": 25,
+  "level": "Beginner",
+  "summary": "Follow Terraform, Helm and Kubernetes through a GKE sensor rollout. Diagnose a missing event in a fictional staging cluster.",
+  "analogy": "A Hush deployment record is like assigning an asset ID to a device. The installation and a successful test reading give you two more pieces of evidence.",
+  "takeaways": [
+    "Terraform uses providers to talk to different APIs. The Google provider can create a GKE cluster. The Hush provider can register a deployment in Hush.",
+    "Helm installs a chart into a cluster. The Hush sensor chart defines a DaemonSet that places a sensor Pod on each eligible node.",
+    "Kubernetes keeps eligible nodes covered as they change. A ready Pod tells you about the software in the cluster. An observed test event tells you it reported useful activity.",
+    "Ask about GKE Standard or Autopilot, the supported chart version and the node access the sensor requires."
+  ],
+  "exercise": "Work through the staging exercise in the guide. Three sensor Pods are expected and two are ready. A worker on node C made a request. Decide what to inspect and what would justify expanding the pilot.",
+  "check": {
+    "question": "Terraform created the Hush deployment and all three sensor Pods are ready. What would show that Security can observe the pilot workload?",
+    "choices": [
+      "A second Terraform plan shows no changes.",
+      "The test identity’s expected activity appears for the correct workload, deployment and time.",
+      "The Helm release shows the expected chart version."
+    ],
+    "answer": 1,
+    "explanation": "Matching a known request to its workload, identity and time tests the reporting path end to end.",
+    "feedbackByChoice": [
+      "A clean plan shows the managed configuration matches. It cannot tell you whether a workload event reached Hush.",
+      "The expected event connects the test workload to what Security can actually observe in Hush.",
+      "The chart version identifies the installed package. It cannot confirm that the sensor reported this workload’s request."
+    ]
+  },
+  "sources": [
+    {
+      "label": "Hush Terraform provider",
+      "url": "https://pkg.go.dev/github.com/hushsecurity/terraform-provider-hush#section-readme"
+    },
+    {
+      "label": "Hush sensor DaemonSet template",
+      "url": "https://github.com/hushsecurity/helm-charts/blob/main/charts/hush-sensor/templates/daemonset.yaml"
+    },
+    {
+      "label": "Google Cloud GKE quickstart",
+      "url": "https://docs.cloud.google.com/kubernetes-engine/docs/quickstarts/create-cluster-using-terraform"
+    }
+  ]
+},
+{
   "slug": "background-job-recovery",
   "title": "What happens when a background job fails?",
   "track": "Builder",
