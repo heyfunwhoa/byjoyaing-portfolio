@@ -12,7 +12,7 @@ export const reviewedPublicPaths = new Set([
   "/work",
   "/contact",
   "/side-quests",
-  "/academy",
+  "/builder-academy",
 ]);
 
 export function isReviewedPublicPage(url: URL) {
