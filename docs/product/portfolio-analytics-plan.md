@@ -4,7 +4,7 @@
 
 ## Purpose and limits
 
-Measure discovery of reviewed public landing pages. Pageviews are a proxy for discovery, not proof of hiring outcomes or successful contact. Only `/`, `/about`, `/work`, `/contact`, `/side-quests` and `/academy` are allowed. Other routes, including private work, dynamic case-study slugs and labs, are dropped. Extend the explicit allowlist only after route review.
+Measure discovery of reviewed public landing pages. Pageviews are a proxy for discovery, not proof of hiring outcomes or successful contact. Only `/`, `/about`, `/work`, `/contact`, `/side-quests` and `/builder-academy` are allowed. Other routes, including private work, dynamic case-study slugs and labs, are dropped. Extend the explicit allowlist only after route review.
 
 ## Integration contract
 

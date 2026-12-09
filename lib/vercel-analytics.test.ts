@@ -143,3 +143,11 @@ test("visible-time events allow only the approved name and canonical public page
     assert.equal(filterVercelEvent({ ...event, url: url.replace("campaign=example", "dontcountme=1") }), null);
   }
 });
+
+test("the current Builder Academy landing page is reviewed while lessons and the retired path are excluded", () => {
+  const origin = "https://www.kristenaing.com";
+  const page = (path: string) => filterVercelEvent({ type: "pageview", url: origin + path });
+  assert.deepEqual(page("/builder-academy"), { type: "pageview", url: origin + "/builder-academy" });
+  assert.equal(page("/builder-academy/example"), null);
+  assert.equal(page("/academy"), null);
+});
