@@ -26,7 +26,8 @@ test("the homepage renders one validated cover and keeps the bento in code", () 
   assert.match(source, /<CelestialFrame/);
   assert.match(source, /<BrandAvatar/);
   assert.match(source, /<EditorialBento/);
-  assert.match(source, /roleByCompany\("Truffle Security"\)/);
+  assert.match(source, /manufacturer’s security/);
+  assert.match(source, /Rapid7’s portfolio team used/);
   assert.match(source, /detector-coverage-atlas/);
   assert.match(source, /href="\/work"/);
   assert.match(source, /href="\/about"/);
@@ -77,9 +78,9 @@ test("homepage puts professional evidence before supporting work, in reading ord
   const source = read("app/page.tsx");
   const order = [
     'id="home-title"',
+    'id="selected-work-title"',
     'id="experience-title"',
     'id="leadership-title"',
-    'id="selected-work-title"',
     "<EditorialBento",
     'id="build-title"',
     'id="close-title"',

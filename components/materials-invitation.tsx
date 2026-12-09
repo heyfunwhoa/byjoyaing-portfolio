@@ -25,7 +25,7 @@ export function MaterialsInvitation({
       <p className="editorial-eyebrow text-accent">Next step</p>
       <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
         {work
-          ? "What is on this page is the public account. Sanitized notes or a closer walkthrough can be requested for a specific conversation. Customer and employer material that is not approved stays offline."
+          ? "If a role sounds like a fit, I can walk you through an anonymized example."
           : "This page describes what exists today, including samples and limits. Sources and anything not published here are a conversation, not a login."}
       </p>
       {fieldWork ? (

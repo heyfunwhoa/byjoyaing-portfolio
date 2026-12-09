@@ -107,7 +107,10 @@ test("purpose sections preserve every tool and its evidence without duplicates",
     ),
     ...gtmSystemsToolkit.map((item) => [item.id, item] as const),
   ]);
-  const grouped = toolkitSections.flatMap((section) => section.tools);
+  const categories = toolkitSections.flatMap((section) => section.categories);
+  assert.equal(new Set(categories.map((category) => category.title)).size, categories.length);
+  assert.ok(categories.every((category) => category.title.trim() && category.tools.length));
+  const grouped = categories.flatMap((category) => category.tools);
   assert.equal(toolkitSections[0].id, "revenue");
   assert.equal(new Set(grouped.map((item) => item.id)).size, existing.size);
   assert.equal(grouped.length, existing.size);
@@ -120,7 +123,7 @@ test("purpose sections preserve every tool and its evidence without duplicates",
 
 test("workflow examples link to existing evidence with truthful practice labels", () => {
   for (const section of toolkitSections) {
-    assert.equal(section.steps.length, 3);
+    assert.ok(section.categories.length > 0);
     assert.ok(section.mobileLabel.length > 0 && section.mobileLabel.length <= 24);
     assert.ok(section.example.length > 30);
     const [route, anchor] = section.evidence.href.split("#");

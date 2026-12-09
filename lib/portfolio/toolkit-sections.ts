@@ -2,26 +2,27 @@ import { techCategories, type TechStance } from "../portfolio.ts";
 import { officialToolWebsites } from "./external-links.ts";
 import { gtmSystemsToolkit } from "./toolkit-registry.ts";
 
+type ToolkitTool = {
+  id: string;
+  name: string;
+  note: string;
+  stance: TechStance;
+  logo?: string;
+  href?: string;
+};
+
 export type ToolkitSection = {
   id: string;
   title: string;
   mobileLabel: string;
   summary: string;
   example: string;
-  steps: readonly string[];
   status: string;
   evidence: { label: string; href: string };
-  tools: {
-    id: string;
-    name: string;
-    note: string;
-    stance: TechStance;
-    logo?: string;
-    href?: string;
-  }[];
+  categories: { title: string; tools: ToolkitTool[] }[];
 };
 
-const tools = new Map<string, ToolkitSection["tools"][number]>([
+const tools = new Map<string, ToolkitTool>([
   ...techCategories.flatMap((group) =>
     group.items.map((item) => [item.id, item] as const),
   ),
@@ -34,18 +35,16 @@ const definitions = [
     mobileLabel: "Revenue execution",
     summary: "Move complex buying decisions forward.",
     example:
-      "I connect discovery, technical evaluation and commercial conversations into a clear account strategy.",
-    steps: [
-      "Understand the buyer",
-      "Align stakeholders",
-      "Advance the decision",
-    ],
+      "I keep track of who’s involved in a deal, what the buyer needs to decide and who owns the next step.",
     status: "Professional practice",
     evidence: {
       label: "Explore enterprise selling",
       href: "/work#enterprise-sales",
     },
-    ids: ["salesforce", "attio", "outreach", "nooks", "gong", "commonroom"],
+    categories: [
+      { title: "CRM & pipeline review", ids: ["salesforce", "attio"] },
+      { title: "Sales engagement", ids: ["outreach", "nooks"] },
+    ],
   },
   {
     id: "research",
@@ -53,14 +52,17 @@ const definitions = [
     mobileLabel: "Market intelligence",
     summary: "Turn market context into useful field guidance.",
     example:
-      "I collect competitive evidence, separate observations from assumptions and package findings for sellers.",
-    steps: ["Collect sources", "Assess the evidence", "Shape field guidance"],
+      "I check account signals against their sources and compare notes with partners to find a way into an account.",
     status: "Professional practice",
     evidence: {
       label: "Explore competitive field work",
       href: "/work#gtm-strategy",
     },
-    ids: ["linkedin", "sheets", "clay", "firecrawl", "exa"],
+    categories: [
+      { title: "Account signals & enrichment", ids: ["linkedin", "commonroom", "clay"] },
+      { title: "Territory & partner mapping", ids: ["sheets"] },
+      { title: "Market research", ids: ["firecrawl", "exa"] },
+    ],
   },
   {
     id: "collaboration",
@@ -69,17 +71,15 @@ const definitions = [
     summary: "Help people ramp and share what they know.",
     example:
       "I turn recurring discovery and evaluation questions into shared resources for sellers and customer-facing teams.",
-    steps: [
-      "Find recurring friction",
-      "Create shared guidance",
-      "Coach and refine",
-    ],
     status: "Professional practice",
     evidence: {
       label: "Explore coaching and enablement",
       href: "/work#people-leadership",
     },
-    ids: ["notion", "slack", "workspace", "resend"],
+    categories: [
+      { title: "Call review & coaching", ids: ["gong"] },
+      { title: "Playbooks & team communication", ids: ["notion", "workspace", "slack"] },
+    ],
   },
   {
     id: "build",
@@ -87,18 +87,17 @@ const definitions = [
     mobileLabel: "Building & automation",
     summary: "Turn recurring problems into practical experiments.",
     example:
-      "This portfolio is a live build. My Side Quests explore research, account and enablement workflows, with each project's stage labeled.",
-    steps: [
-      "Define the problem",
-      "Build a small example",
-      "Review and iterate",
-    ],
+      "I track portfolio changes in Linear, review them in GitHub and use n8n for recurring tasks in my own workspace.",
     status: "Personal build",
     evidence: {
       label: "Explore Side Quests",
       href: "/side-quests",
     },
-    ids: ["next", "github", "vercel", "cursor", "aws"],
+    categories: [
+      { title: "Project tracking & development", ids: ["linear", "cursor", "next", "github"] },
+      { title: "Hosting & email delivery", ids: ["vercel", "aws", "resend"] },
+      { title: "Workflow automation", ids: ["n8n"] },
+    ],
   },
   {
     id: "ai",
@@ -107,19 +106,24 @@ const definitions = [
     summary: "Explore assistance with evidence and human review.",
     example:
       "I use AI for drafting support and am learning how structured, source-grounded information could support research workflows.",
-    steps: ["Define the output", "Ground it in sources", "Review the result"],
     status: "Learning · proposed workflow",
     evidence: { label: "Explore my AI learning lab", href: "/builder-academy" },
-    ids: ["chatgpt", "claude", "postgres", "aisdk", "schema", "ingest"],
+    categories: [
+      { title: "AI writing & research", ids: ["chatgpt", "claude"] },
+      { title: "Data & structured outputs", ids: ["postgres", "aisdk", "schema", "ingest"] },
+    ],
   },
 ];
 export const toolkitSections: ToolkitSection[] = definitions.map(
-  ({ ids, ...section }) => ({
+  ({ categories, ...section }) => ({
     ...section,
-    tools: ids.map((id) => {
-      const item = tools.get(id);
-      if (!item) throw new Error(`Missing toolkit item: ${id}`);
-      return { ...item, href: officialToolWebsites[id] };
-    }),
+    categories: categories.map(({ title, ids }) => ({
+      title,
+      tools: ids.map((id) => {
+        const item = tools.get(id);
+        if (!item) throw new Error(`Missing toolkit item: ${id}`);
+        return { ...item, href: officialToolWebsites[id] };
+      }),
+    })),
   }),
 );

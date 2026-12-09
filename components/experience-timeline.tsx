@@ -1,4 +1,5 @@
 import { roles } from "@/lib/portfolio";
+import { domainsAndBuyers } from "@/lib/work/domains";
 import Link from "next/link";
 import { TimelineTrack } from "@/components/timeline-track";
 import { riseIndex } from "@/lib/motion";
@@ -52,15 +53,12 @@ export function ExperienceTimeline({
 
   return (
     <section id="career-details" className="scroll-mt-24 py-10">
-      <h2 className="font-display text-3xl">Role by role</h2>
-      <p className="mt-3 text-sm leading-6 text-muted">
-        Most recent first. Each role&apos;s contribution, with related examples beside it.
-      </p>
-
+      <h2 id="domains-title" className="scroll-mt-24 font-display text-3xl">Roles, domains and buyers</h2>
       <TimelineTrack className="mt-8">
       <ol>
         {recent.map((role, index) => {
           const links = related[role.company] ?? [];
+          const market = domainsAndBuyers.find((row) => row.company === role.company);
           return (
             <li key={role.company} style={riseIndex(index)} className="rise-in relative pb-10 pl-6 sm:pl-8">
               <span
@@ -69,7 +67,8 @@ export function ExperienceTimeline({
                 className={`timeline-dot absolute top-1.5 -left-[0.4375rem] size-3.5 rounded-full border-2 border-accent data-[reached=true]:bg-accent ${index === 0 ? "bg-accent" : "bg-background"}`}
               />
               <RoleHeading role={role} />
-              <p className="mt-1 text-sm text-muted">{role.category}</p>
+              <p className="mt-1 text-sm text-muted">{market?.domain ?? role.category}</p>
+              {market && <p className="mt-1 text-sm leading-6 text-muted"><span className="font-medium">Buyers:</span> {market.buyers}</p>}
               <ul className="mt-3 max-w-2xl list-disc space-y-2 pl-5 text-base leading-7 text-muted">
                 {role.points.map((point) => (
                   <li key={point}>{point}</li>

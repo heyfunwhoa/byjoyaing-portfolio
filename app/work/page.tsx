@@ -37,10 +37,8 @@ export default function WorkPage() {
           Enterprise selling, coaching and GTM work.
         </h1>
         <p className="mt-4 max-w-2xl leading-7 text-muted">
-          Verified professional contributions: how I own enterprise opportunities,
-          coach and onboard sellers, and build field playbooks. For employers,
-          titles and dates, see{" "}
-          <Link href="/experience" className="font-semibold text-accent underline underline-offset-4">Experience</Link>.
+          At Truffle Security, I won a manufacturing customer that later expanded.
+          At Rapid7, I wrote the playbooks our portfolio team used to talk with buyers about threat intelligence.
         </p>
       </section>
       <section
@@ -60,47 +58,42 @@ export default function WorkPage() {
               scope={story.scope}
               collaboration={story.collaboration}
               role={story.contribution}
-              example={
-                evidencePanels[story.id] ? (
-                  <>
-                    <EvidencePanel panel={evidencePanels[story.id]} />
-                    {story.id === "enterprise-selling" ? (
-                      <section id="anonymized-deal" aria-labelledby="anonymized-deal-title" className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 sm:p-6">
-                        <p className="text-sm font-medium text-accent">Professional experience · Anonymized</p>
-                        <h4 id="anonymized-deal-title" className="mt-1 font-display text-xl">One deal, start to finish</h4>
-                        <dl className="mt-4 grid gap-3 text-sm leading-6 sm:grid-cols-2">
-                          {[
-                            ["Company", anonymizedDeal.company],
-                            ["Industry", anonymizedDeal.industry],
-                            ["Buying group", anonymizedDeal.buyingGroup],
-                            ["Sales cycle", anonymizedDeal.cycle],
-                          ].map(([term, detail]) => (
-                            <div key={term} className="min-w-0 rounded-lg border border-border bg-card p-3">
-                              <dt className="font-semibold">{term}</dt>
-                              <dd className="mt-1 text-muted">{detail}</dd>
-                            </div>
-                          ))}
-                          <div className="min-w-0 rounded-lg border border-border border-s-2 border-s-accent bg-card p-3 sm:col-span-2">
-                            <dt className="font-semibold">Outcome</dt>
-                            <dd className="mt-1 text-muted">{anonymizedDeal.outcome}.</dd>
-                          </div>
-                        </dl>
-                        <p className="mt-3 text-xs leading-5 text-muted">{anonymizedDeal.privacy}</p>
-                      </section>
-                    ) : null}
-                    {story.id === "competitive-evidence" ? (
-                      <section id="field-examples" aria-labelledby="field-examples-title" className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 sm:p-6">
-                        <p className="text-sm font-medium text-accent">Professional experience</p>
-                        <h4 id="field-examples-title" className="mt-1 font-display text-xl">Two field examples, with sources</h4>
-                        <p className="mt-2 mb-4 max-w-2xl text-sm leading-6 text-muted">
-                          I&apos;ve worked at Rapid7 and Truffle Security. The company links give product context; the career entries describe my contribution.
-                        </p>
-                        <FieldExamples />
-                      </section>
-                    ) : null}
-                  </>
+              leadExample={
+                story.id === "enterprise-selling" ? (
+                  <section id="anonymized-deal" aria-labelledby="anonymized-deal-title" className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 sm:p-6">
+                    <p className="text-sm font-medium text-accent">Professional experience · Anonymized</p>
+                    <h4 id="anonymized-deal-title" className="mt-1 font-display text-xl">One deal, start to finish</h4>
+                    <dl className="mt-4 grid gap-3 text-sm leading-6 sm:grid-cols-2">
+                      <div className="min-w-0 rounded-lg border border-border border-s-2 border-s-accent bg-card p-3 sm:col-span-2">
+                        <dt className="font-semibold">Outcome</dt>
+                        <dd className="mt-1 text-muted">{anonymizedDeal.outcome}.</dd>
+                      </div>
+                      {[
+                        ["Company", anonymizedDeal.company],
+                        ["Industry", anonymizedDeal.industry],
+                        ["Buying group", anonymizedDeal.buyingGroup],
+                        ["Sales cycle", anonymizedDeal.cycle],
+                      ].map(([term, detail]) => (
+                        <div key={term} className="min-w-0 rounded-lg border border-border bg-card p-3">
+                          <dt className="font-semibold">{term}</dt>
+                          <dd className="mt-1 text-muted">{detail}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <p className="mt-3 text-xs leading-5 text-muted">{anonymizedDeal.privacy}</p>
+                  </section>
+                ) : story.id === "competitive-evidence" ? (
+                  <section id="field-examples" aria-labelledby="field-examples-title" className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 sm:p-6">
+                    <p className="text-sm font-medium text-accent">Professional experience</p>
+                    <h4 id="field-examples-title" className="mt-1 font-display text-xl">Two field examples, with sources</h4>
+                    <p className="mt-2 mb-4 max-w-2xl text-sm leading-6 text-muted">
+                      The career entries describe my work. The company links explain the products.
+                    </p>
+                    <FieldExamples />
+                  </section>
                 ) : undefined
               }
+              example={<EvidencePanel panel={evidencePanels[story.id]} />}
               execution={story.execution}
               decisions={story.decision}
               evidence={story.evidence}
@@ -112,7 +105,6 @@ export default function WorkPage() {
         />
         <div className="mt-6 flex flex-wrap gap-x-6">
           <Link href="/about#how-i-work" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">How I approach the work →</Link>
-          <Link href="/field-notes/build-the-motion" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">How I&apos;d build a motion at your stage →</Link>
         </div>
       </section>
       <LeadershipLevels />
@@ -152,9 +144,7 @@ export default function WorkPage() {
               Career and leadership experience
             </h3>
             <p className="mt-3 text-sm leading-6 text-muted">
-              Work extends beyond any one project: complex enterprise deals,
-              coaching, onboarding, technical discovery, and cross-functional
-              GTM improvements.
+              Employers, roles and the buyers I worked with.
             </p>
             <Link
               href="/experience"
@@ -170,9 +160,7 @@ export default function WorkPage() {
           Next steps
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-          Want to talk about a role or the team you are building? Get in touch.
-          Projects I built on my own time, separate from employer work, live in
-          Side Quests.
+          Tell me about the role you’re hiring for. My independent projects live in Side Quests.
         </p>
         <Link
           href={contactHref("role")}

@@ -61,11 +61,12 @@ export const skills = [
   "Building tools when a spreadsheet stops being enough",
 ];
 
-export type TechStance = "built" | "professional" | "learning";
+export type TechStance = "built" | "professional" | "personal" | "learning";
 
 export const techStanceCopy: Record<TechStance, string> = {
   built: "Built with",
   professional: "Used professionally",
+  personal: "Personal workflow",
   learning: "Learning",
 };
 
@@ -74,6 +75,18 @@ export const techCategories = [
     id: "build",
     title: "Build & Deploy",
     items: [
+      {
+        id: "linear",
+        name: "Linear",
+        stance: "personal",
+        note: "I track changes to my portfolio from issue to pull request.",
+      },
+      {
+        id: "n8n",
+        name: "n8n",
+        stance: "personal",
+        note: "I use it to automate recurring tasks in my own workspace.",
+      },
       {
         id: "next",
         name: "Next.js, React, TypeScript, Tailwind",
@@ -112,9 +125,9 @@ export const techCategories = [
     items: [
       {
         id: "sheets",
-        name: "Spreadsheets",
+        name: "Microsoft Excel",
         stance: "professional",
-        note: "How partner lists and coverage notes show up in a live cycle. This repo has no sheet importer.",
+        note: "I use spreadsheets to compare partner account lists and record who covers each account.",
       },
       {
         id: "linkedin",
@@ -181,7 +194,7 @@ export const techCategories = [
 ] as const;
 
 export const toolsFit =
-  "Built with means the package or host is in this repository and you can see the result on the site. Used professionally means I sold with it. Learning identifies tools I am exploring. Project architecture notes describe proposed integrations; each Side Quest lists its verified stack.";
+  "Built with means the package or host is in this repository and you can see the result on the site. Used professionally means I sold with it. Personal workflow means I use it in my own projects. Learning identifies tools I am exploring. Project architecture notes describe proposed integrations; each Side Quest lists its verified stack.";
 
 export const aiLoop = [
   {

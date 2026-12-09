@@ -136,7 +136,7 @@ test("nav motion does not replace the mobile menu's focus, Escape, or current-pa
 
 test("outbound tool icons are restricted to recognized product destinations", () => {
   for (const [id, url] of Object.entries(officialToolWebsites)) {
-    assert.match(id, /^[a-z]+$/);
+    assert.match(id, /^[a-z][a-z0-9]*$/);
     assert.match(url, /^https:\/\//);
     assert.equal(url.includes("localhost"), false);
   }

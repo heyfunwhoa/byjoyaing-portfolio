@@ -12,6 +12,7 @@ export function ProfessionalCaseStudy({
   challenge,
   scope,
   collaboration,
+  leadExample,
   example,
   role,
   execution,
@@ -28,6 +29,7 @@ export function ProfessionalCaseStudy({
   challenge: ReactNode;
   scope?: ReactNode;
   collaboration?: ReactNode;
+  leadExample?: ReactNode;
   example?: ReactNode;
   role: ReactNode;
   execution: ReactNode;
@@ -54,6 +56,7 @@ export function ProfessionalCaseStudy({
       <h3 className="font-display text-2xl leading-tight sm:text-3xl">
         {title}
       </h3>
+      {leadExample}
       {scope || collaboration ? <dl className="mt-4 grid gap-3 border-y border-border py-4 text-sm sm:grid-cols-2">
         {scope ? <div><dt className="font-semibold">My role</dt><dd className="mt-1 leading-6 text-muted">{scope}</dd></div> : null}
         {collaboration ? <div><dt className="font-semibold">Who the work involved</dt><dd className="mt-1 leading-6 text-muted">{collaboration}</dd></div> : null}

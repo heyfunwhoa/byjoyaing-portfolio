@@ -25,8 +25,8 @@ const atlasSites = [
     name: "stack atlas",
     href: "https://stack.kristenaing.com/",
     status: "Live",
-    note: "The security and engineering world, mapped with sources: domains, categories and product profiles.",
-    why: "Security and engineering keep merging, and I wanted one place to see that whole world with a source behind every claim.",
+    note: "A sourced map of security and engineering products.",
+    why: "I wanted to see where security and engineering products overlap.",
     caseStudy: null,
   },
   {
@@ -34,8 +34,8 @@ const atlasSites = [
     name: "secret scanning atlas",
     href: "https://secrets.kristenaing.com/",
     status: "Live",
-    note: "Which scanner finds which secret: detectors, connectors and matches, each with a source.",
-    why: "Every secrets scanner claims coverage, and no two lists match. I built this to compare them on the same terms.",
+    note: "Source-linked comparisons of secret scanners.",
+    why: "I wanted to check what a scanner can actually detect.",
     caseStudy: "/work/detector-coverage-atlas",
   },
   {
@@ -43,8 +43,8 @@ const atlasSites = [
     name: "partner atlas",
     href: null,
     status: "Internal pilot",
-    note: "Who covers which account, mapped with sources. It runs on made-up data, so there is no public link yet.",
-    why: "Built so the AE who owns an account can share what matters with a partner’s reps, after a review step.",
+    note: "Account and partner coverage using sample data.",
+    why: "I wanted reps to review account context before sharing it with a partner.",
     caseStudy: null,
   },
 ] as const;
@@ -198,7 +198,7 @@ export default function AboutPage() {
         </p>
         <details className="mt-6 rounded-xl border border-border bg-card p-4">
           <summary className="flex min-h-11 cursor-pointer items-center py-2 font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-            See the tools and systems I use
+            Browse tools by category
           </summary>
           <div className="mt-4">
             <ToolsMap withBuildNotes={false} />
@@ -231,39 +231,13 @@ export default function AboutPage() {
                     {guide.title}
                   </Link>
                 </h3>
-                <p className="max-w-2xl text-sm leading-6 text-muted">
-                  Use this when {guide.sections["use-when"].body}
-                </p>
               </li>
             );
           })}
         </ul>
-        <ul className="mt-5 flex flex-wrap gap-x-6 text-sm">
-          <li>
-            <Link
-              href="/work"
-              className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
-            >
-              Professional Work
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/field-notes"
-              className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
-            >
-              Playbooks and practical guides
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/side-quests"
-              className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
-            >
-              Builds and experiments
-            </Link>
-          </li>
-        </ul>
+        <Link href="/field-notes" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">
+          All Field Notes
+        </Link>
       </section>
 
       <section
@@ -275,7 +249,7 @@ export default function AboutPage() {
           The atlases
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-          Research sites I built on my own time, in the same family as this one. Every claim links to its source.
+          I build these research tools in my own time.
         </p>
         <ul className="mt-5 divide-y divide-border border-y border-border">
           {atlasSites.map((site) => (
@@ -310,11 +284,11 @@ export default function AboutPage() {
           ))}
         </ul>
         <p className="mt-5 max-w-2xl text-sm leading-7 text-muted">
-          Came here from an atlas? The selling and coaching behind them is in{" "}
+          For my selling and coaching, see{" "}
           <Link href="/work" className="font-medium text-accent underline underline-offset-4">
             Professional Work
           </Link>
-          , and the rest of what I build is in{" "}
+          . For independent projects, see{" "}
           <Link href="/side-quests" className="font-medium text-accent underline underline-offset-4">
             Side Quests
           </Link>
@@ -349,7 +323,7 @@ export default function AboutPage() {
           <section aria-labelledby="workshop-heading" className="rounded-xl border border-border bg-card p-6">
             <p className="editorial-eyebrow text-accent">The workshop</p>
             <h3 id="workshop-heading" className="mt-2 font-display text-2xl">Learning by doing</h3>
-            <p className="mt-3 text-sm leading-6 text-muted">Learning how things work through automotive maintenance, DIY and creative projects.</p>
+            <p className="mt-3 text-sm leading-6 text-muted">I started with my car’s maintenance schedule and YouTube. Now I share how I decide which repairs to try myself and when to call a mechanic.</p>
             <Link
               href="/about/workshop"
               className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
@@ -394,9 +368,7 @@ export default function AboutPage() {
       <section className="py-12">
         <h2 className="text-lg font-semibold">{aboutPage.contactHeading}</h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          I&apos;m interested in work that connects customer insight, clear communication,
-          and practical GTM execution. If you&apos;re building in cybersecurity or helping
-          a technical product find its audience, I&apos;d enjoy comparing notes.
+          If you’re building a cybersecurity sales team, I’d love to hear what you’re learning from buyers.
         </p>
         <div className="mt-4 flex flex-wrap gap-4 text-sm font-medium">
           <Link href={contactHref("connect")} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
