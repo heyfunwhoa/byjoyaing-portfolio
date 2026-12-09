@@ -53,9 +53,7 @@ export default function SideQuestsPage() {
             Curiosity, put to work.
           </h1>
           <p className="mt-4 max-w-2xl leading-7 text-muted">
-            Projects I build on my own time around cybersecurity and
-            go-to-market problems. They aren&apos;t employer deployments; my
-            professional work is in{" "}
+            I build these on my own time to explore questions I hear in sales and security. My professional experience is in{" "}
             <Link
               href="/work"
               className="font-semibold text-accent underline underline-offset-4"
@@ -71,15 +69,9 @@ export default function SideQuestsPage() {
         aria-labelledby="featured-quests-title"
         className="section-enter min-w-0 overflow-x-clip border-b border-border py-12"
       >
-        <p className="orbital-section-label editorial-eyebrow text-accent">
+        <h2 id="featured-quests-title" className="font-display text-3xl">
           Featured builds
-        </p>
-        <h2 id="featured-quests-title" className="mt-2 font-display text-3xl">
-          Selected examples
         </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-          Three good places to start.
-        </p>
         <FeaturedSideQuestStrip slides={featuredSideQuestSlides()} />
       </section>
 
@@ -118,8 +110,7 @@ export default function SideQuestsPage() {
           All side quests
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          Every project, with its status and limits. Pick a focus or see them
-          all.
+          Browse by focus or open the full directory.
         </p>
         <nav
           aria-label="Explore projects by focus"

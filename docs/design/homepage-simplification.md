@@ -52,7 +52,7 @@ Every professional statement on Home comes from the published career record, Wor
 | Secret Scanning Atlas sample | `/work/detector-coverage-atlas`: the existing case-study route, labeled as an independent project |
 | Get in touch | `/contact?reason=role`: the conversation and contact options |
 
-On About, the on-page links follow the section order and include **Work & writing**. **The atlases** (`/about#atlases`) is where the atlas sites' "by Kristen Aing" credits land: what each atlas is, then Professional Work and Side Quests. The capability and career sections offer professional evidence paths. The writing section links directly to two illustrative guides and the relevant collections. The compact personal section comes near the end, followed by Start a conversation.
+On About, the on-page links follow the section order and include **Work & writing**. **The atlases** (`/about#atlases`) is where the atlas sites' "by Kristen Aing" credits land: what each atlas is, then Professional Work and Side Quests. The capability and career sections offer professional evidence paths. The writing section links to two illustrative guides and the Field Notes index. About opens with Kristen’s advertising background and the team responsibility she wants next. Experience groups buyers and security domains under each employer in one timeline. The compact personal section comes near the end, followed by Start a conversation.
 
 Visitors can enter on any page. Preserve clear onward and return paths without requiring everyone to follow the same tour.
 

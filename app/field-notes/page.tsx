@@ -20,7 +20,7 @@ const guides = [
     task: "Build a sales motion",
     format: "Planning guide",
     theme: "Strategy",
-    when: "Decide what the first seller needs to prove and when the team is ready to hire.",
+    when: "Decide when the first seller needs help and who to hire.",
   },
   {
     title: "Strategic Enterprise Deal Anatomy",
@@ -28,7 +28,7 @@ const guides = [
     task: "Run an enterprise deal",
     format: "Deal walkthrough",
     theme: "Strategy",
-    when: "Work through an evaluation where the technology fits and the buying decision is still unclear.",
+    when: "The technology fits. What would get the buyer to a decision?",
   },
   {
     title: "Multithreading & Stakeholder Mapping",
@@ -44,7 +44,7 @@ const guides = [
     task: "Close and hand off",
     format: "Process guide",
     theme: "Systems",
-    when: "Run security review, procurement, negotiation and handoff as one plan that a team can repeat.",
+    when: "Plan for security review, purchasing and the handoff to customer success.",
   },
   {
     title: "AI in the Sales Cycle",
@@ -52,7 +52,7 @@ const guides = [
     task: "Use AI in selling",
     format: "Workflow guide",
     theme: "Systems",
-    when: "Use AI for research, signal prioritization, notes, competitive work and enablement, with clear checks on what a person reviews.",
+    when: "See what I’d delegate to AI and what a seller still needs to check.",
   },
 ] as const;
 
@@ -65,7 +65,10 @@ export default function FieldNotesPage() {
         <div>
           <h1 className="editorial-title">Field Notes</h1>
           <p className="mt-4 max-w-2xl leading-7 text-muted">
-            A working notebook on how I sell and coach. Start with a discovery call, work through an enterprise deal, or plan the next sales hire.
+            A working notebook on how I sell and coach. Building a team? Start with{" "}
+            <Link className="font-semibold text-accent underline underline-offset-4" href="/field-notes/build-the-motion#first-hire">who I’d hire first</Link>.
+            {" "}Running a complex deal? Try the{" "}
+            <Link className="font-semibold text-accent underline underline-offset-4" href="/field-notes/enterprise-deal">fictional security evaluation</Link>.
           </p>
           <nav aria-label="Field Notes sections" className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
             <a href="#discovery-practice" className={textLink}>Discovery practice</a>

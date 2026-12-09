@@ -34,9 +34,7 @@ export default function CapabilitiesPage() {
             Commercial judgment. Practical systems.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-            Side quests grouped by skill. Each area starts with a link to the
-            related professional Work, then lists clearly labeled personal
-            builds made outside employer work.
+            Choose a skill to see where I’ve used it at work and what I’ve built on my own.
           </p>
         </div>
         <div aria-hidden="true" className="hidden md:block">

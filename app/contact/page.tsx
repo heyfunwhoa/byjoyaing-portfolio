@@ -37,9 +37,7 @@ export default async function ContactPage({
             Let&apos;s talk about the work.
           </h1>
           <p className="max-w-xl text-base leading-7 text-muted">
-            Looking for someone to own complex enterprise deals and help build
-            the sales motion? Send me a message about the role or the team, or
-            ask for a closer look at my work.
+            Tell me about the role you’re hiring for, or ask for a walkthrough of a deal, a playbook or a project.
           </p>
           <p className="text-sm font-medium text-muted">
             US-based, open to remote

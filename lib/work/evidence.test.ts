@@ -116,5 +116,5 @@ test("domains and buyers cover the four security roles and match the career reco
     assert.equal(row.years, role.years);
   }
   assert.ok(industriesSold.length >= 1);
-  assert.match(read("app/experience/page.tsx"), /Domains and buyers/);
+  assert.match(read("components/experience-timeline.tsx"), /market\.buyers/);
 });

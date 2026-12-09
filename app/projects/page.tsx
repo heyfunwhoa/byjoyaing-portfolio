@@ -15,7 +15,7 @@ export const metadata: Metadata = completePageMetadata(
   {
   title: "All Side Quests: Project Directory",
   description:
-    "Every project Kristen Aing has built or designed outside employer work, with filters by focus and stage. Revenue, account, enablement, customer and technical GTM examples.",
+    "Browse Kristen Aing’s independent sales and security projects and a public example of her professional field briefs. Filter by topic or stage.",
 },
   "/projects",
 );
@@ -39,7 +39,7 @@ export default async function ProjectsPage({
           Every side quest, in one directory.
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-          Projects I built or designed on my own time: systems for how a revenue team plans, sells and learns. None are employer deployments. For professional contributions, see <Link href="/work" className="font-semibold text-accent underline underline-offset-4">Work</Link>.
+          Browse my independent projects alongside Competitive Field Briefs, a public sample of my <Link href="/work/competitive-intelligence-engine" className="font-semibold text-accent underline underline-offset-4">professional field work</Link>.
         </p>
         </div>
         <div className="mx-auto w-full max-w-[8rem] md:max-w-[12rem]"><OrbitStudyIllustration variant="projects" /><p className="editorial-eyebrow mt-3 text-center text-muted">Builder / Side Quests</p>
@@ -49,7 +49,7 @@ export default async function ProjectsPage({
       <section id="directory" className="section-enter scroll-mt-24 border-b border-border py-12">
         <h2 className="font-display text-3xl tracking-tight sm:text-4xl">Search and filter</h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          Filter by focus or lifecycle stage, then open a project for the problem, the contribution, and one next step.
+          Find a project by topic, stage or keyword.
         </p>
         <div className="mt-6">
           <GtmRevenueSystem />

@@ -124,8 +124,7 @@ export function Academy({ resources }: { resources?: ReactNode }) {
             Learn the basics. Apply with purpose.
           </h1>
           <p className="mt-4 text-lg leading-8 text-muted">
-            This is the deeper learning experience. Side Quests is the way in.
-            Choose a path, read a lesson, then put it into practice.
+            Pick a learning path for software, AI or security. Each lesson gives you something to try.
           </p>
           <a
             href="#academy-sections"
