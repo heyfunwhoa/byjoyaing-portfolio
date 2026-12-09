@@ -78,6 +78,11 @@ export default function SalesCoachingPage() {
               <dt className="font-semibold">{name}</dt><dd className="leading-7 text-muted">{example}</dd>
             </div>
           ))}</dl>
+          <h3 className="mt-5 font-display text-xl">What I’d carry into the next call</h3>
+          <p className="mt-2 max-w-2xl leading-7">
+            I’d practice the opener with Eli, then let him ask it his way. “Maya, you mentioned two engineers had to put work on hold. What did I miss?” I’d give the audit lead room to add their side.
+            If they decide to run an evaluation, I’d ask what they want to change about the next audit request. Their answer shapes the test. If they buy, I’d put it in the handoff to customer success so we can ask them later, “Did it get better?”
+          </p>
         </details>
       </section>
       <section className="border-b border-border py-8" aria-labelledby="coaching-note">
