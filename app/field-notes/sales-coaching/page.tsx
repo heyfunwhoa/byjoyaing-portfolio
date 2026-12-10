@@ -100,9 +100,27 @@ export default function SalesCoachingPage() {
       <section className="py-8" aria-labelledby="ramp">
         <h2 id="ramp" className="editorial-section-title scroll-mt-24">Sample AppSec seller ramp plan</h2>
         <p className="mt-3 max-w-2xl leading-7">
-          I built product training for new hires at Darktrace and Truffle Security. At Truffle, solution architects and I wrote setup guides together. Here’s how I’d use that experience to onboard an application security sales cohort.
+          At Truffle Security, I coached newer sellers while carrying my own quota. I turned questions from live deals into discovery and proof-of-concept guides that our sales team adopted. At Darktrace, I built product and industry training for new hires. Here’s how I’d put that experience to work with a new application security sales cohort.
         </p>
         <Link className={guideLink} href="/work#people-leadership">See my coaching and onboarding experience</Link>
+        <h3 id="hiring-scorecard" className="mt-6 scroll-mt-24 font-display text-xl">Hiring scorecard for a discovery call</h3>
+        <p className="mt-2 max-w-2xl leading-7">
+          I’d give every candidate the same brief. “I’m an engineering lead. A scan flagged a library the morning of a release. You have five minutes with me. What would you ask?” I’d use the same buyer answers and score three things I expect a seller to bring on day one.
+        </p>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+          <strong>Interviewer’s notes.</strong> Share these details when asked. Last time, two engineers paused release testing to investigate. AppSec can review the finding. The service owner decides whether to ship.
+        </p>
+        <ul className="mt-3 max-w-2xl list-disc space-y-2 ps-5 leading-7">
+          <li><strong>Discovery.</strong> Asks what happened the last time a finding interrupted a release, then follows up on my answer.</li>
+          <li><strong>Business impact.</strong> Finds out whose work changed and checks what a delay would mean to that person.</li>
+          <li><strong>Judgment.</strong> Names what’s still unknown and agrees with me on who can help make the release decision.</li>
+        </ul>
+        <p className="mt-3 max-w-2xl leading-7">
+          For each skill, I’d record the candidate’s words and mark it demonstrated independently, demonstrated after a prompt, or not observed. Everyone gets the same retry cue. “Ask me what this decision changes for my team.” I’d keep both attempts. Product-specific demos come after training.
+        </p>
+        <p className="mt-2 max-w-2xl leading-7">
+          If a new hire uncovered the technical issue but needed that prompt to ask about impact, we’d make it their first coaching goal. At day 30 we’d listen to a fresh call together. Did they ask on their own, and what did the buyer actually say?
+        </p>
         <h3 className="mt-6 font-display text-xl">From day one to a live call</h3>
         <p className="mt-2 max-w-2xl leading-7">
           Before day one, I’d ask Recruiting for start dates and time zones, Product Marketing for the current pitch and competitive alternatives, and Solutions Engineering for a finding we can safely demo. Each sales manager would pick a call to shadow and own the follow-up coaching.
