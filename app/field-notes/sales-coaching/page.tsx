@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { FieldNoteBreadcrumb } from "@/components/collection-breadcrumb";
 import { PageMain } from "@/components/page-main";
 import { completePageMetadata } from "@/lib/page-metadata";
 
 const notebook = "/field-notes/discovery-notebook";
+const guideLink = "inline-flex min-h-11 items-center rounded-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2";
 const evidence = [
   ["Problem", "Maya keeps audit evidence in three places. Ask her to walk through the last request."],
   ["Impact", "Two engineers paused planned work to gather evidence. Frequency, hours and any effect on the audit deadline are still unknown."],
@@ -23,7 +25,7 @@ const checkpoints = [
 
 export const metadata = completePageMetadata({
   title: "Sales Coaching & Onboarding",
-  description: "Coach a new enterprise seller through a fictional discovery call, a retry and an evidence-based stage decision.",
+  description: "Coach a fictional discovery call, then explore a sample AppSec seller ramp plan with a bootcamp lesson, readiness checks and milestones through the second deal.",
 }, "/field-notes/sales-coaching");
 
 export default function SalesCoachingPage() {
@@ -37,9 +39,10 @@ export default function SalesCoachingPage() {
           Maya, an audit analyst at Juniper Ferry, tells Eli that audit evidence lives in three places.
           He wants to book a demo. In a 1:1, I’d ask him one question first. What did Maya tell you that earns the next meeting?
         </p>
-        <a className="mt-3 inline-flex min-h-11 items-center text-accent underline underline-offset-4" href={notebook + "#example"}>
-          Read Maya and Eli’s call
-        </a>
+        <div className="mt-3 flex flex-wrap gap-x-6">
+          <a className={guideLink} href={notebook + "#example"}>Read Maya and Eli’s call</a>
+          <a className={guideLink} href="#ramp">See the sample seller ramp plan</a>
+        </div>
       </header>
       <section className="border-b border-border py-8" aria-labelledby="retry">
         <h2 id="retry" className="editorial-section-title">Replay one moment</h2>
@@ -95,12 +98,55 @@ export default function SalesCoachingPage() {
         </div>
       </section>
       <section className="py-8" aria-labelledby="ramp">
-        <h2 id="ramp" className="editorial-section-title">Carry the practice into onboarding</h2>
-        <p className="mt-3 max-w-2xl leading-7">Choose one behavior to practice on the next two calls. Record whether the rep needed a prompt, what the buyer said and when you’ll listen together again.</p>
+        <h2 id="ramp" className="editorial-section-title scroll-mt-24">Sample AppSec seller ramp plan</h2>
+        <p className="mt-3 max-w-2xl leading-7">
+          I built product training for new hires at Darktrace and Truffle Security. At Truffle, solution architects and I wrote setup guides together. Here’s how I’d use that experience to onboard an application security sales cohort.
+        </p>
+        <Link className={guideLink} href="/work#people-leadership">See my coaching and onboarding experience</Link>
+        <h3 className="mt-6 font-display text-xl">From day one to a live call</h3>
+        <p className="mt-2 max-w-2xl leading-7">
+          Before day one, I’d ask Recruiting for start dates and time zones, Product Marketing for the current pitch and competitive alternatives, and Solutions Engineering for a finding we can safely demo. Each sales manager would pick a call to shadow and own the follow-up coaching.
+        </p>
+        <p className="mt-2 max-w-2xl leading-7">
+          I’d give US and EMEA hires the same short lesson in the learning management system (LMS), then run live practice in each region’s working hours. At an in-person bootcamp, reps would rotate through buyer, seller and observer roles. As cohorts grow, managers would score one sample together before running their own groups.
+        </p>
         <ol className="mt-5 grid gap-4 md:grid-cols-3">{checkpoints.map(([day, task]) => (
-          <li key={day} className="rounded-xl border border-border p-4"><h3 className="font-semibold">{day}</h3><p className="mt-2 leading-7 text-muted">{task}</p></li>
+          <li key={day} className="rounded-xl border border-border p-4"><h4 className="font-semibold">{day}</h4><p className="mt-2 leading-7 text-muted">{task}</p></li>
         ))}</ol>
-        <a className="mt-4 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4" href={notebook}>Practice with the discovery notebook</a>
+        <h3 className="mt-8 font-display text-xl">Would you hold the release?</h3>
+        <p className="mt-2 max-w-2xl leading-7">
+          A coding assistant suggests a library. The team adds it, and a scan flags the version just before release. Ask the rep to explain the finding to an engineering lead who has five minutes to decide what to do.
+        </p>
+        <blockquote className="mt-3 max-w-2xl border-s-2 border-accent ps-4 leading-7">
+          “The library contains a function with a known flaw. Can our application call that function? That’s what reachability tells us. If the scan can’t trace the path, I’d ask the service owner what we’re missing before making a release decision.”
+        </blockquote>
+        <p className="mt-3 max-w-2xl leading-7">
+          Have the rep choose the check that answers the buyer’s question. Software composition analysis (SCA) identifies dependencies and known issues. Static application security testing (SAST) examines code. Dynamic application security testing (DAST) checks a running application. Container scanning inspects what ships in the image. Together these cover different parts of the software supply chain.
+        </p>
+        <p className="mt-3 max-w-2xl leading-7">
+          Give each buyer a turn. Ask AppSec what evidence would change its priority, DevSecOps where the check fits in the build, the engineering lead who can verify a fix, and the CISO which business commitment a delay would affect.
+        </p>
+        <p className="mt-2 flex flex-wrap gap-x-5 text-sm">
+          <a className={guideLink} href="https://docs.gitlab.com/user/application_security/">GitLab’s application security testing guide</a>
+          <a className={guideLink} href="https://www.endorlabs.com/learn/reachability-analysis">Endor Labs on reachability</a>
+        </p>
+        <h3 className="mt-8 font-display text-xl">How I’d certify a rep</h3>
+        <ul className="mt-3 max-w-2xl list-disc space-y-2 ps-5 leading-7">
+          <li><strong>Pitch.</strong> Explain the finding in the buyer’s words and connect it to a decision about the release.</li>
+          <li><strong>Discovery.</strong> Ask what the current scanner showed on the last alert, what someone still had to investigate and what that cost the team. Play the answer back for correction.</li>
+          <li><strong>Demo.</strong> With a solutions engineer, show the evidence behind one finding, explain what’s still unknown and agree on what the buyer would test next.</li>
+        </ul>
+        <p className="mt-3 max-w-2xl leading-7">
+          The manager marks each skill as independent, prompted or still to practice. A rep passes by demonstrating all three independently. For a missed skill, I’d coach one moment, have the rep retry with a fresh example, and record the result in the LMS.
+        </p>
+        <h3 className="mt-8 font-display text-xl">How I’d tell whether ramp improved</h3>
+        <p className="mt-2 max-w-2xl leading-7">
+          From each rep’s start date, I’d track days to the first buyer meeting held, first qualified opportunity, first closed-won deal and second closed-won deal in Salesforce. At the same point in each cohort’s tenure, I’d compare the median days and how many reps had reached each milestone, accounting for territory and inherited pipeline.
+        </p>
+        <p className="mt-2 max-w-2xl leading-7">
+          If reps are getting meetings but few become qualified opportunities, I’d review an authorized Gong call with each manager. Did the rep uncover a problem the buyer wanted to solve? I’d change that exercise, then check whether the next cohort moved through the same step sooner.
+        </p>
+        <a className={guideLink + " mt-4"} href={notebook}>Practice with the discovery notebook</a>
       </section>
     </PageMain>
   );
