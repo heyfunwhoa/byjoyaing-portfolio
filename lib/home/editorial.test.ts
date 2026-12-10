@@ -87,7 +87,10 @@ test("homepage puts professional evidence before supporting work, in reading ord
   ].map((marker) => source.indexOf(marker));
   assert.ok(order.every((index) => index > -1), "every homepage section is present");
   assert.deepEqual([...order].sort((a, b) => a - b), order);
-  assert.match(source, /Open to Strategic Enterprise AE, Founding AE \/ GTM Lead and Head of Sales roles\./);
+  const availability = "Open to Strategic Enterprise AE, Founding AE / GTM Lead and Head of Sales roles.";
+  assert.ok(!source.includes(availability));
+  assert.ok(!read("public/llms.txt").includes(availability));
+  assert.equal(read("app/contact/page.tsx").split(availability).length - 1, 1);
   // Claims the evidence audit marks as unconfirmed stay off Home.
   assert.doesNotMatch(source, /shortened|ramp time|largest|managed a team|direct reports to me/i);
   // No dollar figures on Home (owner decision, 2026-12-03).

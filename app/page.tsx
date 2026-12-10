@@ -50,9 +50,6 @@ export default function Home() {
           <p className="editorial-subtle mt-3 max-w-[38rem] text-base leading-7">
             {homePage.body}
           </p>
-          <p className="editorial-subtle mt-3 max-w-[38rem] text-sm leading-6">
-            Open to Strategic Enterprise AE, Founding AE / GTM Lead and Head of Sales roles.
-          </p>
           <div className="mt-7 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap">
             <Link
               href="/work"

@@ -29,9 +29,9 @@ Visuals support these roles: Home uses the dark editorial hero and approved port
 
 ## 2. Current Home sequence
 
-Revised December 2026 for hiring clarity. See [the professional evidence audit](../audit/professional-evidence-audit-2026-12.md). A reader should know within 30 seconds that Kristen is an experienced enterprise cybersecurity seller who owns complex opportunities herself, coaches sellers and helps build repeatable sales practices, and is open to Strategic Enterprise AE, Founding AE / GTM Lead and Head of Sales roles.
+Revised December 2026 for hiring clarity. See [the professional evidence audit](../audit/professional-evidence-audit-2026-12.md). A reader should know within 30 seconds that Kristen is an experienced enterprise cybersecurity seller who owns complex opportunities herself, coaches sellers and helps build repeatable sales practices. Contact lists the roles she is open to.
 
-1. **Hero:** eyebrow "Enterprise Cybersecurity Sales & GTM Leadership", canonical headline, philosophy line, a body naming title, tenure and what she does, one line naming the roles she is open to, portrait and caption. Explore Work is the primary action; View Experience is secondary.
+1. **Hero:** eyebrow "Enterprise Cybersecurity Sales & GTM Leadership", canonical headline, philosophy line, a body naming title, tenure and what she does, portrait and caption. Explore Work is the primary action; View Experience is secondary.
 2. **From the field.** Two cards introduce the anonymized manufacturing win and the playbooks field teams used. They open the enterprise and GTM Work stories. Nearby links lead to coaching and the first-hire Field Note.
 3. **How I think and what I build.** The destination bento links to Work, Field Notes and Side Quests.
 4. **A side quest.** The Secret Scanning Atlas remains a compact example of independent work.

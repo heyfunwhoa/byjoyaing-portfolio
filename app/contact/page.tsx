@@ -39,6 +39,9 @@ export default async function ContactPage({
           <p className="max-w-xl text-base leading-7 text-muted">
             Tell me about the role you’re hiring for, or ask for a walkthrough of a deal, a playbook or a project.
           </p>
+          <p className="max-w-xl text-base leading-7">
+            Open to Strategic Enterprise AE, Founding AE / GTM Lead and Head of Sales roles.
+          </p>
           <p className="text-sm font-medium text-muted">
             US-based, open to remote
           </p>
