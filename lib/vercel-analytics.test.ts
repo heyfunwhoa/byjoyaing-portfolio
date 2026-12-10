@@ -151,3 +151,20 @@ test("the current Builder Academy landing page is reviewed while lessons and the
   assert.equal(page("/builder-academy/example"), null);
   assert.equal(page("/academy"), null);
 });
+
+test("Experience and Field Notes count page views and milestones only on their landing pages", () => {
+  const origin = "https://www.kristenaing.com";
+  for (const page of ["/experience", "/field-notes"]) {
+    const url = origin + page;
+    const visitUrl = url + "?ref=sample#intro";
+    assert.deepEqual(filterVercelEvent({ type: "pageview", url: visitUrl }), { type: "pageview", url });
+    for (const name of ["page_visible_30s", "page_visible_60s"]) {
+      const payload = { name, data: { page } };
+      const event = { type: "event" as const, url: visitUrl, payload };
+      assert.deepEqual(filterVercelEvent(event), { type: "event", url, payload });
+      assert.equal(filterVercelEvent({ ...event, url: url + "?dontcountme=1" }, memoryStorage()), null);
+      assert.equal(filterVercelEvent({ ...event, url: url + "/detail" }), null);
+    }
+    assert.equal(filterVercelEvent({ type: "pageview", url: url + "/detail" }), null);
+  }
+});

@@ -9,6 +9,8 @@ export const reviewedPublicOrigins = new Set([
 export const reviewedPublicPaths = new Set([
   "/",
   "/about",
+  "/experience",
+  "/field-notes",
   "/work",
   "/contact",
   "/side-quests",
