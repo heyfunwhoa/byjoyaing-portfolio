@@ -49,11 +49,13 @@ export default function FieldNotesPage() {
       </header>
 
       <section id="discovery-practice" aria-labelledby="discovery-practice-heading" className="my-6 scroll-mt-24 rounded-xl border border-border bg-surface-clay/40 p-5 sm:my-8 sm:p-6">
-        <h2 id="discovery-practice-heading" className="editorial-section-title">Run a discovery call. Coach the next one.</h2>
+        <h2 id="discovery-practice-heading" className="editorial-section-title">How I know discovery is working</h2>
         <p className="mt-2 max-w-2xl leading-7 text-muted">
-          Take the seller’s notes on a fictional call with Juniper Ferry, or coach the rep through a better follow-up question.
+          I start with “Walk me through the last time this happened.” I check what I heard, then ask the buyer what’s worth changing and why.
+          Sometimes we need another perspective. Sometimes we agree to pause.
         </p>
-        <div className="mt-4 flex flex-wrap gap-2">
+        <p className="mt-3 text-sm leading-6 text-muted">Try it as the seller or the coach on a fictional call with Juniper Ferry.</p>
+        <div className="mt-2 flex flex-wrap gap-2">
           <a href="/field-notes/discovery-notebook" className={exerciseLink}>Open the notebook</a>
           <Link href="/field-notes/sales-coaching" className={exerciseLink}>Coach this call</Link>
         </div>

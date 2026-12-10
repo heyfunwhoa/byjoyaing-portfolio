@@ -78,6 +78,13 @@ export default function SalesCoachingPage() {
               <dt className="font-semibold">{name}</dt><dd className="leading-7 text-muted">{example}</dd>
             </div>
           ))}</dl>
+          <h3 className="mt-5 font-display text-xl">What I’d carry into the next call</h3>
+          <p className="mt-2 max-w-2xl leading-7">
+            I’d practice with Eli, then let him ask it his way. “Maya, you said two engineers put work on hold. Did I get that right?” I’d ask the audit lead to walk us through the last request. How often does that happen? Is it worth changing now?
+          </p>
+          <p className="mt-2 max-w-2xl leading-7">
+            If they decide to run an evaluation, what would a better audit request look like to them? That’s what we’d test. If they buy, I’d bring their answer to customer success so we can ask later, “Did it get better?”
+          </p>
         </details>
       </section>
       <section className="border-b border-border py-8" aria-labelledby="coaching-note">
