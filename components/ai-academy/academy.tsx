@@ -1,6 +1,6 @@
 "use client";
 import { CollectionBreadcrumb } from "@/components/collection-breadcrumb";
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookOpen, Check } from "lucide-react";
 import {
@@ -28,16 +28,25 @@ const academyTabs = [
 type AcademyTab = (typeof academyTabs)[number][0];
 const button =
   "rounded-lg border border-border px-3 py-2 text-sm transition hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-export function Academy({ resources }: { resources?: ReactNode }) {
+const resumeKey = "academy-last-lesson";
+const legacyLessonAnchors = ["#academy-lesson-heading", "#lesson-read", "#lesson-practice", "#lesson-check"];
+
+function findLesson(slug: string | null) {
+  return lessons.find((item) => item.slug === slug);
+}
+
+export function Academy({ resources, initialLesson = null }: { resources?: ReactNode; initialLesson?: string | null }) {
   const [tab, setTab] = useState<AcademyTab>("learn");
   const [pathId, setPathId] = useState<string | null>(null);
-  const [active, setActive] = useState("idea-to-verified-release");
+  const [active, setActive] = useState<string | null>(() => findLesson(initialLesson)?.slug ?? null);
+  const [resumeSlug, setResumeSlug] = useState<string | null>(null);
   const [answer, setAnswer] = useState<number | null>(null);
   const [reviewed, setReviewed] = useState<string[]>([]);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [selected, setSelected] = useState(workflows[0].title);
-  const lesson = lessons.find((l) => l.slug === active) ?? lessons[0];
+  const lesson = findLesson(active) ?? lessons[0];
+  const resumeLesson = findLesson(resumeSlug);
   const matches = useMemo(
     () =>
       workflows.filter(
@@ -60,7 +69,55 @@ export function Academy({ resources }: { resources?: ReactNode }) {
         .filter(Boolean)
     : lessons;
   const position = sequence.findIndex((item) => item.slug === lesson.slug);
+  // Old section bookmarks referred to the first lesson before it had its own URL.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const legacyAnchor = legacyLessonAnchors.includes(url.hash);
+    if (!initialLesson && legacyAnchor) {
+      url.searchParams.set("lesson", lessons[0].slug);
+      window.history.replaceState(null, "", url);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setActive(lessons[0].slug);
+    }
+    if (findLesson(initialLesson) || legacyAnchor) {
+      const frame = requestAnimationFrame(() => {
+        const section = document.getElementById(url.hash.slice(1));
+        (section ?? headingRef.current)?.focus();
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [initialLesson]);
+
+  useEffect(() => {
+    try {
+      if (active) sessionStorage.setItem(resumeKey, active);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setResumeSlug(active ?? sessionStorage.getItem(resumeKey));
+    } catch {
+      // Reading still works when the browser does not allow storage.
+    }
+    function restoreLocation() {
+      const url = new URL(window.location.href);
+      const slug = findLesson(url.searchParams.get("lesson"))?.slug ?? null;
+      if (active === slug) return;
+      setActive(slug);
+      setAnswer(null);
+      setPathId(null);
+      setTab("learn");
+      requestAnimationFrame(() => {
+        (slug ? headingRef.current : document.getElementById("lesson-search"))?.focus();
+      });
+    }
+    window.addEventListener("popstate", restoreLocation);
+    return () => window.removeEventListener("popstate", restoreLocation);
+  }, [active]);
+
   function selectLesson(slug: string, keepPath = false) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("lesson", slug);
+    url.hash = "";
+    if (active) window.history.replaceState(null, "", url);
+    else window.history.pushState(null, "", url);
     setActive(slug);
     setAnswer(null);
     setTab("learn");
@@ -127,7 +184,21 @@ export function Academy({ resources }: { resources?: ReactNode }) {
             Pick a learning path for software, AI or security. Each lesson gives you something to try.
           </p>
           <a
-            href="#academy-sections"
+            href={active ? "/builder-academy#academy-sections" : "#academy-sections"}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              setTab("learn");
+              if (!active) return;
+              event.preventDefault();
+              const url = new URL(window.location.href);
+              url.searchParams.delete("lesson");
+              url.hash = "academy-sections";
+              window.history.pushState(null, "", url);
+              setActive(null);
+              setPathId(null);
+              setAnswer(null);
+              requestAnimationFrame(() => document.getElementById("lesson-search")?.focus());
+            }}
             className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             Browse lessons
@@ -140,6 +211,12 @@ export function Academy({ resources }: { resources?: ReactNode }) {
           </p>
         </div>
       </div>
+      {!active && resumeLesson && (
+        <button type="button" className="mb-4 min-h-11 text-left font-semibold text-accent underline"
+          onClick={() => selectLesson(resumeLesson.slug)}>
+          Resume {resumeLesson.title}
+        </button>
+      )}
       <LearningPathPicker onStart={startPath} />
       <div
         id="academy-sections"
@@ -175,7 +252,12 @@ export function Academy({ resources }: { resources?: ReactNode }) {
         ))}
       </div>
       {tab === "learn" && (
-        <div className="grid gap-7 lg:grid-cols-[18rem_minmax(0,1fr)]">
+        <div
+          id={active ? undefined : "academy-panel"}
+          role={active ? undefined : "tabpanel"}
+          aria-labelledby={active ? undefined : "academy-tab-learn"}
+          className={active ? "grid gap-7 lg:grid-cols-[18rem_minmax(0,1fr)]" : "max-w-3xl"}
+        >
           <aside
             aria-label="Lessons"
             className="min-w-0 self-start lg:sticky lg:top-24"
@@ -244,20 +326,17 @@ export function Academy({ resources }: { resources?: ReactNode }) {
             ) : (
               <LessonLibrary
                 lessons={lessons}
-                active={lesson.slug}
+                active={active}
                 reviewed={reviewed}
                 onSelect={selectLesson}
               />
             )}
           </aside>
-          <div
-            id="academy-panel"
-            role="tabpanel"
+          {active && (
+          <div id="academy-panel" role="tabpanel" tabIndex={0}
             aria-labelledby="academy-tab-learn academy-lesson-heading"
-            tabIndex={0}
-            className="min-w-0 rounded-xl border border-border bg-card p-5 sm:p-9"
-          >
-            <article aria-labelledby="academy-lesson-heading">
+            className="min-w-0 rounded-xl border border-border bg-card p-5 sm:p-9">
+            <article key={lesson.slug} aria-labelledby="academy-lesson-heading">
             <p className="text-xs font-semibold tracking-widest text-accent uppercase">
               {lesson.level} · {lesson.track} · {lesson.minutes} minutes
             </p>
@@ -536,6 +615,7 @@ export function Academy({ resources }: { resources?: ReactNode }) {
             </nav>
             </article>
           </div>
+          )}
         </div>
       )}
       {tab === "apply" && (

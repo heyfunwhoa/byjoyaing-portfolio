@@ -9,15 +9,12 @@ import Link from "next/link";
  * Asymmetric spans apply only from `lg` up.
  */
 export function EditorialBento({
-  eyebrow = "02 / Explore",
   title = "Explore my work.",
 }: {
-  eyebrow?: string;
   title?: string;
 } = {}) {
   return (
     <section aria-labelledby="explore-bento-title" className="section-enter border-b border-border py-12 sm:py-16">
-      <p className="editorial-eyebrow text-accent">{eyebrow}</p>
       <h2 id="explore-bento-title" className="editorial-section-title mt-3 max-w-[14ch]">
         {title}
       </h2>
@@ -25,19 +22,14 @@ export function EditorialBento({
       <div className="mt-8 grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2 lg:gap-4">
         <Link
           href="/work"
-          className="card-lift group editorial-panel relative flex min-h-72 min-w-0 flex-col overflow-hidden bg-surface-dark p-6 text-surface-dark-ink transition-colors hover:bg-surface-dark-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:col-span-2 sm:min-h-80 sm:p-8 lg:col-span-7 lg:row-span-2 lg:min-h-[28rem]"
+          className="card-lift group editorial-panel relative flex min-h-44 min-w-0 flex-col overflow-hidden bg-surface-dark p-6 text-surface-dark-ink transition-colors hover:bg-surface-dark-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:col-span-2 sm:min-h-48 sm:p-8 lg:col-span-7 lg:row-span-2 lg:min-h-[18rem]"
         >
           <p className="editorial-eyebrow text-[#D6C8B6]">Work</p>
           <span aria-hidden="true" className="mt-4 block h-px w-12 bg-[#E6B59A]" />
           <h3 className="mt-6 max-w-[12ch] font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-semibold leading-[1.12] tracking-tight">
-            What I&apos;ve done.
+            How I sell and coach
           </h3>
-          <p className="mt-4 max-w-sm text-sm leading-7 text-[#E4DED4] sm:text-base">
-            Professional contributions in selling, coaching, and GTM.
-          </p>
-          <span className="editorial-link mt-auto inline-flex min-h-11 items-center pt-8 text-sm font-semibold underline">
-            Explore Work <ArrowRight size={16} className="nudge-link ml-2 inline-block size-4" />
-          </span>
+          <ArrowRight aria-hidden="true" size={20} className="nudge-link mt-4" />
           <GeometricMotif />
         </Link>
 
@@ -46,13 +38,8 @@ export function EditorialBento({
           className="card-lift group editorial-panel flex min-w-0 flex-col bg-surface-clay p-6 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-7 lg:col-span-5"
         >
           <p className="editorial-eyebrow">Field Notes</p>
-          <h3 className="mt-4 font-display text-3xl leading-tight">How I think.</h3>
-          <p className="mt-3 max-w-sm text-sm leading-6">
-            Practical thinking and useful frameworks.
-          </p>
-          <span className="editorial-link mt-auto inline-flex min-h-11 items-center pt-5 text-sm font-semibold underline">
-            Read Field Notes <ArrowRight size={16} className="nudge-link ml-2 inline-block size-4" />
-          </span>
+          <h3 className="mt-4 font-display text-3xl leading-tight">What I’m learning in the field</h3>
+          <ArrowRight aria-hidden="true" size={20} className="nudge-link mt-4" />
         </Link>
 
         <Link
@@ -60,13 +47,8 @@ export function EditorialBento({
           className="card-lift group editorial-panel flex min-w-0 flex-col bg-surface-sage p-6 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-7 lg:col-span-5"
         >
           <p className="editorial-eyebrow">Side Quests</p>
-          <h3 className="mt-4 font-display text-3xl leading-tight">What I build.</h3>
-          <p className="mt-3 max-w-sm text-sm leading-6">
-            Projects and learning experiences.
-          </p>
-          <span className="editorial-link mt-auto inline-flex min-h-11 items-center pt-5 text-sm font-semibold underline">
-            See Side Quests <ArrowRight size={16} className="nudge-link ml-2 inline-block size-4" />
-          </span>
+          <h3 className="mt-4 font-display text-3xl leading-tight">What I build on my own</h3>
+          <ArrowRight aria-hidden="true" size={20} className="nudge-link mt-4" />
         </Link>
       </div>
     </section>

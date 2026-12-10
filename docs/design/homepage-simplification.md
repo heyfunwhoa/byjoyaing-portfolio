@@ -33,7 +33,7 @@ Revised December 2026 for hiring clarity. See [the professional evidence audit](
 
 1. **Hero:** eyebrow "Enterprise Cybersecurity Sales & GTM Leadership", canonical headline, philosophy line, a body naming title, tenure and what she does, one line naming the roles she is open to, portrait and caption. Explore Work is the primary action; View Experience is secondary.
 2. **From the field.** Two cards introduce the anonymized manufacturing win and the playbooks field teams used. They open the enterprise and GTM Work stories. Nearby links lead to coaching and the first-hire Field Note.
-3. **Beyond the case studies.** The destination bento links to Work, Field Notes and Side Quests.
+3. **How I think and what I build.** The destination bento links to Work, Field Notes and Side Quests.
 4. **A side quest.** The Secret Scanning Atlas remains a compact example of independent work.
 5. **A note.** A hiring invitation, one personal detail and links to Contact and About.
 
@@ -53,6 +53,8 @@ Every professional statement on Home comes from the published career record, Wor
 | Get in touch | `/contact?reason=role`: the conversation and contact options |
 
 On About, the on-page links follow the section order and include **Work & writing**. **The atlases** (`/about#atlases`) is where the atlas sites' "by Kristen Aing" credits land: what each atlas is, then Professional Work and Side Quests. The capability and career sections offer professional evidence paths. The writing section links to two illustrative guides and the Field Notes index. About opens with Kristen’s advertising background and the team responsibility she wants next. Experience groups buyers and security domains under each employer in one timeline. The compact personal section comes near the end, followed by Start a conversation.
+
+The three Home tiles use a destination label and one descriptive link. Work groups verified responsibilities by employer, followed by illustrative exercises and desired responsibilities. Experience closes with one group of onward links. Projects puts directory filters and results before the GTM Revenue OS feature. Builder Academy opens on the catalog and shows the full lesson when a learner starts, resumes or follows a lesson link.
 
 Visitors can enter on any page. Preserve clear onward and return paths without requiring everyone to follow the same tour.
 

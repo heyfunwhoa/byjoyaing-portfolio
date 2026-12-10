@@ -2,10 +2,6 @@ import Link from "next/link";
 import { leadershipLevels } from "@/lib/work/evidence";
 import { riseIndex } from "@/lib/motion";
 
-/**
- * Player-coach summary on Work. Past responsibilities, influence, methodology and
- * future responsibilities stay in separate, labeled columns.
- */
 export function LeadershipLevels() {
   return (
     <section
@@ -18,11 +14,9 @@ export function LeadershipLevels() {
         How I lead today, and what I&apos;m ready for next
       </h2>
       <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-        I carry my own number. Leadership so far has come from field roles, coaching and
-        the resources teams adopted. The last column is forward-looking: responsibilities I
-        want in my next role, not titles I have held.
+        I coached sellers while carrying my own quota. Next, I want to keep selling and take responsibility for hiring and developing a team.
       </p>
-      <ol className="mt-6 grid gap-4 md:grid-cols-2">
+      <ol className="mt-6 grid gap-4 lg:grid-cols-[1.35fr_1fr_1fr]">
         {leadershipLevels.map((level, index) => (
           <li
             key={level.id}
@@ -32,7 +26,7 @@ export function LeadershipLevels() {
               level.id === "next" ? "border-dashed border-border bg-background" : "border-border bg-card"
             }`}
           >
-            <p className="editorial-eyebrow text-muted">{level.label}</p>
+            <p id={level.id === "held" ? "level-influence" : undefined} className="editorial-eyebrow text-muted">{level.label}</p>
             <h3 id={`level-${level.id}`} className="mt-1 text-lg font-semibold">
               {level.title}
             </h3>

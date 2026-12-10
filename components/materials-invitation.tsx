@@ -12,9 +12,11 @@ export type FieldWorkLink = { href: string; label: string };
 export function MaterialsInvitation({
   tone = "build",
   fieldWork,
+  invitation,
 }: {
   tone?: "work" | "build";
   fieldWork?: FieldWorkLink;
+  invitation?: string;
 }) {
   const work = tone === "work";
   const linkClass =
@@ -23,11 +25,7 @@ export function MaterialsInvitation({
   return (
     <aside aria-label="Next step" className="py-2">
       <p className="editorial-eyebrow text-accent">Next step</p>
-      <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-        {work
-          ? "If a role sounds like a fit, I can walk you through an anonymized example."
-          : "This page describes what exists today, including samples and limits. Sources and anything not published here are a conversation, not a login."}
-      </p>
+      {work && <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">I can walk you through an anonymized example.</p>}
       {fieldWork ? (
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
           The field work behind this:{" "}
@@ -39,7 +37,7 @@ export function MaterialsInvitation({
       ) : null}
       <div className="mt-4 flex flex-wrap gap-x-6">
         <Link href={work ? contactHref("role") : contactHref("project")} className={linkClass}>
-          {work ? "Talk about a role like this" : "Ask about this build"}
+          {work ? "Talk about a role like this" : invitation ?? "Ask about this build"}
           <span aria-hidden="true" className="nudge-link ml-2 inline-block">→</span>
         </Link>
         {work ? (

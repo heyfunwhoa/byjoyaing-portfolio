@@ -32,20 +32,7 @@ export default function BuildTheMotionPage() {
           Sell first. Build the team from what closes.
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-7 text-muted">
-          Each phase ends with a gate and a clear next build: who joins, why,
-          and what they inherit. I keep carrying a number throughout, so the
-          playbook stays honest because I&apos;m still using it.
-        </p>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          For a founder, that means the first seller is also building the
-          motion. For a sales leader, it means the playbook comes from real
-          deals rather than a slide.
-        </p>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          <strong>Use this when:</strong> a team needs a repeatable sales
-          motion and a plan for the people who will run it, whether the founder
-          is still selling, the first segment is starting to repeat, or demand
-          is outgrowing the team.
+          I keep carrying a number while I build the playbook from real deals. As demand grows, I look at what’s holding the team back to decide who to hire and what they’ll need on day one.
         </p>
         <div className="mt-3 flex flex-wrap gap-x-6">
           <a href="#your-stage" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">Start from your stage</a>

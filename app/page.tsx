@@ -112,7 +112,7 @@ export default function Home() {
         </div>
       </section>
 
-      <EditorialBento eyebrow="Beyond the case studies" title="How I think and what I build." />
+      <EditorialBento title="How I think and what I build." />
 
       <section aria-labelledby="build-title" className="section-enter border-b border-border py-10 sm:py-12">
         <p className="editorial-eyebrow text-accent">A side quest</p>

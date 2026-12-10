@@ -11,6 +11,13 @@ import { riseIndex } from "@/lib/motion";
 import { Item, ItemContent, ItemDescription, ItemFooter, ItemGroup, ItemHeader } from "@/components/ui/item";
 import { notFound } from "next/navigation";
 
+// Single-sentence cards keep contribution and evidence limits together.
+const planningExamples: Record<string, string> = {
+  "revenue-planning-simulator": "I built a one-year planner for a fictional company to show how much ARR needs to come from retention, expansion and new business.",
+  "gtm-operating-plan": "I modeled a fictional territory so a team can see how a new hire changes estimated capacity while bookings stay fixed.",
+  "revenue-intelligence": "I used synthetic stage histories and bookings to show pipeline health, calculating win rate from closed deals.",
+};
+
 type PageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
@@ -66,8 +73,10 @@ export default async function CapabilityPage({ params }: PageProps) {
             </ItemHeader>
             <ItemContent className="basis-auto gap-2 px-5 pt-4 pb-5">
               <h3 className="text-xl font-semibold tracking-tight text-balance">{project.title}</h3>
-              <ItemDescription className="line-clamp-none leading-6 text-pretty text-muted">{project.summary}</ItemDescription>
-              <p className="border-l-2 border-accent/50 pl-3 text-sm leading-6">{project.role}</p>
+              <ItemDescription className="line-clamp-none leading-6 text-pretty text-muted">{planningExamples[project.slug] ?? project.summary}</ItemDescription>
+              {!planningExamples[project.slug] && (
+                <p className="border-l-2 border-accent/50 pl-3 text-sm leading-6">{project.role}</p>
+              )}
             </ItemContent>
             <ItemFooter className="mt-auto basis-auto border-t border-border px-5">
               <Link

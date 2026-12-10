@@ -82,12 +82,11 @@ test("Work separates leadership already held from future responsibilities", asyn
   const section = page.getByRole("region", { name: "How I lead today, and what I'm ready for next" });
   await expect(section).toBeVisible();
   await expect(section.locator("h3")).toHaveText([
-    "Responsibilities I have held",
-    "Leadership through influence and coaching",
-    "Capability shown through methodology",
+    "Where I’ve done this",
+    "Try my approach",
     "What I'm ready to take on next",
   ]);
-  await expect(section.getByText("Future responsibilities, not past titles")).toBeVisible();
+  await expect(section.getByText("Next role")).toBeVisible();
   await expect(section.getByRole("link", { name: /How I'd build a motion at your stage/ })).toHaveAttribute("href", "/field-notes/build-the-motion");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

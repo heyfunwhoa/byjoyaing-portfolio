@@ -48,18 +48,15 @@ export default async function ProjectsPage({
 
       <section id="directory" className="section-enter scroll-mt-24 border-b border-border py-12">
         <h2 className="font-display text-3xl tracking-tight sm:text-4xl">Search and filter</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          Find a project by topic, stage or keyword.
-        </p>
-        <div className="mt-6">
-          <GtmRevenueSystem />
-        </div>
         <div className="mt-6">
           <ProjectsDirectory
             initialCategory={categoryFromSlug(category)}
             initialStage={initialStage}
             initialQuery={q}
           />
+        </div>
+        <div className="mt-6">
+          <GtmRevenueSystem />
         </div>
       </section>
 
