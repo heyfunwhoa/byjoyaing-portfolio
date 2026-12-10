@@ -18,9 +18,9 @@ const scorecard = [
   ["Decision process", "The next step is a demo link.", "Agrees a mutual next step: Eli sends an agenda and Maya brings the audit lead."],
 ];
 const checkpoints = [
-  ["Day 30", "Role-play the call. Ask the rep to distinguish a buyer statement from a working hypothesis."],
-  ["Day 60", "Listen to two authorized call samples. Find the impact question, the buyer’s answer and the agreed next step in each."],
-  ["Day 90", "Ask the rep to defend a stage decision independently, identify the gap and explain who can resolve it."],
+  ["Day 30", "Revisit the hiring scorecard on a fresh call. Does the rep ask about impact unprompted? What did the buyer actually say?"],
+  ["Day 60", "Review two approved call recordings. Find the impact question, the buyer’s answer and the agreed next step."],
+  ["Day 90", "Have the rep defend a stage decision on their own. What evidence is missing? Who can provide it?"],
 ];
 
 export const metadata = completePageMetadata({
@@ -100,49 +100,46 @@ export default function SalesCoachingPage() {
       <section className="py-8" aria-labelledby="ramp">
         <h2 id="ramp" className="editorial-section-title scroll-mt-24">Sample AppSec seller ramp plan</h2>
         <p className="mt-3 max-w-2xl leading-7">
-          At Truffle Security, I coached newer sellers while carrying my own quota. I turned questions from live deals into discovery and proof-of-concept guides that our sales team adopted. At Darktrace, I helped new sellers build domain knowledge in network security and email security. Here’s how I’d put that experience to work with a new application security sales cohort.
+          At Truffle Security, an engineer evaluating our scanner focused on how many secrets it found. I’d coach a rep to ask, “What else did we agree this test needed to prove?” I coached sellers while carrying quota and built discovery and proof-of-concept guides our sales team adopted. At Darktrace, I helped new sellers build domain knowledge in network security and email security.
         </p>
         <Link className={guideLink} href="/work#people-leadership">See my coaching and onboarding experience</Link>
         <h3 id="hiring-scorecard" className="mt-6 scroll-mt-24 font-display text-xl">Hiring scorecard for a discovery call</h3>
         <p className="mt-2 max-w-2xl leading-7">
-          I’d give every candidate the same brief. “I’m an engineering lead. A scan flagged a library the morning of a release. You have five minutes with me. What would you ask?” I’d use the same buyer answers and score three things I expect a seller to bring on day one.
+          Give every candidate five minutes with the same buyer. “I’m an engineering lead. A scan flagged a library the morning of release. What would you ask me?”
         </p>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-          <strong>Interviewer’s notes.</strong> Share these details when asked. Last time, two engineers paused release testing to investigate. AppSec can review the finding. The service owner decides whether to ship.
+          <strong>Buyer answers to share when asked.</strong> Two engineers paused testing last time. AppSec reviews the finding. The service owner decides whether to ship.
         </p>
         <ul className="mt-3 max-w-2xl list-disc space-y-2 ps-5 leading-7">
-          <li><strong>Discovery.</strong> Asks what happened the last time a finding interrupted a release, then follows up on my answer.</li>
-          <li><strong>Business impact.</strong> Finds out whose work changed and checks what a delay would mean to that person.</li>
-          <li><strong>Judgment.</strong> Names what’s still unknown and agrees with me on who can help make the release decision.</li>
+          <li><strong>Discovery.</strong> Asks what happened last time and follows up on the answer.</li>
+          <li><strong>Business impact.</strong> Finds out whose work stopped and what the delay cost.</li>
+          <li><strong>Judgment.</strong> Identifies missing evidence and who can make the release decision.</li>
         </ul>
         <p className="mt-3 max-w-2xl leading-7">
-          For each skill, I’d record the candidate’s words and mark it demonstrated independently, demonstrated after a prompt, or not observed. Everyone gets the same retry cue. “Ask me what this decision changes for my team.” I’d keep both attempts. Product-specific demos come after training.
-        </p>
-        <p className="mt-2 max-w-2xl leading-7">
-          If a new hire uncovered the technical issue but needed that prompt to ask about impact, we’d make it their first coaching goal. At day 30 we’d listen to a fresh call together. Did they ask on their own, and what did the buyer actually say?
+          Quote the candidate on each skill. Score both attempts as independent, prompted or unobserved. Give everyone the same retry cue. “Ask what this changes for my team.”
         </p>
         <h3 className="mt-6 font-display text-xl">From day one to a live call</h3>
         <p className="mt-2 max-w-2xl leading-7">
-          Before day one, I’d ask Recruiting for start dates and time zones, Product Marketing for the current pitch and competitive alternatives, and Solutions Engineering for a finding we can safely demo. Each sales manager would pick a call to shadow and own the follow-up coaching.
+          Recruiting confirms start dates and time zones. Product Marketing supplies the pitch and competitive alternatives. Solutions Engineering picks a finding to demo. Each sales manager picks a call to shadow and coaches the rep afterward.
         </p>
         <p className="mt-2 max-w-2xl leading-7">
-          I’d give US and EMEA hires the same short lesson in the learning management system (LMS), then run live practice in each region’s working hours. At an in-person bootcamp, reps would rotate through buyer, seller and observer roles. As cohorts grow, managers would score one sample together before running their own groups.
+          US and EMEA hires take one shared LMS lesson and practice live during local hours. At in-person bootcamp, reps rotate as buyer, seller and observer. Managers score one example together before leading their groups.
         </p>
         <ol className="mt-5 grid gap-4 md:grid-cols-3">{checkpoints.map(([day, task]) => (
           <li key={day} className="rounded-xl border border-border p-4"><h4 className="font-semibold">{day}</h4><p className="mt-2 leading-7 text-muted">{task}</p></li>
         ))}</ol>
         <h3 className="mt-8 font-display text-xl">Would you hold the release?</h3>
         <p className="mt-2 max-w-2xl leading-7">
-          A coding assistant suggests a library. The team adds it, and a scan flags the version just before release. Ask the rep to explain the finding to an engineering lead who has five minutes to decide what to do.
+          At bootcamp, revisit the flagged library. An AI coding assistant suggested it. How would you explain reachability to the engineering lead?
         </p>
         <blockquote className="mt-3 max-w-2xl border-s-2 border-accent ps-4 leading-7">
-          “The library contains a function with a known flaw. Can our application call that function? That’s what reachability tells us. If the scan can’t trace the path, I’d ask the service owner what we’re missing before making a release decision.”
+          “The library has a known flaw. Can our application call the affected function? If the scan can’t tell us, let’s ask the service owner before we decide whether to ship.”
         </blockquote>
         <p className="mt-3 max-w-2xl leading-7">
-          Have the rep choose the check that answers the buyer’s question. Software composition analysis (SCA) identifies dependencies and known issues. Static application security testing (SAST) examines code. Dynamic application security testing (DAST) checks a running application. Container scanning inspects what ships in the image. Together these cover different parts of the software supply chain.
+          Match the software supply chain check to the question. Software composition analysis (SCA) checks dependencies for known issues. Static application security testing (SAST) examines code. Dynamic application security testing (DAST) tests a running app. Container scanning checks what ships in the image.
         </p>
         <p className="mt-3 max-w-2xl leading-7">
-          Give each buyer a turn. Ask AppSec what evidence would change its priority, DevSecOps where the check fits in the build, the engineering lead who can verify a fix, and the CISO which business commitment a delay would affect.
+          Ask AppSec what would change its priority, DevSecOps where to run the check, engineering who can verify a fix, and the CISO which commitment a delay puts at risk.
         </p>
         <p className="mt-2 flex flex-wrap gap-x-5 text-sm">
           <a className={guideLink} href="https://docs.gitlab.com/user/application_security/">GitLab’s application security testing guide</a>
@@ -150,19 +147,19 @@ export default function SalesCoachingPage() {
         </p>
         <h3 className="mt-8 font-display text-xl">How I’d certify a rep</h3>
         <ul className="mt-3 max-w-2xl list-disc space-y-2 ps-5 leading-7">
-          <li><strong>Pitch.</strong> Explain the finding in the buyer’s words and connect it to a decision about the release.</li>
-          <li><strong>Discovery.</strong> Ask what the current scanner showed on the last alert, what someone still had to investigate and what that cost the team. Play the answer back for correction.</li>
-          <li><strong>Demo.</strong> With a solutions engineer, show the evidence behind one finding, explain what’s still unknown and agree on what the buyer would test next.</li>
+          <li><strong>Pitch.</strong> Explain the finding in the buyer’s words. Tie it to the release decision.</li>
+          <li><strong>Discovery.</strong> Ask what the last alert cost the team. Play the answer back for correction.</li>
+          <li><strong>Demo.</strong> With a solutions engineer, show the evidence, name the unknown and agree on the buyer’s next test.</li>
         </ul>
         <p className="mt-3 max-w-2xl leading-7">
-          The manager marks each skill as independent, prompted or still to practice. A rep passes by demonstrating all three independently. For a missed skill, I’d coach one moment, have the rep retry with a fresh example, and record the result in the LMS.
+          Pass when the rep demonstrates all three independently. Coach any missed skill, retry with a fresh example and log the result in the LMS.
         </p>
         <h3 className="mt-8 font-display text-xl">How I’d tell whether ramp improved</h3>
         <p className="mt-2 max-w-2xl leading-7">
-          From each rep’s start date, I’d track days to the first buyer meeting held, first qualified opportunity, first closed-won deal and second closed-won deal in Salesforce. At the same point in each cohort’s tenure, I’d compare the median days and how many reps had reached each milestone, accounting for territory and inherited pipeline.
+          In Salesforce, track days from hire to first buyer meeting held, first qualified opportunity, first win and second win. At equal tenure, compare median days and the share of reps reaching each milestone. Account for territory and inherited pipeline.
         </p>
         <p className="mt-2 max-w-2xl leading-7">
-          If reps are getting meetings but few become qualified opportunities, I’d review an authorized Gong call with each manager. Did the rep uncover a problem the buyer wanted to solve? I’d change that exercise, then check whether the next cohort moved through the same step sooner.
+          If meetings stall before qualification, review an authorized Gong call with the manager. Did the buyer name a problem worth solving? Adjust the exercise, then check the next cohort’s conversion.
         </p>
         <a className={guideLink + " mt-4"} href={notebook}>Practice with the discovery notebook</a>
       </section>
