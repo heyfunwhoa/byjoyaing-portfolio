@@ -134,7 +134,8 @@ for (const width of [375, 640, 768, 1280]) {
       await expect(secondSummary).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(details.nth(1)).toHaveAttribute("open", "");
-      await expect(cabinet.getByText("Discovering music, traveling and trying creative projects.")).toBeVisible();
+      await expect(cabinet.getByText(/Outside of work, I enjoy traveling/)).toBeVisible();
+      await expect(details.nth(1).getByText("Creativity, energy and connection.")).toBeVisible();
       await page.keyboard.press("Space");
       await expect(details.nth(1)).not.toHaveAttribute("open");
       await page.keyboard.press("Tab");
