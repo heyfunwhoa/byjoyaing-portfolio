@@ -14,6 +14,11 @@ export const metadata: Metadata = completePageMetadata({
 
 const notes = [
   {
+    title: "When does a discovery call earn an evaluation?",
+    href: "/field-notes/discovery-to-evaluation",
+    summary: "Before I ask a buyer to spend time on a test, I want to know what they’d do with the result.",
+  },
+  {
     title: "What a rotation-guide audit taught me about evidence",
     href: "/field-notes/rotation-audit",
     summary: "An Azure guide looked like a match until I checked which credential it covered. Here’s what I look for now.",

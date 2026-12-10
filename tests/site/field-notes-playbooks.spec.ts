@@ -183,6 +183,7 @@ test("the index leads from the paired exercise to original writing, guides and t
   await expect(practice.getByRole("link")).toHaveText(["Open the notebook", "Coach this call"]);
   const writing = page.getByRole("region", { name: "Notes from the field" });
   for (const [title, href] of [
+    ["When does a discovery call earn an evaluation?", "/field-notes/discovery-to-evaluation"],
     ["What a rotation-guide audit taught me about evidence", "/field-notes/rotation-audit"],
     ["The Developer Workstation Is the New Soft Target", "/field-notes/developer-workstations"],
   ]) {
