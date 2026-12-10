@@ -26,6 +26,7 @@ const notes = [
 ];
 
 const guides = [
+  { title: "Ramp a new AppSec seller", href: "/field-notes/sales-coaching#ramp", summary: "Try the hiring scorecard, coach a rep through a release decision and track the cohort’s first two wins." },
   { title: "Build a sales motion", href: "/field-notes/build-the-motion", summary: "Decide when the first seller needs help and who to hire." },
   { title: "Run an enterprise deal", href: "/field-notes/enterprise-deal", summary: "Follow a fictional security evaluation from discovery to a buying decision." },
   { title: "Map a buying group", href: "/field-notes/multithreading", summary: "Try the interactive exercise to spot whose perspective is missing." },
