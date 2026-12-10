@@ -51,8 +51,8 @@ export default function FieldNotesPage() {
       <section id="discovery-practice" aria-labelledby="discovery-practice-heading" className="my-6 scroll-mt-24 rounded-xl border border-border bg-surface-clay/40 p-5 sm:my-8 sm:p-6">
         <h2 id="discovery-practice-heading" className="editorial-section-title">How I know discovery is working</h2>
         <p className="mt-2 max-w-2xl leading-7 text-muted">
-          I start with “Walk me through the last time this happened.” I listen for whose work got interrupted, then check what I heard with the buyer.
-          A good call ends with a decision we can both explain, even if we agree to pause.
+          I start with “Walk me through the last time this happened.” I check what I heard, then ask the buyer what’s worth changing and why.
+          Sometimes we need another perspective. Sometimes we agree to pause.
         </p>
         <p className="mt-3 text-sm leading-6 text-muted">Try it as the seller or the coach on a fictional call with Juniper Ferry.</p>
         <div className="mt-2 flex flex-wrap gap-2">
