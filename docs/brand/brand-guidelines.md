@@ -6,17 +6,41 @@
 
 ## 1. Brand fundamentals
 
+### Brand at a glance
+
+| Element | Statement |
+| --- | --- |
+| Vision (the world I'm working toward) | Technology that moves everyone forward. |
+| Purpose (why I do the work) | Help people see what's possible and give them the clarity, confidence and tools to move forward. |
+| Brand promise (what people can count on) | Complex work made clearer, with less unnecessary friction, so people can build, buy and adopt security with confidence. |
+| Positioning (who I am) | Revenue & GTM Leader · Curious Builder |
+| Differentiator (why me) | An enterprise security seller who builds real tools, and explains security and agent tech so buyers, sellers and partners can act on it. |
+| Lead values | Curiosity · Responsibility · Education for all |
+| Philosophy | People first. Problem-driven. Systems-minded. |
+| Personality | *Curious by nature. Builder by instinct.* |
+| Signature | joy. |
+
+Each line has one job. Use the full set inside this guide; on public pages, use the positioning plus one relevant line, never the whole stack.
+
+### Identity
+
 - **Signature:** `joy.`
 - **Name:** Kristen Aing
 - **Name treatment:** Public copy, metadata, accessibility labels, and email signatures use Kristen Aing. The signature `joy.` stays. The header reveals `joy.` on hover and keyboard focus. The footer shows `joy.` beside the name.
 - **Primary positioning:** **Revenue & GTM Leader · Curious Builder**
+- **LinkedIn positioning line:** *A GTM operator who builds. I translate security and agent tech for the people who buy it, sell it, and partner on it.* (LinkedIn only; it supports the primary positioning and does not replace the site headline.)
+- **Differentiator:** an enterprise security seller who builds real tools and explains security and agent tech so buyers, sellers and partners can act on it. Proof comes from the work (Work case studies, Field Notes, the atlases), never from self-description alone.
 - **Brand expression:** *Curious by nature. Builder by instinct.*
 - **Guiding philosophy:** **People first. Problem-driven. Systems-minded.**
 - **Core domains:** Enterprise cybersecurity, technical sales and GTM strategy, people development, product thinking, AI-assisted research and practical systems.
 
+### Vision
+
 **Vision:** Technology that moves everyone forward. A world where anyone, whatever their title, can learn, build and secure the tools changing their work, with curiosity and care.
 
-How the vision maps to the lead values: *anyone, whatever their title* is education for all; *learn* and *curiosity* are curiosity; *secure* and *care* are responsibility. Keep the vision positive. The feeling of being left behind belongs in posts that name it and then show a next step, not in the vision itself.
+**Short form for public use:** *Technology that moves everyone forward.*
+
+How the vision maps to the lead values: *anyone, whatever their title* is education for all; *learn* and *curiosity* are curiosity; *secure* and *care* are responsibility. Keep the vision positive. The feeling of being left behind belongs in posts that name it and then show a next step, not in the vision itself. The vision is an aspiration, not a claim of impact; pair it with evidence of the work, never with promised outcomes.
 
 **What makes the vision strong (check any future revision against this):**
 
@@ -33,17 +57,19 @@ How the vision maps to the lead values: *anyone, whatever their title* is educat
 
 **Decision filter:** before starting a project, post or role conversation, ask: *Does this help someone learn, build or secure the tools changing their work, with curiosity and care?* If not, it is a lower priority.
 
-Short form for public use: *Technology that moves everyone forward.* The vision is an aspiration, not a claim of impact; pair it with evidence of the work, never with promised outcomes.
+### Purpose and promise
 
-**Purpose:** Help people see what’s possible and give them the clarity, confidence, and tools to move forward.
+**Purpose:** Help people see what's possible and give them the clarity, confidence, and tools to move forward.
 
 **Brand promise:** Make complex work clearer and reduce unnecessary friction so people can build, buy, and adopt security with confidence.
 
-Empowerment is the aspiration; clarity, learning, coaching and useful systems are how it becomes practical. Security and GTM are the primary domains, not a requirement to frame every independent project as a security product. Commercial experience remains the anchor, with projects showing how I think and solve problems.
+The vision is broad on purpose; the promise is specific to security, where the professional work happens. Empowerment is the aspiration; clarity, learning, coaching and useful systems are how it becomes practical. Security and GTM are the primary domains, not a requirement to frame every independent project as a security product. Commercial experience remains the anchor, with projects showing how I think and solve problems.
 
 **Message use:** Keep the full hierarchy in this guide. Public pages need only the positioning and a short relevant purpose statement, with the existing brand expression as supporting personality. Do not stack every brand line into the homepage hero.
 
 **Evidence rule:** Describe the person being helped and the specific obstacle: unclear permissions, difficult comparisons, manual steps, fragmented discovery or handoffs. Treat empowerment and reduced friction as intended benefits unless observed outcomes support a stronger claim. Avoid promises of seamless security or eliminating necessary checks.
+
+### How I operate
 
 **Foundational themes (preserved):** **People** (mentorship, collaboration and development), **Strategy** (buyers, market understanding and decisions), and **Systems** (repeatable workflows, useful tools and thoughtful automation). These are the enduring substance of the original brand, not superseded by the identity framing below.
 
@@ -58,25 +84,28 @@ Empowerment is the aspiration; clarity, learning, coaching and useful systems ar
 
 **Important boundary:** This is a revenue and GTM leader who builds, not a software engineer persona with sales appended. Do not claim an unheld Head of Sales title, exaggerate engineering ownership, or obscure individual versus team contributions.
 
-### Personal values and supporting principles
+### Values
 
-**Lead values (December 2026):** **Curiosity**, **Responsibility** and **Education for all**. These three lead public storytelling and connect directly to the vision: curiosity drives the learning, responsibility governs how AI and security are used, and education for all is how people move forward.
+Three lead values carry the brand. Each is defined by what it looks like in practice and what it is not, so it can guide real decisions.
 
-- **Curiosity:** explore, ask questions, learn in public.
-- **Responsibility:** intentional, sourced and secure use of AI and data; a human reviews what ships.
-- **Education for all:** write for true beginners; share frameworks, lessons and tools so anyone can start, whatever their title.
+| Lead value | In practice | Not |
+| --- | --- | --- |
+| **Curiosity** | Explore, ask questions, learn in public, share what's still being figured out | Chasing every new tool or trend |
+| **Responsibility** | Intentional, sourced and secure use of AI and data; privacy and accessibility; a human reviews what ships | Fear-based caution or avoiding new tools |
+| **Education for all** | Write for true beginners; share frameworks, lessons and tools so anyone can start, whatever their title | Gatekeeping, jargon, or teaching only to experts |
 
-Core values remain **Curiosity, Authenticity, Connection, Growth and Independence**, alongside the lead values above. Exploration with purpose connects personal interests and professional work without requiring every hobby to demonstrate achievement.
+**Also held:** **Authenticity** (original stories, honest about limits), **Connection** (relationships and accessible design), **Growth** (reflection and getting better), **Independence** (self-directed learning and building). Exploration with purpose connects personal interests and professional work without requiring every hobby to demonstrate achievement.
 
-| Supporting principle | Practice |
+**Operating principles (how the values show up in the work):**
+
+| Principle | Practice |
 | --- | --- |
 | Integrity | Evidence over unsupported claims; disclose uncertainty, limitations and individual contribution. |
-| Responsibility | Privacy, accessibility, security and responsible AI use; assess risks before publishing or automating. |
 | Empowerment | Help others develop confidence, understanding and independent capabilities. |
 | Humility | Acknowledge unknowns, seek feedback and revise conclusions. |
 | Intentionality | Start from a meaningful problem or experience; avoid unnecessary complexity and decorative interaction. |
 
-These are operating commitments, not replacements for the personal values; Responsibility is both a lead value and an operating principle. Curiosity informs exploration; authenticity informs original stories; connection informs relationships and accessible design; growth informs reflection; independence informs self-directed learning. Preserve the existing people-first philosophy and commercial positioning.
+Responsibility is listed once, as a lead value, and covers what was previously its operating principle (privacy, accessibility, security, responsible AI use and assessing risks before publishing or automating). Preserve the existing people-first philosophy and commercial positioning.
 
 ## 2. Audience and tasks
 
