@@ -14,6 +14,10 @@
 - **Guiding philosophy:** **People first. Problem-driven. Systems-minded.**
 - **Core domains:** Enterprise cybersecurity, technical sales and GTM strategy, people development, product thinking, AI-assisted research and practical systems.
 
+**Vision:** Technology that moves everyone forward. A world where anyone, whatever their title, can understand, build with and secure the tools changing their work, so AI and security help people move forward instead of leaving them behind.
+
+Short form for public use: *Technology that moves everyone forward.* The vision is an aspiration, not a claim of impact; pair it with evidence of the work, never with promised outcomes.
+
 **Purpose:** Help people see what’s possible and give them the clarity, confidence, and tools to move forward.
 
 **Brand promise:** Make complex work clearer and reduce unnecessary friction so people can build, buy, and adopt security with confidence.
@@ -39,7 +43,13 @@ Empowerment is the aspiration; clarity, learning, coaching and useful systems ar
 
 ### Personal values and supporting principles
 
-Core values remain **Curiosity, Authenticity, Connection, Growth and Independence**. Exploration with purpose connects personal interests and professional work without requiring every hobby to demonstrate achievement.
+**Lead values (December 2026):** **Curiosity**, **Responsibility** and **Education for all**. These three lead public storytelling and connect directly to the vision: curiosity drives the learning, responsibility governs how AI and security are used, and education for all is how people move forward.
+
+- **Curiosity:** explore, ask questions, learn in public.
+- **Responsibility:** intentional, sourced and secure use of AI and data; a human reviews what ships.
+- **Education for all:** write for true beginners; share frameworks, lessons and tools so anyone can start, whatever their title.
+
+Core values remain **Curiosity, Authenticity, Connection, Growth and Independence**, alongside the lead values above. Exploration with purpose connects personal interests and professional work without requiring every hobby to demonstrate achievement.
 
 | Supporting principle | Practice |
 | --- | --- |
@@ -49,7 +59,7 @@ Core values remain **Curiosity, Authenticity, Connection, Growth and Independenc
 | Humility | Acknowledge unknowns, seek feedback and revise conclusions. |
 | Intentionality | Start from a meaningful problem or experience; avoid unnecessary complexity and decorative interaction. |
 
-These are operating commitments, not replacements for the five personal values. Curiosity informs exploration; authenticity informs original stories; connection informs relationships and accessible design; growth informs reflection; independence informs self-directed learning. Preserve the existing people-first philosophy and commercial positioning.
+These are operating commitments, not replacements for the personal values; Responsibility is both a lead value and an operating principle. Curiosity informs exploration; authenticity informs original stories; connection informs relationships and accessible design; growth informs reflection; independence informs self-directed learning. Preserve the existing people-first philosophy and commercial positioning.
 
 ## 2. Audience and tasks
 
