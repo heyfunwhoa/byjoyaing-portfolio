@@ -168,3 +168,24 @@ test("Experience and Field Notes count page views and milestones only on their l
     assert.equal(filterVercelEvent({ type: "pageview", url: url + "/detail" }), null);
   }
 });
+
+test("project opens retain only a reviewed Work selection on the public Work page", () => {
+  const origin = "https://www.kristenaing.com";
+  const event = (project: string, page = "/work", originUrl = origin) => ({
+    type: "event" as const, url: originUrl + page + "?ref=sample#story",
+    payload: { name: "project_opened", data: { page, project, extra: "drop" } },
+  });
+  for (const project of ["enterprise-sales", "people-leadership", "gtm-strategy", "competitive-intelligence-engine"]) {
+    assert.deepEqual(filterVercelEvent(event(project)), {
+      type: "event", url: origin + "/work", payload: { name: "project_opened", data: { page: "/work", project } },
+    });
+  }
+  for (const project of ["private-client", "detector-coverage-atlas", "toString", ""]) {
+    assert.equal(filterVercelEvent(event(project)), null);
+  }
+  assert.equal(filterVercelEvent(event("enterprise-sales", "/about")), null);
+  assert.equal(filterVercelEvent(event("enterprise-sales", "/work", "https://preview.vercel.app")), null);
+  const storage = memoryStorage();
+  storage.setItem("analytics-opt-out", "1");
+  assert.equal(filterVercelEvent(event("enterprise-sales"), storage), null);
+});

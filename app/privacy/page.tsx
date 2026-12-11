@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         <header className="space-y-3">
           <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">Privacy</h1>
           <p>I’m Kristen Aing. Here’s what happens when you write to me or visit one of my sites.</p>
-          <p className="text-sm">Updated December 9, 2026</p>
+          <p className="text-sm">Updated December 10, 2026</p>
         </header>
 
         <section aria-labelledby="messages" className="space-y-3">
@@ -46,15 +46,15 @@ export default function PrivacyPage() {
           <dl className="space-y-4">
             <div>
               <dt id="portfolio" className="scroll-mt-24 font-semibold text-foreground">Portfolio</dt>
-              <dd>kristenaing.com and byjoyaing.com share one portfolio. On selected public pages I count visits and whether the page stays visible for 30 or 60 seconds. The timer pauses when the tab is hidden.</dd>
+              <dd>kristenaing.com and byjoyaing.com share one portfolio. On selected pages, I count visits and whether the page is visible for 30 or 60 seconds. On the Work page, I count which stories and case studies readers choose to open. Each open records the page and a short identifier for the public example.</dd>
             </div>
             <div>
               <dt id="stack-atlas" className="scroll-mt-24 font-semibold text-foreground">Stack Atlas</dt>
-              <dd>I count pageviews, visible time, searches, search-result selections and visits to cited sources to understand which topics people explore.</dd>
+              <dd>I count pageviews, visible time, search activity and clicks on cited sources. On the checkout release guide, I count when the walkthrough reaches the middle half of the screen and when it has been there for 30 seconds in total. The timer pauses when you scroll away or hide the tab.</dd>
             </div>
             <div>
               <dt id="secret-scanning-atlas" className="scroll-mt-24 font-semibold text-foreground">Secret Scanning Atlas</dt>
-              <dd>I count pageviews and 30- and 60-second milestones to understand which reference pages people spend time on.</dd>
+              <dd>I count pageviews and 30 or 60 seconds of visible reading time. Opening the route planner from the connector catalog records the source page. On the Stripe detector page, clicking the marked link to Stripe’s rotation instructions also records only the source page.</dd>
             </div>
             <div>
               <dt id="daily-secrets" className="scroll-mt-24 font-semibold text-foreground">Daily Secrets</dt>
