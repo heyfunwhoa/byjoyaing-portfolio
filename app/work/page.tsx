@@ -161,10 +161,10 @@ export default function WorkPage() {
           Next steps
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-          Tell me about the role you’re hiring for. My independent projects live in Side Quests.
+          Get in touch to discuss my work, or explore my independent projects.
         </p>
         <Link
-          href={contactHref("role")}
+          href={contactHref("connect")}
           className="mt-4 mr-6 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Get in touch →

@@ -25,7 +25,7 @@ export function MaterialsInvitation({
       <p className="editorial-eyebrow text-accent">Next step</p>
       <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
         {work
-          ? "If a role sounds like a fit, I can walk you through an anonymized example."
+          ? "I can walk you through an anonymized example if you’d like to compare approaches."
           : "This page describes what exists today, including samples and limits. Sources and anything not published here are a conversation, not a login."}
       </p>
       {fieldWork ? (
@@ -38,8 +38,8 @@ export function MaterialsInvitation({
         </p>
       ) : null}
       <div className="mt-4 flex flex-wrap gap-x-6">
-        <Link href={work ? contactHref("role") : contactHref("project")} className={linkClass}>
-          {work ? "Talk about a role like this" : "Ask about this build"}
+        <Link href={work ? contactHref("connect") : contactHref("project")} className={linkClass}>
+          {work ? "Discuss this work" : "Ask about this build"}
           <span aria-hidden="true" className="nudge-link ml-2 inline-block">→</span>
         </Link>
         {work ? (

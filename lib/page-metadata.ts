@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 
-const fallbackTitle = "Kristen Aing — Revenue & GTM Leader · Curious Builder";
+const fallbackTitle = "Kristen Aing — Revenue & GTM Leader · Hands-on Operator";
 const fallbackDescription =
   "Enterprise cybersecurity selling, people development and practical GTM systems.";
 const socialImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "Kristen Aing — Revenue & GTM Leader · Curious Builder",
+  alt: "Kristen Aing — Revenue & GTM Leader · Hands-on Operator",
 };
 
 /** Complete each route's metadata while preserving its robots and title policy. */

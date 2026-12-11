@@ -3,7 +3,7 @@ import { riseIndex } from "@/lib/motion";
 import { ProjectReturnLink, ProjectSequence } from "@/components/project-case-navigation";
 import { MaterialsInvitation } from "@/components/materials-invitation";
 import { projectActions } from "@/lib/project-presentation";
-import { directoryProjects } from "@/lib/project-directory";
+import { listedDirectoryProjects } from "@/lib/project-directory";
 import { capabilityViews } from "@/lib/capabilities";
 import Link from "next/link";
 
@@ -33,7 +33,7 @@ function fieldWorkFor(slug: string) {
 export function RelatedWork({ slug }: { slug: string }) {
   const items = (relatedBySlug[slug] ?? [])
     .flatMap((relatedSlug) => {
-      const match = directoryProjects.find((project) => project.slug === relatedSlug);
+      const match = listedDirectoryProjects.find((project) => project.slug === relatedSlug);
       return match ? [match] : [];
     })
     .slice(0, 3);

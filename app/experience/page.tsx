@@ -34,7 +34,7 @@ const related: Record<string, { href: string; label: string }[]> = {
 const nextSteps = [
   { href: "/work", label: "Work", detail: "What I did in these roles, case by case." },
   { href: "/field-notes", label: "Field Notes", detail: "How I approach discovery, deals and coaching." },
-  { href: "/contact", label: "Contact", detail: "Talk about a role or the team you are building." },
+  { href: "/contact", label: "Contact", detail: "Connect to discuss the work." },
 ] as const;
 
 export default function ExperiencePage() {

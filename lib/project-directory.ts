@@ -1,3 +1,4 @@
+import { isListedProject } from "./portfolio-registry.ts";
 import {
   caseStudySummaries,
   type CaseStudySlug,
@@ -71,7 +72,7 @@ const sources: DirectorySource[] = [
   {
     slug: "detector-coverage-atlas",
     categories: ["Technical Systems & AI"],
-    role: "I built a source-linked TruffleHog catalog and the small comparison example on this site.",
+    role: "I built a source-linked detector and analyzer catalog and the small comparison example on this site.",
     scope:
       "The live catalog is a separate app. This page includes a three-source, five-credential comparison example.",
     sampleNote: null,
@@ -282,6 +283,7 @@ function hydrate(source: DirectorySource): DirectoryProject {
 }
 
 export const directoryProjects: DirectoryProject[] = sources.map(hydrate);
+export const listedDirectoryProjects = directoryProjects.filter((project) => isListedProject(project.slug));
 
 export function featuredProjects() {
   return directoryProjects
@@ -331,8 +333,9 @@ export function filterDirectoryProjects(
   query: string,
 ) {
   const normalizedQuery = query.trim().toLocaleLowerCase();
-  return activeProjects().filter(
+  return listedDirectoryProjects.filter(
     (project) =>
+      project.status !== "exploring" &&
       (category === "All work" || project.categories.includes(category)) &&
       (stage === "All" || project.phase === stage) &&
       (!normalizedQuery ||

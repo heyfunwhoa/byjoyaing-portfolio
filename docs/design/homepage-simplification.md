@@ -1,13 +1,13 @@
 # Homepage simplification
 
 **Status:** Implementation reference, with the hiring-evidence refinement proposed in draft PR #359 / KRU-364. Home and About copy, wayfinding, and page-flow review guidance were merged in [PR #219](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/219).  
-**Updated:** 2026-12-09
+**Updated:** 2026-12-11
 **Source:** `app/page.tsx`, `content/home/page.json`, and `components/editorial-bento.tsx`.  
 **Brand:** [canonical brand guidelines](../brand/brand-guidelines.md).
 
 The homepage is an editorial cover. It introduces Kristen Aing, shows selected professional credibility, and helps a reader choose Work, About, Field Notes, Side Quests, or Contact. The destination pages provide the depth.
 
-Positioning stays **Revenue & GTM Leader · Curious Builder**. The philosophy is **People first. Problem-driven. Systems-minded.** The signature, Geist typography, existing palette, approved homepage portrait, and six-item primary navigation stay consistent.
+Positioning stays **Revenue & GTM Leader · Hands-on Operator**. The philosophy is **People first. Problem-driven. Systems-minded.** The signature, Geist typography, existing palette, approved homepage portrait, and six-item primary navigation stay consistent.
 
 ## 1. Each area has one job
 
@@ -29,13 +29,13 @@ Visuals support these roles: Home uses the dark editorial hero and approved port
 
 ## 2. Current Home sequence
 
-Revised December 2026 for hiring clarity. See [the professional evidence audit](../audit/professional-evidence-audit-2026-12.md). A reader should know within 30 seconds that Kristen is an experienced enterprise cybersecurity seller who owns complex opportunities herself, coaches sellers and helps build repeatable sales practices, and is open to Strategic Enterprise AE, Founding AE / GTM Lead and Head of Sales roles.
+Revised December 2026 for hiring clarity. See [the professional evidence audit](../audit/professional-evidence-audit-2026-12.md). A reader should know within 30 seconds that Kristen is an experienced enterprise cybersecurity seller who owns complex opportunities herself, coaches sellers and helps build repeatable sales practices without listing role availability.
 
-1. **Hero:** eyebrow "Enterprise Cybersecurity Sales & GTM Leadership", canonical headline, philosophy line, a body naming title, tenure and what she does, one line naming the roles she is open to, portrait and caption. Explore Work is the primary action; View Experience is secondary.
+1. **Hero:** eyebrow "Enterprise Cybersecurity Sales & GTM Leadership", canonical headline, philosophy line, a body naming title, tenure and what she does, portrait and caption. Explore Work is the primary action; View Experience is secondary.
 2. **From the field.** Two cards introduce the anonymized manufacturing win and the playbooks field teams used. They open the enterprise and GTM Work stories. Nearby links lead to coaching and the first-hire Field Note.
 3. **Beyond the case studies.** The destination bento links to Work, Field Notes and Side Quests.
-4. **A side quest.** The Secret Scanning Atlas remains a compact example of independent work.
-5. **A note.** A hiring invitation, one personal detail and links to Contact and About.
+4. **Independent research & resources.** Stack Atlas and Secret Scanning Atlas are equally visible after professional evidence.
+5. **A note.** A general professional invitation, one personal detail and links to Contact and About.
 
 Every professional statement on Home comes from the published career record, Work stories or owner-supplied `lib/work/anonymized-deal.ts`. Claims the audit marks "requires confirmation" (for example the Darktrace ramp outcome) are not used on Home. There is no separate competitive field-practice section on Home. The full career history belongs on Experience, and practical guide detail belongs in Field Notes.
 
@@ -50,7 +50,7 @@ Every professional statement on Home comes from the published career record, Wor
 | Field Notes tile | `/field-notes`: practical guides and frameworks |
 | Side Quests tile | `/side-quests`: independent projects, then Builder Academy for the deeper learning experience |
 | Secret Scanning Atlas sample | `/work/detector-coverage-atlas`: the existing case-study route, labeled as an independent project |
-| Get in touch | `/contact?reason=role`: the conversation and contact options |
+| Get in touch | `/contact`: the conversation and contact options |
 
 On About, the on-page links follow the section order and include **Work & writing**. **The atlases** (`/about#atlases`) is where the atlas sites' "by Kristen Aing" credits land: what each atlas is, then Professional Work and Side Quests. The capability and career sections offer professional evidence paths. The writing section links to two illustrative guides and the Field Notes index. About opens with Kristen’s advertising background and the team responsibility she wants next. Experience groups buyers and security domains under each employer in one timeline. The compact personal section comes near the end, followed by Start a conversation.
 

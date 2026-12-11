@@ -67,8 +67,8 @@ test("source guard: Work uses the bento explorer, homepage omits it, and lab car
 
 test("source guard: Side Quests mounts a snap strip, not Embla", () => {
   const quests = readFileSync(new URL("../app/side-quests/page.tsx", import.meta.url), "utf8");
-  assert.match(quests, /<FeaturedSideQuestStrip/);
-  assert.match(quests, /featuredSideQuestSlides\(\)/);
+  assert.match(quests, /<AtlasResources/);
+  assert.doesNotMatch(quests, /featuredSideQuestSlides\(\)/);
   assert.match(quests, /<OrbitStudyIllustration variant="side-quests" \/>/);
   assert.doesNotMatch(quests, /FeaturedWorkCarousel|@\/components\/ui\/carousel|embla-carousel-react/);
   const strip = readFileSync(new URL("../components/featured-side-quest-strip.tsx", import.meta.url), "utf8");

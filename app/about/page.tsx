@@ -90,7 +90,7 @@ export default function AboutPage() {
               {paragraph}
             </p>
           ))}
-          <p className="mt-4 text-sm font-medium text-muted">US-based, open to remote</p>
+          <p className="mt-4 text-sm font-medium text-muted">US-based</p>
         </div>
       </section>
 
@@ -368,7 +368,7 @@ export default function AboutPage() {
       <section className="py-12">
         <h2 className="text-lg font-semibold">{aboutPage.contactHeading}</h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          If you’re building a cybersecurity sales team, I’d love to hear what you’re learning from buyers.
+          I’d love to compare notes on cybersecurity, GTM and building useful things.
         </p>
         <div className="mt-4 flex flex-wrap gap-4 text-sm font-medium">
           <Link href={contactHref("connect")} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">

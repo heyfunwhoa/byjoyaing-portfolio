@@ -87,7 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <span>Kristen Aing</span>
                 </span>
                 <p className="text-xs leading-5">
-                  Revenue & GTM Leader · Curious Builder · 2026
+                  Revenue & GTM Leader · Hands-on Operator · 2026
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:items-end">
