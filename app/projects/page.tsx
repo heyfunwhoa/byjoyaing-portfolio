@@ -4,7 +4,7 @@ import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { PageMain } from "@/components/page-main";
 import { ProjectsDirectory } from "@/components/projects-directory";
 import { categoryFromSlug,
-  lifecycleStages,
+  availableLifecycleStages,
 } from "@/lib/project-directory";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -25,7 +25,7 @@ export default async function ProjectsPage({
 }) {
   const { category, stage, q } = await searchParams;
   const initialStage =
-    lifecycleStages.find((value) => value === stage) ?? "All";
+    availableLifecycleStages.find((value) => value === stage) ?? "All";
 
   return (
     <PageMain>

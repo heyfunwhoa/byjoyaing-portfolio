@@ -16,7 +16,7 @@ test("Work, Projects, Experience and Field Notes fit small viewports", async ({ 
   }
 });
 
-test("Mobile Work links and Projects disclosure have accessible touch targets", async ({ page }, testInfo) => {
+test("Mobile Work links and Projects directory links have accessible touch targets", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "site-desktop", "Run the explicit mobile matrix once.");
   await page.setViewportSize({ width: 375, height: 900 });
   await page.goto("/work");
@@ -30,17 +30,16 @@ test("Mobile Work links and Projects disclosure have accessible touch targets", 
     expect(bounds!.height).toBeGreaterThanOrEqual(44);
   }
   await page.goto("/projects");
-  const summary = page.locator("#systems summary");
-  await expect(summary).toBeVisible();
-  const bounds = await summary.boundingBox();
+  const example = page.locator("#directory").getByRole("link", { name: /^Try the example/ }).first();
+  await expect(example).toBeVisible();
+  const bounds = await example.boundingBox();
   expect(bounds).not.toBeNull();
   expect(bounds!.height).toBeGreaterThanOrEqual(44);
-  await summary.focus();
-  await page.keyboard.press("Enter");
-  await expect(page.locator("#systems details")).toHaveAttribute("open", "");
+  await example.focus();
+  await expect(example).toBeFocused();
 });
 
-test("Experience role disclosure and Projects map case link are usable on phones", async ({ page }, testInfo) => {
+test("Experience role disclosure and Projects directory case link are usable on phones", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "site-desktop", "Run mobile touch checks once.");
   await page.setViewportSize({ width: 375, height: 900 });
   await page.goto("/experience");
@@ -54,8 +53,7 @@ test("Experience role disclosure and Projects map case link are usable on phones
   await expect(roleSummary.locator("..")).toHaveAttribute("open", "");
 
   await page.goto("/projects");
-  await page.locator("#systems summary").click();
-  const caseLink = page.locator("#systems").getByRole("link", { name: "View case study" });
+  const caseLink = page.locator("#directory").getByRole("link", { name: /^Explore the project/ }).first();
   await expect(caseLink).toBeVisible();
   const linkBounds = await caseLink.boundingBox();
   expect(linkBounds).not.toBeNull();

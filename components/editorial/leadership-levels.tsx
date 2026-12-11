@@ -11,10 +11,10 @@ export function LeadershipLevels() {
     >
       <p className="editorial-eyebrow text-accent">Player-coach</p>
       <h2 id="player-coach-title" className="mt-2 font-display text-2xl sm:text-3xl">
-        How I lead today, and how IHow I lead today, and what I&apos;m ready for nextapos;d scale it
+        How I lead today, and how I&apos;d scale it
       </h2>
       <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-        I coached sellers while carrying my own quota. Next, I want to keep selling and take responsibility for hiring and developing a team.
+        I coached sellers while carrying my own quota. The same habits are how I&apos;d build and develop a team.
       </p>
       <ol className="mt-6 grid gap-4 lg:grid-cols-[1.35fr_1fr_1fr]">
         {leadershipLevels.map((level, index) => (

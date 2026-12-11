@@ -32,7 +32,10 @@ export const categorySlugs = {
 
 export function categoryFromSlug(slug: string | undefined): DirectoryCategory {
   if (!slug) return "All work";
-  return categorySlugs[slug as keyof typeof categorySlugs] ?? "All work";
+  const category = categorySlugs[slug as keyof typeof categorySlugs];
+  // A category with no listed project falls back to the full directory, so an
+  // old shared link never lands on an empty filter.
+  return category && availableDirectoryCategories.includes(category) ? category : "All work";
 }
 
 export const lifecycleStages = [
@@ -284,6 +287,16 @@ function hydrate(source: DirectorySource): DirectoryProject {
 
 export const directoryProjects: DirectoryProject[] = sources.map(hydrate);
 export const listedDirectoryProjects = directoryProjects.filter((project) => isListedProject(project.slug));
+
+const browsableProjects = listedDirectoryProjects.filter((project) => project.status !== "exploring");
+
+/** Filters offered in the directory: only categories and stages that have a listed project. */
+export const availableDirectoryCategories: readonly DirectoryCategory[] = directoryCategories.filter(
+  (category) => category === "All work" || browsableProjects.some((project) => project.categories.includes(category)),
+);
+export const availableLifecycleStages: readonly LifecyclePhase[] = lifecycleStages.filter((stage) =>
+  browsableProjects.some((project) => project.phase === stage),
+);
 
 export function featuredProjects() {
   return directoryProjects

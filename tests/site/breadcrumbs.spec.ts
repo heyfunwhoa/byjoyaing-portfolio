@@ -46,7 +46,7 @@ test("a nested lab can return through Playground to Academy using keyboard links
 });
 
 const supportingPages = [
-  ["/projects?category=technical", "All projects", "Projects", "/side-quests"],
+  ["/projects?category=technical", "Selected projects", "Projects", "/side-quests"],
   ["/capabilities", "Capabilities", "Projects", "/side-quests"],
   ["/builder-academy", "Builder Academy", "Projects", "/side-quests"],
   ["/private-work", "Private case studies", "Field Notes", "/field-notes"],
@@ -146,7 +146,7 @@ test("general case disclosure has an accessible touch target and keyboard toggle
 });
 
 test("project sequence follows filtered results and preserves context in both directions", async ({ page }) => {
-  await page.goto("/projects?category=customer#directory");
+  await page.goto("/projects?category=enablement#directory");
   const destinations = await page.locator('#directory h3 a').evaluateAll(links => links.map(link => link.getAttribute("href")!));
   expect(destinations.length).toBeGreaterThan(1);
   await page.locator('#directory h3 a').first().click();

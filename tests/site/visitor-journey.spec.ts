@@ -12,7 +12,7 @@ test("visitor can discover a documented project and reach Contact", async ({ pag
     await page.goto("/");
     await page.locator('main a[href="/side-quests"]').first().click();
     await expect(page).toHaveURL(/\/side-quests$/);
-    await page.getByRole("link", { name: "Browse all projects" }).click();
+    await page.getByRole("link", { name: "Browse selected projects" }).click();
     await expect(page).toHaveURL(/\/projects#directory$/);
 
     const search = page.getByRole("searchbox", { name: "Search projects" });

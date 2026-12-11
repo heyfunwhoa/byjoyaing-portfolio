@@ -97,8 +97,9 @@ for (const width of [375, 768, 1280]) {
           await expect(card.getByText("Evidence to move forward", { exact: true })).toBeVisible();
           await expect(card.getByText("When to pause or walk away", { exact: true })).toBeVisible();
         }
+        // Held (unlisted) projects are not promoted, so some playbooks have no connected work.
         const related = card.locator("details ul a");
-        expect(await related.count()).toBeGreaterThan(0);
+        await expect(card.getByText("Connected work", { exact: true })).toHaveCount(await related.count() > 0 ? 1 : 0);
         for (const link of await related.all()) {
           await expect(link).toBeVisible();
           expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
@@ -121,7 +122,7 @@ test("connected work and existing guides support a browser round trip", async ({
   await page.goto("/field-notes/playbooks");
   const connections = page.locator("article details ul a");
   const hrefs = [...new Set(await connections.evaluateAll((links) => links.map((link) => link.getAttribute("href")!)))];
-  expect(hrefs.length).toBeGreaterThan(1);
+  expect(hrefs.length).toBeGreaterThan(0);
   const guides = ["/field-notes/enterprise-deal", "/field-notes/multithreading"];
   for (const href of [...hrefs, ...guides]) {
     if (!href.startsWith("/")) {
@@ -158,7 +159,8 @@ test("outlines remain useful with JavaScript disabled", async ({ browser, baseUR
       await summary.focus();
       await summary.press("Enter");
       await expect(card.locator("details")).toHaveAttribute("open", "");
-      await expect(card.getByText("Connected work", { exact: true })).toBeVisible();
+      const connected = await card.locator("details ul a").count();
+      await expect(card.getByText("Connected work", { exact: true })).toHaveCount(connected > 0 ? 1 : 0);
       await expect(card.getByText("Next to build", { exact: true })).toBeVisible();
       await summary.press("Space");
       await expect(card.locator("dl").first()).toBeHidden();
@@ -167,7 +169,8 @@ test("outlines remain useful with JavaScript disabled", async ({ browser, baseUR
     await page.getByRole("link", { name: "Open Partner campaigns in the Playbook Library" }).click();
     const shared = page.getByRole("article", { name: "Partner campaigns" });
     await expect(shared.locator("details")).toHaveAttribute("open", "");
-    await expect(shared.getByText("Connected work", { exact: true })).toBeVisible();
+    const sharedConnected = await shared.locator("details ul a").count();
+    await expect(shared.getByText("Connected work", { exact: true })).toHaveCount(sharedConnected > 0 ? 1 : 0);
   } finally {
     await context.close();
   }
