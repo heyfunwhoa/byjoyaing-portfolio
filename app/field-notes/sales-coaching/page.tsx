@@ -18,10 +18,10 @@ const scorecard = [
   ["Decision process", "The next step is a demo link.", "Agrees a mutual next step: Eli sends an agenda and Maya brings the audit lead."],
 ];
 const checkpoints = [
-  ["Day 30", "Revisit the hiring scorecard on a fresh call. Does the rep ask about impact unprompted? What did the buyer actually say?"],
+  ["Day 30", <>Revisit the <a className="rounded-sm text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2" href="#hiring-scorecard">hiring scorecard</a> on a fresh call. Does the rep ask about impact unprompted? What did the buyer actually say?</>],
   ["Day 60", "Review two approved call recordings. Find the impact question, the buyer’s answer and the agreed next step."],
   ["Day 90", "Have the rep defend a stage decision on their own. What evidence is missing? Who can provide it?"],
-];
+] as const;
 
 export const metadata = completePageMetadata({
   title: "Sales Coaching & Onboarding",
@@ -42,6 +42,7 @@ export default function SalesCoachingPage() {
         <div className="mt-3 flex flex-wrap gap-x-6">
           <a className={guideLink} href={notebook + "#example"}>Read Maya and Eli’s call</a>
           <a className={guideLink} href="#ramp">See the sample seller ramp plan</a>
+          <a className={guideLink} href="#hiring-scorecard">Jump to the hiring scorecard</a>
         </div>
       </header>
       <section className="border-b border-border py-8" aria-labelledby="retry">
@@ -102,8 +103,11 @@ export default function SalesCoachingPage() {
         <p className="mt-3 max-w-2xl leading-7">
           At Truffle Security, I coached newer sellers while carrying quota. I turned questions from my own deals into discovery and proof-of-concept guides the sales team adopted. At Darktrace, I helped new sellers build domain knowledge in network security and email security.
         </p>
+        <ol aria-label="30/60/90-day ramp milestones" className="mt-5 grid gap-4 md:grid-cols-3">{checkpoints.map(([day, task]) => (
+          <li key={day} className="rounded-xl border border-border p-4"><h3 className="font-semibold">{day}</h3><p className="mt-2 leading-7 text-muted">{task}</p></li>
+        ))}</ol>
         <Link className={guideLink} href="/work#people-leadership">See my coaching and onboarding experience</Link>
-        <h3 id="hiring-scorecard" className="mt-6 scroll-mt-24 font-display text-xl">Hiring scorecard for a discovery call</h3>
+        <h3 id="hiring-scorecard" tabIndex={-1} className="mt-6 scroll-mt-24 font-display text-xl">Hiring scorecard for a discovery call</h3>
         <p className="mt-2 max-w-2xl leading-7">
           Give every candidate five minutes with the same buyer. “I’m an engineering lead. A scan flagged a library the morning of release. What would you ask me?”
         </p>
@@ -125,9 +129,6 @@ export default function SalesCoachingPage() {
         <p className="mt-2 max-w-2xl leading-7">
           US and EMEA hires take one shared LMS lesson and practice live during local hours. At in-person bootcamp, reps rotate as buyer, seller and observer. Managers score one example together before leading their groups.
         </p>
-        <ol className="mt-5 grid gap-4 md:grid-cols-3">{checkpoints.map(([day, task]) => (
-          <li key={day} className="rounded-xl border border-border p-4"><h4 className="font-semibold">{day}</h4><p className="mt-2 leading-7 text-muted">{task}</p></li>
-        ))}</ol>
         <h3 className="mt-8 font-display text-xl">Would you hold the release?</h3>
         <p className="mt-2 max-w-2xl leading-7">
           At bootcamp, revisit the flagged library. An AI coding assistant suggested it. How would you explain reachability to the engineering lead?
@@ -136,11 +137,17 @@ export default function SalesCoachingPage() {
           “The library has a known flaw. Can our application call the affected function? If the scan can’t tell us, let’s ask the service owner before we decide whether to ship.”
         </blockquote>
         <p className="mt-3 max-w-2xl leading-7">
-          Match the software supply chain check to the question. Software composition analysis (SCA) checks dependencies for known issues. Static application security testing (SAST) examines code. Dynamic application security testing (DAST) tests a running app. Container scanning checks what ships in the image.
-        </p>
-        <p className="mt-3 max-w-2xl leading-7">
           Ask AppSec what would change its priority, DevSecOps where to run the check, engineering who can verify a fix, and the CISO which commitment a delay puts at risk.
         </p>
+        <details className="mt-3 max-w-2xl">
+          <summary className="min-h-11 cursor-pointer content-center rounded-sm py-2 font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">Scanning definitions</summary>
+          <ul className="mt-1 list-disc space-y-1 ps-5 leading-7">
+            <li><strong>Software composition analysis (SCA)</strong> checks dependencies for known issues.</li>
+            <li><strong>Static application security testing (SAST)</strong> examines code.</li>
+            <li><strong>Dynamic application security testing (DAST)</strong> tests a running app.</li>
+            <li><strong>Container scanning</strong> checks what ships in the image.</li>
+          </ul>
+        </details>
         <p className="mt-2 flex flex-wrap gap-x-5 text-sm">
           <a className={guideLink} href="https://docs.gitlab.com/user/application_security/">GitLab’s application security testing guide</a>
           <a className={guideLink} href="https://www.endorlabs.com/learn/reachability-analysis">Endor Labs on reachability</a>
