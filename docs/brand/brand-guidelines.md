@@ -18,6 +18,21 @@
 
 How the vision maps to the lead values: *anyone, whatever their title* is education for all; *learn* and *curiosity* are curiosity; *secure* and *care* are responsibility. Keep the vision positive. The feeling of being left behind belongs in posts that name it and then show a next step, not in the vision itself.
 
+**What makes the vision strong (check any future revision against this):**
+
+| Component | How this vision meets it |
+| --- | --- |
+| Future-focused | Describes a world to build toward, not today's tasks |
+| Names who it serves | "Anyone, whatever their title," not only engineers or security teams |
+| Describes a change, not an activity | People who can learn, build and secure the tools changing their work |
+| Rooted in values | Curiosity, responsibility ("care") and education for all |
+| Short and memorable | Short form fits a headline: *Technology that moves everyone forward.* |
+| Inspiring but believable | Aspiration, not a claim of impact; the work supplies the evidence |
+| Lasting | Not tied to one employer, product or tool; survives role changes |
+| Guides decisions | Use it as a filter (below) |
+
+**Decision filter:** before starting a project, post or role conversation, ask: *Does this help someone learn, build or secure the tools changing their work, with curiosity and care?* If not, it is a lower priority.
+
 Short form for public use: *Technology that moves everyone forward.* The vision is an aspiration, not a claim of impact; pair it with evidence of the work, never with promised outcomes.
 
 **Purpose:** Help people see what’s possible and give them the clarity, confidence, and tools to move forward.
