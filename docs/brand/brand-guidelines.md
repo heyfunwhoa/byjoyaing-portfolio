@@ -36,7 +36,7 @@ Each line has one job. Use the full set inside this guide; on public pages, use 
 
 ### Vision
 
-**Vision:** Anyone can learn, build and secure what's next. A world where anyone, whatever their title, can learn, build and secure the tools changing their work, with curiosity and care.
+**Vision:** Anyone can learn, build and secure what's next. Whatever their title, with curiosity and care.
 
 **Short form for public use:** *Anyone can learn, build and secure what's next.*
 
