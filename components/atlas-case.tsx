@@ -26,9 +26,8 @@ export function AtlasCase() {
             Compare coverage without calling a gray cell a gap.
           </h1>
           <p className="max-w-xl text-base leading-7 text-muted">
-            For security practitioners and technical sellers comparing secret-detection coverage, this sample makes the evidence easier to inspect. Compare three sources across five credential types, distinguish reviewed coverage from observations, and see what still needs investigation. My aim is to help people ask better security questions without turning missing evidence into a product claim.
+            I built the catalog to check what a scanner can detect. Try comparing three sources across five credential types, then follow the evidence behind a cell.
           </p>
-          <p className="text-sm leading-6 text-muted">I built the live catalog and this comparison example, with the rule that gray is not a gap.</p>
           <a href="#comparison" className="inline-flex h-11 w-fit items-center justify-center rounded-md bg-accent px-5 text-sm font-medium text-accent-foreground">
             Try the example
           </a>
@@ -57,7 +56,7 @@ export function AtlasCase() {
         <p className="text-sm font-medium text-muted">02 / The sample</p>
         <h2 className="mt-3 max-w-2xl font-display text-3xl tracking-tight sm:text-5xl">The table you can filter.</h2>
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-          Covered, Observed, and Not evaluated are different claims. The scroll on a narrow screen is the table, not the page.
+          On a phone, scroll across the table to compare sources.
         </p>
         <aside aria-labelledby="atlas-evidence-guide" className="mt-7 rounded-xl border border-border bg-surface-sage p-4 sm:p-5">
           <h3 id="atlas-evidence-guide" className="text-base font-semibold">What this comparison can tell you</h3>
@@ -76,8 +75,8 @@ export function AtlasCase() {
             </div>
           </dl>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-            <a href="#read-the-cell" className="inline-flex min-h-11 items-center text-accent underline">Read the evidence states</a>
-            <a href="#attribution" className="inline-flex min-h-11 items-center text-accent underline">Inspect source attribution</a>
+            <a href="#read-the-cell" className="inline-flex min-h-11 items-center text-primary-hover underline">Read the evidence states</a>
+            <a href="#attribution" className="inline-flex min-h-11 items-center text-primary-hover underline">Inspect source attribution</a>
           </div>
         </aside>
         <div className="mt-8">

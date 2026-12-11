@@ -1,9 +1,7 @@
 import { completePageMetadata } from "@/lib/page-metadata";
-import { riseIndex } from "@/lib/motion";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
-import { FeaturedSideQuestStrip } from "@/components/featured-side-quest-strip";
+import { AtlasResources } from "@/components/atlas-resources";
 import { PageMain } from "@/components/page-main";
-import { featuredSideQuestSlides } from "@/lib/featured-work";
 import { academyEntry } from "@/lib/project-presentation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -12,33 +10,12 @@ export const metadata: Metadata = completePageMetadata(
   {
     alternates: { canonical: "/side-quests" },
     openGraph: { url: "/side-quests" },
-    title: "Side Quests: Projects and Builds",
+    title: "Projects: Research, Tools and Learning",
     description:
       "Projects and learning experiences Kristen Aing builds on her own time, including Builder Academy. Each one leads with the problem and a next step. None are employer deployments.",
   },
   "/side-quests",
 );
-
-const focusLinks = [
-  {
-    label: "GTM & Revenue Systems",
-    art: "revenue-systems" as const,
-    detail: "Planning, coverage, and pipeline review in one system",
-    href: "/projects?category=revenue",
-  },
-  {
-    label: "Security & Market Intelligence",
-    art: "market-intelligence" as const,
-    detail: "Account signals and security research",
-    href: "/projects?category=accounts",
-  },
-  {
-    label: "Technical Systems & AI",
-    art: "technical-systems" as const,
-    detail: "Detection and developer-focused experiments",
-    href: "/projects?category=technical",
-  },
-] as const;
 
 export default function SideQuestsPage() {
   return (
@@ -48,9 +25,9 @@ export default function SideQuestsPage() {
           <OrbitStudyIllustration variant="side-quests" />
         </div>
         <div className="order-1 lg:order-2">
-          <p className="editorial-eyebrow text-accent">Side Quests / Builds</p>
+          <p className="editorial-eyebrow text-accent">Independent projects</p>
           <h1 className="mt-3 font-display text-4xl leading-[1.16] tracking-normal sm:text-5xl">
-            Curiosity, put to work.
+            Research, tools &amp; experiments.
           </h1>
           <p className="mt-4 max-w-2xl leading-7 text-muted">
             I build these on my own time to explore questions I hear in sales and security. My professional experience is in{" "}
@@ -70,9 +47,9 @@ export default function SideQuestsPage() {
         className="section-enter min-w-0 overflow-x-clip border-b border-border py-12"
       >
         <h2 id="featured-quests-title" className="font-display text-3xl">
-          Featured builds
+          Research &amp; resources
         </h2>
-        <FeaturedSideQuestStrip slides={featuredSideQuestSlides()} />
+        <AtlasResources />
       </section>
 
       <section
@@ -101,55 +78,10 @@ export default function SideQuestsPage() {
         </div>
       </section>
 
-      <section
-        id="look-closer"
-        aria-labelledby="look-closer-title"
-        className="scroll-mt-24 py-12"
-      >
-        <h2 id="look-closer-title" className="font-display text-3xl">
-          All side quests
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          Browse by focus or open the full directory.
-        </p>
-        <nav
-          aria-label="Explore projects by focus"
-          className="mt-6 grid gap-3 md:grid-cols-3"
-        >
-          {focusLinks.map((item, index) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              style={riseIndex(index)}
-              className="card-lift rise-in rounded-xl border border-border bg-card p-4 hover:border-accent"
-            >
-              <span aria-hidden="true" className="art-nudge mb-3 block w-14">
-                <OrbitStudyIllustration variant={item.art} />
-              </span>
-              <span className="block font-display text-xl">{item.label}</span>
-              <span className="mt-2 block text-sm leading-6 text-muted">
-                {item.detail}
-              </span>
-              <span className="mt-3 block text-sm font-medium text-accent">
-                Explore →
-              </span>
-            </Link>
-          ))}
-        </nav>
-        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          <Link
-            href="/projects#directory"
-            className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
-          >
-            Browse all side quests →
-          </Link>
-          <Link
-            href="/capabilities"
-            className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4"
-          >
-            Browse by skill →
-          </Link>
-        </div>
+      <section id="look-closer" aria-labelledby="look-closer-title" className="scroll-mt-24 py-12">
+        <h2 id="look-closer-title" className="font-display text-3xl">Selected projects</h2>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">Explore published examples and personal experiments. New work is added as it is reviewed.</p>
+        <Link href="/projects#directory" className="mt-4 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">Browse selected projects</Link>
       </section>
     </PageMain>
   );

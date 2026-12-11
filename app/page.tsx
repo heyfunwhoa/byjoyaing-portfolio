@@ -4,14 +4,11 @@ import { BrandAvatar, homeBrandAvatarPortrait } from "@/components/brand-avatar"
 import { ArrowRight } from "@/components/icons/arrow-right";
 import { CelestialFrame } from "@/components/celestial-frame";
 import { EditorialBento } from "@/components/editorial-bento";
-import { Marginalia } from "@/components/marginalia";
+import { AtlasResources } from "@/components/atlas-resources";
 import { PageMain } from "@/components/page-main";
 import { homePage } from "@/lib/home/editorial";
-import { directoryProjects } from "@/lib/project-directory";
-import { statusCopy } from "@/lib/portfolio";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { contactHref } from "@/lib/contact-reasons";
 
 export const metadata: Metadata = completePageMetadata(
   {
@@ -26,12 +23,6 @@ export const metadata: Metadata = completePageMetadata(
 );
 
 export default function Home() {
-  const sideQuest = directoryProjects.find((project) => project.slug === "detector-coverage-atlas",
-  );
-  if (!sideQuest) {
-    throw new Error("Missing detector-coverage-atlas");
-  }
-
   return (
     <PageMain>
       <section
@@ -49,9 +40,6 @@ export default function Home() {
           </p>
           <p className="editorial-subtle mt-3 max-w-[38rem] text-base leading-7">
             {homePage.body}
-          </p>
-          <p className="editorial-subtle mt-3 max-w-[38rem] text-sm leading-6">
-            Open to Strategic Enterprise AE, Founding AE / GTM Lead and Head of Sales roles.
           </p>
           <div className="mt-7 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap">
             <Link
@@ -112,43 +100,21 @@ export default function Home() {
         </div>
       </section>
 
-      <EditorialBento eyebrow="Beyond the case studies" title="How I think and what I build." />
+      <EditorialBento title="How I think and what I build." />
 
       <section aria-labelledby="build-title" className="section-enter border-b border-border py-10 sm:py-12">
-        <p className="editorial-eyebrow text-accent">A side quest</p>
-        <div className="mt-3 max-w-2xl">
-          <p className="editorial-eyebrow text-muted">{statusCopy[sideQuest.status]}</p>
-          <h2 id="build-title" className="mt-2 font-display text-2xl leading-tight">
-            {sideQuest.title}
-          </h2>
-          <p className="mt-3 text-base leading-7">{sideQuest.summary}</p>
-          <Marginalia>A personal build, not employer work. See the walkthrough for its scope and limitations.</Marginalia>
-          <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
-            <Link
-              href={sideQuest.caseStudyUrl}
-              className="editorial-link inline-flex min-h-11 items-center text-sm font-semibold text-accent underline"
-            >
-              Read the sample {" "}
-              <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
-            </Link>
-            <Link
-              href="/side-quests"
-              className="editorial-link inline-flex min-h-11 items-center text-sm font-semibold text-accent underline"
-            >
-              All Side Quests {" "}
-              <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
-            </Link>
-          </div>
-        </div>
+        <h2 id="build-title" className="editorial-section-title">Independent research &amp; resources</h2>
+        <p className="mt-3 max-w-2xl text-base leading-7 text-muted">Making complex security and technology markets easier to understand.</p>
+        <AtlasResources />
       </section>
 
       <section aria-labelledby="close-title" className="section-enter py-14 sm:py-20">
         <p className="editorial-eyebrow text-accent">A note</p>
         <h2 id="close-title" className="editorial-quotation mt-4 max-w-[24ch]">
-          Let’s talk about the role.
+          Let’s connect.
         </h2>
         <p className="mt-5 max-w-xl text-base leading-7 text-muted">
-          If you’re building a sales team, I’d like to hear who you’re selling to and what you need your next hire to own.
+          I enjoy connecting with people working on cybersecurity, GTM and practical systems.
         </p>
         <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
           Away from work, you’ll find me traveling, discovering new electronic music, or
@@ -156,7 +122,7 @@ export default function Home() {
         </p>
         <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center">
           <Link
-            href={contactHref("role")}
+            href="/contact"
             className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground hover:bg-foreground"
           >
             Get in touch {" "}

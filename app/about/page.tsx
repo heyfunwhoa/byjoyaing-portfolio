@@ -25,8 +25,7 @@ const atlasSites = [
     name: "stack atlas",
     href: "https://stack.kristenaing.com/",
     status: "Live",
-    note: "A sourced map of security and engineering products.",
-    why: "I wanted to see where security and engineering products overlap.",
+    note: "I built a sourced map to see where security and engineering products overlap.",
     caseStudy: null,
   },
   {
@@ -34,8 +33,7 @@ const atlasSites = [
     name: "secret scanning atlas",
     href: "https://secrets.kristenaing.com/",
     status: "Live",
-    note: "Source-linked comparisons of secret scanners.",
-    why: "I wanted to check what a scanner can actually detect.",
+    note: "I trace detector claims to their sources so I can compare what each scanner covers.",
     caseStudy: "/work/detector-coverage-atlas",
   },
   {
@@ -43,8 +41,7 @@ const atlasSites = [
     name: "partner atlas",
     href: null,
     status: "Internal pilot",
-    note: "Account and partner coverage using sample data.",
-    why: "I wanted reps to review account context before sharing it with a partner.",
+    note: "I use sample accounts to show what a rep should review before sharing them with a partner.",
     caseStudy: null,
   },
 ] as const;
@@ -90,7 +87,7 @@ export default function AboutPage() {
               {paragraph}
             </p>
           ))}
-          <p className="mt-4 text-sm font-medium text-muted">US-based, open to remote</p>
+          <p className="mt-4 text-sm font-medium text-muted">US-based</p>
         </div>
       </section>
 
@@ -98,7 +95,7 @@ export default function AboutPage() {
         compact
         items={[
           { id: "philosophy", label: "Philosophy" },
-          { id: "how-i-work", label: "How I work" },
+          { id: "how-i-work", label: aboutPage.approachEyebrow },
           { id: "career-progression", label: "Career & education" },
           { id: "technologies", label: "Tools & systems" },
           { id: "work-and-writing", label: "Work & writing" },
@@ -138,9 +135,7 @@ export default function AboutPage() {
         aria-labelledby="how-i-work-heading"
         className="section-enter scroll-mt-24 border-b border-border py-12"
       >
-        <p className="orbital-section-label editorial-eyebrow text-accent">
-          {aboutPage.approachEyebrow}
-        </p>
+
         <h2 id="how-i-work-heading" className="mt-3 font-display text-3xl">
           {aboutPage.approachHeading}
         </h2>
@@ -269,9 +264,7 @@ export default function AboutPage() {
                   <span className="text-xs font-medium text-muted">{site.status}</span>
                 </h3>
                 <p className="max-w-2xl text-sm leading-6 text-muted">{site.note}</p>
-                <p className="mt-1 max-w-2xl text-sm leading-6">
-                  <span className="font-medium">Why I built it:</span> {site.why}
-                </p>
+
                 {site.caseStudy ? (
                   <Link href={site.caseStudy} className="group mt-1 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">
                     How I built it
@@ -284,15 +277,13 @@ export default function AboutPage() {
           ))}
         </ul>
         <p className="mt-5 max-w-2xl text-sm leading-7 text-muted">
-          For my selling and coaching, see{" "}
           <Link href="/work" className="font-medium text-accent underline underline-offset-4">
             Professional Work
           </Link>
-          . For independent projects, see{" "}
+          <span aria-hidden="true"> · </span>
           <Link href="/side-quests" className="font-medium text-accent underline underline-offset-4">
             Side Quests
           </Link>
-          .
         </p>
       </section>
 
@@ -305,7 +296,6 @@ export default function AboutPage() {
         <h2 id="beyond-work-heading" className="mt-3 font-display text-3xl sm:text-4xl">
           A life in progress.
         </h2>
-        <p className="mt-3 max-w-2xl text-base leading-7 text-muted">{aboutPage.beyondIntro}</p>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {aboutPage.interests.map((interest) => {
             const InterestIcon = interestIcons.get(interest.id);
@@ -314,7 +304,6 @@ export default function AboutPage() {
                 {InterestIcon ? <InterestIcon aria-hidden="true" className="size-6 text-accent" /> : null}
                 <h3 className="mt-3 text-lg font-semibold">{interest.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-muted">{interest.detail}</p>
-                <p className="mt-3 text-sm leading-6">{interest.connection}</p>
               </article>
             );
           })}
@@ -336,15 +325,22 @@ export default function AboutPage() {
             <h3 id="curiosity-heading" className="mt-2 font-display text-2xl">Still exploring</h3>
             <p className="mt-3 text-sm leading-6 text-muted">Not every interest needs to become a project or an accomplishment.</p>
             <div className="mt-4 space-y-2">
-              {[
-                ["Things I want to learn", "New practical skills and how everyday systems work."],
-                ["Things I enjoy", "Discovering music, traveling and trying creative projects."],
-              ].map(([title, description]) => (
-                <details key={title} className="rounded-lg border border-border bg-background px-4">
-                  <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">{title}</summary>
-                  <p className="pb-4 text-sm leading-6 text-muted">{description}</p>
-                </details>
-              ))}
+              <details className="rounded-lg border border-border bg-background px-4">
+                <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">Things I want to learn</summary>
+                <p className="pb-4 text-sm leading-6 text-muted">New practical skills and how everyday systems work.</p>
+              </details>
+              <details className="rounded-lg border border-border bg-background px-4">
+                <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">Things I enjoy</summary>
+                <p className="text-sm leading-6 text-muted">{aboutPage.beyondIntro}</p>
+                <dl className="space-y-2 py-4 text-sm leading-6">
+                  {aboutPage.interests.map((interest) => (
+                    <div key={interest.id}>
+                      <dt className="font-medium">{interest.title}</dt>
+                      <dd className="text-muted">{interest.connection}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
             </div>
           </section>
           <section aria-labelledby="atlas-heading" className="rounded-xl border border-border bg-card p-6 lg:col-span-2">
@@ -368,7 +364,7 @@ export default function AboutPage() {
       <section className="py-12">
         <h2 className="text-lg font-semibold">{aboutPage.contactHeading}</h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          If you’re building a cybersecurity sales team, I’d love to hear what you’re learning from buyers.
+          I’d love to compare notes on cybersecurity, GTM and building useful things.
         </p>
         <div className="mt-4 flex flex-wrap gap-4 text-sm font-medium">
           <Link href={contactHref("connect")} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">

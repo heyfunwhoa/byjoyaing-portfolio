@@ -682,3 +682,7 @@ The shared car body uses [Innerscene’s original SUV side elevation](https://ww
 - **Responsive:** tiles stack with no connector below 768px. Chips wrap as before; the mobile selector has no icons.
 - **Verified (dev server, Chromium):** 375px and 1280px screenshots of `/projects?category=revenue` and `/work/revenue-planning-simulator`, with no horizontal overflow or page errors, and a reduced-motion render. Not yet checked: 768px, 200% zoom, screen reader, and the Playwright site suite (`next build` can't fetch Google Fonts in the agent sandbox).
 - **Rollback:** revert the PR.
+
+### December 9, 2026 · Portfolio concision and Academy entry (KRU-413)
+
+The Home destination cards, Work examples, categorized About tools and Projects directory reuse their existing components. The GTM Revenue OS feature follows the filter results. Academy reuses the lesson catalog, path picker and lesson panel. The catalog opens first on every screen size. A lesson link, path selection or same-tab resume action opens the existing reading view. Keyboard selection focuses the lesson heading or the requested section. Returning to the catalog focuses search. Verification and release status belong in the implementation PR.

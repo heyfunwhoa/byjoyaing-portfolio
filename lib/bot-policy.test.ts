@@ -20,7 +20,7 @@ test("robots blocks AI training crawlers, allows search and answer bots, and kee
 test("llms.txt uses approved positioning, links only to indexable pages and states no figures", () => {
   const text = readFileSync(new URL("../public/llms.txt", import.meta.url), "utf8");
   assert.match(text, /^# Kristen Aing\n/);
-  assert.match(text, /Revenue & GTM Leader\. Curious Builder\./);
+  assert.match(text, /Revenue & GTM Leader\. Hands-on Operator\./);
   const links = [...text.matchAll(/\]\((https:\/\/www\.kristenaing\.com[^)]*)\)/g)].map((m) => new URL(m[1]).pathname);
   assert.ok(links.length >= 8);
   const indexable = new Set<string>(["/", ...indexableStaticPaths]);

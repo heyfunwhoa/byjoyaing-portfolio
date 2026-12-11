@@ -326,37 +326,23 @@ export type LeadershipLevel = {
   note?: string;
 };
 
-/**
- * Four kinds of leadership evidence, kept separate on purpose.
- * Only `held` and `influence` describe the past. `method` links to illustrative Field Notes.
- * `next` lists future responsibilities, never past titles.
- */
+/** Roles and contributions, illustrative exercises, and future responsibilities. */
 export const leadershipLevels: readonly LeadershipLevel[] = [
   {
     id: "held",
-    title: "Responsibilities I have held",
-    label: "From my career record",
+    title: "Where I’ve done this",
+    label: "Professional experience",
     items: [
-      { text: "Truffle Security, Senior Enterprise Account Executive. Coached teammates, gave input on sales hires, and helped onboard new hires." },
-      { text: "Forcepoint, Senior Account Executive, Lead: coaching 1:1s with AEs, SDR training, and field lead for discovery and account strategy." },
-      { text: "Das Keyboard (Metadot), Manager, Global Accounts & Channel: helped stand up a global channel program with executive leadership and managed distributors and resellers." },
-      { text: "Rapid7: field resource for the threat-intelligence motion." },
-    ],
-  },
-  {
-    id: "influence",
-    title: "Leadership through influence and coaching",
-    label: "From my career record",
-    items: [
-      { text: "Coached SDRs, newer AEs and solution architects at Truffle Security, and newer sellers at Darktrace." },
-      { text: "Created product training for new hires at Darktrace and Truffle Security." },
-      { text: "Built resources the Truffle Security sales team adopted, and playbooks Rapid7's portfolio team used." },
-      { text: "Did all of this while carrying my own quota." },
+      { text: "Truffle Security: I created new-hire product training, coached SDRs, newer AEs and solution architects, gave input on sales hires, and helped onboard teammates. Our sales team used the guides I wrote." },
+      { text: "Darktrace: I coached newer sellers and created product training for new hires." },
+      { text: "Forcepoint: As an AE lead, I held one-on-ones with AEs, helped train SDRs and supported discovery and account strategy." },
+      { text: "Rapid7: I wrote the threat-intelligence playbooks our portfolio team used and was their field resource." },
+      { text: "Das Keyboard (Metadot): I helped build the global channel program with executive leadership and managed distributors and resellers." },
     ],
   },
   {
     id: "method",
-    title: "Capability shown through methodology",
+    title: "Try my approach",
     label: "Field Notes, illustrative",
     items: [
       { text: "How I'd build a motion at your stage", href: "/field-notes/build-the-motion" },
@@ -367,8 +353,8 @@ export const leadershipLevels: readonly LeadershipLevel[] = [
   },
   {
     id: "next",
-    title: "What I'm ready to take on next",
-    label: "Future responsibilities, not past titles",
+    title: "How I'd scale an early sales motion",
+    label: "Operating approach",
     items: [
       { text: "Carry a number while writing the first repeatable playbook." },
       { text: "Choose the first hires by the bottleneck: AE, SE or outbound support." },

@@ -115,7 +115,7 @@ export function CoverageExplorer() {
         </table>
       </div>
       <p className="border-t border-border px-3 py-2 text-xs leading-5 text-muted">
-        Personal project — not affiliated with my employer. Covered is only AWS keys and GitHub PATs for TruffleHog. Observed means the public detector folder exists. Gray is not a confirmed gap. The 910 and 14 counts are notes, not rows here.
+        Personal project, not affiliated with my employer. Covered is only AWS keys and GitHub PATs for TruffleHog. Observed means the public detector folder exists. Gray is not a confirmed gap. The 910 and 14 counts are notes, not rows here.
       </p>
     </div>
   );

@@ -25,16 +25,12 @@ test("deal scrubber and decision selection share state", async ({ page }) => {
   await expect(scrubber).toHaveValue("0");
 });
 
-test("project layout adjusts within bounds and resets on desktop", async ({ page }) => {
+test("the systems map stays out of the curated Projects directory", async ({ page }) => {
+  // The resizable map links held GTM system projects, so it now lives only in the Design Lab.
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/projects#systems");
-  await page.getByText("Explore how the systems connect", { exact: true }).click();
-  const slider = page.getByRole("slider", { name: /System map width/ });
-  await slider.focus();
-  await page.keyboard.press("End");
-  await expect(slider).toHaveValue("65");
-  await page.getByRole("button", { name: "Reset layout", exact: true }).click();
-  await expect(slider).toHaveValue("60");
+  await page.goto("/projects");
+  await expect(page.locator("#systems")).toHaveCount(0);
+  await expect(page.getByRole("slider", { name: /System map width/ })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

@@ -55,8 +55,8 @@ test("method links stay internal and Work links never point at a Side Quest", ()
   assert.doesNotMatch(page, /EnterpriseStakeholderMap/);
 });
 
-test("leadership levels keep past, influence, method and future separate", () => {
-  assert.deepEqual(leadershipLevels.map((level) => level.id), ["held", "influence", "method", "next"]);
+test("leadership levels distinguish past contributions, exercises and future responsibilities", () => {
+  assert.deepEqual(leadershipLevels.map((level) => level.id), ["held", "method", "next"]);
   const held = leadershipLevels[0];
   assert.equal(held.note, undefined);
   for (const item of held.items) {
@@ -66,7 +66,7 @@ test("leadership levels keep past, influence, method and future separate", () =>
   const method = leadershipLevels.find((level) => level.id === "method");
   assert.ok(method?.items.every((item) => item.href?.startsWith("/field-notes/")));
   const next = leadershipLevels.find((level) => level.id === "next");
-  assert.match(next?.label ?? "", /not past titles/);
+  assert.match(next?.label ?? "", /Operating approach/);
   assert.ok(next?.items.every((item) => !item.href));
 });
 

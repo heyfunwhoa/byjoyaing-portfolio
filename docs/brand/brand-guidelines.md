@@ -13,7 +13,7 @@
 | Vision (the world I'm working toward) | Anyone can learn, build and secure what's next. |
 | Purpose (why I do the work) | Help people see what's possible and give them the clarity, confidence and tools to move forward. |
 | Brand promise (what people can count on) | Complex work made clearer, with less unnecessary friction, so people can build, buy and adopt security with confidence. |
-| Positioning (who I am) | Revenue & GTM Leader · Curious Builder |
+| Positioning (who I am) | Revenue & GTM Leader · Hands-on Operator |
 | Differentiator (why me) | An enterprise security seller who builds real tools, and explains security and agent tech so buyers, sellers and partners can act on it. |
 | Lead values | Curiosity · Responsibility · Education for all |
 | Philosophy | People first. Problem-driven. Systems-minded. |
@@ -27,7 +27,7 @@ Each line has one job. Use the full set inside this guide; on public pages, use 
 - **Signature:** `joy.`
 - **Name:** Kristen Aing
 - **Name treatment:** Public copy, metadata, accessibility labels, and email signatures use Kristen Aing. The signature `joy.` stays. The header reveals `joy.` on hover and keyboard focus. The footer shows `joy.` beside the name.
-- **Primary positioning:** **Revenue & GTM Leader · Curious Builder**
+- **Primary positioning:** **Revenue & GTM Leader · Hands-on Operator**
 - **LinkedIn positioning line:** *A GTM operator who builds. I translate security and agent tech for the people who buy it, sell it, and partner on it.* (LinkedIn only; it supports the primary positioning and does not replace the site headline.)
 - **Differentiator:** an enterprise security seller who builds real tools and explains security and agent tech so buyers, sellers and partners can act on it. Proof comes from the work (Work case studies, Field Notes, the atlases), never from self-description alone.
 - **Brand expression:** *Curious by nature. Builder by instinct.*
@@ -126,7 +126,7 @@ These paths are **design hypotheses**, not measured visitor behavior. Verify thr
 Sound confident but not corporate, curious but grounded, warm but concise, credible rather than grandiose. Use plain language and active verbs. Favor concrete decisions and evidence over buzzwords. The professional story comes first; playful touches can follow.
 
 **Message hierarchy:**
-1. Who: Revenue & GTM Leader · Curious Builder, grounded in enterprise cybersecurity.
+1. Who: Revenue & GTM Leader · Hands-on Operator, grounded in enterprise cybersecurity.
 2. Why: help people see what’s possible and move forward with clarity, confidence and practical tools.
 3. How: people, strategy and systems make complex work clearer and reduce unnecessary friction.
 4. Proof: professional outcomes and transparent project artifacts.
@@ -138,7 +138,7 @@ Sound confident but not corporate, curious but grounded, warm but concise, credi
 
 **Dual-audience requirement:** Never imply a Head of Sales title already held, and never bury evidence of individual enterprise selling beneath team-building claims. Each professional case study should identify scope of ownership, decision makers, sales-cycle complexity, collaborators, and verified personal outcomes. Leadership case studies should differentiate direct management from informal coaching or team-lead contributions.
 
-**Homepage hero copy baseline (December 2026 hiring-clarity revision):** Eyebrow: “Enterprise Cybersecurity Sales & GTM Leadership”; headline unchanged: “Revenue & GTM Leader. Curious Builder.”; philosophy below: “People first. Problem-driven. Systems-minded.”; body gives the Senior Enterprise Account Executive title, 10+ years in enterprise sales, cybersecurity focus, coaching and field guides. Experience carries the domain list. A short supporting line names the roles Kristen is open to (Strategic Enterprise AE, Founding AE / GTM Lead, Head of Sales) as future roles, never as titles held. The hero’s primary action is Work; Experience is the secondary hero action, and About stays in the closing section. Below the hero, the manufacturing customer win and playbooks the teams used link directly to Work before the Field Notes and Side Quests bento, and the single featured Side Quest stays visually smaller than the professional sections.
+**Homepage hero copy baseline (December 2026 hiring-clarity revision):** Eyebrow: “Enterprise Cybersecurity Sales & GTM Leadership”; headline unchanged: “Revenue & GTM Leader. Hands-on Operator.”; philosophy below: “People first. Problem-driven. Systems-minded.”; body gives the Senior Enterprise Account Executive title, 10+ years in enterprise sales, cybersecurity focus, coaching and field guides. Experience carries the domain list. Professional evidence conveys leadership and GTM capability; the public site does not list role availability. The hero’s primary action is Work; Experience is the secondary hero action, and About stays in the closing section. Below the hero, the manufacturing customer win and playbooks the teams used link directly to Work before the Field Notes and Side Quests bento, and two marquee Atlas resources follow professional evidence.
 
 **About hero:** “Strategist. Leader. Builder.” expresses the three operating modes. The introduction names the revenue/GTM positioning and enterprise cybersecurity context. Content marketing belongs within the existing approach and evidence, with personal interests kept lower on the page.
 
@@ -375,7 +375,7 @@ Values posts start once the habit is set (about week 4 or 5) and run about every
 
 **Phases:**
 
-1. **Set up the profile.** The headline matches the site positioning (Revenue & GTM Leader · Curious Builder, grounded in enterprise cybersecurity). Featured links to kristenaing.com, one Work case study and one Side Quest.
+1. **Set up the profile.** The headline matches the site positioning (Revenue & GTM Leader · Hands-on Operator, grounded in enterprise cybersecurity). Featured links to kristenaing.com, one Work case study and one Side Quest.
 2. **Weeks 1–4: build the habit.** Two posts a week, rotating the three themes, each with an original diagram or screenshot and a link to the site.
 3. **Months 2–3: run it as a system.** One new Field Note every two weeks, turned into two or three posts. A short weekly review of which posts drew profile views, comments or conversations from the intended audience. Keep those observations private; do not publish them as metrics.
 4. **Later: assisted drafting.** A drafting workflow can turn an approved Field Note into post drafts in Kristen's voice, once the formats that work are known. Kristen reviews and publishes every post herself.
@@ -432,7 +432,7 @@ When a proposed change contradicts this guide, describe the tradeoff in the PR a
 
 ## 10. Review before launch
 
-- [ ] Hero clearly communicates Revenue & GTM Leader · Curious Builder.
+- [ ] Hero clearly communicates Revenue & GTM Leader · Hands-on Operator.
 - [ ] `joy.` and full name are legible and consistent.
 - [ ] Work and Side Quests are clearly distinct.
 - [ ] Both Head of Sales and Strategic Enterprise AE audiences can find relevant evidence without scrolling through only frameworks.

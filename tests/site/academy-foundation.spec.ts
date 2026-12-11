@@ -191,7 +191,7 @@ test("systems path reaches the recovery lesson and its written practice", async 
 
 test("SDLC orientation is the first recommended lesson and navigates to privacy", async ({ page }) => {
   await page.goto("/builder-academy");
-  await expect(page.getByRole("heading", { name: "From idea to verified release", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /From idea to verified release/ })).toBeVisible();
   await page.getByText(/^Explore learning paths \(\d+\)$/).click();
   await page.getByRole("button", { name: "Start this path: Start here: Build software from idea to release", exact: true }).click();
   await expect(page.getByRole("heading", { name: "From idea to verified release", exact: true })).toBeFocused();
