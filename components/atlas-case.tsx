@@ -75,8 +75,8 @@ export function AtlasCase() {
             </div>
           </dl>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-            <a href="#read-the-cell" className="inline-flex min-h-11 items-center text-accent underline">Read the evidence states</a>
-            <a href="#attribution" className="inline-flex min-h-11 items-center text-accent underline">Inspect source attribution</a>
+            <a href="#read-the-cell" className="inline-flex min-h-11 items-center text-primary-hover underline">Read the evidence states</a>
+            <a href="#attribution" className="inline-flex min-h-11 items-center text-primary-hover underline">Inspect source attribution</a>
           </div>
         </aside>
         <div className="mt-8">

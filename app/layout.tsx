@@ -26,12 +26,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(publicSiteOrigin),
   title: {
     default: "Kristen Aing | Cybersecurity Sales & GTM Leadership",
-    template: "%s — Kristen Aing",
+    template: "%s | Kristen Aing",
   },
   description:
     "Enterprise cybersecurity sales, team development and practical GTM systems from Kristen Aing.",
   openGraph: {
-    siteName: "joy. — Kristen Aing",
+    siteName: "joy. | Kristen Aing",
     title: "Kristen Aing | Cybersecurity Sales & GTM Leadership",
     description:
       "Curious by nature. Builder by instinct. Revenue, relationships, teams and repeatable GTM systems.",
