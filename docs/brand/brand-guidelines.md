@@ -10,7 +10,7 @@
 
 | Element | Statement |
 | --- | --- |
-| Vision (the world I'm working toward) | Technology that moves everyone forward. |
+| Vision (the world I'm working toward) | Anyone can learn, build and secure what's next. |
 | Purpose (why I do the work) | Help people see what's possible and give them the clarity, confidence and tools to move forward. |
 | Brand promise (what people can count on) | Complex work made clearer, with less unnecessary friction, so people can build, buy and adopt security with confidence. |
 | Positioning (who I am) | Revenue & GTM Leader · Curious Builder |
@@ -36,9 +36,9 @@ Each line has one job. Use the full set inside this guide; on public pages, use 
 
 ### Vision
 
-**Vision:** Technology that moves everyone forward. A world where anyone, whatever their title, can learn, build and secure the tools changing their work, with curiosity and care.
+**Vision:** Anyone can learn, build and secure what's next. A world where anyone, whatever their title, can learn, build and secure the tools changing their work, with curiosity and care.
 
-**Short form for public use:** *Technology that moves everyone forward.*
+**Short form for public use:** *Anyone can learn, build and secure what's next.*
 
 How the vision maps to the lead values: *anyone, whatever their title* is education for all; *learn* and *curiosity* are curiosity; *secure* and *care* are responsibility. Keep the vision positive. The feeling of being left behind belongs in posts that name it and then show a next step, not in the vision itself. The vision is an aspiration, not a claim of impact; pair it with evidence of the work, never with promised outcomes.
 
@@ -50,7 +50,8 @@ How the vision maps to the lead values: *anyone, whatever their title* is educat
 | Names who it serves | "Anyone, whatever their title," not only engineers or security teams |
 | Describes a change, not an activity | People who can learn, build and secure the tools changing their work |
 | Rooted in values | Curiosity, responsibility ("care") and education for all |
-| Short and memorable | Short form fits a headline: *Technology that moves everyone forward.* |
+| Short and memorable | Short form fits a headline: *Anyone can learn, build and secure what's next.* |
+| Distinctive | "Secure" and "build" tie it to my world (security and building); it could not be any tech company's tagline |
 | Inspiring but believable | Aspiration, not a claim of impact; the work supplies the evidence |
 | Lasting | Not tied to one employer, product or tool; survives role changes |
 | Guides decisions | Use it as a filter (below) |
