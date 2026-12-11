@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { isReviewedPublicPage } from "@/lib/analytics-routes";
 import { observePageEngagement } from "@/lib/page-engagement";
-import { filterVercelEvent, isOptedOut } from "@/lib/vercel-analytics";
+import { filterVercelEvent, isOptedOut, isWorkProject } from "@/lib/vercel-analytics";
 
 export function VercelAnalytics() {
   const pathname = usePathname();
@@ -19,6 +19,26 @@ export function VercelAnalytics() {
         track(`page_visible_${seconds}s`, { page: pathname });
       }
     });
+  }, [pathname]);
+
+  useEffect(() => {
+    if (pathname !== "/work") return;
+    function onProjectOpen(event: MouseEvent) {
+      const control = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-work-project]") : null;
+      if (!control || event.button !== (event.type === "auxclick" ? 1 : 0)) return;
+      if (event.type === "auxclick" && !(control instanceof HTMLAnchorElement)) return;
+      const url = new URL(window.location.href);
+      const project = control.dataset.workProject;
+      if (url.pathname === "/work" && isReviewedPublicPage(url) && !isOptedOut(url) && isWorkProject(project)) {
+        track("project_opened", { page: "/work", project });
+      }
+    }
+    document.addEventListener("click", onProjectOpen, true);
+    document.addEventListener("auxclick", onProjectOpen, true);
+    return () => {
+      document.removeEventListener("click", onProjectOpen, true);
+      document.removeEventListener("auxclick", onProjectOpen, true);
+    };
   }, [pathname]);
 
   return <Analytics beforeSend={(event) => filterVercelEvent(event)} />;
