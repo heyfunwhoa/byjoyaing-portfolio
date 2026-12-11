@@ -100,7 +100,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   ["/experience", "Experience"],
                   ["/work", "Work"],
                   ["/field-notes", "Field Notes"],
-                  ["/side-quests", "Side Quests"],
+                  ["/side-quests", "Projects"],
                   ["/builder-academy", "Builder Academy"],
                   ["/contact", "Contact"],
                   ["/privacy", "Privacy"],

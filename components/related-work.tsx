@@ -24,6 +24,23 @@ const relatedBySlug: Record<string, string[]> = {
   "product-prioritization-simulator": ["customer-feedback-intelligence", "product-release-intelligence"],
 };
 
+const invitations: Record<string, string> = {
+  "account-intelligence": "Ask how I decide which account signal to act on",
+  "customer-feedback-intelligence": "Ask how I group feedback across accounts",
+  "detector-coverage-atlas": "Ask how I check detector coverage",
+  "competitive-intelligence-engine": "Ask how the team used the briefs",
+  "truffle-camp": "Ask how I’d coach the practice handoff",
+  "a-keys-day": "Ask about the key’s journey",
+  "partner-gtm-engine": "Ask how I’d check a partner account match",
+  "product-release-intelligence": "Ask how I’d prepare sellers for a release",
+  "security-signal-intelligence": "Ask how I’d check a security signal",
+  "revenue-planning-simulator": "Ask me to walk through the assumptions",
+  "revenue-intelligence": "Ask how I’d review pipeline health",
+  "gtm-operating-plan": "Ask how I’d plan territory coverage",
+  "gtm-campaign-lab": "Ask how I’d measure a campaign",
+  "product-prioritization-simulator": "Ask how I’d choose what to build next",
+};
+
 /** The professional work behind a build, from the reviewed capability mapping. */
 function fieldWorkFor(slug: string) {
   const view = capabilityViews.find((item) => (item.slugs as readonly string[]).includes(slug));
@@ -41,7 +58,7 @@ export function RelatedWork({ slug }: { slug: string }) {
   return (
     <section className="border-t border-border py-16">
       <Suspense fallback={null}><ProjectSequence slug={slug} /></Suspense>
-      <MaterialsInvitation tone="build" fieldWork={fieldWorkFor(slug)} />
+      <MaterialsInvitation tone="build" invitation={invitations[slug]} fieldWork={fieldWorkFor(slug)} />
       {items.length === 0 ? null : (
         <>
           <h2 className="mt-8 text-lg font-semibold">Explore related work</h2>

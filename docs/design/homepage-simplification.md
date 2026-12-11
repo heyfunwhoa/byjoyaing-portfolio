@@ -54,6 +54,8 @@ Every professional statement on Home comes from the published career record, Wor
 
 On About, the on-page links follow the section order and include **Work & writing**. **The atlases** (`/about#atlases`) is where the atlas sites' "by Kristen Aing" credits land: what each atlas is, then Professional Work and Side Quests. The capability and career sections offer professional evidence paths. The writing section links to two illustrative guides and the Field Notes index. About opens with Kristen’s advertising background and the team responsibility she wants next. Experience groups buyers and security domains under each employer in one timeline. The compact personal section comes near the end, followed by Start a conversation.
 
+The three Home tiles use a destination label and one descriptive link. Work groups verified responsibilities by employer, followed by illustrative exercises and desired responsibilities. Experience closes with one group of onward links. Projects puts directory filters and results before the GTM Revenue OS feature. Builder Academy opens on the catalog and shows the full lesson when a learner starts, resumes or follows a lesson link.
+
 Visitors can enter on any page. Preserve clear onward and return paths without requiring everyone to follow the same tour.
 
 ## 4. Review pages in context

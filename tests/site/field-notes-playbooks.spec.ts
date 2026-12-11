@@ -237,7 +237,7 @@ test("shared and legacy links open the exact outline, while index fragments stay
   await page.goto("/field-notes#private");
   const next = page.getByRole("region", { name: "See the work behind the ideas" });
   await expect(next.getByRole("link", { name: "Professional work" })).toHaveAttribute("href", "/work");
-  await expect(next.getByRole("link", { name: "Explore Side Quests" })).toHaveAttribute("href", "/side-quests");
+  await expect(next.getByRole("link", { name: "Explore Projects" })).toHaveAttribute("href", "/side-quests");
   await expect(next.getByRole("link", { name: "Request a walkthrough" })).toBeInViewport();
   await expect(page).toHaveURL(/\/field-notes#private$/);
 });

@@ -58,7 +58,7 @@ test("side quests offers one academy entry and no status pills; the revenue syst
   await expect(page.getByRole("heading", { name: "Account Signals" })).toBeVisible();
   await expect(page.getByText("Problem:").first()).toBeVisible();
   await expect(page.getByRole("button", { name: "All featured" })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Browse all side quests" })).toHaveAttribute("href", "/projects#directory");
+  await expect(page.getByRole("link", { name: "Browse all projects" })).toHaveAttribute("href", "/projects#directory");
   await expect(page.getByText("Prototype", { exact: true })).toHaveCount(0);
   await expect(page.locator("a[href*='gtm-revenue-os'], a[href*='vercel.app']")).toHaveCount(0);
 

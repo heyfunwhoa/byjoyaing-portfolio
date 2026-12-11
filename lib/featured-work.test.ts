@@ -28,7 +28,7 @@ test("Side Quest slides stay on /side-quests and are not mixed into Work", () =>
   const quests = featuredSideQuestSlides();
   assert.ok(quests.length >= 3);
   for (const slide of quests) {
-    assert.equal(slide.collection, "Side Quests");
+    assert.equal(slide.collection, "Projects");
     assert.equal(slide.source, "independent");
     assert.ok(slide.status);
     const slug = slide.href.replace("/work/", "");

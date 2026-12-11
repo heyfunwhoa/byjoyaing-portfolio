@@ -2,7 +2,7 @@ import { completePageMetadata } from "@/lib/page-metadata";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { industriesSold } from "@/lib/work/domains";
-import { MaterialsInvitation } from "@/components/materials-invitation";
+import { contactHref } from "@/lib/contact-reasons";
 import { PageMain } from "@/components/page-main";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -34,7 +34,8 @@ const related: Record<string, { href: string; label: string }[]> = {
 const nextSteps = [
   { href: "/work", label: "Work", detail: "What I did in these roles, case by case." },
   { href: "/field-notes", label: "Field Notes", detail: "How I approach discovery, deals and coaching." },
-  { href: "/contact", label: "Contact", detail: "Connect to discuss the work." },
+  { href: contactHref("connect"), label: "Contact", detail: "Ask about the work or an anonymized example." },
+  { href: "/private-work", label: "Work samples", detail: "How I share additional materials." },
 ] as const;
 
 export default function ExperiencePage() {
@@ -47,7 +48,7 @@ export default function ExperiencePage() {
             Enterprise security sales, role by role.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-            Employers, titles, dates and responsibilities, most recent first. I’ve sold to teams in {industriesSold.join(", ")}.
+            I’ve sold to teams in {industriesSold.join(", ")}.
           </p>
         </div>
         <div className="mx-auto w-full max-w-[12rem]">
@@ -58,7 +59,7 @@ export default function ExperiencePage() {
       <ExperienceTimeline related={related} />
       <nav aria-labelledby="experience-next-title" className="my-6 rounded-2xl border border-border bg-card p-5 sm:p-6">
         <h2 id="experience-next-title" className="text-lg font-semibold">Where to go next</h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {nextSteps.map((step) => (
             <li key={step.href}>
               <Link
@@ -72,7 +73,6 @@ export default function ExperiencePage() {
           ))}
         </ul>
       </nav>
-      <MaterialsInvitation tone="work" />
     </PageMain>
   );
 }
