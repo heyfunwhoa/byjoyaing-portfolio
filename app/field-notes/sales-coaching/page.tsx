@@ -100,7 +100,7 @@ export default function SalesCoachingPage() {
       <section className="py-8" aria-labelledby="ramp">
         <h2 id="ramp" className="editorial-section-title scroll-mt-24">Sample AppSec seller ramp plan</h2>
         <p className="mt-3 max-w-2xl leading-7">
-          At Truffle Security, an engineer evaluating our scanner focused on how many secrets it found. I’d coach a rep to ask, “What else did we agree this test needed to prove?” I coached sellers while carrying quota and built discovery and proof-of-concept guides our sales team adopted. At Darktrace, I helped new sellers build domain knowledge in network security and email security.
+          At Truffle Security, I coached newer sellers while carrying quota. I turned questions from my own deals into discovery and proof-of-concept guides the sales team adopted. At Darktrace, I helped new sellers build domain knowledge in network security and email security.
         </p>
         <Link className={guideLink} href="/work#people-leadership">See my coaching and onboarding experience</Link>
         <h3 id="hiring-scorecard" className="mt-6 scroll-mt-24 font-display text-xl">Hiring scorecard for a discovery call</h3>
