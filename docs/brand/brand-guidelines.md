@@ -14,7 +14,9 @@
 - **Guiding philosophy:** **People first. Problem-driven. Systems-minded.**
 - **Core domains:** Enterprise cybersecurity, technical sales and GTM strategy, people development, product thinking, AI-assisted research and practical systems.
 
-**Vision:** Technology that moves everyone forward. A world where anyone, whatever their title, can understand, build with and secure the tools changing their work, so AI and security help people move forward instead of leaving them behind.
+**Vision:** Technology that moves everyone forward. A world where anyone, whatever their title, can learn, build and secure the tools changing their work, with curiosity and care.
+
+How the vision maps to the lead values: *anyone, whatever their title* is education for all; *learn* and *curiosity* are curiosity; *secure* and *care* are responsibility. Keep the vision positive. The feeling of being left behind belongs in posts that name it and then show a next step, not in the vision itself.
 
 Short form for public use: *Technology that moves everyone forward.* The vision is an aspiration, not a claim of impact; pair it with evidence of the work, never with promised outcomes.
 
