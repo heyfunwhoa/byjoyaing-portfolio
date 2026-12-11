@@ -18,11 +18,14 @@ test("Work cards open, switch and close evidence with focus return", async ({ pa
   for (const label of ["Complex cybersecurity deals", "Seller coaching and onboarding", "Playbooks and channel programs"]) {
     await expect(page.getByText(label, { exact: true })).toBeVisible();
   }
+  await expect(sales).toHaveAttribute("data-work-project", "enterprise-sales");
+  await expect(page.getByRole("link", { name: "Explore case study" })).toHaveAttribute("data-work-project", "competitive-intelligence-engine");
   await expect(sales).toHaveAttribute("aria-expanded", "false");
   await sales.focus();
   await page.keyboard.press("Enter");
   const salesStory = page.getByRole("region", { name: "Enterprise Sales evidence", exact: true });
   await expect(salesStory).toBeVisible();
+  await expect(sales).not.toHaveAttribute("data-work-project", /.+/);
   const stages = salesStory.getByRole("region", { name: "Enterprise selling, stage by stage" });
   await expect(stages).toBeVisible();
   await expect(stages.locator("h5").first()).toHaveText("Strategic account planning");

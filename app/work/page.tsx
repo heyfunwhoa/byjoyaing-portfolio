@@ -132,6 +132,7 @@ export default function WorkPage() {
               ) : null}
               <Link
                 href={item.href}
+                data-work-project={item.slug}
                 className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4"
               >
                 Explore case study →
