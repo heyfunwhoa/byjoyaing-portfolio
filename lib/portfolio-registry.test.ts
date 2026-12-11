@@ -48,3 +48,9 @@ test("invalid/duplicate content is rejected before rendering", () => {
   assert.ok(errors.some((error) => error.startsWith("Unexpected internal route:")));
   assert.ok(errors.some((error) => error.startsWith("Missing evidence note:")));
 });
+
+test("curated public listing is independent of maturity", () => {
+  const listed = portfolioEntries.filter((entry) => entry.visibility === "listed").map((entry) => entry.slug).sort();
+  assert.deepEqual(listed, ["a-keys-day", "competitive-intelligence-engine", "detector-coverage-atlas"]);
+  assert.equal(portfolioEntries.find((entry) => entry.slug === "account-intelligence")?.visibility, "unlisted");
+});

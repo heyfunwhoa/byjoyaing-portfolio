@@ -17,7 +17,7 @@ function pageFiles(dir: string): string[] {
 
 test("page titles are topics so the layout template can add the name once", () => {
   const layout = readFileSync(path.join(root, "app/layout.tsx"), "utf8");
-  assert.match(layout, /template: "%s — Kristen Aing"/);
+  assert.match(layout, /template: "%s \| Kristen Aing"/);
   const home = readFileSync(path.join(root, "app/page.tsx"), "utf8");
   assert.ok(home.includes('absolute: "Kristen Aing | Cybersecurity Sales & GTM Leadership"'));
   for (const file of pageFiles(path.join(root, "app"))) {

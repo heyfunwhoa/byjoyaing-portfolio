@@ -5,6 +5,8 @@ test("lesson search preserves the open lesson and supports empty-result recovery
 }) => {
   await page.goto("/builder-academy");
   const panel = page.getByRole("tabpanel");
+  await expect(panel.getByRole("article")).toHaveCount(0);
+  await page.getByRole("button", { name: /From idea to verified release/ }).click();
   await expect(panel.getByRole("article", { name: /From idea to verified release/i })).toBeVisible();
   const heading = page.locator("#academy-lesson-heading");
   const initialTitle = await heading.innerText();
@@ -44,7 +46,15 @@ test("lesson search preserves the open lesson and supports empty-result recovery
   ).toHaveAttribute("aria-pressed", "false");
   await page.reload();
   await expect(library.getByRole("searchbox")).toHaveValue("");
-  await expect(heading).toHaveText(initialTitle);
+  await expect(heading).toHaveText("What happens when a background job fails?");
+  await expect(page).toHaveURL(/lesson=background-job-recovery/);
+  await page.getByRole("link", { name: "Browse lessons", exact: true }).press("Enter");
+  await expect(library.getByRole("searchbox")).toBeFocused();
+  await expect(heading).toHaveCount(0);
+  await page.getByRole("button", { name: /^Resume What happens when a background job fails/ }).press("Enter");
+  await expect(heading).toBeFocused();
+  await page.goBack();
+  await expect(heading).toHaveCount(0);
 });
 
 test("recommended path, lesson contents and resources form a keyboard journey", async ({
@@ -103,6 +113,7 @@ test("library and lesson controls reflow at phone, tablet and desktop widths", a
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
+    await library.getByRole("button", { name: /LLMs, models, inference/ }).click();
     const outline = page.getByRole("navigation", { name: "In this lesson" });
     for (const link of await outline.getByRole("link").all()) {
       const bounds = await link.boundingBox();
@@ -138,4 +149,17 @@ test("opened topics stay open after a reload in the same session", async ({
   await expect(
     library.locator("details", { hasText: "How software gets built" }),
   ).toHaveAttribute("open", "");
+});
+
+test("lesson URLs and existing section bookmarks open the requested reading view", async ({ page }) => {
+  const heading = page.locator("#academy-lesson-heading");
+  await page.goto("/builder-academy?lesson=background-job-recovery#lesson-check");
+  await expect(heading).toHaveText("What happens when a background job fails?");
+  await expect(page.locator("#lesson-check")).toBeFocused();
+  await page.goto("/builder-academy#lesson-practice");
+  await expect(heading).toHaveText("From idea to verified release");
+  await expect(page.locator("#lesson-practice")).toBeFocused();
+  await page.goto("/builder-academy?lesson=unknown-lesson");
+  await expect(heading).toHaveCount(0);
+  await expect(page.getByRole("searchbox", { name: "Search lessons" })).toBeVisible();
 });

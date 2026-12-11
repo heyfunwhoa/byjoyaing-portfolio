@@ -26,12 +26,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(publicSiteOrigin),
   title: {
     default: "Kristen Aing | Cybersecurity Sales & GTM Leadership",
-    template: "%s — Kristen Aing",
+    template: "%s | Kristen Aing",
   },
   description:
     "Enterprise cybersecurity sales, team development and practical GTM systems from Kristen Aing.",
   openGraph: {
-    siteName: "joy. — Kristen Aing",
+    siteName: "joy. | Kristen Aing",
     title: "Kristen Aing | Cybersecurity Sales & GTM Leadership",
     description:
       "Curious by nature. Builder by instinct. Revenue, relationships, teams and repeatable GTM systems.",
@@ -87,7 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <span>Kristen Aing</span>
                 </span>
                 <p className="text-xs leading-5">
-                  Revenue & GTM Leader · Curious Builder · 2026
+                  Revenue & GTM Leader · Hands-on Operator · 2026
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:items-end">
@@ -100,7 +100,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   ["/experience", "Experience"],
                   ["/work", "Work"],
                   ["/field-notes", "Field Notes"],
-                  ["/side-quests", "Side Quests"],
+                  ["/side-quests", "Projects"],
                   ["/builder-academy", "Builder Academy"],
                   ["/contact", "Contact"],
                   ["/privacy", "Privacy"],

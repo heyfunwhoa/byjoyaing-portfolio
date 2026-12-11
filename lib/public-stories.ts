@@ -30,7 +30,6 @@ const facts: Record<
       { label: "How I'd build a motion and choose the first hires", href: "/field-notes/build-the-motion#first-hire", category: "Field Notes" },
       { label: "Player-coach summary", href: "/work#player-coach", category: "Work" },
       { label: "Career timeline", href: "/experience", category: "Work" },
-      { label: "Truffle Camp — independent curriculum design", href: "/work/truffle-camp", category: "Side Quests" },
     ],
   },
   "competitive-evidence": {
@@ -40,7 +39,7 @@ const facts: Record<
       { label: "How I'd build a motion at your stage", href: "/field-notes/build-the-motion#your-stage", category: "Field Notes" },
       { label: "Sales playbooks", href: "/field-notes/playbooks#sales-playbooks", category: "Field Notes" },
       { label: "Career timeline", href: "/experience", category: "Work" },
-      { label: "Explore personal research builds", href: "/side-quests", category: "Side Quests" },
+      { label: "Explore personal research builds", href: "/side-quests", category: "Projects" },
     ],
   },
 };
@@ -75,7 +74,7 @@ export function validatePublicStories() {
       story.related.some(
         (link) =>
           !link.href.startsWith("/") ||
-          !["Work", "Field Notes", "Side Quests", "Builder Academy"].includes(
+          !["Work", "Field Notes", "Projects", "Builder Academy"].includes(
             link.category,
           ),
       )

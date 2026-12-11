@@ -10,7 +10,7 @@ import { CapabilityIcon } from "@/components/capability-icon";
 
 export const metadata: Metadata = completePageMetadata(
   {
-    title: "Capabilities: Side Quests by Skill",
+    title: "Capabilities: Projects by Skill",
     description:
       "Independent projects grouped by skill: revenue strategy, GTM engineering, revenue operations, AI product systems and sales enablement. Each area links to related professional Work.",
   },
@@ -25,7 +25,7 @@ export default function CapabilitiesPage() {
           <CollectionBreadcrumb
             items={[
               { href: "/", label: "Home" },
-              { href: "/side-quests", label: "Side Quests" },
+              { href: "/side-quests", label: "Projects" },
               { label: "Capabilities" },
             ]}
           />
