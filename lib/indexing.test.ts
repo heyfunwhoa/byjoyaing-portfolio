@@ -35,7 +35,7 @@ test("the sitemap list and the noindex list do not overlap", () => {
   assert.equal(indexed.has("/"), true);
   const sitemap = readFileSync(path.join(root, "app/sitemap.ts"), "utf8");
   assert.match(sitemap, /indexableStaticPaths/);
-  assert.match(sitemap, /projects\.map/);
+  assert.match(sitemap, /projects\.filter/);
   assert.equal(sitemap.includes("programming"), false);
   assert.equal(sitemap.includes("storytelling-guide"), false);
 });

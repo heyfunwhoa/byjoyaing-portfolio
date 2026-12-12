@@ -1,3 +1,4 @@
+import { isListedProject } from "./portfolio-registry.ts";
 import {
   caseStudySummaries,
   type CaseStudySlug,
@@ -31,7 +32,10 @@ export const categorySlugs = {
 
 export function categoryFromSlug(slug: string | undefined): DirectoryCategory {
   if (!slug) return "All work";
-  return categorySlugs[slug as keyof typeof categorySlugs] ?? "All work";
+  const category = categorySlugs[slug as keyof typeof categorySlugs];
+  // A category with no listed project falls back to the full directory, so an
+  // old shared link never lands on an empty filter.
+  return category && availableDirectoryCategories.includes(category) ? category : "All work";
 }
 
 export const lifecycleStages = [
@@ -71,7 +75,7 @@ const sources: DirectorySource[] = [
   {
     slug: "detector-coverage-atlas",
     categories: ["Technical Systems & AI"],
-    role: "I built a source-linked TruffleHog catalog and the small comparison example on this site.",
+    role: "I built a source-linked detector and analyzer catalog and the small comparison example on this site.",
     scope:
       "The live catalog is a separate app. This page includes a three-source, five-credential comparison example.",
     sampleNote: null,
@@ -282,6 +286,17 @@ function hydrate(source: DirectorySource): DirectoryProject {
 }
 
 export const directoryProjects: DirectoryProject[] = sources.map(hydrate);
+export const listedDirectoryProjects = directoryProjects.filter((project) => isListedProject(project.slug));
+
+const browsableProjects = listedDirectoryProjects.filter((project) => project.status !== "exploring");
+
+/** Filters offered in the directory: only categories and stages that have a listed project. */
+export const availableDirectoryCategories: readonly DirectoryCategory[] = directoryCategories.filter(
+  (category) => category === "All work" || browsableProjects.some((project) => project.categories.includes(category)),
+);
+export const availableLifecycleStages: readonly LifecyclePhase[] = lifecycleStages.filter((stage) =>
+  browsableProjects.some((project) => project.phase === stage),
+);
 
 export function featuredProjects() {
   return directoryProjects
@@ -331,8 +346,9 @@ export function filterDirectoryProjects(
   query: string,
 ) {
   const normalizedQuery = query.trim().toLocaleLowerCase();
-  return activeProjects().filter(
+  return listedDirectoryProjects.filter(
     (project) =>
+      project.status !== "exploring" &&
       (category === "All work" || project.categories.includes(category)) &&
       (stage === "All" || project.phase === stage) &&
       (!normalizedQuery ||

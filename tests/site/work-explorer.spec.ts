@@ -18,11 +18,14 @@ test("Work cards open, switch and close evidence with focus return", async ({ pa
   for (const label of ["Complex cybersecurity deals", "Seller coaching and onboarding", "Playbooks and channel programs"]) {
     await expect(page.getByText(label, { exact: true })).toBeVisible();
   }
+  await expect(sales).toHaveAttribute("data-work-project", "enterprise-sales");
+  await expect(page.getByRole("link", { name: "Explore case study" })).toHaveAttribute("data-work-project", "competitive-intelligence-engine");
   await expect(sales).toHaveAttribute("aria-expanded", "false");
   await sales.focus();
   await page.keyboard.press("Enter");
   const salesStory = page.getByRole("region", { name: "Enterprise Sales evidence", exact: true });
   await expect(salesStory).toBeVisible();
+  await expect(sales).not.toHaveAttribute("data-work-project", /.+/);
   const stages = salesStory.getByRole("region", { name: "Enterprise selling, stage by stage" });
   await expect(stages).toBeVisible();
   await expect(stages.locator("h5").first()).toHaveText("Strategic account planning");
@@ -79,15 +82,14 @@ for (const width of [375, 768, 1280]) {
 
 test("Work separates leadership already held from future responsibilities", async ({ page }) => {
   await page.goto("/work#player-coach");
-  const section = page.getByRole("region", { name: "How I lead today, and what I'm ready for next" });
+  const section = page.getByRole("region", { name: "How I lead today, and how I'd scale it" });
   await expect(section).toBeVisible();
   await expect(section.locator("h3")).toHaveText([
-    "Responsibilities I have held",
-    "Leadership through influence and coaching",
-    "Capability shown through methodology",
-    "What I'm ready to take on next",
+    "Where I’ve done this",
+    "Try my approach",
+    "How I'd scale an early sales motion",
   ]);
-  await expect(section.getByText("Future responsibilities, not past titles")).toBeVisible();
+  await expect(section.getByText("Operating approach")).toBeVisible();
   await expect(section.getByRole("link", { name: /How I'd build a motion at your stage/ })).toHaveAttribute("href", "/field-notes/build-the-motion");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

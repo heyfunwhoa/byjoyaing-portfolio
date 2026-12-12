@@ -46,9 +46,9 @@ test("a nested lab can return through Playground to Academy using keyboard links
 });
 
 const supportingPages = [
-  ["/projects?category=technical", "All side quests", "Side Quests", "/side-quests"],
-  ["/capabilities", "Capabilities", "Side Quests", "/side-quests"],
-  ["/builder-academy", "Builder Academy", "Side Quests", "/side-quests"],
+  ["/projects?category=technical", "Selected projects", "Projects", "/side-quests"],
+  ["/capabilities", "Capabilities", "Projects", "/side-quests"],
+  ["/builder-academy", "Builder Academy", "Projects", "/side-quests"],
   ["/private-work", "Private case studies", "Field Notes", "/field-notes"],
 ];
 
@@ -83,7 +83,7 @@ test("case studies restore directory filters after reload", async ({ page }) => 
   await openCase.click();
   await expect(page).toHaveURL(/from=projects/);
   await page.reload();
-  const back = page.getByRole("navigation", { name: "Breadcrumb", exact: true }).getByRole("link", { name: "All side quests", exact: true });
+  const back = page.getByRole("navigation", { name: "Breadcrumb", exact: true }).getByRole("link", { name: "All projects", exact: true });
   await expect(back).toHaveAttribute("href", "/projects?category=technical&q=Atlas#directory");
   const footerReturn = page.getByRole("link", { name: "Back to your project results" });
   await expect(footerReturn).toHaveAttribute("href", "/projects?category=technical&q=Atlas#directory");
@@ -97,19 +97,19 @@ test("case studies restore directory filters after reload", async ({ page }) => 
 test("case study trails follow the project's section", async ({ page }) => {
   await page.goto("/work/detector-coverage-atlas");
   let trail = page.getByRole("navigation", { name: "Breadcrumb", exact: true });
-  await expect(trail.getByRole("link", { name: "Side Quests", exact: true })).toHaveAttribute("href", "/side-quests");
+  await expect(trail.getByRole("link", { name: "Projects", exact: true })).toHaveAttribute("href", "/side-quests");
   await page.goto("/work/competitive-intelligence-engine");
   trail = page.getByRole("navigation", { name: "Breadcrumb", exact: true });
   await expect(trail.getByRole("link", { name: "Work", exact: true })).toHaveAttribute("href", "/work");
-  await expect(trail.getByRole("link", { name: "All side quests", exact: true })).toHaveCount(0);
+  await expect(trail.getByRole("link", { name: "All projects", exact: true })).toHaveCount(0);
 });
 
 test("direct case links return to all projects and return targets stay local", async ({ page }) => {
   await page.goto("/work/detector-coverage-atlas");
-  await expect(page.getByRole("link", { name: "Back to all side quests", exact: true })).toHaveAttribute("href", "/projects#directory");
-  await expect(page.getByRole("navigation", { name: "Breadcrumb", exact: true }).getByRole("link", { name: "All side quests", exact: true })).toHaveAttribute("href", "/projects#directory");
+  await expect(page.getByRole("link", { name: "Back to all projects", exact: true })).toHaveAttribute("href", "/projects#directory");
+  await expect(page.getByRole("navigation", { name: "Breadcrumb", exact: true }).getByRole("link", { name: "All projects", exact: true })).toHaveAttribute("href", "/projects#directory");
   await page.goto("/work/detector-coverage-atlas?from=projects&stage=Build&q=hello%26world&returnTo=https://example.com");
-  const back = page.getByRole("navigation", { name: "Breadcrumb", exact: true }).getByRole("link", { name: "All side quests", exact: true });
+  const back = page.getByRole("navigation", { name: "Breadcrumb", exact: true }).getByRole("link", { name: "All projects", exact: true });
   await expect(back).toHaveAttribute("href", "/projects?stage=Build&q=hello%26world#directory");
   await back.click();
   await expect(page.getByRole("searchbox", { name: "Search projects" })).toHaveValue("hello&world");
@@ -118,7 +118,7 @@ test("direct case links return to all projects and return targets stay local", a
 test("general case sidebar returns to filtered directory results safely", async ({ page }) => {
   await page.goto("/work/revenue-planning-simulator");
   const sidebar = page.locator("aside");
-  await expect(sidebar.getByRole("link", { name: "Browse all side quests", exact: true }))
+  await expect(sidebar.getByRole("link", { name: "Browse all projects", exact: true }))
     .toHaveAttribute("href", "/projects#directory");
 
   await page.goto("/work/revenue-planning-simulator?from=projects&category=revenue&stage=Build&q=plan%26budget&returnTo=https://example.com");
@@ -146,7 +146,7 @@ test("general case disclosure has an accessible touch target and keyboard toggle
 });
 
 test("project sequence follows filtered results and preserves context in both directions", async ({ page }) => {
-  await page.goto("/projects?category=customer#directory");
+  await page.goto("/projects?category=enablement#directory");
   const destinations = await page.locator('#directory h3 a').evaluateAll(links => links.map(link => link.getAttribute("href")!));
   expect(destinations.length).toBeGreaterThan(1);
   await page.locator('#directory h3 a').first().click();

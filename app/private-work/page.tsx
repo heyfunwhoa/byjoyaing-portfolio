@@ -29,16 +29,20 @@ export default function PrivateWorkInfoPage() {
             ]}
           />
           <p className="mt-8 text-xs font-medium tracking-wide text-muted uppercase">
-            Selected work · Access by invitation
+            Selected work
           </p>
           <h1 className="editorial-title mt-3 max-w-3xl">
             A deeper look at the work.
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-7 text-muted">
-            Public examples explain the approach. Some detailed, approved case
-            studies and operating artifacts may be shared only with specific
-            reviewers, with additional access controls.
+            I review requests individually. Tell me which deal, playbook or coaching example you’d like to discuss.
           </p>
+          <Link
+            href="/contact#access"
+            className="mt-6 inline-flex min-h-11 items-center rounded-md bg-accent px-5 py-2 text-sm font-medium text-accent-foreground"
+          >
+            Request work examples →
+          </Link>
         </div>
         <div aria-hidden="true" className="hidden md:block">
           <OrbitStudyIllustration variant="private-work" />
@@ -64,20 +68,10 @@ export default function PrivateWorkInfoPage() {
         </div>
       </section>
       <section className="py-12">
-        <p className="editorial-eyebrow text-accent">01 / Invitation only</p>
-        <h2 className="editorial-section-title mt-3">Requesting access</h2>
+        <h2 className="editorial-section-title mt-3">Reviewer invitations</h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-          The reviewer portal is not enabled yet. When available, approved
-          reviewers will receive a time-limited invitation and sign in through a
-          verified email flow. Until then, please contact me to discuss the
-          right materials for the conversation.
+          The reviewer portal is not enabled yet. When it opens, approved reviewers will receive a time-limited invitation and sign in with a verified email address.
         </p>
-        <Link
-          href="/contact#access"
-          className="mt-6 inline-flex min-h-11 items-center rounded-md bg-accent px-5 py-2 text-sm font-medium text-accent-foreground"
-        >
-          Request work examples →
-        </Link>
       </section>
     </PageMain>
   );

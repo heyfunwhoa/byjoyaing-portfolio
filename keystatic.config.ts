@@ -307,7 +307,7 @@ export default config({
           },
         ),
         leadershipApproach: text("Leadership approach", true),
-        approachEyebrow: text("Approach eyebrow"),
+        approachEyebrow: text("Approach navigation label"),
         approachHeading: text("Approach heading"),
         approachIntro: text("Approach introduction", true),
         careerHeading: text("Career heading"),

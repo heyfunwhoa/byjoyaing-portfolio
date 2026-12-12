@@ -6,6 +6,8 @@
 
 Measure discovery of reviewed public landing pages. Pageviews are a proxy for discovery, not proof of hiring outcomes or successful contact. The reviewed paths are `/`, `/about`, `/experience`, `/work`, `/field-notes`, `/contact`, `/side-quests` and `/builder-academy`. Field Notes measures visits to the index. Individual notes and exercises are outside this scope. Other routes, including private work, dynamic case-study slugs and labs, are dropped. Extend the explicit allowlist only after route review.
 
+On `/work`, Vercel also records `project_opened` when a reader opens a Selected work story or follows a professional case-study link. Its properties are `page` (`/work`) and `project` (a reviewed public slug). Closing a story or loading a deep link does not count as an open. The existing browser opt-out applies.
+
 ## Integration contract
 
 One `instrumentation-client.ts` initializer serves both analytics and [error monitoring](../monitoring/posthog-errors.md). Each capability has an independent enable switch. A token alone enables neither. Both require a recognized US/EU ingestion host, a project token, production mode and Vercel production environment. Preview and local builds remain off.

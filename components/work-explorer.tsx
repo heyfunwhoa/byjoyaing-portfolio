@@ -93,6 +93,7 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
                   <button
                     ref={(node) => { triggers.current[id] = node; }}
                     type="button"
+                    data-work-project={active === id ? undefined : id}
                     aria-controls={`${id}-evidence`}
                     className="mt-auto flex min-h-11 w-full items-center justify-between gap-3 pt-6 text-left text-sm font-semibold after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >

@@ -10,7 +10,7 @@ const read = (file: string) =>
 test("the homepage renders one validated cover and keeps the bento in code", () => {
   const page = readHomeEditorial(record);
   assert.equal(page.headline, "Revenue & GTM Leader.");
-  assert.equal(page.headlineAccent, "Curious Builder.");
+  assert.equal(page.headlineAccent, "Hands-on Operator.");
   assert.equal(page.philosophy, "People first. Problem-driven. Systems-minded.");
   assert.equal(page.eyebrow, "Enterprise Cybersecurity Sales & GTM Leadership");
   assert.match(page.body, /Senior Enterprise Account Executive/);
@@ -28,7 +28,7 @@ test("the homepage renders one validated cover and keeps the bento in code", () 
   assert.match(source, /<EditorialBento/);
   assert.match(source, /manufacturer’s security/);
   assert.match(source, /Rapid7’s portfolio team used/);
-  assert.match(source, /detector-coverage-atlas/);
+  assert.match(source, /<AtlasResources/);
   assert.match(source, /href="\/work"/);
   assert.match(source, /href="\/about"/);
   assert.match(source, /href="\/experience"/);
@@ -87,7 +87,14 @@ test("homepage puts professional evidence before supporting work, in reading ord
   ].map((marker) => source.indexOf(marker));
   assert.ok(order.every((index) => index > -1), "every homepage section is present");
   assert.deepEqual([...order].sort((a, b) => a - b), order);
-  assert.match(source, /Open to Strategic Enterprise AE, Founding AE \/ GTM Lead and Head of Sales roles\./);
+  assert.doesNotMatch(source, /Open to Strategic Enterprise AE|Let’s talk about the role|your next hire|contactHref\("role"\)/i);
+  assert.match(source, /href="\/contact"/);
+  assert.doesNotMatch(read("public/llms.txt"), /Open to Strategic Enterprise AE/i);
+  const resources = read("components/atlas-resources.tsx");
+  assert.match(resources, /https:\/\/stack\.kristenaing\.com\//);
+  assert.match(resources, /https:\/\/secrets\.kristenaing\.com\//);
+  const atlas = JSON.parse(read("content/work/studies/detector-coverage-atlas.json"));
+  assert.doesNotMatch(atlas.summary, /TruffleHog|Truffle Security/i);
   // Claims the evidence audit marks as unconfirmed stay off Home.
   assert.doesNotMatch(source, /shortened|ramp time|largest|managed a team|direct reports to me/i);
   // No dollar figures on Home (owner decision, 2026-12-03).

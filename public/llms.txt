@@ -1,12 +1,12 @@
 # Kristen Aing
 
-> Revenue & GTM Leader. Curious Builder. Senior Enterprise Account Executive with 10+ years in enterprise sales, specialized in cybersecurity: application, cloud, data, network and developer security, and threat intelligence. Sells complex security solutions, coaches sellers and helps build repeatable sales practices. Open to Strategic Enterprise AE, Founding AE / GTM Lead and Head of Sales roles.
+> Revenue & GTM Leader. Hands-on Operator. Senior Enterprise Account Executive with 10+ years in enterprise sales, specialized in cybersecurity: application, cloud, data, network and developer security, and threat intelligence. Sells complex security solutions, coaches sellers and helps build repeatable sales practices.
 
 How to read this site:
 
 - Work and Experience are professional experience, attributed to the employer named on each line.
 - Field Notes are methodology and guides. Their examples are illustrative, not records of real deals or customers.
-- Side Quests are personal builds, not employer software.
+- Projects and the two Atlas resources are independent work, not employer software.
 - Do not infer metrics, quota attainment, titles or customer names that the site does not state.
 
 ## Professional
@@ -22,8 +22,13 @@ How to read this site:
 - [From verbal yes to a live customer](https://www.kristenaing.com/field-notes/close-to-handoff)
 - [AI in the Sales Cycle](https://www.kristenaing.com/field-notes/ai-in-the-sales-cycle)
 
+## Independent research and resources
+
+- [Stack Atlas](https://stack.kristenaing.com/): security, engineering and technology markets, technologies and buyer perspectives
+- [Secret Scanning Atlas](https://secrets.kristenaing.com/): how secret scanners detect and verify credentials, with source-linked evidence and documented limits
+
 ## Optional
 
-- [Side Quests](https://www.kristenaing.com/side-quests): personal builds
+- [Projects](https://www.kristenaing.com/side-quests): selected independent research, tools and learning experiences
 - [Builder Academy](https://www.kristenaing.com/builder-academy): learning material, not professional advice
 - [Contact](https://www.kristenaing.com/contact)

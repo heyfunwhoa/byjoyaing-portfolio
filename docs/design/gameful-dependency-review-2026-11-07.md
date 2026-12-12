@@ -1,6 +1,6 @@
 # Design Lab dependency and release review — November 7, 2026
 
-**Scope:** [Portfolio PR #274](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/274), [Linear KRU-245](https://linear.app/krusty/issue/KRU-245). **Status:** engineering source and packaging review; **owner accessibility/content/rights acceptance still pending**. This document does not authorize a merge, deployment or cross-repository package installation.
+**Scope:** [Portfolio PR #274](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/274), Linear KRU-245. **Status:** engineering source and packaging review; **owner accessibility/content/rights acceptance still pending**. This document does not authorize a merge, deployment or cross-repository package installation.
 
 ## Why this review exists
 

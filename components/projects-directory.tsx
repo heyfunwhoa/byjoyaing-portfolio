@@ -7,8 +7,8 @@ import {
   categorySlugs,
   categoryFromSlug,
   directoryStatus,
-  directoryCategories,
-  lifecycleStages,
+  availableDirectoryCategories,
+  availableLifecycleStages,
   type DirectoryCategory,
 } from "@/lib/project-directory";
 import { projectActions } from "@/lib/project-presentation";
@@ -59,7 +59,7 @@ export function ProjectsDirectory({
     ? categoryFromSlug(searchParams.get("category") ?? undefined)
     : initialCategory;
   const stage = searchParams
-    ? lifecycleStages.find((value) => value === searchParams.get("stage")) ?? "All"
+    ? availableLifecycleStages.find((value) => value === searchParams.get("stage")) ?? "All"
     : initialStage;
   const urlQuery = searchParams ? searchParams.get("q") ?? "" : initialQuery;
   const sortParam = searchParams?.get("sort");
@@ -141,7 +141,7 @@ export function ProjectsDirectory({
               }
               className="min-h-12 w-full rounded-lg border border-border bg-card px-3 text-base"
             >
-              {directoryCategories.map((item) => (
+              {availableDirectoryCategories.map((item) => (
                 <option key={item} value={item}>
                   {categoryLabel(item)}
                 </option>
@@ -160,7 +160,7 @@ export function ProjectsDirectory({
               }
               className="min-h-12 w-full rounded-lg border border-border bg-card px-3 text-base"
             >
-              {(["All", ...lifecycleStages] as const).map((item) => (
+              {(["All", ...availableLifecycleStages] as const).map((item) => (
                 <option key={item} value={item}>
                   {item === "All" ? "All stages" : item}
                 </option>
@@ -175,7 +175,7 @@ export function ProjectsDirectory({
           className="relative hidden min-w-0 flex-wrap gap-2 sm:flex"
         >
           <SlidingIndicator box={categoryBox} />
-          {directoryCategories.map((item) => {
+          {availableDirectoryCategories.map((item) => {
             const selected = category === item;
             const Icon = categoryIcons[item];
             return (
@@ -201,7 +201,7 @@ export function ProjectsDirectory({
           aria-label="Lifecycle stage"
           className="hidden min-w-0 flex-wrap gap-2 sm:flex"
         >
-          {(["All", ...lifecycleStages] as const).map((item) => {
+          {(["All", ...availableLifecycleStages] as const).map((item) => {
             const selected = stage === item;
             return (
               <button

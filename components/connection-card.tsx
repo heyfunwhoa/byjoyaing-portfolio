@@ -45,7 +45,7 @@ export function ConnectionCard({
             ? `${employer.title} · ${employer.name}`
             : work
               ? blankWorkCard.title
-              : "Revenue & GTM Leader · Curious Builder"}
+              : "Revenue & GTM Leader · Hands-on Operator"}
         </p>
         <p className="text-base leading-7 text-muted">
           {work ? blankWorkCard.message : "Great meeting you. Let’s keep the conversation going."}

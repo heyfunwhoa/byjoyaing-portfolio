@@ -1,5 +1,5 @@
 const MAX_BODY_CHARS = 50_000;
-const ALLOWED_DOMAIN = "limacharlie.io";
+const ALLOWED_DOMAIN = "example.com";
 
 export function canonicalSourceUrl(raw: string): URL | undefined {
   let url: URL;

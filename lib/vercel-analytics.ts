@@ -1,4 +1,5 @@
 import type { BeforeSendEvent } from "@vercel/analytics/next";
+import { kindBySlug } from "./portfolio-kind.ts";
 import { isReviewedPublicPage } from "./analytics-routes.ts";
 
 /** Visit any page with ?dontcountme=1 to stop counting this browser; ?dontcountme=0 turns counting back on. */
@@ -39,6 +40,14 @@ type AnalyticsEvent = BeforeSendEvent & {
   payload?: { name?: unknown; data?: unknown };
 };
 
+// The three Selected work cards and the published professional case-study links.
+export function isWorkProject(value: unknown): value is string {
+  return typeof value === "string" && (
+    value === "enterprise-sales" || value === "people-leadership" || value === "gtm-strategy" ||
+    (kindBySlug[value] === "work")
+  );
+}
+
 export function filterVercelEvent(
   event: AnalyticsEvent,
   storage = browserStorage(),
@@ -50,9 +59,13 @@ export function filterVercelEvent(
     if (event.type === "pageview") return { type: "pageview", url: cleanUrl };
 
     const name = event.payload?.name;
-    if (name !== "page_visible_30s" && name !== "page_visible_60s") return null;
     const data = event.payload?.data;
     if (!data || typeof data !== "object" || !("page" in data) || data.page !== url.pathname) return null;
+    if (name === "project_opened") {
+      if (url.pathname !== "/work" || !("project" in data) || !isWorkProject(data.project)) return null;
+      return { type: "event", url: cleanUrl, payload: { name, data: { page: "/work", project: data.project } } };
+    }
+    if (name !== "page_visible_30s" && name !== "page_visible_60s") return null;
     return { type: "event", url: cleanUrl, payload: { name, data: { page: url.pathname } } };
   } catch {
     return null;

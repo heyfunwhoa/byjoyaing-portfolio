@@ -11,13 +11,13 @@ The connected Notion integration had write access. The following private pages e
 
 | Page | URL |
 | --- | --- |
-| Portfolio Studio (home) | https://app.notion.com/p/3f6cdefaec7581e98338d882df48050a |
-| Portfolio Experience 2.0 | https://app.notion.com/p/3f6cdefaec7581da95dac7cd60e88efe |
-| Product Roadmap | https://app.notion.com/p/a3030010912f4ee88c82a5583cc0c038 |
-| Feature Backlog | https://app.notion.com/p/8c8c5e4897dc4907be4640714f2a6d7f |
-| Content Pipeline | https://app.notion.com/p/705dbb82ef3545a68f8731a363a1aabd |
-| Product Decisions | https://app.notion.com/p/7351abb71aff4b80a92283567da16e93 |
-| Research and Feedback | https://app.notion.com/p/430e00197eff49dd86d1aae4f213df80 |
+| Portfolio Studio (home) | Private Notion page (link kept out of this public repo) |
+| Portfolio Experience 2.0 | Private Notion page (link kept out of this public repo) |
+| Product Roadmap | Private Notion page (link kept out of this public repo) |
+| Feature Backlog | Private Notion page (link kept out of this public repo) |
+| Content Pipeline | Private Notion page (link kept out of this public repo) |
+| Product Decisions | Private Notion page (link kept out of this public repo) |
+| Research and Feedback | Private Notion page (link kept out of this public repo) |
 
 Seeded records: EPIC-01 through EPIC-08, FEAT-001 through FEAT-003, DEC-001 through DEC-003, three research rows from this audit, and public content rows CNT-001 through CNT-004 (homepage, one illustrative field note, one qualitative work story, and the About Beyond work passage). No Joy Index text was copied.
 
@@ -51,7 +51,7 @@ Content ID, Title, Content type, Portfolio section, Intended audience, Evidence 
 
 Evidence status includes **Do not publish**. Use it as a hold. Do not create rows from private notes in order to mark them.
 
-CNT-004 is the live Beyond work passage on `/about` ([row](https://app.notion.com/p/3f7cdefaec7581eea3eaf30f491b9670)). It records the public interests in `lib/public-personal.ts`. Creative exploration is trying unfamiliar creative projects. Electronic music keeps “Creativity, energy and connection.” A travel interest is added when an approved public sentence describes travel.
+CNT-004 is the live Beyond work passage on `/about`. It records the public interests in `lib/public-personal.ts`. Creative exploration is trying unfamiliar creative projects. Electronic music keeps “Creativity, energy and connection.” A travel interest is added when an approved public sentence describes travel.
 
 ### Product Decisions
 

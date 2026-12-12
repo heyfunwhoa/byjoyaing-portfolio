@@ -1,8 +1,8 @@
 {
-  "summary": "Inspect TruffleHog detector and analyzer coverage, with each fact linked to source and open questions flagged for review.",
+  "summary": "Explore how secret scanners detect and verify credentials, with source-linked evidence and documented coverage limits.",
   "owner": "Kristen Aing",
-  "reviewer": "Pending human review of the CMS move",
-  "contentVersion": 3,
+  "reviewer": "Pending Kristen Aing review of project summary",
+  "contentVersion": 4,
   "reviewDue": "2026-11-15",
   "classification": "public",
   "publicationStatus": "review"

@@ -17,6 +17,8 @@ import { ProjectStoryLead } from "@/components/project-story-lead";
 import { ProjectKindLabel } from "@/components/project-kind-label";
 import { gtmRevenueWorkflows, walkthroughAction } from "@/lib/project-presentation";
 import { projects } from "@/lib/portfolio";
+import { isListedProject } from "@/lib/portfolio-registry";
+import { robotsNoindex } from "@/lib/indexing";
 import { findUseCase, salesProject, sampleFor } from "@/lib/sales";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -43,6 +45,7 @@ export async function generateMetadata({
     {
     title: project.title,
     description: project.sales.salesQuestion,
+    ...(isListedProject(slug) ? {} : { robots: robotsNoindex }),
   },
     `/work/${slug}`,
   );
