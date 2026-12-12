@@ -53,7 +53,7 @@
 | `/resume` | 404 | `/resume` | noindex | 404 | Intentional. Resume UI removed. |
 | `/prototype` | 200 | `/prototype` | noindex, nofollow | Commercial Leader. Curious Builder. | Contradicts approved positioning. |
 | `/private-work` | 200 | `/private-work` | noindex, nofollow | A deeper look at the work. | Auth behavior not retested. |
-| `/account-signal` | 200 | `/account-signal` | noindex, nofollow | LimaCharlie, from one public documentation page | Research prototype. |
+| `/account-signal` | 200 | `/account-signal` | noindex, nofollow | A sample company page (now synthetic) | Research prototype. |
 | `/work/storytelling-guide` | 200 | same | — | Two kinds of work. Two ways to tell the story. | Indexable and unlisted. |
 | `/builder-academy/identity-journey` | 200 | same | — | Identity is more than a login. | Indexable and unlisted. |
 | `/builder-academy/credential-risk` | 200 | same | — | A leaked secret is the beginning of the investigation. | Indexable and unlisted. |

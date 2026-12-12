@@ -86,7 +86,7 @@ Do not force people to complete the whole academy. Every learner can enter throu
 7. **Skills and workflows** — repetition thresholds, SKILL.md, tools, human-in-loop, simple evaluators; 3 lessons + skill outline lab.
 8. **GTM specialization** — account research, competitor claims, persona insights, sales messaging, research-to-CRM approval; 3 lessons + fictional account brief.
 9. **Builder specialization** — code, APIs, data modeling, integrations, tests, CI, secure deployments; link out to Builder Academy rather than duplicate lessons.
-10. **Capstone** — controlled research source → evidence → supported brief → quality evaluation → human-approved publication. Use the public LimaCharlie fixture as a teaching reference; never imply actual customer/market claims without independent verification.
+10. **Capstone** — controlled research source → evidence → supported brief → quality evaluation → human-approved publication. Use the synthetic sample-company fixture as a teaching reference; never imply actual customer/market claims without independent verification.
 
 ## Suggested lesson record
 `id, slug, title, track, prerequisites[], level, estimated_minutes, outcomes[], definition, analogy, worked_example, misconceptions[], exercise_id, check_id, source_refs[], last_verified, review_due, status, canonical_repo_path`

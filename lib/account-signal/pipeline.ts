@@ -17,7 +17,7 @@ export function ingestPublicSnapshot(
   if (!url) {
     return {
       status: "rejected",
-      reason: "Source URL must be https on limacharlie.io, without embedded credentials.",
+      reason: "Source URL must be https on the allowed domain, without embedded credentials.",
     };
   }
   if (!validRetrievedAt(snapshot.retrievedAt)) {
