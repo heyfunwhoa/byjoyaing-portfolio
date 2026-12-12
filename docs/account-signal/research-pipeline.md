@@ -1,6 +1,6 @@
 # Account Signal research slice
 
-One public LimaCharlie documentation page becomes a stored snapshot and a brief. This is not the whole Account Signal Engine.
+One documentation page for a made-up company, Acme Security on the reserved `example.com` domain, becomes a stored snapshot and a brief. This is not the whole Account Signal Engine.
 
 ## What already existed
 
@@ -13,7 +13,7 @@ A different public repository, `security-market-map`, has manual source intake a
 `ingestPublicSnapshot` in `lib/account-signal/pipeline.ts`:
 
 1. Accepts a snapshot: URL, extraction time, body, and a provenance note.
-2. Rejects anything that is not `https` on `limacharlie.io`, an empty body, a missing date, a missing provenance note, a null byte, or an unclosed script.
+2. Rejects anything that is not `https` on `example.com`, an empty body, a missing date, a missing provenance note, a null byte, or an unclosed script.
 3. Hashes the saved bytes with SHA-256.
 4. Stores the first snapshot in a `ResearchStore`.
 5. Returns `duplicate` when the same URL and the same hash arrive again.
@@ -22,7 +22,7 @@ A different public repository, `security-market-map`, has manual source intake a
 
 The page at `/account-signal` runs that function on the committed fixture. It is marked `noindex`. It is not in the primary navigation.
 
-The fixture is the article, title, and meta description from `https://docs.limacharlie.io/1-getting-started/what-is-limacharlie/`, retrieved 10 October 2026. The full response was about 211KB of documentation chrome. That chrome is not in the fixture. The hash is of the file we saved, not of the full response. A later live fetch would be a new snapshot and would conflict with this one until a person decides which hash stands.
+The fixture is a short synthetic page (`lib/account-signal/fixtures/sample-company-what-is.html`) written for this example; Acme Security is not a real company. It replaced an earlier capture of a real vendor page on 2026-12-12 so the public example does not point at a real company. That chrome is not in the fixture. The hash is of the file we saved, not of the full response. A later live fetch would be a new snapshot and would conflict with this one until a person decides which hash stands.
 
 ## Decisions
 
@@ -32,7 +32,7 @@ The fixture is the article, title, and meta description from `https://docs.limac
 | In-memory store interface | This app has no database. Tests need a store. A later Supabase or file adapter can implement the same three methods. | Add a database now. That is a second project. |
 | Conflict keeps the first snapshot | Last write wins hides disagreement. Research needs a person to resolve two hashes. | Overwrite. Faster, and wrong for evidence. |
 | No language model | A model can phrase a sentence that the page did not say. Quotations cannot. | Send the page to an API. That spends money and mixes inference with facts. |
-| Host allowlist | The body is untrusted data. A snapshot of some other site must not enter this LimaCharlie record. | Accept any URL. That is a later, explicit choice. |
+| Host allowlist | The body is untrusted data. A snapshot of some other site must not enter this record. | Accept any URL. That is a later, explicit choice. |
 
 ## How to verify
 

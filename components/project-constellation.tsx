@@ -6,7 +6,7 @@ import Link from "next/link";
 
 const kindLabel: Record<PortfolioKind, string> = {
   work: "Work",
-  "side-quest": "Side quest",
+  "side-quest": "Independent project",
 };
 
 /**

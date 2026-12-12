@@ -7,7 +7,7 @@ test("public professional stories have unique ids, evidence boundaries and local
  assert.equal(publicStories.length, 3);
  for(const story of publicStories){
   assert.ok(story.evidence.length>20);
-  assert.ok(story.related.every(link=>link.href.startsWith("/") && ["Work","Field Notes","Side Quests","Builder Academy"].includes(link.category)));
+  assert.ok(story.related.every(link=>link.href.startsWith("/") && ["Work","Field Notes","Projects","Builder Academy"].includes(link.category)));
   assert.equal(new Set(story.related.map(link=>link.href)).size, story.related.length);
  }
 });
@@ -36,8 +36,8 @@ test("the three commercial stories stay qualitative", () => {
   assert.doesNotMatch(blob, /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
 });
 
-test("independent curricula are labeled Side Quests, not employer deployments", () => {
+test("Work stories do not promote held independent projects", () => {
  const coaching = publicStories.find(story => story.id === "team-enablement");
  assert.ok(coaching);
- assert.ok(coaching.related.some(link => link.href === "/work/truffle-camp" && link.category === "Side Quests"));
+ assert.ok(!coaching.related.some(link => link.href === "/work/truffle-camp"));
 });

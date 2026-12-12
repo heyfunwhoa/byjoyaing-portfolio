@@ -194,7 +194,7 @@ export const techCategories = [
 ] as const;
 
 export const toolsFit =
-  "Built with means the package or host is in this repository and you can see the result on the site. Used professionally means I sold with it. Personal workflow means I use it in my own projects. Learning identifies tools I am exploring. Project architecture notes describe proposed integrations; each Side Quest lists its verified stack.";
+  "Built with means the package or host is in this repository and you can see the result on the site. Used professionally means I sold with it. Personal workflow means I use it in my own projects. Learning identifies tools I am exploring. Project architecture notes describe proposed integrations; each project lists its verified stack.";
 
 export const aiLoop = [
   {
@@ -804,7 +804,7 @@ export const projects: Project[] = [
         "Competitive knowledge becomes stale quickly and is difficult to operationalize.",
       why: "Deals and product decisions need a living view of where we win, where we do not, and what changed.",
       without:
-        "Objection handling lives in Slack. Every deal reinvented the brief.",
+        "Without a shared brief, objection handling gets scattered across chat threads and each deal starts from scratch.",
     },
     users: {
       primary: "AEs and SAs in live cycles",

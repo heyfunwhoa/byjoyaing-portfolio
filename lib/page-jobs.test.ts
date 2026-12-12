@@ -11,7 +11,7 @@ test("primary navigation stays six items and Academy is reached through Side Que
   // Home is the name link in the header; Experience takes its slot for hiring readers.
   assert.deepEqual(
     primaryNav.map((link) => link.label),
-    ["About", "Experience", "Work", "Field Notes", "Side Quests", "Contact"],
+    ["About", "Experience", "Work", "Field Notes", "Projects", "Contact"],
   );
   const sideQuests = source("app/side-quests/page.tsx");
   const academyLink = sideQuests.indexOf('href="/builder-academy"');
@@ -43,12 +43,12 @@ test("project pages lead with the problem, the contribution, and one example", (
 });
 
 test("collection openers state their jobs", () => {
-  assert.match(source("components/editorial-bento.tsx"), /selling, coaching, and GTM/);
-  assert.match(source("components/editorial-bento.tsx"), /Practical thinking and useful frameworks/);
-  assert.match(source("components/editorial-bento.tsx"), /Projects and learning experiences/);
+  assert.match(source("components/editorial-bento.tsx"), /How I sell and coach/);
+  assert.match(source("components/editorial-bento.tsx"), /What I’m learning in the field/);
+  assert.match(source("components/editorial-bento.tsx"), /What I build on my own/);
   assert.match(source("app/work/page.tsx"), /Enterprise selling, coaching and GTM work/);
-  assert.match(source("app/experience/page.tsx"), /Employers, titles, dates and responsibilities/);
-  assert.match(source("app/projects/page.tsx"), /Every side quest, in one directory/);
+  assert.match(source("app/experience/page.tsx"), /industriesSold\.join/);
+  assert.match(source("app/projects/page.tsx"), /Selected projects/);
   assert.match(source("app/field-notes/page.tsx"), /A working notebook on how I sell, coach, and make sense of security markets/);
   assert.match(source("app/contact/page.tsx"), /talk about the work/);
 });

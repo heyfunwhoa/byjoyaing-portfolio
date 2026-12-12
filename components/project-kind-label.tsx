@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const copy: Record<PortfolioKind, { href: string; label: string }> = {
   work: { href: "/work", label: "Professional field practice" },
-  "side-quest": { href: "/side-quests", label: "Side Quest" },
+  "side-quest": { href: "/side-quests", label: "Independent project" },
 };
 
 /** Collection label from kindBySlug. The /work/ URL stays unchanged. */

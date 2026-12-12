@@ -90,7 +90,7 @@ const definitions = [
       "I track portfolio changes in Linear, review them in GitHub and use n8n for recurring tasks in my own workspace.",
     status: "Personal build",
     evidence: {
-      label: "Explore Side Quests",
+      label: "Explore Projects",
       href: "/side-quests",
     },
     categories: [

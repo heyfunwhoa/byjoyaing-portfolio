@@ -2,7 +2,7 @@ import type { ProjectStatus } from "./portfolio.ts";
 import { portfolioEntries } from "./portfolio-registry.ts";
 import { publicStories } from "./public-stories.ts";
 
-export type FeaturedCollection = "Work" | "Side Quests";
+export type FeaturedCollection = "Work" | "Projects";
 export type FeaturedSource = "employer" | "independent";
 
 export type FeaturedSlide = {
@@ -69,7 +69,7 @@ export function featuredSideQuestSlides(): FeaturedSlide[] {
         title: entry.title,
         summary: entry.summary,
         href: entry.href,
-        collection: "Side Quests" as const,
+        collection: "Projects" as const,
         source: "independent" as const,
         area: "Build",
         status: entry.status,
@@ -80,5 +80,5 @@ export function featuredSideQuestSlides(): FeaturedSlide[] {
 
 export const featuredSourceLabel: Record<FeaturedSource, string> = {
   employer: "Employer work",
-  independent: "Personal build · Side Quest",
+  independent: "Independent project",
 };

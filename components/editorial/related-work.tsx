@@ -4,7 +4,7 @@ import { riseIndex } from "@/lib/motion";
 export type RelatedItem = {
   href: string;
   title: string;
-  category: "Work" | "Field Notes" | "Side Quests" | "Builder Academy";
+  category: "Work" | "Field Notes" | "Projects" | "Builder Academy";
   description?: string;
 };
 

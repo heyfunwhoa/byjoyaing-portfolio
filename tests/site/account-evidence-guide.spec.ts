@@ -23,7 +23,7 @@ test("Work shows the Rapid7 and Truffle field examples with their sources", asyn
   await expect(
     workflow.getByRole("link", { name: "My enablement work" }),
   ).toHaveAttribute("href", "/work#people-leadership");
-  await expect(workflow.getByRole("button", { name: "LimaCharlie" })).toHaveCount(0);
+  await expect(workflow.getByRole("button", { name: "Acme Security" })).toHaveCount(0);
 });
 
 test("Account Signals is a personal design and points to the field work in Work", async ({ page }) => {

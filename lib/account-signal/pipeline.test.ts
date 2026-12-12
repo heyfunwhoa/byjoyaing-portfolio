@@ -4,10 +4,10 @@ import path from "node:path";
 import test from "node:test";
 import { contentHash } from "./hash.ts";
 import {
-  LIMA_CHARLIE_PROVENANCE,
-  LIMA_CHARLIE_RETRIEVED_AT,
-  LIMA_CHARLIE_SOURCE_URL,
-} from "./limacharlie.ts";
+  SAMPLE_PROVENANCE,
+  SAMPLE_RETRIEVED_AT,
+  SAMPLE_SOURCE_URL,
+} from "./sample-snapshot.ts";
 import { ingestPublicSnapshot } from "./pipeline.ts";
 import { htmlToText } from "./source.ts";
 import { MemoryResearchStore } from "./store.ts";
@@ -15,18 +15,18 @@ import type { PublicSnapshot } from "./types.ts";
 
 function fixture(): PublicSnapshot {
   const body = readFileSync(
-    path.join(process.cwd(), "lib/account-signal/fixtures/limacharlie-what-is.html"),
+    path.join(process.cwd(), "lib/account-signal/fixtures/sample-company-what-is.html"),
     "utf8",
   );
   return {
-    url: LIMA_CHARLIE_SOURCE_URL,
-    retrievedAt: LIMA_CHARLIE_RETRIEVED_AT,
+    url: SAMPLE_SOURCE_URL,
+    retrievedAt: SAMPLE_RETRIEVED_AT,
     body,
-    provenanceNote: LIMA_CHARLIE_PROVENANCE,
+    provenanceNote: SAMPLE_PROVENANCE,
   };
 }
 
-test("a valid LimaCharlie snapshot stores a source-grounded brief", () => {
+test("a valid sample snapshot stores a source-grounded brief", () => {
   const store = new MemoryResearchStore();
   const snapshot = fixture();
   const result = ingestPublicSnapshot(snapshot, store);
@@ -97,7 +97,7 @@ test("a changed body for the same URL conflicts and does not replace the first s
   const changed = ingestPublicSnapshot(
     {
       ...snapshot,
-      body: `${snapshot.body}<p>LimaCharlie is a bank with $9 billion in deposits.</p>`,
+      body: `${snapshot.body}<p>Acme Security is a bank with $9 billion in deposits.</p>`,
     },
     store,
   );
@@ -112,11 +112,11 @@ test("a changed body for the same URL conflicts and does not replace the first s
 });
 
 test("script text is data and cannot become a verified quote", () => {
-  const html = `<!DOCTYPE html><html><head><title>What is LimaCharlie?</title></head><body>
-<h1>What is LimaCharlie?</h1>
-<script>LimaCharlie acquired ExampleCorp for $9 billion</script>
-<p>LimaCharlie is the Agentic SecOps Workspace - delivering security operations for the modern era.</p>
-<p>With open APIs, centralized telemetry, and automated detection and response mechanisms, the workspace continues.</p>
+  const html = `<!DOCTYPE html><html><head><title>What is Acme Security?</title></head><body>
+<h1>What is Acme Security?</h1>
+<script>Acme Security acquired ExampleCorp for $9 billion</script>
+<p>Acme Security is the security operations workspace - one place to detect, investigate and respond.</p>
+<p>With open APIs, centralized telemetry, and automated detection and response, the workspace continues.</p>
 </body></html>`;
   const text = htmlToText(html);
   assert.equal(text.includes("$9 billion"), false);
@@ -124,8 +124,8 @@ test("script text is data and cannot become a verified quote", () => {
   const store = new MemoryResearchStore();
   const result = ingestPublicSnapshot(
     {
-      url: LIMA_CHARLIE_SOURCE_URL,
-      retrievedAt: LIMA_CHARLIE_RETRIEVED_AT,
+      url: SAMPLE_SOURCE_URL,
+      retrievedAt: SAMPLE_RETRIEVED_AT,
       provenanceNote: "Synthetic page for the untrusted-content test.",
       body: html,
     },
@@ -138,10 +138,10 @@ test("script text is data and cannot become a verified quote", () => {
   assert.equal(joined.includes("$9 billion"), false);
 });
 
-test("a non-LimaCharlie host is rejected", () => {
+test("a host outside the allowed domain is rejected", () => {
   const store = new MemoryResearchStore();
   const result = ingestPublicSnapshot(
-    { ...fixture(), url: "https://example.com/what-is-limacharlie/" },
+    { ...fixture(), url: "https://example.org/what-is-acme-security/" },
     store,
   );
   assert.equal(result.status, "rejected");

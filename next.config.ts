@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { siteSecurityHeaders } from "./lib/security-headers.ts";
 
 const nextConfig: NextConfig = {
   // The dev server treats its advertised host as localhost. Browsers and
@@ -8,14 +9,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:path*",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          {
-            key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
-          },
-        ],
+        headers: siteSecurityHeaders(process.env.NODE_ENV === "development"),
       },
       {
         source: "/connect/:path*",

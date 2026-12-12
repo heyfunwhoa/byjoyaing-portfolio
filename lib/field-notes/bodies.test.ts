@@ -1,3 +1,4 @@
+import { isListedProject } from "../portfolio-registry.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
@@ -19,7 +20,7 @@ test("every playbook connection resolves to an existing public destination witho
   assert.equal(new Set(ids).size, ids.length);
   for (const playbook of playbooks) {
     const links = resolvePlaybookConnections(playbook);
-    assert.ok(links.length > 0, `${playbook.id} needs connected work`);
+    assert.ok(playbook.connections.length > 0, `${playbook.id} needs connected work`);
     assert.equal(new Set(links.map((link) => link.href)).size, links.length);
     for (const link of links) {
       assert.ok(link.contribution.trim());
@@ -28,6 +29,7 @@ test("every playbook connection resolves to an existing public destination witho
       if (link.href.startsWith("/work/")) {
         const project = directoryProjects.find((project) => project.caseStudyUrl === link.href);
         assert.ok(project, `${playbook.id}: missing public project ${link.href}`);
+        assert.ok(isListedProject(project.slug), `${playbook.id}: promotes unlisted ${project.slug}`);
         assert.equal(link.label, project.title);
         assert.ok(read(`content/work/studies/${project.slug}.json`));
       } else {

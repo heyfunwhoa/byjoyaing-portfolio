@@ -99,7 +99,7 @@ for (const width of [375, 640, 768, 1280]) {
       await expect(details).toHaveCount(2);
       for (const item of await details.all()) await expect(item).not.toHaveAttribute("open");
       // Start from the last link before the workshop: the atlas note's "Professional Work",
-      // then its "Side Quests" link, then the workshop link.
+      // then its "Projects" link, then the workshop link.
       const work = page.getByRole("link", { name: "Professional Work", exact: true }).last();
       await work.focus();
       await page.keyboard.press("Tab");
@@ -134,7 +134,8 @@ for (const width of [375, 640, 768, 1280]) {
       await expect(secondSummary).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(details.nth(1)).toHaveAttribute("open", "");
-      await expect(cabinet.getByText("Discovering music, traveling and trying creative projects.")).toBeVisible();
+      await expect(cabinet.getByText(/Outside of work, I enjoy traveling/)).toBeVisible();
+      await expect(details.nth(1).getByText("Creativity, energy and connection.")).toBeVisible();
       await page.keyboard.press("Space");
       await expect(details.nth(1)).not.toHaveAttribute("open");
       await page.keyboard.press("Tab");

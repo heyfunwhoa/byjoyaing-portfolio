@@ -4,7 +4,7 @@ Status: draft for review; design documented, not a deployed feature.
 Version: 0.2 · Recorded: 2026-10-13 · Product: existing Builder Academy in byjoyaing-portfolio.
 Accountable owner: Kristen Aing (program sponsor); enablement is the intended operating owner. Subject reviewers and technical maintainer: to assign.
 Classification: public planning and synthetic teaching only.
-Execution: [KRU-73 — beginner pilot contract](https://linear.app/krusty/issue/KRU-73/ba-01-reconcile-academy-prs-and-lock-the-beginner-pilot-contract); reviewable planning prerequisite, not implementation completion.
+Execution: KRU-73 — beginner pilot contract; reviewable planning prerequisite, not implementation completion.
 
 ## Authority and purpose
 

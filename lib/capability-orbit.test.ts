@@ -42,16 +42,16 @@ test("links stay on existing public routes and respect the Work / Side Quest spl
     if (slug) {
       const kind = kindBySlug[slug];
       assert.ok(kind, `unclassified ${slug}`);
-      assert.equal(kind === "side-quest", link.collection === "Side Quests", link.href);
+      assert.equal(kind === "side-quest", link.collection === "Projects", link.href);
     }
-    if (link.href === "/side-quests") assert.equal(link.collection, "Side Quests");
+    if (link.href === "/side-quests") assert.equal(link.collection, "Projects");
   }
 });
 
 test("only the Builder pillar mentions independent work, and it says so", () => {
   for (const pillar of orbitPillars) {
     const independent = pillar.evidence.filter((e) => e.source === "independent");
-    const sideQuestLinks = pillar.links.filter((l) => l.collection === "Side Quests");
+    const sideQuestLinks = pillar.links.filter((l) => l.collection === "Projects");
     if (pillar.id === "builder") {
       assert.equal(independent.length, 1);
       assert.match(independent[0].text, /not employer deployments/);

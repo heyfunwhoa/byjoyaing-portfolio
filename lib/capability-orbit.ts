@@ -3,7 +3,7 @@
  * docs/brand/brand-guidelines.md, `roles`, and `publicStories`. Coaching figures
  * are omitted until they are re-verified (see `publicStories`).
  */
-export type OrbitCollection = "Work" | "Experience" | "Side Quests";
+export type OrbitCollection = "Work" | "Experience" | "Projects";
 export type EvidenceSource = "employer" | "independent";
 
 export type OrbitLink = { label: string; href: string; collection: OrbitCollection };
@@ -73,14 +73,14 @@ export const orbitPillars: readonly OrbitPillar[] = [
         source: "employer",
       },
       {
-        text: "On my own: personal builds and research live in Side Quests. They are not employer deployments.",
+        text: "On my own: personal builds and research live in Projects. They are not employer deployments.",
         source: "independent",
       },
     ],
     links: [
       { label: "Career timeline", href: "/experience", collection: "Experience" },
-      { label: "Side Quests", href: "/side-quests", collection: "Side Quests" },
-      { label: "secret scanning atlas", href: "/work/detector-coverage-atlas", collection: "Side Quests" },
+      { label: "Projects", href: "/side-quests", collection: "Projects" },
+      { label: "secret scanning atlas", href: "/work/detector-coverage-atlas", collection: "Projects" },
     ],
   },
 ];

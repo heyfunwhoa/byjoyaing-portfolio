@@ -25,7 +25,6 @@
 | gtm-revenue-os | Group related revenue planning ideas under one family | Avoid multiple near-identical featured cards | Later |
 | attio-setup | CRM learning/integration experiments | Link from relevant GTM systems case, not standalone featured project | Later |
 | trufflehog | Upstream security OSS reference; **not an original app** | Cite upstream as input to Atlas | Fork/modify only when concrete detector contribution planned |
-| gtpsrentals | Separate personal domain | Do not lead professional GTM/cyber narrative | No active portfolio priority |
 
 ### Naming mismatch to resolve before launch
 The current typed portfolio registry has `security-signal-intelligence` and `account-intelligence` but **not** `security-market-map` or `account-signal-engine` by exact repo name. This is a content-mapping gap, not evidence the latter repos are unbuilt. Map repo URLs to reviewed case studies without inventing routes or replacing valid slugs.

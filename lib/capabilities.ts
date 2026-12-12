@@ -1,4 +1,4 @@
-import { directoryProjects, type DirectoryProject } from "@/lib/project-directory";
+import { listedDirectoryProjects, type DirectoryProject } from "@/lib/project-directory";
 
 export const workAreas = [
   {
@@ -89,7 +89,7 @@ export function capabilityBySlug(slug: string) {
 
 export function projectsForCapability(view: CapabilityView): DirectoryProject[] {
   return view.slugs.flatMap((slug) => {
-    const project = directoryProjects.find((item) => item.slug === slug);
+    const project = listedDirectoryProjects.find((item) => item.slug === slug);
     return project ? [project] : [];
   });
 }

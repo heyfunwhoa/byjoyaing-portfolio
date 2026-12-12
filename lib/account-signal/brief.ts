@@ -2,8 +2,8 @@ import { htmlToText, readMetaDescription, readTitle } from "./source.ts";
 import type { Hypothesis, ResearchBrief, VerifiedFact } from "./types.ts";
 
 const SUBJECT = {
-  name: "LimaCharlie",
-  domain: "limacharlie.io",
+  name: "Acme Security",
+  domain: "example.com",
 } as const;
 
 const UNAVAILABLE = [
@@ -25,7 +25,7 @@ export function buildBrief(input: {
   const verifiedFacts: VerifiedFact[] = [];
 
   const title = readTitle(input.body);
-  if (title && text.includes("What is LimaCharlie?")) {
+  if (title && text.includes("What is Acme Security?")) {
     verifiedFacts.push({
       kind: "verified",
       statement: "The page title names the document.",
@@ -35,7 +35,7 @@ export function buildBrief(input: {
   }
 
   const positioning =
-    "LimaCharlie is the Agentic SecOps Workspace - delivering security operations for the modern era.";
+    "Acme Security is the security operations workspace - one place to detect, investigate and respond.";
   if (text.includes(positioning)) {
     verifiedFacts.push({
       kind: "verified",
@@ -46,7 +46,7 @@ export function buildBrief(input: {
   }
 
   const capabilities =
-    "With open APIs, centralized telemetry, and automated detection and response mechanisms";
+    "With open APIs, centralized telemetry, and automated detection and response";
   if (text.includes(capabilities)) {
     verifiedFacts.push({
       kind: "verified",
@@ -71,9 +71,9 @@ export function buildBrief(input: {
     hypotheses.push({
       kind: "hypothesis",
       statement:
-        "A buyer might treat LimaCharlie as a platform for assembling security operations, not only as one closed product.",
+        "A buyer might treat Acme Security as a platform for assembling security operations, not only as one closed product.",
       basis:
-        "The page says it is an Agentic SecOps Workspace and mentions open APIs, centralized telemetry, and automated detection and response. It does not name buyers, price, or products it replaces.",
+        "The page says it is a security operations workspace and mentions open APIs, centralized telemetry, and automated detection and response. It does not name buyers, price, or products it replaces.",
     });
   }
 

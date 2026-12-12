@@ -11,7 +11,7 @@ test("Work and Side Quest trails follow kind, not the /work/ URL", () => {
   ]);
   assert.deepEqual(workCaseTrail("detector-coverage-atlas", "secret scanning atlas"), [
     { href: "/", label: "Home" },
-    { href: "/side-quests", label: "Side Quests" },
+    { href: "/side-quests", label: "Projects" },
     { label: "secret scanning atlas" },
   ]);
   assert.deepEqual(workCaseTrail("storytelling-guide", "Two Ways to Tell the Work"), [
@@ -59,7 +59,7 @@ test("homepage does not retell the Work field practice; Field Notes does not fak
   const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(home, /competitive-evidence|A field practice|featured-title/);
   assert.match(home, /EditorialBento/);
-  assert.match(home, /A side quest/);
+  assert.match(home, /Independent research &amp; resources/);
   const notes = readFileSync(new URL("../app/field-notes/page.tsx", import.meta.url), "utf8");
   assert.match(notes, /id="featured"/);
   assert.match(notes, /Playbook Library/);
