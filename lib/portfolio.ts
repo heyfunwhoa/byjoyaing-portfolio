@@ -264,7 +264,7 @@ export const loop = [
 export const roles = [
   {
     company: "Truffle Security",
-    years: "2024–present",
+    years: "2024–",
     title: "Senior Enterprise Account Executive",
     category: "Developer security, secrets, machine identity",
     points: [
