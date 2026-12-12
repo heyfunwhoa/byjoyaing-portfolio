@@ -28,6 +28,7 @@ export const indexableStaticPaths = [
   "/field-notes/ai-in-the-sales-cycle",
   "/field-notes/developer-workstations",
   "/field-notes/rotation-audit",
+  "/field-notes/discovery-to-evaluation",
   "/builder-academy/systems",
   "/builder-academy/identity-journey",
   "/builder-academy/credential-risk",

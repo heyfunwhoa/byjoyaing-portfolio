@@ -8,14 +8,14 @@ const guideLink = "inline-flex min-h-11 items-center rounded-sm font-semibold te
 const evidence = [
   ["Problem", "Maya keeps audit evidence in three places. Ask her to walk through the last request."],
   ["Impact", "Two engineers paused planned work to gather evidence. Frequency, hours and any effect on the audit deadline are still unknown."],
-  ["Decision", "Maya agreed to involve the audit lead. The team has yet to agree on evaluation criteria, resources, or a purchase timeline."],
+  ["Buying decision", "Who would use the test results to decide whether to buy? Eli still needs to learn that. The team hasn’t agreed on criteria, resources or timing."],
   ["Mutual next step", "Eli sends an agenda on March 3. Maya brings the audit lead on March 4. Together they will map the last request."],
 ];
 // Scorecard and coaching note adapted from #386 to Maya and Eli's call. Only details already on this page.
 const scorecard = [
   ["Implicate the pain", "Learns where the audit evidence lives, then asks about a demo.", "Asks who had to stop what they were doing during the last request."],
   ["Metrics", "No baseline yet.", "Plays Maya's answer back and notes what is still unknown: how often it happens and how many hours it takes."],
-  ["Decision process", "The next step is a demo link.", "Agrees a mutual next step: Eli sends an agenda and Maya brings the audit lead."],
+  ["Mutual next step", "Offers to send a demo link.", "Eli sends the agenda. Maya brings the audit lead to walk through the last request."],
 ];
 const checkpoints = [
   ["Day 30", <>Revisit the <a className="rounded-sm text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2" href="#hiring-scorecard">hiring scorecard</a> on a fresh call. Does the rep ask about impact unprompted? What did the buyer actually say?</>],
@@ -62,7 +62,7 @@ export default function SalesCoachingPage() {
       </section>
       <section className="border-b border-border py-8" aria-labelledby="scorecard">
         <h2 id="scorecard" className="editorial-section-title">Coaching scorecard</h2>
-        <p className="mt-3 max-w-2xl leading-7 text-muted">Three MEDDPICC behaviors that matter on a first discovery call. Rate each once: not observed, prompted, or demonstrated independently.</p>
+        <p className="mt-3 max-w-2xl leading-7 text-muted">On a first MEDDPICC discovery call, I listen for how the seller handles each of these. Did they do it on their own, need a prompt, or miss it this time?</p>
         <ul className="mt-5 grid gap-4 md:grid-cols-3">{scorecard.map(([skill, first, retry]) => (
           <li key={skill} className="rounded-xl border border-border p-4 leading-7">
             <h3 className="font-semibold">{skill}</h3>
@@ -89,6 +89,7 @@ export default function SalesCoachingPage() {
           <p className="mt-2 max-w-2xl leading-7">
             If they decide to run an evaluation, what would a better audit request look like to them? That’s what we’d test. If they buy, I’d bring their answer to customer success so we can ask later, “Did it get better?”
           </p>
+          <Link className={guideLink + " mt-3"} href="/field-notes/discovery-to-evaluation">When does a discovery call earn an evaluation?</Link>
         </details>
       </section>
       <section className="border-b border-border py-8" aria-labelledby="coaching-note">
