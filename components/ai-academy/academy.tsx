@@ -767,24 +767,6 @@ export function Academy({ resources, initialLesson = null }: { resources?: React
               <strong>GitHub</strong> stores canonical skill files and version
               history.
             </p>
-            <div className="mt-5 flex flex-wrap gap-4 text-sm">
-              <a
-                className="text-accent underline"
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://app.notion.com/p/3f3cdefaec758139a149ef6b77d14f03"
-              >
-                AI Command Center (workspace access required) ↗
-              </a>
-              <a
-                className="text-accent underline"
-                target="_blank"
-                rel="noopener noreferrer"
-                href="https://app.notion.com/p/3f3cdefaec758176be84e740fac358f7"
-              >
-                Skills Handbook (workspace access required) ↗
-              </a>
-            </div>
           </div>
         </section>
       )}

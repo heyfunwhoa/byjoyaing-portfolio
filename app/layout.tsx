@@ -89,6 +89,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <p className="text-xs leading-5">
                   Revenue & GTM Leader · Hands-on Operator · 2026
                 </p>
+                <p className="text-xs leading-5">
+                  © 2026 Kristen Aing. All rights reserved.{" "}
+                  <a href="https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/LICENSE" className="underline-offset-4 hover:underline">
+                    License
+                  </a>
+                </p>
               </div>
               <div className="flex flex-col gap-3 sm:items-end">
               <nav

@@ -29,7 +29,7 @@ Visuals support these roles: Home uses the dark editorial hero and approved port
 
 ## 2. Current Home sequence
 
-Revised December 2026 for hiring clarity. See [the professional evidence audit](../audit/professional-evidence-audit-2026-12.md). A reader should know within 30 seconds that Kristen is an experienced enterprise cybersecurity seller who owns complex opportunities herself, coaches sellers and helps build repeatable sales practices without listing role availability.
+Revised December 2026 for hiring clarity. A reader should know within 30 seconds that Kristen is an experienced enterprise cybersecurity seller who owns complex opportunities herself, coaches sellers and helps build repeatable sales practices without listing role availability.
 
 1. **Hero:** eyebrow "Enterprise Cybersecurity Sales & GTM Leadership", canonical headline, philosophy line, a body naming title, tenure and what she does, portrait and caption. Explore Work is the primary action; View Experience is secondary.
 2. **From the field.** Two cards introduce the anonymized manufacturing win and the playbooks field teams used. They open the enterprise and GTM Work stories. Nearby links lead to coaching and the first-hire Field Note.

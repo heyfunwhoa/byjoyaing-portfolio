@@ -207,7 +207,7 @@ Home retains its approved portrait at `/brand/avatar/home-portrait.webp`. About 
 
 - Use `joy.` as a recognizable **personal signature**, paired with readable “Kristen Aing” where identity clarity matters.
 - **Signature mark (December 2026): the joy. sun.** The original open-orbit ring keeps its bronze dot at the opening and gains five short rays that curve as if turning. Geometry lives in `components/mark.tsx` (24px grid, 1.8 stroke, round caps). The ring and the dot never move. In the header only, the rays make one turn on page load (1.4s) and one more on intentional hover or keyboard focus (0.9s); under `prefers-reduced-motion: reduce` the mark is completely still. The rays never spin continuously, so the mark is never mistaken for a loading indicator. The favicon (`app/icon.tsx`) uses the same sun in bronze on ivory.
-- **Project family.** Independent builds can carry their own mark while sharing the bronze dot, the 1.8 stroke and Geist. The project mark is an open rounded tile with the dot in its open corner and a project symbol inside: **stack atlas** (formerly the Security Market Map) uses three stacked lanes, **secret scanning atlas** a keyhole, and **partner atlas** two overlapping circles. See [Atlas family](#atlas-family). Project names are lowercase; “Kristen Aing” stays capitalized in every endorsement (“by Kristen Aing”). Projects keep their own functional palettes; only the bronze dot is shared, except on secret scanning atlas (see [Atlas family](#atlas-family)).
+- **Project family.** Independent builds can carry their own mark while sharing the bronze dot, the 1.8 stroke and Geist. The project mark is an open rounded tile with the dot in its open corner and a project symbol inside: **stack atlas** (formerly the Security Market Map) uses three stacked lanes, **secret scanning atlas** a keyhole, and **partner atlas** two overlapping circles. See [Atlas family](#atlas-family). Project names are lowercase; “Kristen Aing” stays capitalized in every endorsement (“by Kristen Aing”). Projects share kristenaing.com's base colors and add one accent each; see [Atlas family](#atlas-family).
 - The current topographic/engraved portrait is an existing visual exploration, **not a mandatory future brand asset**.
 - Favor original diagrams, product screenshots, source artifacts, systems maps, and intentional editorial compositions over stock photos or fabricated app mockups.
 - Keep shape language simple: measured rounded panels, fine borders, aligned grids and generous whitespace. Avoid decorative clutter, gratuitous shadows and over-animated transitions.
@@ -224,7 +224,18 @@ The atlases are kristenaing.com's project sites: **stack atlas** (`heyfunwhoa/se
 - **Exception, secret scanning atlas:** its dot is midnight ink (the text color), with no bronze anywhere, because bronze sits close to Truffle's Sienna (#7C503A) and this site stays visually independent of Truffle. Owner decision, December 4, 2026 (heyfunwhoa/secret-scanning-atlas#505, closed).
 - **Names:** lowercase in product UI. "Kristen Aing" stays capitalized in every endorsement.
 
-Light bronze is #8a6040 wherever it's used. Dark bronze differs: stack atlas uses `oklch(0.762 0.084 61.8)`, partner atlas uses `oklch(0.804 0.051 66.0)`.
+- **Bronze:** `#8A6040` in light and `#D6B99D` in dark, on every site that uses it. Owner decision, December 12, 2026.
+- **Shared status colors:** status only, always with a text label, never an accent.
+
+  | Token | Light | Dark | Use |
+  | --- | --- | --- | --- |
+  | verified | `#286E50` | `#6CC49A` | Evidence that checks out, matched, accepted. Fill behind it: `#DCEDE4` / `#1D3328` |
+  | signal | `#E8B84A` | `#E8B84A` | Needs review, unknown. A fill with ink `#232936` text, never text on the page |
+  | danger | `#A33A2A` | `#E8806E` | Errors only, never decoration |
+
+  Verified light is `#286E50` (not `#2F7D5B`) so green text on its own fill passes AA. Owner decision, December 12, 2026.
+- **Person and product shapes differ on purpose:** kristenaing.com uses softer corners (6, 12 and 18px) and 600-weight headings; the atlases use 4, 8 and 10px corners and 500-weight headings. Keep the split; it separates the person from the products.
+- **Design-system kits:** each atlas and kristenaing.com has a design-system kit for making decks and designs. This guide wins when they disagree; update the kit after a change here.
 
 ### Icon vocabulary
 

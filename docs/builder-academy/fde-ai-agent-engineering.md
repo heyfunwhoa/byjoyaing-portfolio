@@ -36,8 +36,6 @@ When would it be better to hire a human FDE, use a scripted workflow, or apply a
 
 ## Public reading
 - [Palantir: Forward Deployed Software Engineer role](https://jobs.lever.co/palantir/96a0ce26-cf84-4fa8-934b-acc4363620b2) — human-role example, availability of posting may change.
-- [LimaCharlie: Grid AI FDE](https://docs.limacharlie.io/9-ai-sessions/grid/) — vendor-described product example, not independent validation.
-- [LimaCharlie: AI Sessions architecture](https://docs.limacharlie.io/9-ai-sessions/architecture/) — runtime/credential architecture.
 - [OWASP: LLM Top 10](https://genai.owasp.org/llm-top-10/) — security risks.
 - [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) — evaluation and governance.
 

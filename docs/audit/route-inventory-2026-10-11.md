@@ -53,7 +53,7 @@
 | `/resume` | 404 | `/resume` | noindex | 404 | Intentional. Resume UI removed. |
 | `/prototype` | 200 | `/prototype` | noindex, nofollow | Commercial Leader. Curious Builder. | Contradicts approved positioning. |
 | `/private-work` | 200 | `/private-work` | noindex, nofollow | A deeper look at the work. | Auth behavior not retested. |
-| `/account-signal` | 200 | `/account-signal` | noindex, nofollow | LimaCharlie, from one public documentation page | Research prototype. |
+| `/account-signal` | 200 | `/account-signal` | noindex, nofollow | A sample company page (now synthetic) | Research prototype. |
 | `/work/storytelling-guide` | 200 | same | — | Two kinds of work. Two ways to tell the story. | Indexable and unlisted. |
 | `/builder-academy/identity-journey` | 200 | same | — | Identity is more than a login. | Indexable and unlisted. |
 | `/builder-academy/credential-risk` | 200 | same | — | A leaked secret is the beginning of the investigation. | Indexable and unlisted. |
@@ -149,7 +149,7 @@ Index h1 "Thinking out loud. Building in practice." Two articles are real: enter
 
 1. **Objective.** Start a conversation.
 2. **Audience.** All journeys.
-3. **CTAs.** mailto `kristen.aing@gmail.com`, LinkedIn `/in/kristenaing`, GitHub `heyfunwhoa`, inquiry form.
+3. **CTAs.** a personal email link (since removed), LinkedIn `/in/kristenaing`, GitHub `heyfunwhoa`, inquiry form.
 4. **Hierarchy.** h1 Let's connect. Short paragraph. Link row. Form.
 5. **Content.** Sales-leadership and product-marketing conversations. No phone.
 6. **Components.** Keyline `Mail` and `ArrowUpRight`, `InquiryForm`.

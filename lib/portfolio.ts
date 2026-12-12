@@ -804,7 +804,7 @@ export const projects: Project[] = [
         "Competitive knowledge becomes stale quickly and is difficult to operationalize.",
       why: "Deals and product decisions need a living view of where we win, where we do not, and what changed.",
       without:
-        "Objection handling lives in Slack. Every deal reinvented the brief.",
+        "Without a shared brief, objection handling gets scattered across chat threads and each deal starts from scratch.",
     },
     users: {
       primary: "AEs and SAs in live cycles",
