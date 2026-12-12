@@ -20,6 +20,7 @@ const reconciledDocs = [
   "docs/builder-academy/systems-design-tradeoffs.md",
   "docs/builder-academy/infrastructure-as-code-plan-review.md",
   "docs/builder-academy/kubernetes-platform-engineering.md",
+  "docs/builder-academy/gke-terraform-sensor-rollout.md",
   "docs/builder-academy/observability-reliability-incidents.md",
   "docs/builder-academy/background-job-recovery.md",
 ];
@@ -43,8 +44,8 @@ function headingSlugs(markdown: string) {
 }
 
 test("reconciliation keeps the registered nine-path catalog and recovery disclaimer", () => {
-  assert.equal(lessons.length, 39);
-  assert.equal(new Set(lessons.map((lesson) => lesson.slug)).size, 39);
+  assert.equal(lessons.length, 40);
+  assert.equal(new Set(lessons.map((lesson) => lesson.slug)).size, 40);
   assert.equal(learningPaths.length, 9);
   assert.deepEqual(
     learningPaths.map((path) => path.id),

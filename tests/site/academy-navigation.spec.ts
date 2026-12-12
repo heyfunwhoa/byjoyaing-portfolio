@@ -38,7 +38,7 @@ test("lesson search preserves the open lesson and supports empty-result recovery
     .press("Enter");
   await expect(library.getByRole("searchbox")).toBeFocused();
   await expect(library.getByRole("status")).toHaveText(
-    "39 lessons in 8 topics",
+    "40 lessons in 8 topics",
   );
   await expect(heading).toHaveText("What happens when a background job fails?");
   await expect(
