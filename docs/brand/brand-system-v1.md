@@ -38,13 +38,13 @@ Use a **branded-house** relationship:
 
 - `joy. / Portfolio`
 - `joy. / Builder Academy`
-- `joy. / Security Market Map`
+- `joy. / stack atlas` (repo: security-market-map)
 - `joy. / Account Signal Engine`
 - `joy. / GTM Revenue OS`
-- `joy. / Secret Scanning Atlas`
-- `joy. / Partner Workspace`
+- `joy. / secret scanning atlas`
+- `joy. / partner atlas` (repo: channel-territory-mapping)
 
-The parent identity supplies recognizable DNA. Each product may retain a domain-specific visual accent when it improves comprehension.
+The parent identity supplies recognizable DNA. The atlases share kristenaing.com's base colors and carry one accent each; see [Atlas family](brand-guidelines.md#atlas-family).
 
 ## 2. Shared visual grammar
 
@@ -64,30 +64,18 @@ Rules:
 - Geometry supports meaning; it never substitutes for labels or evidence.
 - Favor thin rules, restrained nodes, asymmetric editorial composition and generous negative space.
 - Avoid literal planets, star fields, sci-fi interfaces, decorative network clutter, stock SaaS diagrams and gratuitous 3D.
-- Copper is an accent, not a canvas.
+- Bronze is an accent, not a canvas.
 - A product may alter composition or a secondary accent, but shared motifs should remain recognizable.
 
 ## 3. Foundation palette
 
-The portfolio tokens remain canonical brand colors:
+The color tokens live in one place: the **Colors** table in the canonical [brand guidelines](brand-guidelines.md#colors), with the atlas rules in [Atlas family](brand-guidelines.md#atlas-family). `app/globals.css` is what ships. This file no longer keeps its own copy, because the copy here had drifted (older charcoal, copper and sage values).
 
-| Role | Value |
-| --- | --- |
-| Warm ivory | `#F3EFE6` |
-| Charcoal | `#1B211D` |
-| Muted charcoal | `#4A504B` |
-| Copper | `#8A4B2A` |
-| Card ivory | `#FBF8F2` |
-| Border | `#CFC3B3` |
-| Sage surface | `#DDE3D7` |
-| Mist surface | `#DCE6ED` |
-| Clay surface | `#EAD5C7` |
+Product-specific colors beyond the shared base and the one accent are allowed when:
 
-Products do **not** need to copy the palette literally. Product-specific colors are allowed when:
-
-1. they serve a domain or data meaning;
+1. they serve a domain or data meaning (for example, chart series);
 2. they meet contrast requirements;
-3. they do not redefine the parent brand;
+3. they do not redefine the parent brand or borrow another atlas's accent;
 4. their local tokens remain documented in the product repo.
 
 Do not add another parent-brand color without an explicit brand-guide change.
@@ -234,13 +222,13 @@ Reference: [visx gallery](https://visx.airbnb.tech/gallery), with upstream [exam
 | --- | --- | --- | --- |
 | Which category has more? | Horizontal bars with exact values | Portfolio feedback examples; Atlas counts | Counts are not business impact or detection effectiveness. Keep synthetic labels visible. |
 | What makes up the total? | Stacked bars | Revenue OS modeled ARR components | Only additive values with the same unit; show losses separately or in a properly signed bridge. Never stack ending balances across time. |
-| Where is evidence missing? | Labeled coverage matrix inspired by heatmaps | Atlas capabilities; Market Map comparisons | Evidence states are categorical. Unknown, not evaluated, unsupported and conflict are distinct; no invented numeric score. |
+| Where is evidence missing? | Labeled coverage matrix inspired by heatmaps | Atlas capabilities; stack atlas comparisons | Evidence states are categorical. Unknown, not evaluated, unsupported and conflict are distinct; no invented numeric score. |
 | What changed, and when? | Line chart or dated event timeline | Account Signal history; Revenue OS monthly scenarios | Timestamps, units and aggregation are explicit. No observation means a gap; a collection spike does not establish buying intent. |
-| How do categories relate? | Tree with a readable outline | Market Map hierarchy; a relevant portfolio explanation | Use only for parent-child relationships. Show overlapping categories as separate cross-links. Node size does not imply importance. |
+| How do categories relate? | Tree with a readable outline | stack atlas hierarchy; a relevant portfolio explanation | Use only for parent-child relationships. Show overlapping categories as separate cross-links. Node size does not imply importance. |
 
 Compose each figure as **question → plain-language takeaway → visual → exact values and source → optional detail**. A takeaway must be computed from the same data as the marks or explicitly editorial, never a fabricated conclusion.
 
-For the portfolio, keep ivory surfaces, charcoal labels and restrained copper selection emphasis, with existing Geist typography. Sage, mist and clay remain supporting surfaces, not automatic severity or confidence codes. Other apps retain their own documented tokens. Direct labels, symbols or patterns supplement color. Keep the orbit as editorial geometry; do not turn it into a skills radar.
+For the portfolio, keep ivory surfaces, midnight ink labels and restrained bronze selection emphasis, with existing Geist typography. Quiet, mist and clay remain supporting surfaces, not automatic severity or confidence codes. Other apps retain their own documented tokens. Direct labels, symbols or patterns supplement color. Keep the orbit as editorial geometry; do not turn it into a skills radar.
 
 On phones, wrap labels and use compact bars, an outline or a contained semantic table. At tablet and desktop widths, add plotting space rather than shrink text. Preserve exact-value access at every width. Hover is supplemental; required details need focus/tap controls or persistent text. Reduced motion must preserve the complete result without animation. Do not add drag-only brush/zoom, scroll interception or continuous movement.
 
@@ -315,7 +303,7 @@ AI image generation is an exploration tool, not the source of truth.
 
 ### Base direction
 
-> Modern editorial vector composition for the joy. personal brand. Warm ivory background, charcoal structure, restrained copper accent, optional sage/mist/clay supporting surfaces. Abstract connected geometry using nodes, thin paths, modules and generous negative space. Sophisticated, human, curious and systems-minded. No people unless explicitly requested. No text inside the image. No generic SaaS dashboard, stock business icon collage, 3D corporate render, sci-fi aesthetic, neon, giant lightbulb, globe, mountain, or decorative bar chart. Create one clear visual metaphor only.
+> Modern editorial vector composition for the joy. personal brand. Warm ivory background (#F3EFE6), midnight ink structure (#232936), restrained antique bronze accent (#8A6040), optional mist/clay/dusk supporting surfaces. Abstract connected geometry using nodes, thin paths, modules and generous negative space. Sophisticated, human, curious and systems-minded. No people unless explicitly requested. No text inside the image. No generic SaaS dashboard, stock business icon collage, 3D corporate render, sci-fi aesthetic, neon, giant lightbulb, globe, mountain, or decorative bar chart. Create one clear visual metaphor only.
 
 ### Variation prompts
 
