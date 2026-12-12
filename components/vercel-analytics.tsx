@@ -2,11 +2,12 @@
 
 import { track } from "@vercel/analytics";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { isReviewedPublicPage } from "@/lib/analytics-routes";
 import { observePageEngagement } from "@/lib/page-engagement";
-import { filterVercelEvent, isOptedOut, isWorkProject } from "@/lib/vercel-analytics";
+import { filterSpeedInsightsEvent, filterVercelEvent, isOptedOut, isWorkProject } from "@/lib/vercel-analytics";
 
 export function VercelAnalytics() {
   const pathname = usePathname();
@@ -41,5 +42,10 @@ export function VercelAnalytics() {
     };
   }, [pathname]);
 
-  return <Analytics beforeSend={(event) => filterVercelEvent(event)} />;
+  return (
+    <>
+      <Analytics beforeSend={(event) => filterVercelEvent(event)} />
+      <SpeedInsights beforeSend={(event) => filterSpeedInsightsEvent(event)} />
+    </>
+  );
 }

@@ -1,4 +1,7 @@
 import type { BeforeSendEvent } from "@vercel/analytics/next";
+import type { BeforeSendMiddleware } from "@vercel/speed-insights";
+
+type SpeedInsightsEvent = Parameters<BeforeSendMiddleware>[0];
 import { kindBySlug } from "./portfolio-kind.ts";
 import { isReviewedPublicPage } from "./analytics-routes.ts";
 
@@ -67,6 +70,20 @@ export function filterVercelEvent(
     }
     if (name !== "page_visible_30s" && name !== "page_visible_60s") return null;
     return { type: "event", url: cleanUrl, payload: { name, data: { page: url.pathname } } };
+  } catch {
+    return null;
+  }
+}
+
+/** Page speed (Core Web Vitals) follows the same rules as page views: reviewed public pages only, no query or hash, and the opt-out applies. */
+export function filterSpeedInsightsEvent(
+  event: SpeedInsightsEvent,
+  storage = browserStorage(),
+): SpeedInsightsEvent | null {
+  try {
+    const url = new URL(event.url);
+    if (isOptedOut(url, storage) || !isReviewedPublicPage(url)) return null;
+    return { ...event, url: url.origin + url.pathname };
   } catch {
     return null;
   }

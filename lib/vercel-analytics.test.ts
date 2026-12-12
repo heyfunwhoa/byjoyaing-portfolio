@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { filterVercelEvent } from "./vercel-analytics.ts";
+import { filterSpeedInsightsEvent, filterVercelEvent } from "./vercel-analytics.ts";
 
 test("vercel pageviews keep reviewed routes and strip queries and hashes", () => {
   const result = filterVercelEvent({
@@ -188,4 +188,14 @@ test("project opens retain only a reviewed Work selection on the public Work pag
   const storage = memoryStorage();
   storage.setItem("analytics-opt-out", "1");
   assert.equal(filterVercelEvent(event("enterprise-sales"), storage), null);
+});
+
+test("speed insights keep reviewed routes, strip queries and respect the opt-out", () => {
+  assert.deepEqual(
+    filterSpeedInsightsEvent({ type: "vital", url: "https://www.kristenaing.com/work?token=secret#x", route: "/work" }),
+    { type: "vital", url: "https://www.kristenaing.com/work", route: "/work" },
+  );
+  assert.equal(filterSpeedInsightsEvent({ type: "vital", url: "https://www.kristenaing.com/design-lab" }), null);
+  const optedOut = { getItem: () => "1", setItem: () => {}, removeItem: () => {} };
+  assert.equal(filterSpeedInsightsEvent({ type: "vital", url: "https://www.kristenaing.com/work" }, optedOut), null);
 });
