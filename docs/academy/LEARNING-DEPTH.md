@@ -27,7 +27,7 @@ Use Learn → Demonstration → Guided practice → Independent practice → Fee
 ### 1. AI, models and assistants
 - Explain algorithm vs ML model vs LLM vs product UI vs tool vs workflow vs agent with a single labeled architecture diagram.
 - Distinguish pretraining, inference, retrieval and tool calls.
-- Example: answering from general training vs retrieving a dated LimaCharlie page.
+- Example: answering from general training vs retrieving a dated vendor documentation page.
 - Misconceptions: app equals model; search results equal truth.
 - Assessment: classify six scenario cards; choose which needs fresh retrieval.
 

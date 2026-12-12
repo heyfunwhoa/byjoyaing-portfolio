@@ -1,0 +1,30 @@
+Copyright (c) 2026 Kristen Aing. All rights reserved.
+
+This repository is public so that the work behind kristenaing.com can be reviewed.
+Being able to read it does not grant a license to reuse it.
+
+1. Site content
+   The writing, case studies, Field Notes, playbooks, lessons, brand assets (including the
+   "joy." mark), illustrations, photographs and other media in this repository and on
+   kristenaing.com are the work of Kristen Aing. No permission is granted to copy,
+   republish, adapt, sell or use them to train machine-learning models, except as allowed
+   by law (for example, brief quotation with attribution).
+
+2. Source code
+   No license is granted to reuse the source code. You may view it and, as GitHub's Terms
+   of Service allow, fork it on GitHub. For any other use, ask first through
+   https://www.kristenaing.com/contact.
+
+3. Third-party material
+   Third-party packages, fonts, logos, trademarks and data keep their own licenses and
+   owners. They are not covered by this notice. Examples:
+   - Map geometry in lib/atlas-world.ts, lib/atlas-europe.ts and public/atlas/ is derived
+     from Natural Earth (public domain) via world-atlas (ISC).
+   - Third-party notices for the gameful components are in
+     docs/design/gameful-third-party-notices.txt.
+   - Company names and logos belong to their owners and are used only to identify
+     employers, tools and sources.
+
+THE MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. Builder Academy lessons and
+Field Notes are learning material and methodology, not legal, security or professional
+advice.

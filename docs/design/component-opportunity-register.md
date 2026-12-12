@@ -42,7 +42,7 @@ GitHub inventory returned 14 repositories. Eleven are considered for public-safe
 | attio-setup | Potential setup checklist and import-validation guidance | Repository found, README unavailable (404). Confirm purpose, files and stack before implementation. No CRM mutation or invented existing UI. |
 | dailysecrets | Potential editorial source/review cards | Repository found, README unavailable (404). Fit is provisional; inspect requirements before choosing components. No content automation or publication implied. |
 
-**Retained boundaries (remaining three repositories):** GTPS Rentals stays parked; the TruffleHog fork stays excluded by owner direction; the private personal repository stays restricted, with its records and implementation details outside this public portfolio. No source or personal data was read or copied from that restricted repository. The Interview dashboard catalog filter is a use-case destination, not a separate verified repository.
+**Retained boundaries (remaining repositories):** one unrelated personal repository stays out of scope; the TruffleHog fork stays excluded by owner direction; the private personal repository stays restricted, with its records and implementation details outside this public portfolio. No source or personal data was read or copied from that restricted repository. The Interview dashboard catalog filter is a use-case destination, not a separate verified repository.
 
 ## Useful order
 

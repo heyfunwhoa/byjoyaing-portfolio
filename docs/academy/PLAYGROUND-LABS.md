@@ -38,7 +38,7 @@ Goal: experience how AI methods work with **safe simulations** before needing ac
 **Scenario:** Fixture URL → canonical source → capture version → dedup/hash → quotation → claim → human review → brief.
 **Input:** choose fixture variation: original, identical, changed, contradictory, injection text.
 **Output:** visual state changes and why records were created/reused/flagged.
-**Important:** Demonstration only; production stores real immutable versions and authentic provenance. Never present fixture quotations as fresh LimaCharlie statements.
+**Important:** Demonstration only; production stores real immutable versions and authentic provenance. Never present fixture quotations as fresh statements from a real company.
 
 ## Lab F — API / Git / CI Lab (existing Builder Academy effort)
 **Level:** Beginner to intermediate.

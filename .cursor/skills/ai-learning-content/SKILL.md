@@ -26,5 +26,6 @@ When adding or improving academy lessons, GTM workflows, model-selection guidanc
 - One canonical source per skill; Notion links to GitHub rather than duplicating instructions.
 
 ## Notion references
-- Command Center: https://app.notion.com/p/3f3cdefaec758139a149ef6b77d14f03
-- Prompting Handbook: https://app.notion.com/p/3f3cdefaec758176be84e740fac358f7
+Private pages; search the owner's Notion workspace by title (links are kept out of this public repo):
+- AI Command Center
+- Prompting Handbook
