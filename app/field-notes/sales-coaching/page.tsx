@@ -29,7 +29,7 @@ export default function SalesCoachingPage() {
         <p className="editorial-eyebrow mt-5 text-accent">Fictional discovery exercise</p>
         <h1 className="editorial-title mt-2">Coach the discovery decision</h1>
         <p className="editorial-intro mt-4 text-muted">
-          Maya, an audit analyst, keeps evidence in three places. Eli wants to book a demo. What has Maya said that earns another meeting?
+          Maya, an audit analyst at Juniper Ferry, keeps evidence in three places. Eli wants to book a demo. What has Maya said that earns another meeting?
         </p>
         <div className="mt-3 flex flex-wrap gap-x-6">
           <a className={guideLink} href={notebook + "#example"}>Read Maya and Eli’s call</a>
