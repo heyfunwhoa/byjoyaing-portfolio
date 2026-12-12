@@ -19,7 +19,6 @@ This folder records findings. It does not replace the canonical brand guide, ADR
 | Brand and standards source register | [source-of-truth-register.md](source-of-truth-register.md) |
 | Full route inventory | [route-inventory-2026-10-11.md](route-inventory-2026-10-11.md) |
 | Page-by-page UX/UI audit | [page-ux-audit.md](page-ux-audit.md) |
-| Content and positioning audit | [content-positioning-audit.md](content-positioning-audit.md) |
 | SEO and performance audit | [seo-performance-security-audit.md](seo-performance-security-audit.md) |
 | Accessibility audit | [accessibility-audit.md](accessibility-audit.md) |
 | Component and design-system inventory | [component-and-design-system.md](component-and-design-system.md) |
@@ -29,8 +28,6 @@ This folder records findings. It does not replace the canonical brand guide, ADR
 | Implementation roadmap | [implementation-roadmap.md](implementation-roadmap.md) |
 | Validation and acceptance checklist | [validation-checklist.md](validation-checklist.md) |
 | How product and engineering execute the top 10 | [execution-playbook.md](execution-playbook.md) |
-| Professional evidence audit for Strategic AE, Founding AE and Head of Sales (2026-12-01) | [professional-evidence-audit-2026-12.md](professional-evidence-audit-2026-12.md) |
-| Hiring-readiness and regression audit before production (2026-12-01) | [hiring-readiness-audit-2026-12.md](hiring-readiness-audit-2026-12.md) |
 
 ## Inspection limits
 
@@ -40,3 +37,5 @@ This folder records findings. It does not replace the canonical brand guide, ADR
 - GitHub access in this environment is the `cursor` integration. Private repositories return HTTP 404. That is not proof they are absent.
 - `heyfunwhoa/technical-docs-platform` and `heyfunwhoa/joy-index` were not readable. Local standards remain authoritative per [ADR 0002](../decisions/0002-planning-and-publication-boundaries.md).
 - Screenshots were not captured.
+
+Candidacy assessments, positioning audits and job-search planning are kept in the owner's private notes, not in this public repository.

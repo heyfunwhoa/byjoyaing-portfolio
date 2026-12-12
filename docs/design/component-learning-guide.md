@@ -6,7 +6,7 @@ The portfolio Design Lab is the canonical visual explorer. Its curated list rema
 
 Technical Docs Platform owns cross-repository UI adoption guidance. Builder Academy owns learning paths and learner review. It may cite these lessons later. It does not get a second foundations curriculum, and it is not added to `componentApps` by this pass.
 
-Tracked as [KRU-275](https://linear.app/krusty/issue/KRU-275/design-lab-teach-visual-foundations-in-the-component-explorer) on draft PR #293. [KRU-235](https://linear.app/krusty/issue/KRU-235) remains the separate pattern-library effort.
+Tracked as KRU-275 on draft PR #293. KRU-235 remains the separate pattern-library effort.
 
 ## What a lesson contains
 

@@ -2,7 +2,7 @@
 
 Builder Academy · Beginner → Intermediate · 35 minutes · Draft for review · Sources checked 2026-10-17
 
-Related learning owner: [KRU-121](https://linear.app/krusty/issue/KRU-121/academy-lesson-rss-polling-deduplication-and-infrastructure-costs). This extends its existing RSS infrastructure scope rather than creating another curriculum. This companion is not automatically a published Academy card.
+Related learning owner: KRU-121. This extends its existing RSS infrastructure scope rather than creating another curriculum. This companion is not automatically a published Academy card.
 
 ## Learning outcomes
 1. Explain a relational database, table, row, schema, foreign key, unique constraint, and transaction in plain language.

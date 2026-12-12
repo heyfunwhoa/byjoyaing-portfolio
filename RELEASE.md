@@ -1,6 +1,6 @@
 # Release workflow: byjoyaing-portfolio
 
-Owner: repository maintainer. Tracking: [KRU-186](https://linear.app/krusty/issue/KRU-186).
+Owner: repository maintainer. Tracking: KRU-186.
 Shared policy: [Merge and deployment framework](https://github.com/heyfunwhoa/technical-docs-platform/blob/main/engineering/merge-deployment-framework.md) (proposed until its PR is merged). Local privacy and product rules remain authoritative.
 
 ## Deployment mode
