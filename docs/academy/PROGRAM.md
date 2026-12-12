@@ -3,7 +3,7 @@
 **Status:** proposed curriculum and product architecture (not an assertion that labs are implemented).
 **Last reviewed:** 2026-11-04 for repository and PR status. The wider vision remains proposed; external product claims were not comprehensively reverified.
 **Canonical implementation:** `/builder-academy` in this repository. Preserve the existing catalog and Version Control Playground; do not create a competing app/repo. The seven-lesson MVP below is historical context, not the current catalog count.
-**Other references:** [AI Command Center](https://app.notion.com/p/3f3cdefaec758139a149ef6b77d14f03), [existing academy MVP](../ai-academy.md).
+**Other references:** the private AI Command Center in Notion, [existing academy MVP](../ai-academy.md).
 
 ## Revenue enablement extension — 2026-10-13
 
@@ -15,7 +15,7 @@ Use the [curriculum audit](CURRICULUM-AUDIT.md) for the lesson/route inventory, 
 
 ## Current integration and execution scope (2026-11-04)
 
-This section supersedes earlier blanket implementation holds only for the bounded work below. It does not authorize every proposed phase in this document. [Linear project P-KRU-11](https://linear.app/krusty/project/builder-academy-lesson-experience-and-ui-3919add2048a) tracks execution; repository files own versioned implementation and instructional specifications. Notion remains the product strategy/requirements reference; no private content is copied here. Overlap and proposed merge order: [INTEGRATION-233-236-237.md](INTEGRATION-233-236-237.md).
+This section supersedes earlier blanket implementation holds only for the bounded work below. It does not authorize every proposed phase in this document. Linear project P-KRU-11 tracks execution; repository files own versioned implementation and instructional specifications. Notion remains the product strategy/requirements reference; no private content is copied here. Overlap and proposed merge order: [INTEGRATION-233-236-237.md](INTEGRATION-233-236-237.md).
 
 1. **KRU-174 / merged PR #238:** the nine paths, inventory and written recovery exercise are on `main`. Open [PR #233](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/233) is the older overlapping branch and currently conflicts with `main`. Do not merge it. Owner disposition is still required before anyone closes it. Passing registry tests are not a production-deployment claim.
 2. **KRU-176:** the runnable comparison is complete. Decision: adapt the existing Academy components and defer Fumadocs. Evidence is in [FRONTEND-PILOT.md](FRONTEND-PILOT.md).
@@ -116,7 +116,7 @@ These links reuse the existing delivery lesson. They do not add catalog IDs, rou
 - The data-architecture crosswalk and membership-registry pilot stay on [PR #283](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/283). They are not copied here.
 - The executable alert-handoff capstone is the [local practice app](../../examples/academy/alert-handoff/README.md), copied from [PR #278](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/278) at `3ce637e0abd6cd9454202bfddc934fcf7e022a51`. It is not a registered lesson. That pull request remains the earlier stacked draft.
 
-**Delivery boundary:** [KRU-239](https://linear.app/krusty/issue/KRU-239) tracks this reconciliation. Content written in Git, reviewed, merged, shown in the Academy UI, and accepted by a learner are separate states. None of the new Markdown companions is a published Academy card.
+**Delivery boundary:** KRU-239 tracks this reconciliation. Content written in Git, reviewed, merged, shown in the Academy UI, and accepted by a learner are separate states. None of the new Markdown companions is a published Academy card.
 
 ## Roadmap / release gates
 **P0 Content**: audit existing seven lessons for accuracy and accessibility; add cross-links to Builder Academy; implement three deterministic practice labs with clear answer rubrics; add explicit provenance and reviewed dates.

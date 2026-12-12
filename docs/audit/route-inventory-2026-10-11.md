@@ -149,7 +149,7 @@ Index h1 "Thinking out loud. Building in practice." Two articles are real: enter
 
 1. **Objective.** Start a conversation.
 2. **Audience.** All journeys.
-3. **CTAs.** mailto `kristen.aing@gmail.com`, LinkedIn `/in/kristenaing`, GitHub `heyfunwhoa`, inquiry form.
+3. **CTAs.** a personal email link (since removed), LinkedIn `/in/kristenaing`, GitHub `heyfunwhoa`, inquiry form.
 4. **Hierarchy.** h1 Let's connect. Short paragraph. Link row. Form.
 5. **Content.** Sales-leadership and product-marketing conversations. No phone.
 6. **Components.** Keyline `Mail` and `ArrowUpRight`, `InquiryForm`.

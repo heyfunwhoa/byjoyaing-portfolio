@@ -4,7 +4,7 @@ Beginner to intermediate · about 35 minutes · Builder track · Sources checked
 
 This is the canonical CMS Fundamentals lesson. Chapters 1 and 2 orient a beginner. Chapters 3 through 6 ask for intermediate judgment. Complete [Frontend building blocks](frontend-building-blocks.md) first.
 
-**Status of this portfolio.** A local Keystatic editor can change the public `verification`, `reading-code-and-yaml`, and `mcp-vs-rest-api` lessons, plus the About page, Home cover, and Work narrative sentences, when a developer opts in on loopback. The lesson pilot is [KRU-75](https://linear.app/krusty/issue/KRU-75). The two later lessons are [KRU-77](https://linear.app/krusty/issue/KRU-77). The page records are the [editorial foundation](../content/editorial-foundation.md). Hosted GitHub editing is not configured. Production `/keystatic` stays off. This lesson does not install a CMS. Interactive checks and learner progress stay in application code.
+**Status of this portfolio.** A local Keystatic editor can change the public `verification`, `reading-code-and-yaml`, and `mcp-vs-rest-api` lessons, plus the About page, Home cover, and Work narrative sentences, when a developer opts in on loopback. The lesson pilot is KRU-75. The two later lessons are KRU-77. The page records are the [editorial foundation](../content/editorial-foundation.md). Hosted GitHub editing is not configured. Production `/keystatic` stays off. This lesson does not install a CMS. Interactive checks and learner progress stay in application code.
 
 Portfolio-specific adoption choices for other repositories belong in the content model, not in a second curriculum. This guide teaches the concepts. It does not authorize a migration.
 

@@ -1,6 +1,6 @@
 # Design Lab integration and adoption sequence
 
-**Review date:** 2026-11-07. **Status:** file-level overlap assessment, not a merge authorization. **Owner:** Portfolio Brand/Editorial. Issues: [KRU-150](https://linear.app/krusty/issue/KRU-150), [KRU-219](https://linear.app/krusty/issue/KRU-219), [KRU-225](https://linear.app/krusty/issue/KRU-225) and [KRU-231](https://linear.app/krusty/issue/KRU-231).
+**Review date:** 2026-11-07. **Status:** file-level overlap assessment, not a merge authorization. **Owner:** Portfolio Brand/Editorial. Issues: KRU-150, KRU-219, KRU-225 and KRU-231.
 
 ## Audited pull requests
 
@@ -34,7 +34,7 @@ Use **reuse local → adapt source → candidate pilot → defer**. For each des
 
 - Data tables: first use semantic HTML with stable IDs, labeled sort/filter, mobile summary and synthetic states. Introduce TanStack Table **only** if interaction complexity warrants it.
 - Charts: reuse #263's local zero-dependency baselines first. Confirm numeric units, denominator, source/as-of and table equivalent. Add Recharts for genuine interaction needs, not cosmetic dashboards.
-- Navigation and qualification: finish GTM OS [KRU-193](https://linear.app/krusty/issue/KRU-193) merge/release queue before restyling tabs. Tie discovery/POC presentation to [KRU-223](https://linear.app/krusty/issue/KRU-223).
+- Navigation and qualification: finish GTM OS KRU-193 merge/release queue before restyling tabs. Tie discovery/POC presentation to KRU-223.
 - Motion: reuse vetted CSS and existing application interactions, honoring `prefers-reduced-motion`; no autoplay effects in dense deal data.
 
 ## Stop gates

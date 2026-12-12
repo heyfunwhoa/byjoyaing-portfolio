@@ -133,7 +133,7 @@ A detection alert does not establish that access was prevented. A passing synthe
 | Technical Docs Platform | Canonical controls, execution contract and acceptance evidence | Link existing control identifiers and exact revisions; record exceptions and approval; do not create a competing framework |
 | Builder Academy / Portfolio | Safe teaching fixtures, dependency integrity and accessible release review | Offline lab with explicit simulated outcomes; exact-head tests and keyboard review; deployment protection checked where relevant |
 
-These are proposed transfer targets, not a portfolio-wide audit. Track implementation in the owning project and reuse existing [security readiness gate KRU-137](https://linear.app/krusty/issue/KRU-137), [evaluation baseline KRU-139](https://linear.app/krusty/issue/KRU-139), [curriculum reconciliation KRU-239](https://linear.app/krusty/issue/KRU-239) and [integrated pilot KRU-365](https://linear.app/krusty/issue/KRU-365). Do not mark any gate complete merely because a lesson was studied.
+These are proposed transfer targets, not a portfolio-wide audit. Track implementation in the owning project and reuse existing security readiness gate KRU-137, evaluation baseline KRU-139, curriculum reconciliation KRU-239 and integrated pilot KRU-365. Do not mark any gate complete merely because a lesson was studied.
 
 ### Independent transfer exercise
 

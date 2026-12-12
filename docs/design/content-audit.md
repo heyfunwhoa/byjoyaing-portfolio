@@ -39,7 +39,7 @@ Severity is editorial, not a bug score. P0 means a hiring reader can take the wr
 
 | Item | What the page can actually say | Limit | Severity |
 | --- | --- | --- | --- |
-| Enablement story | Coaching, shared resources, two SDRs into closing roles, seven GTM hires onboarded, as already written in `publicStories` and `roles` | The story asks for review before more detail. Do not add the 3/2/2 split or quota math. | P0 to protect. The existing sentences may stay. |
+| Enablement story | Coaching, shared resources, two SDRs into closing roles, seven GTM hires onboarded, as already written in `publicStories` and `roles` | The story asks for review before more detail. Do not add unpublished team or quota detail. | P0 to protect. The existing sentences may stay. |
 | Enterprise deal guide | Labeled illustrative | Not a customer record and not a Work case study | P0 if the label is dropped |
 | Multithreading guide | Labeled synthetic / interactive | Not a live stakeholder system | P0 if presented as a deployment |
 | Secret Scanning Atlas | A reviewed static comparison | Not a parser, database, or refresh job | P0 if the page gains pipeline language |
