@@ -32,7 +32,7 @@ export default function Home() {
         <div className="min-w-0">
           <p className="editorial-eyebrow text-surface-dark-accent">{homePage.eyebrow}</p>
           <h1 id="home-title" className="editorial-title mt-5 max-w-[15ch]">
-            {homePage.headline}
+            {homePage.headline}{" "}
             <span className="mt-2 block italic text-surface-dark-accent">{homePage.headlineAccent}</span>
           </h1>
           <p className="mt-5 max-w-[38rem] text-base font-medium leading-7 sm:text-lg sm:leading-8">
