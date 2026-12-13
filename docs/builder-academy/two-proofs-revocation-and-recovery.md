@@ -6,7 +6,7 @@
 >
 > - **Format:** a short lesson, a written evidence-classification exercise, an explanation check and a transfer task. Part 1 is for learners. The answers are in Part 2, so you can test yourself first. Estimated time: 15 minutes, an author estimate, not measured learner timing.
 > - **Prerequisites:** [Why secrets, non-human identities, and IAM belong together](secrets-non-human-identity.md). Pairs with the Remediate stage of the existing Credential-to-Identity Risk Explorer ([source](../../app/builder-academy/credential-risk/page.tsx), live at `/builder-academy/credential-risk`).
-> - **Output of:** editorial record `EDIT-CREDENTIAL-001`, kept privately in GTM Revenue OS with the claim ledger and review gates. This lesson is one educational output of that record, not a second research record. It uses claims C3, C4 and C9 from the record, plus the record's editorial interpretations C5 and C8, labelled as such.
+> - **Output of:** editorial record `EDIT-CREDENTIAL-001`, kept privately in GTM Revenue OS with the claim ledger and review gates. This lesson is one educational output of that record, not a second research record. It uses claims C1, C3, C4 and C9 from the record, plus the record's editorial interpretations C5 and C8, labelled as such.
 > - **Related outputs of the same record:** the draft Field Note "Finding a secret is not the same as containing it" ([PR #494](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/494)) and a private seller adaptation. Each has its own review gate.
 
 # Part 1: Learn and try
@@ -29,6 +29,8 @@ A **credential** (a password, API key or token) lets a piece of software prove w
 - **Consumers:** the programs that use the credential, often several, each with an owner.
 
 One team can hold all three roles, or they can be split across teams. What matters is knowing who holds each one.
+
+A leak usually comes to light through a scanner. **A detection alert indicates a possible credential exposure. It does not, on its own, establish whether the match is a genuine credential or whether it remains valid.** Someone has to confirm both before the rest of this lesson applies.
 
 When a credential leaks, three different things can happen, and teams often blur them too:
 
@@ -66,7 +68,14 @@ The sources are linked in Part 3. This lesson paraphrases them and does not repr
 
 **Label: fictional case facts.** No real company, credential format or product. Never practise with a live credential.
 
-At 09:10 on Tuesday, a secrets scanner flags an API key for a fictional internal reporting service in a public CI log. The key is used by three consumers:
+**What the scanner detection establishes.** At 09:10 on Tuesday, a secrets scanner raises an alert: a string in a public CI log matches the pattern of an API key for a fictional internal reporting service. On its own, that alert establishes only a possible exposure. It does not show that the string is the genuine key, or that the key still works.
+
+**Case facts given for this exercise.** The following facts are part of the fictional scenario. You do not have to establish them. In a real incident, someone would have to confirm them first.
+
+- The matched string is the genuine production key for the reporting service.
+- The key was still valid when the alert was raised.
+
+The key is used by three consumers:
 
 - the **nightly export job**, which runs at 02:00 every night;
 - the **dashboard service**, which calls the reporting service whenever someone opens a dashboard;
@@ -188,7 +197,7 @@ A liveness or validity check, where the scanner is authorized to run one, shows 
 
 The published OWASP and SPIFFE pages could not be opened from the authoring environment, so the GitHub source files at the commits above were read instead.
 
-**Labels used:** verified source principle (C3, C4, C9); editorial interpretation (C5, C8); general caution about credential types and platforms, not a claim about any product; fictional case fact (scenario, exercise and transfer task).
+**Labels used:** verified source principle (C3, C4, C9); what a detection alert does and does not establish (C1); editorial interpretation (C5, C8); general caution about credential types and platforms, not a claim about any product; fictional case fact (scenario, exercise and transfer task).
 
 **Limitations:** the scenario is fictional; no vendor or product was evaluated; this is not incident-response guidance for a real system, not a full incident-closure checklist, and not a compliance determination.
 
@@ -196,8 +205,8 @@ The published OWASP and SPIFFE pages could not be opened from the authoring envi
 
 | Field | Value |
 | --- | --- |
-| Lesson revision | 2 (draft) |
-| Derived from | `EDIT-CREDENTIAL-001`, claims C3, C4, C9 and interpretations C5, C8, as of 2026-12-13 |
+| Lesson revision | 3 (draft) |
+| Derived from | `EDIT-CREDENTIAL-001`, claims C1, C3, C4, C9 and interpretations C5, C8, as of 2026-12-13 |
 | Author | Prepared by an agent session on 2026-12-13 for Kristen |
 | Reviewer | Kristen. C5 and C8 approved as labeled editorial interpretation on 2026-12-13; lesson content review pending |
 | Lesson gate | Not started: owner content review, accessibility review, one learner test |
@@ -205,6 +214,7 @@ The published OWASP and SPIFFE pages could not be opened from the authoring envi
 
 **Revision notes**
 
+- **Revision 3, 2026-12-13 (draft):** described a detection alert as a possible exposure, using Kristen's wording for record claim C1. In the scenario, separated what the scanner detection establishes from the fictional case facts given for the exercise (the match is the genuine key and was still valid). The exercise, answers and rubric are unchanged.
 - **Revision 2, 2026-12-13 (draft):** after technical review. Fixed the exercise timeline: the evidence is now dated 08:00 on Wednesday, so the 02:00 nightly export can count as evidence. Separated issuer authority, enforcement and consumers. Qualified rotation, revocation and short-lived identity by credential type and platform. Added what the two proofs do not cover. Moved the answers, rubric, model answer and misconceptions into Part 2 for self-testing. Corrected how the Stack Atlas worksheet and page analytics are described.
 - **Revision 1, 2026-12-13 (draft):** first draft. In git history.
 

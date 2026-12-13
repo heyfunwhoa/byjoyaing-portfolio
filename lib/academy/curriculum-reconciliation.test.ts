@@ -101,6 +101,13 @@ test("two-proofs companion keeps answers out of the learner part and a consisten
   assert.match(learner, /\| # \| Evidence the team has at 08:00 on Wednesday \|/);
   assert.match(learner, /The nightly export ran at 02:00 this morning/);
   assert.match(learner, /The two proofs are necessary, but they do not close an incident by themselves\./);
+  assert.ok(
+    learner.includes("A detection alert indicates a possible credential exposure. It does not, on its own, establish whether the match is a genuine credential or whether it remains valid."),
+    "learner part carries the owner's C1 wording",
+  );
+  const detection = learner.indexOf("**What the scanner detection establishes.**");
+  const caseFacts = learner.indexOf("**Case facts given for this exercise.**");
+  assert.ok(detection > 0 && caseFacts > detection, "scenario separates the detection from the fictional case facts");
 });
 
 test("reconciled curriculum links resolve and both delivery exercises stay distinct", () => {
