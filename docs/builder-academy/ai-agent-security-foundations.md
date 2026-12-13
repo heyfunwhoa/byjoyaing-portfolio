@@ -2,6 +2,8 @@
 
 **Builder Academy · AI and Security · Beginner · 25 minutes · Draft, not registered or published**
 
+**Your learning route:** [Start broad, then go deeper: AI agent security learning roadmap](ai-agent-security-learning-roadmap.md). This lesson is the first vendor-neutral security overview; product examples are optional later.
+
 ## The one-sentence idea
 
 An AI agent can do things in software, not just talk about them. Agent security is the practice of making sure it has appropriate access, takes permitted actions, and leaves trustworthy evidence of what happened.
