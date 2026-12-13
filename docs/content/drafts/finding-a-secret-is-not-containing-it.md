@@ -6,13 +6,13 @@
 > - **Editorial record:** `EDIT-CREDENTIAL-001`, kept privately in GTM Revenue OS with the brief, claim ledger, review gates, correction drill and feedback log. This file keeps only the public-safe source list the portfolio's source rule requires.
 > - **Owner and reviewer:** Kristen. Review is pending.
 > - **Review due:** 2027-06-11, or sooner if a source below publishes a new version.
-> - **Revision:** 2 (draft), 2026-12-13. Revised after technical review: detection versus authorized validity checks, three separate roles, failure modes labelled as illustrative, platform-dependent behavior, the limits of the two proofs, and what the Stack Atlas worksheet and page each collect. Revision 1 is in git history.
+> - **Revision:** 3 (draft), 2026-12-13. A detection alert is now described as a possible exposure, not a confirmed one, using Kristen's wording. Revision 2, the same day, followed the technical review: detection versus authorized validity checks, three separate roles, failure modes labelled as illustrative, platform-dependent behavior, the limits of the two proofs, and what the Stack Atlas worksheet and page each collect. Earlier revisions are in git history.
 
 **Standfirst:** A scanner finding starts the work. Here is how I'd tell when an exposed credential is actually handled, using a fictional CI/CD example.
 
 ---
 
-Picture a deployment credential showing up in a CI/CD job log. The scanner flags it, the development team sees the alert, and someone deletes the log line. It's tempting to call that done. But a detection alert on its own tells you the value was exposed, not whether the credential still works. Some scanners can also check, where they're authorized to, whether a found credential is still valid. Even then, that result describes the credential at the moment of the check. It doesn't tell you who can turn it off, or what breaks when they do.
+Picture a deployment credential showing up in a CI/CD job log. The scanner flags it, the development team sees the alert, and someone deletes the log line. It's tempting to call that done. A detection alert indicates a possible credential exposure. It does not, on its own, establish whether the match is a genuine credential or whether it remains valid. Some scanners can also check, where they're authorized to, whether a found credential is still valid. Even then, that result describes the credential at the moment of the check. It doesn't tell you who can turn it off, or what breaks when they do.
 
 Three different responsibilities are easy to blur here:
 
