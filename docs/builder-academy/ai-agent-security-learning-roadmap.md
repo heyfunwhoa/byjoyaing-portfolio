@@ -19,6 +19,34 @@ Every module follows one educational structure: **plain-English explanation → 
 
 **Checkpoint:** Draw user → agent/harness → model → tool/MCP → resource. Explain identity, credentials and authorization at each relevant boundary.
 
+## Parallel learning lane: AWS, Google Cloud and frontier models
+
+**Do not treat cloud platforms and model providers as alternative names for the same layer.** Learn one reusable architecture concept, then compare how AWS and Google Cloud implement it. A model provider may serve inference directly or through a cloud AI platform. Reuse the existing Academy model lessons and Stack Atlas AWS research; the GCP side needs a comparable instructional module before it can be described as complete.
+
+| Shared concept | AWS example | Google Cloud example | Frontier-model/provider question | Safe learner output |
+| --- | --- | --- | --- | --- |
+| Cloud foundation | Accounts, Regions, VPC, ECS/Lambda | Projects, Regions, VPC, Cloud Run/GKE | Where does the application run versus the model? | Draw a request path with ownership boundaries |
+| Machine identity | IAM role, STS, workload credentials | IAM service account, Workload Identity Federation | Which principal invokes the model and tools? | Trace a least-privilege request |
+| Storage and secrets | S3, Secrets Manager, KMS | Cloud Storage, Secret Manager, Cloud KMS | What information is sent to a model provider? | Data-flow and classification worksheet |
+| Model access | Bedrock and direct model APIs | Vertex AI and direct model APIs | Which model, exact version, provider, region and contractual terms? | Compare deployment routes without ranking quality |
+| Agent construction | Bedrock AgentCore / supported agent tooling | Vertex AI Agent Builder / Agent Engine offerings (verify current naming and support) | What is model vs orchestration vs tool runtime? | Synthetic agent-tool sequence |
+| Monitoring and security | CloudTrail, GuardDuty, Security Hub | Cloud Audit Logs, Security Command Center | What is logged by app, cloud and model provider? | Separate action attempt, authorization, output and effect |
+| Evaluation and governance | AI-specific evaluation, IAM and customer governance controls | Model/agent evaluation and Google Cloud security controls | Compare grounding, reasoning, latency, cost, safety and data handling | Versioned, fixture-based evaluation scorecard |
+
+**Frontier models** here means highly capable, actively developed general-purpose models. It is not a certified security class or proof of superiority. Explain training, inference, context windows, tool use, multimodality, model versions, prompt caching, direct API vs gateway vs managed cloud platform, and provider data policies. Compare **OpenAI, Anthropic and Google** through vendor-neutral criteria, never a stale unsourced leaderboard. Include open-weight versus closed-weight hosting as a separate decision.
+
+**Recommended learning progression:** Start from the existing `llms-models-inference-gateways` and `evaluate-ai-models` lessons. Use one fictional research agent and compare (1) direct provider API, (2) AWS-hosted application invoking Bedrock and (3) GCP-hosted application invoking Vertex AI. Maintain the *same task, permissions and evaluation criteria* and annotate architecture differences. No accounts, cloud resources, chargeable inference or live credentials required.
+
+### Existing sources and authority boundaries
+
+- [AWS security learning curriculum in Stack Atlas](https://github.com/heyfunwhoa/security-market-map/blob/main/docs/market-research/aws-security-learning-curriculum-2026-11.md) has eight proposed modules and a Cedar Ridge synthetic learning scenario. Stack Atlas's `/learn` route also has an AWS foundations course. These are reference/prototype lessons, not proof Builder Academy has a complete registered AWS track.
+- [AWS re:Invent 2026 product map](https://github.com/heyfunwhoa/security-market-map/blob/main/docs/market-research/aws-reinvent-2026-security-product-map.md) supplies dated cloud security and agent product research. Revalidate capabilities and service status when converting to learner-facing content.
+- [Builder Academy: LLMs, models, inference and AI gateways](llms-models-inference-gateways.md) already teaches provider/model/application distinctions and evaluation basics.
+- [Technical Docs Platform: frontier-model contract](https://github.com/heyfunwhoa/technical-docs-platform/blob/main/architecture/ADR-005-frontier-model-contracts.md) proposes versioned metadata, citations and fixture-only model evaluation. Do not duplicate a model registry in Academy.
+- **GCP gap:** The inspected repositories contain relevant Google Cloud IAM, secrets, security and Vertex references, but no parallel eight-module instructional curriculum was verified. Draft the GCP counterpart by matching concepts and assessments, not copying AWS-specific service definitions.
+
+**Completion evidence:** A learner can diagram and explain a fictional AI agent built using direct provider access, AWS and GCP; identify the governing human/workload identity, service/provider trust boundary, data flows, logging source, model-version evidence and limits of each security control.
+
 ## Stage 2: Understand the security problem
 
 Start with [Securing AI agents: from first principles](ai-agent-security-foundations.md).
