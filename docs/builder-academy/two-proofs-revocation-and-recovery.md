@@ -30,7 +30,7 @@ When a credential leaks, three different things can happen, and teams often blur
 
 Rotation without revocation leaves the leaked credential working. Revocation without recovery breaks the systems that depended on it. Neither, on its own, closes the case.
 
-**Editorial interpretation (record claim C5, pending review):** this lesson frames containment as two separate proofs. *Proof of revocation* is evidence from the issuer that the old credential no longer authenticates. *Proof of recovery* is evidence that each consumer is healthy on the replacement. This framing is the author's reading of the sources below, the same reading the Stack Atlas guide uses. It is a teaching model, not a quotation from a standard.
+**Editorial interpretation (record claim C5, owner-approved as interpretation):** this lesson frames containment as two separate proofs. *Proof of revocation* is evidence from the issuer that the old credential no longer authenticates. *Proof of recovery* is evidence that each consumer is healthy on the replacement. This framing is the author's reading of the sources below, the same reading the Stack Atlas guide uses. It is a teaching model, not a quotation from a standard.
 
 ## What the sources say
 
@@ -127,7 +127,7 @@ Listen for:
 - **Where the evidence lives.** Is it in a case record, or only in someone's memory?
 - **Rarely run consumers.** How are scheduled jobs confirmed?
 
-**Editorial interpretation (record claim C8, pending review):** a gap you find can be one of ownership (nobody is responsible for one proof), capability (the team cannot produce the evidence), or none at all. If a team already produces both proofs with named owners, there may be no project. Say so, offer the free guide, and stop.
+**Editorial interpretation (record claim C8, owner-approved as interpretation):** a gap you find can be one of ownership (nobody is responsible for one proof), capability (the team cannot produce the evidence), or none at all. If a team already produces both proofs with named owners, there may be no project. Say so, offer the free guide, and stop.
 
 Ground rules for commercial use:
 
@@ -169,7 +169,7 @@ The published OWASP and SPIFFE pages could not be opened from the authoring envi
 | Lesson revision | 1 (draft) |
 | Derived from | `EDIT-CREDENTIAL-001`, claims C3, C4, C9 and interpretations C5, C8, as of 2026-12-13 |
 | Author | Prepared by an agent session on 2026-12-13 for Kristen |
-| Reviewer | Kristen; review pending |
+| Reviewer | Kristen. C5 and C8 approved as labeled editorial interpretation on 2026-12-13; lesson content review pending |
 | Lesson gate | Not started: owner content review, accessibility review, one learner test |
 | Review due | 2027-06-11, or sooner when a trigger below occurs |
 
