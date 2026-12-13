@@ -1,10 +1,12 @@
-# Bay Security: Learn the agent security stack
+# Bay Security: Product case study
 
 **Builder Academy / Product studies | Beginner → Intermediate | Draft for review | Verified against public vendor pages December 13, 2026**
 
+**Start with the vendor-neutral [Securing AI agents: from first principles](../../ai-agent-security-foundations.md) lesson.** This product case study is an optional next step, not the entry point to the topic.
+
 This is an independent, educational product study of [Bay](https://www.bay.io/), not an endorsement, customer deployment, hands-on verification of product claims or official Bay training. Keep product-specific assertions attributed to Bay. Do not represent this draft as published in the Builder Academy lesson catalog.
 
-## Start with the mental model
+## Applying the general concepts to Bay
 
 An AI model proposes text or actions. An AI agent uses a model, instructions, tools, permissions and a runtime to take steps. Security must protect **what the agent can discover, access, change and send**, not just the prompt.
 
