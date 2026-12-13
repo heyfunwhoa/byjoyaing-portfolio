@@ -4,6 +4,8 @@
 
 **Pathway ID:** `ai-systems-cloud-security` in the existing Builder Academy path picker (under More paths, to preserve the four featured choices). The selectable path reuses currently registered lessons. The AWS/GCP comparison and product-study chapters remain linked draft companions rather than represented as completed selectable lessons.
 
+**Follow the [10-week practical study plan](ai-systems-cloud-security-10-week-study-plan.md)** for a calendar-based sequence, exercises, cross-cloud comparisons and capstone. This is draft material, not a live completion tracker.
+
 ## Intent
 
 Learn the **fundamental architecture** of AI systems before studying the **security controls** and then examining **specific vendors**. This roadmap is not a new top-level Stack Atlas category or a separate Academy app. Reuse existing catalog lessons and market taxonomy; add standalone lessons only when coverage is genuinely missing.
