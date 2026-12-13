@@ -104,6 +104,7 @@ export const learningPaths = [
       "skills",
       "fde-ai-agent-engineering",
       "better-auth-gtm-workspace",
+      "idea-to-verified-release",
       "security-hardening-release-gates"
     ]
   },
