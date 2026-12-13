@@ -1,6 +1,8 @@
-# AI agents and agent security: learning roadmap
+# AI Systems, Cloud & Security: learning roadmap
 
 **Builder Academy · Vendor-neutral curriculum · Beginner to applied | Draft / review only**
+
+**Pathway ID:** `ai-systems-cloud-security` in the existing Builder Academy path picker (under More paths, to preserve the four featured choices). The selectable path reuses currently registered lessons. The AWS/GCP comparison and product-study chapters remain linked draft companions rather than represented as completed selectable lessons.
 
 ## Intent
 
