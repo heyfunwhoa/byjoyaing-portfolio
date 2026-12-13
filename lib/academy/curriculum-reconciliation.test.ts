@@ -79,7 +79,7 @@ test("two-proofs companion stays an unregistered draft output of its editorial r
   assert.match(companion, /not a registered catalog lesson and has no route/);
   assert.match(companion, /`EDIT-CREDENTIAL-001`/);
   assert.match(companion, /\*\*Editorial interpretation \(record claim C5, owner-approved as interpretation\):\*\*/);
-    assert.match(companion, /\*\*Editorial interpretation \(record claim C8, owner-approved as interpretation\):\*\*/);
+  assert.match(companion, /\*\*Editorial interpretation \(record claim C8, owner-approved as interpretation\):\*\*/);
   assert.match(companion, /does not save or grade a submission/);
   assert.equal(companion.includes("\u2014"), false, "no em dashes in owner-voice lesson copy");
   assert.equal(
