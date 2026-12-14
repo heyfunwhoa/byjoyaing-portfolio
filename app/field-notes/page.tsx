@@ -62,11 +62,10 @@ export default function FieldNotesPage() {
         </div>
       </section>
 
-      <section id="notes-from-the-field" aria-labelledby="more-reading" className="scroll-mt-24 border-b border-border pb-8">
-        <h2 id="more-reading" className="editorial-section-title scroll-mt-24">Notes from the field</h2>
-        <ul className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+      <section id="notes-from-the-field" aria-label="Field notes" className="scroll-mt-24 border-b border-border pb-8">
+        <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
           {notes.map(({ title, href, summary }) => (
-            <li key={href} className="border-t border-border pt-3">
+            <li key={href}>
               <h3 className="font-display text-2xl leading-tight tracking-tight">
                 <Link href={href} className="inline-flex min-h-11 items-center rounded-sm underline decoration-accent/50 underline-offset-4 hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2">{title}</Link>
               </h3>
@@ -88,21 +87,13 @@ export default function FieldNotesPage() {
         </ul>
       </section>
 
-      <section id="coming-later" aria-labelledby="library-heading" className="scroll-mt-24 border-b border-border py-6">
+      <section id="coming-later" aria-labelledby="library-heading" className="scroll-mt-24 py-6">
         <h2 id="library-heading" className="font-display text-2xl tracking-tight">Playbooks and calculators</h2>
         <p className="mt-2 text-sm leading-6 text-muted">Sales and marketing outlines, plus calculators for sales capacity and automation costs.</p>
         <Link href="/field-notes/playbooks" className={textLink}>Browse the Playbook Library</Link>
         <MovedPlaybookLinks />
       </section>
 
-      <section id="private" aria-labelledby="work-heading" className="scroll-mt-24 py-6">
-        <h2 id="work-heading" className="font-display text-2xl tracking-tight">See the work behind the ideas</h2>
-        <ul className="mt-2 flex flex-wrap gap-x-6">
-          <li><Link className={textLink} href="/experience">Professional experience</Link></li>
-          <li><Link className={textLink} href="/side-quests">Explore Projects</Link></li>
-          <li><Link className={textLink} href="/contact">Request a walkthrough</Link></li>
-        </ul>
-      </section>
     </PageMain>
   );
 }
