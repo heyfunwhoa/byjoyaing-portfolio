@@ -7,17 +7,18 @@ function source(path: string) {
   return readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 }
 
-test("primary navigation stays six items and Academy is reached through Side Quests", () => {
-  // Home is the name link in the header; Experience takes its slot for hiring readers.
+test("primary navigation is four items and Academy is shown as coming soon, not linked", () => {
+  // Home is the name link in the header. Work and Projects are held back from the header for the staged release.
   assert.deepEqual(
     primaryNav.map((link) => link.label),
-    ["About", "Experience", "Work", "Field Notes", "Projects", "Contact"],
+    ["About", "Experience", "Field Notes", "Contact"],
   );
   const sideQuests = source("app/side-quests/page.tsx");
-  const academyLink = sideQuests.indexOf('href="/builder-academy"');
-  assert.ok(academyLink > 0);
-  assert.match(sideQuests, /Open Builder Academy/);
-  assert.ok(academyLink < sideQuests.indexOf('href="/projects#directory"'));
+  assert.doesNotMatch(sideQuests, /href="\/builder-academy"/);
+  assert.doesNotMatch(sideQuests, /href="\/projects#directory"/);
+  assert.match(sideQuests, /<ComingSoonTag \/>/);
+  assert.match(sideQuests, /<ComingSoonTag label="Work in progress" \/>/);
+  assert.doesNotMatch(source("app/layout.tsx"), /"\/builder-academy"/);
   assert.doesNotMatch(sideQuests, /Other explorations/);
   const academy = source("components/ai-academy/academy.tsx");
   assert.match(academy, /<LearningPathPicker/);

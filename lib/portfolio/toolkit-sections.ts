@@ -107,7 +107,7 @@ const definitions = [
     example:
       "I use AI for drafting support and am learning how structured, source-grounded information could support research workflows.",
     status: "Learning · proposed workflow",
-    evidence: { label: "Explore my AI learning lab", href: "/builder-academy" },
+    evidence: { label: "Read how I use AI in the sales cycle", href: "/field-notes/ai-in-the-sales-cycle" },
     categories: [
       { title: "AI writing & research", ids: ["chatgpt", "claude"] },
       { title: "Data & structured outputs", ids: ["postgres", "aisdk", "schema", "ingest"] },

@@ -6,7 +6,6 @@ import { PageMain } from "@/components/page-main";
 import { aiTeamStandards, aiWorkflows } from "@/lib/field-notes/ai-workflows";
 import { completePageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = completePageMetadata(
   {
@@ -102,14 +101,6 @@ export default function AiInTheSalesCyclePage() {
             </li>
           ))}
         </ul>
-        <p className="mt-5 max-w-2xl text-sm leading-6 text-muted">
-          For prompts you can copy and practice with fictional data, see the
-          workflows and prompting lessons in{" "}
-          <Link href="/builder-academy" className="font-semibold text-accent underline underline-offset-4">
-            Builder Academy
-          </Link>
-          .
-        </p>
       </section>
 
       <SourceAndEvidencePanel

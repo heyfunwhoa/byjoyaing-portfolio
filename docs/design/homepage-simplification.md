@@ -7,7 +7,7 @@
 
 The homepage is an editorial cover. It introduces Kristen Aing, shows selected professional credibility, and helps a reader choose Work, About, Field Notes, Side Quests, or Contact. The destination pages provide the depth.
 
-Positioning stays **Revenue & GTM Leader · Hands-on Operator**. The philosophy is **People first. Problem-driven. Systems-minded.** The signature, Geist typography, existing palette, approved homepage portrait, and six-item primary navigation stay consistent.
+Positioning stays **Revenue & GTM Leader · Hands-on Operator**. The philosophy is **People first. Problem-driven. Systems-minded.** The signature, Geist typography, existing palette, approved homepage portrait, and primary navigation stay consistent (four items during the December 2026 staged release; Work and Projects are in the footer).
 
 ## 1. Each area has one job
 
@@ -34,7 +34,7 @@ Revised December 2026 for hiring clarity. A reader should know within 30 seconds
 1. **Hero:** eyebrow "Enterprise Cybersecurity Sales & GTM Leadership", canonical headline, philosophy line, a body naming title, tenure and what she does, portrait and caption. Explore Work is the primary action; View Experience is secondary.
 2. **From the field.** Two cards introduce the anonymized manufacturing win and the playbooks field teams used. They open the enterprise and GTM Work stories. Nearby links lead to coaching and the first-hire Field Note.
 3. **Beyond the case studies.** The destination bento links to Work, Field Notes and Side Quests.
-4. **Independent research & resources.** Stack Atlas and Secret Scanning Atlas are equally visible after professional evidence.
+4. **Independent research & resources.** Stack Atlas and Secret Scanning Atlas are equally visible after professional evidence. During the staged release both show a "Coming soon" tag instead of a link.
 5. **A note.** A general professional invitation, one personal detail and links to Contact and About.
 
 Every professional statement on Home comes from the published career record, Work stories or owner-supplied `lib/work/anonymized-deal.ts`. Claims the audit marks "requires confirmation" (for example the Darktrace ramp outcome) are not used on Home. There is no separate competitive field-practice section on Home. The full career history belongs on Experience, and practical guide detail belongs in Field Notes.

@@ -114,14 +114,6 @@ export default function CloseToHandoffPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-5 max-w-2xl text-sm leading-6 text-muted">
-          For the documents themselves (NDA, MSA, DPA, order forms and security
-          evidence), see the contracts and security review lessons in{" "}
-          <Link href="/builder-academy" className="font-semibold text-accent underline underline-offset-4">
-            Builder Academy
-          </Link>
-          . They are learning material, not legal advice.
-        </p>
       </section>
 
       <SourceAndEvidencePanel

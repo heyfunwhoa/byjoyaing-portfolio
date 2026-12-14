@@ -7,9 +7,7 @@ import { kindForPathname } from "./portfolio-kind.ts";
 export const primaryNav = [
   { href: "/about", label: "About" },
   { href: "/experience", label: "Experience" },
-  { href: "/work", label: "Work" },
   { href: "/field-notes", label: "Field Notes" },
-  { href: "/side-quests", label: "Projects" },
   { href: "/contact", label: "Contact" },
 ] as const;
 

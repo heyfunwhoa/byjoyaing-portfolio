@@ -18,33 +18,37 @@ import { OnThisPage } from "@/components/on-this-page";
 import { AtlasMark } from "@/components/atlas-marks";
 import { contactHref } from "@/lib/contact-reasons";
 
-/** The atlas family, as each site describes itself. Only public sites get a link. */
+/**
+ * The atlas family. Staged release: shown as "Coming soon" with no links until
+ * Kristen announces them. Live URLs: stack.kristenaing.com, secrets.kristenaing.com,
+ * and the /work/detector-coverage-atlas case study.
+ */
 const atlasSites = [
   {
     id: "stack",
     name: "stack atlas",
-    href: "https://stack.kristenaing.com/",
-    status: "Live",
+    href: null,
+    status: "Coming soon",
     note: "I built a sourced map to see where security and engineering products overlap.",
     caseStudy: null,
   },
   {
     id: "scanning",
     name: "secret scanning atlas",
-    href: "https://secrets.kristenaing.com/",
-    status: "Live",
+    href: null,
+    status: "Coming soon",
     note: "I trace detector claims to their sources so I can compare what each scanner covers.",
-    caseStudy: "/work/detector-coverage-atlas",
+    caseStudy: null,
   },
   {
     id: "partner",
     name: "partner atlas",
     href: null,
-    status: "Internal pilot",
+    status: "Coming soon",
     note: "I use sample accounts to show what a rep should review before sharing them with a partner.",
     caseStudy: null,
   },
-] as const;
+] as { id: "stack" | "scanning" | "partner"; name: string; href: string | null; status: string; note: string; caseStudy: string | null }[];
 
 const interestIcons = new Map([
   ["travel", Plane],

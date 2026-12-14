@@ -120,8 +120,8 @@ for (const width of [320, 375, 640, 768]) {
     await expect(menu).toBeFocused();
 
     await menu.click();
-    await nav.getByRole("link", { name: "Work", exact: true }).click();
-    await expect(page).toHaveURL(/\/work$/);
+    await nav.getByRole("link", { name: "Experience", exact: true }).click();
+    await expect(page).toHaveURL(/\/experience$/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(nav.getByRole("button", { name: "Open navigation menu" })).toHaveAttribute("aria-expanded", "false");
     await expect(page.locator("#main-content")).not.toHaveAttribute("inert", "");

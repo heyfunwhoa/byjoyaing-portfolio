@@ -107,7 +107,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   ["/work", "Work"],
                   ["/field-notes", "Field Notes"],
                   ["/side-quests", "Projects"],
-                  ["/builder-academy", "Builder Academy"],
                   ["/contact", "Contact"],
                   ["/privacy", "Privacy"],
                 ].map(([href, label]) => (

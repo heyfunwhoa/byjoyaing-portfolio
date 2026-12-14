@@ -30,7 +30,7 @@ test.describe("with motion allowed", () => {
     const nav = page.getByRole("navigation", { name: "Primary" });
     const underline = nav.locator("[data-nav-underline]");
     const about = nav.getByRole("link", { name: "About", exact: true });
-    const work = nav.getByRole("link", { name: "Work", exact: true });
+    const work = nav.getByRole("link", { name: "Experience", exact: true });
 
     const centreOf = async (locator: typeof about) => {
       const box = await locator.boundingBox();
