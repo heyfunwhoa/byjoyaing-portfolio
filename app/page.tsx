@@ -109,8 +109,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="close-title" className="section-enter py-14 sm:py-20">
-        <p className="editorial-eyebrow text-accent">A note</p>
-        <h2 id="close-title" className="editorial-quotation mt-4 max-w-[24ch]">
+        <h2 id="close-title" className="editorial-quotation max-w-[24ch]">
           Let’s connect.
         </h2>
         <p className="mt-5 max-w-xl text-base leading-7 text-muted">
