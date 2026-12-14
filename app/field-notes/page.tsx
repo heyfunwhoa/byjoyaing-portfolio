@@ -57,8 +57,7 @@ export default function FieldNotesPage() {
           I start with “Walk me through the last time this happened.” I check what I heard, then ask the buyer what’s worth changing and why.
           Sometimes we need another perspective. Sometimes we agree to pause.
         </p>
-        <p className="mt-3 text-sm leading-6 text-muted">Try it as the seller or the coach on a fictional call with Juniper Ferry.</p>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-2">
           <a href="/field-notes/discovery-notebook" className={exerciseLink}>Open the notebook</a>
           <Link href="/field-notes/sales-coaching" className={exerciseLink}>Coach this call</Link>
         </div>
