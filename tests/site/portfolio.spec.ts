@@ -96,10 +96,10 @@ test("primary navigation works by keyboard on desktop and mobile", async ({
     await menu.press("Enter");
     await expect(menu).toHaveAttribute("aria-expanded", "true");
   }
-  const work = nav.getByRole("link", { name: "Work", exact: true });
+  const work = nav.getByRole("link", { name: "Experience", exact: true });
   await work.focus();
   await work.press("Enter");
-  await expect(page).toHaveURL(/\/work$/);
+  await expect(page).toHaveURL(/\/experience$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   if (await menu.isVisible())
     await expect(menu).toHaveAttribute("aria-expanded", "false");

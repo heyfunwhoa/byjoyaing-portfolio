@@ -7,7 +7,7 @@
 
 The homepage is an editorial cover. It introduces Kristen Aing, shows selected professional credibility, and helps a reader choose Work, About, Field Notes, Side Quests, or Contact. The destination pages provide the depth.
 
-Positioning stays **Revenue & GTM Leader · Hands-on Operator**. The philosophy is **People first. Problem-driven. Systems-minded.** The signature, Geist typography, existing palette, approved homepage portrait, and primary navigation stay consistent (five items during the December 2026 staged release; Projects is in the footer).
+Positioning stays **Revenue & GTM Leader · Hands-on Operator**. The philosophy is **People first. Problem-driven. Systems-minded.** The signature, Geist typography, existing palette, approved homepage portrait, and primary navigation stay consistent (four items during the December 2026 staged release; Work and Projects are in the footer).
 
 ## 1. Each area has one job
 

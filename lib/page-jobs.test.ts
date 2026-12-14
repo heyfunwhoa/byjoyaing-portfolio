@@ -7,11 +7,11 @@ function source(path: string) {
   return readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 }
 
-test("primary navigation is five items and Academy is shown as coming soon, not linked", () => {
-  // Home is the name link in the header. Projects is held back from the header for the staged release.
+test("primary navigation is four items and Academy is shown as coming soon, not linked", () => {
+  // Home is the name link in the header. Work and Projects are held back from the header for the staged release.
   assert.deepEqual(
     primaryNav.map((link) => link.label),
-    ["About", "Experience", "Work", "Field Notes", "Contact"],
+    ["About", "Experience", "Field Notes", "Contact"],
   );
   const sideQuests = source("app/side-quests/page.tsx");
   assert.doesNotMatch(sideQuests, /href="\/builder-academy"/);

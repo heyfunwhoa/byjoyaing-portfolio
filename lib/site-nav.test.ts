@@ -4,11 +4,11 @@ import { readFileSync } from "node:fs";
 import { officialToolWebsites, socialProfiles } from "./portfolio/external-links.ts";
 import { isActive, menuPanelClass, navCurrent, primaryNav } from "./site-nav.ts";
 
-test("primary navigation keeps the five public destinations", () => {
-  // Projects (/side-quests) is out of the header for the staged release; the footer and Home still link to it.
+test("primary navigation keeps the four public destinations", () => {
+  // Work and Projects (/side-quests) are out of the header for the staged release; the footer and Home still link to both.
   assert.deepEqual(
     primaryNav.map((link) => link.href),
-    ["/about", "/experience", "/work", "/field-notes", "/contact"],
+    ["/about", "/experience", "/field-notes", "/contact"],
   );
 });
 
