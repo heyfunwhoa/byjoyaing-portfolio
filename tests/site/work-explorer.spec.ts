@@ -1,14 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-const sevenParts = [
-  "Business and customer context",
-  "Sales challenge",
-  "My responsibility",
-  "How I approached it",
-  "Key decisions and actions",
-  "Outcome, when verified",
-  "What it demonstrates",
-];
 
 test("Work cards open, switch and close evidence with focus return", async ({ page }) => {
   await page.goto("/experience");
@@ -25,39 +16,16 @@ test("Work cards open, switch and close evidence with focus return", async ({ pa
   const salesStory = page.getByRole("region", { name: "Enterprise Sales evidence", exact: true });
   await expect(salesStory).toBeVisible();
   await expect(sales).not.toHaveAttribute("data-work-project", /.+/);
-  const stages = salesStory.getByRole("region", { name: "Enterprise selling, stage by stage" });
-  await expect(stages).toBeVisible();
-  await expect(stages.locator("h5").first()).toHaveText("Strategic account planning");
-  for (const stage of ["Security review", "Procurement, legal and negotiation", "Customer handoff"]) {
-    await expect(stages.getByRole("heading", { name: stage, exact: true })).toBeVisible();
-  }
-  await expect(stages.getByRole("link", { name: /Customer handoff step/ })).toHaveAttribute("href", "/field-notes/close-to-handoff#handoff");
-  await expect(stages.getByRole("link", { name: /Discovery practice/ })).toHaveAttribute("href", "/field-notes#discovery-practice");
-  const deal = salesStory.getByRole("region", { name: "One deal, start to finish" });
-  await expect(deal).toBeVisible();
-  await expect(salesStory.locator("article > section").first()).toHaveAttribute("id", "anonymized-deal");
-  await expect(deal.locator("dt").first()).toHaveText("Outcome");
-  await expect(deal.getByText("Manufacturing", { exact: true })).toBeVisible();
-  await expect(deal.getByText("Won as a new customer, then expanded.")).toBeVisible();
-  await expect(stages.getByRole("link", { name: /MEDDPICC decision packet/ })).toHaveAttribute("href", "/field-notes/enterprise-deal#decision-packet");
-  await expect(salesStory.getByText("My role", { exact: true })).toBeVisible();
-  for (const heading of sevenParts) {
-    await expect(salesStory.getByText(heading, { exact: true })).toBeVisible();
-  }
+  await expect(salesStory.locator("#anonymized-deal")).toContainText("Won as a new customer, then expanded.");
+  await expect(salesStory.getByRole("link", { name: /Strategic Enterprise Deal Anatomy/ })).toHaveAttribute("href", "/field-notes/enterprise-deal");
+  await expect(salesStory.getByRole("link", { name: /Stakeholder mapping exercise/ })).toHaveAttribute("href", "/field-notes/multithreading");
   await expect(salesStory.locator("details, summary")).toHaveCount(0);
   await people.click();
   await expect(sales).toHaveAttribute("aria-expanded", "false");
   const peopleStory = page.getByRole("region", { name: "People & Leadership evidence", exact: true });
   await expect(peopleStory).toBeVisible();
-  const areas = peopleStory.getByRole("region", { name: "Coaching and enablement, area by area" });
-  await expect(areas.locator("h5")).toHaveText([
-    "Coaching and developing sellers",
-    "Giving input on sales hires",
-    "Onboarding and enablement",
-    "Improving discovery and qualification",
-    "Working with technical teams",
-  ]);
-  await expect(areas.getByText(/gave input on sales hires and helped onboard teammates/i)).toBeVisible();
+  await expect(peopleStory.getByText(/gave input on sales hires and helped onboard new teammates/i)).toBeVisible();
+  await expect(peopleStory.getByRole("link", { name: /Sample AppSec seller ramp plan/ })).toHaveAttribute("href", "/field-notes/sales-coaching#ramp");
   await page.getByRole("button", { name: "Close story: People & Leadership" }).click();
   await expect(people).toBeFocused();
   await expect(people).toHaveAttribute("aria-expanded", "false");
@@ -70,10 +38,8 @@ for (const width of [375, 768, 1280]) {
     await expect(page.locator("#gtm-strategy button")).toHaveAttribute("aria-expanded", "true");
     const story = page.getByRole("region", { name: "GTM Strategy evidence", exact: true });
     await expect(story).toBeVisible();
-    await expect(story.locator("article > section").first()).toHaveAttribute("id", "field-examples");
-    for (const heading of sevenParts) {
-      await expect(story.getByText(heading, { exact: true })).toBeVisible();
-    }
+    await expect(story.getByText("Go deeper in Field Notes", { exact: true })).toBeVisible();
+    await expect(story.getByRole("link", { name: /Sales playbooks/ })).toHaveAttribute("href", "/field-notes/playbooks#sales-playbooks");
     await expect(story.locator("details, summary")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });

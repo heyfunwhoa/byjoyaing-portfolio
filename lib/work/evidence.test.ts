@@ -50,7 +50,7 @@ test("method links stay internal and Work links never point at a Side Quest", ()
     }
   }
   const page = read("components/editorial/selected-work.tsx");
-  assert.match(page, /<EvidencePanel panel=\{evidencePanels\[story\.id\]\} \/>/);
+  assert.match(page, /Go deeper in Field Notes/);
   assert.match(read("app/experience/page.tsx"), /<LeadershipLevels \/>/);
   assert.doesNotMatch(page, /EnterpriseStakeholderMap/);
 });
@@ -79,7 +79,8 @@ test("the anonymized deal publishes only owner-supplied fields, with no name or 
   assert.deepEqual(Object.keys(anonymizedDeal), ["company", "industry", "buyingGroup", "cycle", "outcome", "privacy"]);
   assert.ok(companies.has(anonymizedDeal.company));
   assert.doesNotMatch(JSON.stringify(anonymizedDeal), /\$|%|\b(Inc|LLC|Corp)\b/);
-  assert.match(read("components/editorial/selected-work.tsx"), /id="anonymized-deal"/);
+  assert.match(read("components/editorial/selected-work.tsx"), /"anonymized-deal"/);
+  assert.match(read("lib/work/short-stories.ts"), /anonymizedDeal\.outcome/);
 });
 
 test("the late-stage guide is labeled methodology and makes no deal claims", async () => {

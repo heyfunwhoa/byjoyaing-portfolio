@@ -1,13 +1,9 @@
-import { EvidencePanel } from "@/components/editorial/evidence-panel";
-import { FieldExamples } from "@/components/editorial/field-examples";
-import { ProfessionalCaseStudy } from "@/components/editorial/professional-case-study";
 import { WorkExplorer } from "@/components/work-explorer";
 import { riseIndex } from "@/lib/motion";
 import { projects } from "@/lib/portfolio";
 import { portfolioEntries } from "@/lib/portfolio-registry";
 import { publicStories } from "@/lib/public-stories";
-import { anonymizedDeal } from "@/lib/work/anonymized-deal";
-import { evidencePanels } from "@/lib/work/evidence";
+import { shortStories } from "@/lib/work/short-stories";
 import Link from "next/link";
 
 /**
@@ -26,59 +22,41 @@ export function SelectedWork() {
           Selected work
         </h2>
         <WorkExplorer
-          stories={publicStories.map((story) => (
-            <ProfessionalCaseStudy
-              key={story.id}
-              title={story.title}
-              context={story.context}
-              challenge={story.challenge}
-              scope={story.scope}
-              collaboration={story.collaboration}
-              role={story.contribution}
-              leadExample={
-                story.id === "enterprise-selling" ? (
-                  <section id="anonymized-deal" aria-labelledby="anonymized-deal-title" className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 sm:p-6">
-                    <p className="text-sm font-medium text-accent">Professional experience · Anonymized</p>
-                    <h4 id="anonymized-deal-title" className="mt-1 font-display text-xl">One deal, start to finish</h4>
-                    <dl className="mt-4 grid gap-3 text-sm leading-6 sm:grid-cols-2">
-                      <div className="min-w-0 rounded-lg border border-border border-s-2 border-s-accent bg-card p-3 sm:col-span-2">
-                        <dt className="font-semibold">Outcome</dt>
-                        <dd className="mt-1 text-muted">{anonymizedDeal.outcome}.</dd>
-                      </div>
-                      {[
-                        ["Company", anonymizedDeal.company],
-                        ["Industry", anonymizedDeal.industry],
-                        ["Buying group", anonymizedDeal.buyingGroup],
-                        ["Sales cycle", anonymizedDeal.cycle],
-                      ].map(([term, detail]) => (
-                        <div key={term} className="min-w-0 rounded-lg border border-border bg-card p-3">
-                          <dt className="font-semibold">{term}</dt>
-                          <dd className="mt-1 text-muted">{detail}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                    <p className="mt-3 text-xs leading-5 text-muted">{anonymizedDeal.privacy}</p>
-                  </section>
-                ) : story.id === "competitive-evidence" ? (
-                  <section id="field-examples" aria-labelledby="field-examples-title" className="mt-6 scroll-mt-24 rounded-xl border border-border bg-background p-4 sm:p-6">
-                    <p className="text-sm font-medium text-accent">Professional experience</p>
-                    <h4 id="field-examples-title" className="mt-1 font-display text-xl">Two field examples, with sources</h4>
-                    <p className="mt-2 mb-4 max-w-2xl text-sm leading-6 text-muted">
-                      The career entries describe my work. The company links explain the products.
-                    </p>
-                    <FieldExamples />
-                  </section>
-                ) : undefined
-              }
-              example={<EvidencePanel panel={evidencePanels[story.id]} />}
-              execution={story.execution}
-              decisions={story.decision}
-              evidence={story.evidence}
-              reflection={story.takeaway}
-              relatedItems={story.related}
-              requestHref={`/contact?example=${story.id}`}
-            />
-          ))}
+          stories={publicStories.map((story) => {
+            const short = shortStories[story.id];
+            return (
+              <div key={story.id} className="rounded-xl border border-border bg-card p-4 sm:p-6">
+                <ul className="grid gap-2 text-sm leading-6">
+                  {short.bullets.map((line) => (
+                    <li key={line} className="flex gap-2">
+                      <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div
+                  id={story.id === "enterprise-selling" ? "anonymized-deal" : undefined}
+                  className="mt-4 scroll-mt-24 rounded-lg border border-border border-s-2 border-s-accent bg-background p-3 text-sm leading-6"
+                >
+                  <p className="font-semibold">{short.example.label}</p>
+                  <p className="mt-1 text-muted">{short.example.text}</p>
+                </div>
+                <p className="mt-5 text-sm font-semibold">Go deeper in Field Notes</p>
+                <ul className="mt-1 flex flex-wrap gap-x-6">
+                  {short.deeper.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">
+                        {link.label} →
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link href={`/contact?example=${story.id}`} className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">
+                  Request more context →
+                </Link>
+              </div>
+            );
+          })}
         />
         <div className="mt-6 flex flex-wrap gap-x-6">
           <Link href="/about#how-i-work" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">How I approach the work →</Link>

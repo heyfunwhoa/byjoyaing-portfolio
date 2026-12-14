@@ -290,18 +290,9 @@ test("professional requests retain context without granting private access", asy
   page,
 }) => {
   await page.goto("/experience#people-leadership");
-  const story = page.getByRole("article", {
-    name: "Player-coach: coaching sellers while carrying a number",
-    exact: true,
-  });
+  const story = page.getByRole("region", { name: "People & Leadership evidence", exact: true });
   await expect(
-    story.getByText("My role", { exact: true }),
-  ).toBeVisible();
-  await expect(
-    story.getByText(
-      "At Truffle Security, I coached SDRs, newer AEs, and solution architects while carrying my own quota. I also coached AEs as team lead at Forcepoint and helped train sellers at Websense and Darktrace.",
-      { exact: true },
-    ),
+    story.getByText(/At Forcepoint, as team lead, I ran coaching 1:1s with AEs/),
   ).toBeVisible();
   await story
     .getByRole("link", { name: "Request more context", exact: false })
