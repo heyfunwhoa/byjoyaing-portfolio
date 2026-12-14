@@ -179,12 +179,11 @@ test("outlines remain useful with JavaScript disabled", async ({ browser, baseUR
 test("the index leads from the paired exercise to original writing, guides and the library", async ({ page }) => {
   await page.goto("/field-notes");
   await expect(page.locator("main section > h2")).toHaveText([
-    "How I know discovery is working", "Notes from the field", "Sales guides",
-    "Playbooks and calculators", "See the work behind the ideas",
+    "How I know discovery is working", "Sales guides", "Playbooks and calculators",
   ]);
   const practice = page.locator("#discovery-practice");
   await expect(practice.getByRole("link")).toHaveText(["Open the notebook", "Coach this call"]);
-  const writing = page.getByRole("region", { name: "Notes from the field" });
+  const writing = page.getByRole("region", { name: "Field notes" });
   for (const [title, href] of [
     ["What a rotation-guide audit taught me about evidence", "/field-notes/rotation-audit"],
     ["The Developer Workstation Is the New Soft Target", "/field-notes/developer-workstations"],
@@ -213,7 +212,7 @@ test("the index leads from the paired exercise to original writing, guides and t
   await library.getByRole("link", { name: "Browse the Playbook Library" }).press("Enter");
   await expect(page).toHaveURL(/\/field-notes\/playbooks$/);
   await page.getByRole("link", { name: "Back to Field Notes" }).click();
-  await expect(page.getByRole("link", { name: "Request a walkthrough" })).toHaveAttribute("href", "/contact");
+  await expect(page.getByRole("region", { name: "See the work behind the ideas" })).toHaveCount(0);
 });
 
 test("shared and legacy links open the exact outline, while index fragments stay on the index", async ({ page }) => {
@@ -237,12 +236,6 @@ test("shared and legacy links open the exact outline, while index fragments stay
   }
   await page.goto("/field-notes#marketing-playbooks");
   await expect(page).toHaveURL(/\/field-notes\/playbooks#marketing-playbooks$/);
-  await page.goto("/field-notes#private");
-  const next = page.getByRole("region", { name: "See the work behind the ideas" });
-  await expect(next.getByRole("link", { name: "Professional experience" })).toHaveAttribute("href", "/experience");
-  await expect(next.getByRole("link", { name: "Explore Projects" })).toHaveAttribute("href", "/side-quests");
-  await expect(next.getByRole("link", { name: "Request a walkthrough" })).toBeInViewport();
-  await expect(page).toHaveURL(/\/field-notes#private$/);
 });
 
 test("long guides show a decorative reading progress bar that fills on scroll", async ({ page }) => {
