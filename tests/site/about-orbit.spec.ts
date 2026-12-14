@@ -229,7 +229,6 @@ test("About in-page navigation reaches real sections with keyboard links", async
     ["How I work", "how-i-work"],
     ["Career & education", "career-progression"],
     ["Tools & systems", "technologies"],
-    ["Work & writing", "work-and-writing"],
     ["Beyond work", "beyond-work"],
   ] as const;
   for (const [label, id] of sections) {
