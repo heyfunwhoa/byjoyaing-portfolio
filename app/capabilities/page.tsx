@@ -12,7 +12,7 @@ export const metadata: Metadata = completePageMetadata(
   {
     title: "Capabilities: Projects by Skill",
     description:
-      "Independent projects grouped by skill: revenue strategy, GTM engineering, revenue operations, AI product systems and sales enablement. Each area links to related professional Work.",
+      "Projects grouped by skill: revenue strategy, GTM engineering, revenue operations, AI product systems and sales enablement. Each area links to related professional Work.",
   },
   "/capabilities",
 );
