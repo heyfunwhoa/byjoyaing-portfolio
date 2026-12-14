@@ -32,7 +32,7 @@ export function AtlasResources() {
           </article>
         ))}
       </div>
-      <Marginalia>Independent personal resources, not employer work.</Marginalia>
+      <Marginalia>Personal resources, not employer work.</Marginalia>
     </>
   );
 }
