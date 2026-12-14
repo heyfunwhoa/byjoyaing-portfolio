@@ -303,7 +303,7 @@ export const evidencePanels: Record<string, EvidencePanelData> = {
     id: "people-areas",
     eyebrow: "Professional experience",
     title: "Coaching and enablement, area by area",
-    intro: "Each area names the need, what my career record shows, who I worked with and why it matters for leading a team. All of it alongside my own quota, without direct reports.",
+    intro: "Each area names the need, what my career record shows, who I worked with and why it matters for leading a team. All of it alongside my own quota.",
     items: peopleLeadershipAreas,
   },
   "competitive-evidence": {
