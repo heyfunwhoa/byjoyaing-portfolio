@@ -93,6 +93,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <a href="https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/LICENSE" className="underline-offset-4 hover:underline">
                     License
                   </a>
+                  {" · "}
+                  <a href="/privacy" className="underline-offset-4 hover:underline">
+                    Privacy
+                  </a>
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:items-end">
