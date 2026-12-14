@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-test("Work shows the Rapid7 and Truffle field examples with their sources", async ({
+test("the full GTM story keeps the Rapid7 and Truffle field examples with their sources", async ({
   page,
 }) => {
-  await page.goto("/experience#gtm-strategy");
+  await page.goto("/field-notes/work-stories#gtm-strategy");
   const workflow = page.locator("#field-examples");
   await expect(
     workflow.getByRole("link", { name: /acquisition announcement/ }),

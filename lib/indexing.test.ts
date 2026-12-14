@@ -21,6 +21,7 @@ const noindexSource: Record<string, string> = {
   "/work/storytelling-guide": "app/work/storytelling-guide/page.tsx",
   "/prototype": "app/prototype/page.tsx",
   "/private-work": "app/private-work/page.tsx",
+  "/field-notes/work-stories": "app/field-notes/work-stories/page.tsx",
   "/account-signal": "app/account-signal/page.tsx",
   "/design-lab": "app/design-lab/page.tsx",
 };

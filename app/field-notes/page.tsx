@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { AtlasMark } from "@/components/atlas-marks";
+import { atlases } from "@/components/atlas-resources";
 import { MovedPlaybookLinks } from "@/components/field-notes/moved-playbook-links";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { PageMain } from "@/components/page-main";
@@ -36,13 +37,6 @@ const guides = [
   { title: "From technical evaluation to buying decision (GitHub)", href: "https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/docs/enterprise-evaluation/case-study.md", summary: "See the executive brief, scorecard, and mutual action plan for a fictional deal." },
 ];
 
-/** Staged release: atlases show "Coming soon" with no links until Kristen announces them. */
-const atlases = [
-  { id: "stack", name: "stack atlas", note: "I built a sourced map to see where security and engineering products overlap." },
-  { id: "scanning", name: "secret scanning atlas", note: "I trace detector claims to their sources so I can compare what each scanner covers." },
-  { id: "partner", name: "partner atlas", note: "I use sample accounts to show what a rep should review before sharing them with a partner." },
-] as const;
-
 const textLink = "inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2";
 const exerciseLink = "inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-card px-2 text-sm sm:px-4 font-semibold text-accent underline underline-offset-4 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2";
 
@@ -63,16 +57,15 @@ export default function FieldNotesPage() {
           I start with “Walk me through the last time this happened.” I check what I heard, then ask the buyer what’s worth changing and why.
           Sometimes we need another perspective. Sometimes we agree to pause.
         </p>
-        <p className="mt-3 text-sm leading-6 text-muted">Try it as the seller or the coach on a fictional call with Juniper Ferry.</p>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-2">
           <a href="/field-notes/discovery-notebook" className={exerciseLink}>Open the notebook</a>
           <Link href="/field-notes/sales-coaching" className={exerciseLink}>Coach this call</Link>
         </div>
       </section>
 
       <section id="notes-from-the-field" aria-labelledby="more-reading" className="scroll-mt-24 border-b border-border pb-8">
-        <h2 id="more-reading" className="editorial-section-title scroll-mt-24">Notes from the field</h2>
-        <ul className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        <h2 id="more-reading" className="sr-only">Notes from the field</h2>
+        <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
           {notes.map(({ title, href, summary }) => (
             <li key={href} className="border-t border-border pt-3">
               <h3 className="font-display text-2xl leading-tight tracking-tight">
@@ -117,7 +110,7 @@ export default function FieldNotesPage() {
                   {atlas.name}
                   <span className="text-xs font-medium text-muted">Coming soon</span>
                 </h3>
-                <p className="max-w-2xl text-sm leading-6 text-muted">{atlas.note}</p>
+                <p className="max-w-2xl text-sm leading-6 text-muted">{atlas.summary}</p>
               </div>
             </li>
           ))}

@@ -48,6 +48,7 @@ export const noindexPaths = [
   "/work/storytelling-guide",
   "/prototype",
   "/private-work",
+  "/field-notes/work-stories",
   "/account-signal",
   "/design-lab",
 ] as const;
