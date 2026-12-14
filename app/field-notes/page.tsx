@@ -71,8 +71,8 @@ export default function FieldNotesPage() {
       </section>
 
       <section id="notes-from-the-field" aria-labelledby="more-reading" className="scroll-mt-24 border-b border-border pb-8">
-        <h2 id="more-reading" className="editorial-section-title scroll-mt-24">Notes from the field</h2>
-        <ul className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        <h2 id="more-reading" className="sr-only">Notes from the field</h2>
+        <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
           {notes.map(({ title, href, summary }) => (
             <li key={href} className="border-t border-border pt-3">
               <h3 className="font-display text-2xl leading-tight tracking-tight">
