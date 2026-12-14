@@ -91,8 +91,11 @@ test("homepage puts professional evidence before supporting work, in reading ord
   assert.match(source, /href="\/contact"/);
   assert.doesNotMatch(read("public/llms.txt"), /Open to Strategic Enterprise AE/i);
   const resources = read("components/atlas-resources.tsx");
-  assert.match(resources, /https:\/\/stack\.kristenaing\.com\//);
-  assert.match(resources, /https:\/\/secrets\.kristenaing\.com\//);
+  // Staged release: both atlases are named but labelled coming soon, not linked.
+  assert.match(resources, /name: "stack atlas"/);
+  assert.match(resources, /name: "secret scanning atlas"/);
+  assert.match(resources, /<ComingSoonTag \/>/);
+  assert.doesNotMatch(resources, /href=/);
   const atlas = JSON.parse(read("content/work/studies/detector-coverage-atlas.json"));
   assert.doesNotMatch(atlas.summary, /TruffleHog|Truffle Security/i);
   // Claims the evidence audit marks as unconfirmed stay off Home.

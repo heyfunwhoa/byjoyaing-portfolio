@@ -1,5 +1,5 @@
 import { AtlasMark } from "@/components/atlas-marks";
-import { ArrowRight } from "@/components/icons/arrow-right";
+import { ComingSoonTag } from "@/components/coming-soon-tag";
 import { Marginalia } from "@/components/marginalia";
 import { caseStudySummaries } from "@/lib/case-studies/summaries";
 
@@ -8,15 +8,11 @@ const resources = [
     id: "stack" as const,
     name: "stack atlas",
     summary: "Explore security and engineering markets, technologies and buyer perspectives.",
-    href: "https://stack.kristenaing.com/",
-    action: "Explore Stack Atlas",
   },
   {
     id: "scanning" as const,
     name: "secret scanning atlas",
     summary: caseStudySummaries["detector-coverage-atlas"],
-    href: "https://secrets.kristenaing.com/",
-    action: "Explore Secret Scanning Atlas",
   },
 ];
 
@@ -31,9 +27,8 @@ export function AtlasResources() {
               <h3 className="font-display text-xl">{resource.name}</h3>
             </div>
             <p className="mt-3 text-base leading-7 text-muted">{resource.summary}</p>
-            <a href={resource.href} className="editorial-link mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">
-              {resource.action} <ArrowRight size={16} className="ml-2 size-4 shrink-0" />
-            </a>
+            {/* Staged release: shown as coming soon, not linked, until Kristen announces it. */}
+            <ComingSoonTag />
           </article>
         ))}
       </div>

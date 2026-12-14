@@ -1,6 +1,7 @@
 import { completePageMetadata } from "@/lib/page-metadata";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { AtlasResources } from "@/components/atlas-resources";
+import { ComingSoonTag } from "@/components/coming-soon-tag";
 import { PageMain } from "@/components/page-main";
 import { academyEntry } from "@/lib/project-presentation";
 import type { Metadata } from "next";
@@ -68,20 +69,15 @@ export default function SideQuestsPage() {
             <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
               {academyEntry.summary}
             </p>
-            <Link
-              href="/builder-academy"
-              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
-            >
-              Open Builder Academy
-            </Link>
+            <ComingSoonTag />
           </div>
         </div>
       </section>
 
       <section id="look-closer" aria-labelledby="look-closer-title" className="scroll-mt-24 py-12">
         <h2 id="look-closer-title" className="font-display text-3xl">Selected projects</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">Explore published examples and personal experiments. New work is added as it is reviewed.</p>
-        <Link href="/projects#directory" className="mt-4 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">Browse selected projects</Link>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">Published examples and personal experiments. New work is added as it is reviewed.</p>
+        <ComingSoonTag label="Work in progress" />
       </section>
     </PageMain>
   );
