@@ -152,7 +152,7 @@ export function ConnectionCard({
           </p>
         ) : (
           <Link
-            href="/work"
+            href="/experience"
             className="group inline-flex min-h-11 items-center rounded-md px-3 text-sm text-accent underline underline-offset-4"
           >
             Explore my work{" "}

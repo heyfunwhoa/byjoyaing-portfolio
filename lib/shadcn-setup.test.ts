@@ -124,8 +124,8 @@ test("installed primitives are present and public adoption stays explicitly scop
     if (unreviewed.length) offenders.push(`${file}: ${unreviewed.join(", ")}`);
   }
   assert.deepEqual(offenders, []);
-  assert.match(read("app/work/page.tsx"), /from ["']@\/components\/work-explorer["']/);
-  assert.match(read("app/work/page.tsx"), /<WorkExplorer\b/);
+  assert.match(read("components/editorial/selected-work.tsx"), /from ["']@\/components\/work-explorer["']/);
+  assert.match(read("components/editorial/selected-work.tsx"), /<WorkExplorer\b/);
   assert.match(read("components/featured-work-carousel.tsx"), /from ["']@\/components\/ui\/carousel["']/);
   assert.match(read("components/featured-work-carousel.tsx"), /<Carousel\b/);
 });

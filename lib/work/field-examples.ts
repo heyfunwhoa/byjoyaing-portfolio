@@ -38,6 +38,6 @@ export const fieldExamples = [
       label: "TruffleHog product overview",
       href: "https://trufflesecurity.com/trufflehog",
     },
-    artifact: { label: "My enablement work", href: "/work#people-leadership" },
+    artifact: { label: "My enablement work", href: "/experience#people-leadership" },
   },
 ] as const;

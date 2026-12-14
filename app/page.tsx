@@ -43,17 +43,17 @@ export default function Home() {
           </p>
           <div className="mt-7 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap">
             <Link
-              href="/work"
+              href="/experience"
               className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 py-3 text-center text-sm font-semibold text-accent-foreground hover:bg-foreground"
             >
-              Explore Work {" "}
+              Explore Experience {" "}
               <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
             </Link>
             <Link
-              href="/experience"
+              href="/about"
               className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#D4CEC4] px-5 py-3 text-center text-sm font-semibold text-[#F3EFE6] hover:bg-white/10"
             >
-              View Experience {" "}
+              About me {" "}
               <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
             </Link>
           </div>
@@ -75,7 +75,7 @@ export default function Home() {
               At Truffle Security, I worked with a manufacturer’s security, R&amp;D and engineering teams.
               They signed with us in three to six months and later expanded.
             </p>
-            <Link href="/work#enterprise-sales" className="editorial-link mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">
+            <Link href="/experience#enterprise-sales" className="editorial-link mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">
               Read the deal story <ArrowRight size={16} className="ml-2 size-4 shrink-0" />
             </Link>
           </article>
@@ -85,13 +85,13 @@ export default function Home() {
               Rapid7’s portfolio team used the threat intelligence playbooks I wrote.
               At Truffle Security, I turned recurring buyer questions into discovery and evaluation guides our sales team adopted.
             </p>
-            <Link href="/work#gtm-strategy" className="editorial-link mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">
+            <Link href="/experience#gtm-strategy" className="editorial-link mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">
               See the playbooks in practice <ArrowRight size={16} className="ml-2 size-4 shrink-0" />
             </Link>
           </article>
         </div>
         <div className="mt-4 flex flex-wrap gap-x-6">
-          <Link href="/work#people-leadership" className="editorial-link inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">
+          <Link href="/experience#people-leadership" className="editorial-link inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">
             See how I coach sellers
           </Link>
           <Link href="/field-notes/build-the-motion" className="editorial-link inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">

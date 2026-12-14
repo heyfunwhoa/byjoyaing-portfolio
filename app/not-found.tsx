@@ -29,7 +29,7 @@ export default function NotFound() {
       <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm font-semibold">
         {[
           { href: "/", label: "Back to home" },
-          { href: "/work", label: "Work" },
+          { href: "/experience", label: "Experience" },
           { href: "/about", label: "About" },
           { href: "/contact", label: "Contact" },
         ].map(({ href, label }) => (

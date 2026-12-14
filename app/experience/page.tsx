@@ -1,5 +1,7 @@
 import { completePageMetadata } from "@/lib/page-metadata";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
+import { LeadershipLevels } from "@/components/editorial/leadership-levels";
+import { MoreProfessionalEvidence, SelectedWork } from "@/components/editorial/selected-work";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { industriesSold } from "@/lib/work/domains";
 import { contactHref } from "@/lib/contact-reasons";
@@ -11,28 +13,27 @@ export const metadata: Metadata = completePageMetadata(
   {
   alternates: { canonical: "/experience" },
   openGraph: { url: "/experience" },
-  title: "Experience: Career Timeline",
+  title: "Experience: Enterprise Sales, Coaching & Career",
   description:
-    "Kristen Aing's career timeline: enterprise security sales roles at Truffle Security, Darktrace, Rapid7, Forcepoint and Websense, plus earlier GTM and channel roles at Das Keyboard and Quantcast.",
+    "Kristen Aing's professional experience: enterprise cybersecurity selling, coaching and GTM playbooks, plus the career timeline across Truffle Security, Darktrace, Rapid7, Forcepoint and Websense, and earlier GTM and channel roles at Das Keyboard and Quantcast.",
 },
   "/experience",
 );
 
-/** Each employer links only to professional Work. Independent builds live in Side Quests. */
+/** Each employer links to its story on this page. Independent builds live in Side Quests. */
 const related: Record<string, { href: string; label: string }[]> = {
   "Truffle Security": [
-    { href: "/work#enterprise-sales", label: "Enterprise selling at Truffle" },
-    { href: "/work#people-leadership", label: "Coaching and enablement" },
+    { href: "#enterprise-sales", label: "Enterprise selling at Truffle" },
+    { href: "#people-leadership", label: "Coaching and enablement" },
     { href: "/work/competitive-intelligence-engine", label: "Competitive briefs" },
   ],
-  Darktrace: [{ href: "/work#people-leadership", label: "Coaching newer sellers" }],
-  Rapid7: [{ href: "/work#gtm-strategy", label: "Threat-intelligence playbooks" }],
-  Forcepoint: [{ href: "/work#enterprise-sales", label: "Enterprise selling" }],
-  "Das Keyboard (Metadot)": [{ href: "/work#gtm-strategy", label: "Global channel program" }],
+  Darktrace: [{ href: "#people-leadership", label: "Coaching newer sellers" }],
+  Rapid7: [{ href: "#gtm-strategy", label: "Threat-intelligence playbooks" }],
+  Forcepoint: [{ href: "#enterprise-sales", label: "Enterprise selling" }],
+  "Das Keyboard (Metadot)": [{ href: "#gtm-strategy", label: "Global channel program" }],
 };
 
 const nextSteps = [
-  { href: "/work", label: "Work", detail: "What I did in these roles, case by case." },
   { href: "/field-notes", label: "Field Notes", detail: "How I approach discovery, deals and coaching." },
   { href: contactHref("connect"), label: "Contact", detail: "Ask about the work or an anonymized example." },
   { href: "/private-work", label: "Work samples", detail: "How I share additional materials." },
@@ -48,7 +49,8 @@ export default function ExperiencePage() {
             Enterprise security sales, role by role.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-            I’ve sold to teams in {industriesSold.join(", ")}.
+            I’ve sold to teams in {industriesSold.join(", ")}. At Truffle Security, I won a manufacturing customer that later expanded.
+            At Rapid7, I wrote the playbooks our portfolio team used to talk with buyers about threat intelligence.
           </p>
         </div>
         <div className="mx-auto w-full max-w-[12rem]">
@@ -56,7 +58,10 @@ export default function ExperiencePage() {
           <p className="editorial-eyebrow mt-3 text-center text-muted">Leader / Experience</p>
         </div>
       </section>
+      <SelectedWork />
+      <LeadershipLevels />
       <ExperienceTimeline related={related} />
+      <MoreProfessionalEvidence />
       <nav aria-labelledby="experience-next-title" className="my-6 rounded-2xl border border-border bg-card p-5 sm:p-6">
         <h2 id="experience-next-title" className="text-lg font-semibold">Where to go next</h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">

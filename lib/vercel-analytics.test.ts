@@ -5,19 +5,19 @@ import { filterSpeedInsightsEvent, filterVercelEvent } from "./vercel-analytics.
 test("vercel pageviews keep reviewed routes and strip queries and hashes", () => {
   const result = filterVercelEvent({
     type: "pageview",
-    url: "https://www.kristenaing.com/work?token=secret#private",
+    url: "https://www.kristenaing.com/experience?token=secret#private",
   });
   assert.deepEqual(result, {
     type: "pageview",
-    url: "https://www.kristenaing.com/work",
+    url: "https://www.kristenaing.com/experience",
   });
   assert.equal(JSON.stringify(result).includes("secret"), false);
   for (const url of [
     "https://www.kristenaing.com/work/private-client",
     "https://www.kristenaing.com/design-lab",
     "https://www.kristenaing.com/connect",
-    "https://preview.vercel.app/work",
-    "http://www.kristenaing.com/work",
+    "https://preview.vercel.app/experience",
+    "http://www.kristenaing.com/experience",
     "invalid",
   ]) {
     assert.equal(filterVercelEvent({ type: "pageview", url }), null);
@@ -44,14 +44,14 @@ test("the dontcountme link stops and restarts counting for this browser", () => 
   const storage = memoryStorage();
   const page = {
     type: "pageview" as const,
-    url: "https://www.kristenaing.com/work",
+    url: "https://www.kristenaing.com/experience",
   };
   assert.notEqual(filterVercelEvent(page, storage), null);
   assert.equal(
     filterVercelEvent(
       {
         type: "pageview",
-        url: "https://www.kristenaing.com/work?dontcountme=1",
+        url: "https://www.kristenaing.com/experience?dontcountme=1",
       },
       storage,
     ),
@@ -62,7 +62,7 @@ test("the dontcountme link stops and restarts counting for this browser", () => 
     filterVercelEvent(
       {
         type: "pageview",
-        url: "https://www.kristenaing.com/work?dontcountme=0",
+        url: "https://www.kristenaing.com/experience?dontcountme=0",
       },
       storage,
     ),
@@ -74,7 +74,7 @@ test("the dontcountme link stops and restarts counting for this browser", () => 
 test("counting continues when storage is unavailable or throws", () => {
   const page = {
     type: "pageview" as const,
-    url: "https://www.kristenaing.com/work",
+    url: "https://www.kristenaing.com/experience",
   };
   assert.notEqual(filterVercelEvent(page, undefined), null);
   const broken = {
@@ -108,7 +108,7 @@ test("explicit opt-out applies even when browser storage is unavailable or block
       filterVercelEvent(
         {
           type: "pageview",
-          url: "https://www.kristenaing.com/work?dontcountme=1",
+          url: "https://www.kristenaing.com/experience?dontcountme=1",
         },
         storage,
       ),
@@ -118,11 +118,11 @@ test("explicit opt-out applies even when browser storage is unavailable or block
       filterVercelEvent(
         {
           type: "pageview",
-          url: "https://www.kristenaing.com/work?dontcountme=0#private",
+          url: "https://www.kristenaing.com/experience?dontcountme=0#private",
         },
         storage,
       ),
-      { type: "pageview", url: "https://www.kristenaing.com/work" },
+      { type: "pageview", url: "https://www.kristenaing.com/experience" },
     );
   }
 });
@@ -135,7 +135,7 @@ test("visible-time events allow only the approved name and canonical public page
       type: "event", url: "https://www.kristenaing.com/about", payload: { name, data: { page: "/about" } },
     });
     assert.equal(filterVercelEvent({ ...event, url: url.replace("/about", "/work/private") }), null);
-    assert.equal(filterVercelEvent({ ...event, payload: { name, data: { page: "/work" } } }), null);
+    assert.equal(filterVercelEvent({ ...event, payload: { name, data: { page: "/experience" } } }), null);
     assert.equal(filterVercelEvent({ ...event, payload: { name: "something_else", data: { page: "/about" } } }), null);
     const storage = memoryStorage();
     storage.setItem("analytics-opt-out", "1");
@@ -171,20 +171,20 @@ test("Experience and Field Notes count page views and milestones only on their l
 
 test("project opens retain only a reviewed Work selection on the public Work page", () => {
   const origin = "https://www.kristenaing.com";
-  const event = (project: string, page = "/work", originUrl = origin) => ({
+  const event = (project: string, page = "/experience", originUrl = origin) => ({
     type: "event" as const, url: originUrl + page + "?ref=sample#story",
     payload: { name: "project_opened", data: { page, project, extra: "drop" } },
   });
   for (const project of ["enterprise-sales", "people-leadership", "gtm-strategy", "competitive-intelligence-engine"]) {
     assert.deepEqual(filterVercelEvent(event(project)), {
-      type: "event", url: origin + "/work", payload: { name: "project_opened", data: { page: "/work", project } },
+      type: "event", url: origin + "/experience", payload: { name: "project_opened", data: { page: "/experience", project } },
     });
   }
   for (const project of ["private-client", "detector-coverage-atlas", "toString", ""]) {
     assert.equal(filterVercelEvent(event(project)), null);
   }
   assert.equal(filterVercelEvent(event("enterprise-sales", "/about")), null);
-  assert.equal(filterVercelEvent(event("enterprise-sales", "/work", "https://preview.vercel.app")), null);
+  assert.equal(filterVercelEvent(event("enterprise-sales", "/experience", "https://preview.vercel.app")), null);
   const storage = memoryStorage();
   storage.setItem("analytics-opt-out", "1");
   assert.equal(filterVercelEvent(event("enterprise-sales"), storage), null);
@@ -192,10 +192,10 @@ test("project opens retain only a reviewed Work selection on the public Work pag
 
 test("speed insights keep reviewed routes, strip queries and respect the opt-out", () => {
   assert.deepEqual(
-    filterSpeedInsightsEvent({ type: "vital", url: "https://www.kristenaing.com/work?token=secret#x", route: "/work" }),
-    { type: "vital", url: "https://www.kristenaing.com/work", route: "/work" },
+    filterSpeedInsightsEvent({ type: "vital", url: "https://www.kristenaing.com/experience?token=secret#x", route: "/experience" }),
+    { type: "vital", url: "https://www.kristenaing.com/experience", route: "/experience" },
   );
   assert.equal(filterSpeedInsightsEvent({ type: "vital", url: "https://www.kristenaing.com/design-lab" }), null);
   const optedOut = { getItem: () => "1", setItem: () => {}, removeItem: () => {} };
-  assert.equal(filterSpeedInsightsEvent({ type: "vital", url: "https://www.kristenaing.com/work" }, optedOut), null);
+  assert.equal(filterSpeedInsightsEvent({ type: "vital", url: "https://www.kristenaing.com/experience" }, optedOut), null);
 });

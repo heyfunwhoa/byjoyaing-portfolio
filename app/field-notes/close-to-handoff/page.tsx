@@ -45,7 +45,7 @@ export default function CloseToHandoffPage() {
           <strong>Where I&apos;ve done this:</strong> security reviews, procurement and
           legal, negotiation and handoff at Truffle Security and Forcepoint. The
           close plan template and handoff brief are ones I built and use.{" "}
-          <Link href="/work#enterprise-sales" className="font-semibold text-accent underline underline-offset-4">
+          <Link href="/experience#enterprise-sales" className="font-semibold text-accent underline underline-offset-4">
             See the record in Work
           </Link>
           .
@@ -120,7 +120,7 @@ export default function CloseToHandoffPage() {
         status="illustrative"
         limitations="Methodology: how I approach these stages, not a record of specific deals, terms or outcomes. Customer details stay private. Where I have done this work is listed in Work."
       />
-      <FieldNoteNextStep href="/work#enterprise-sales">
+      <FieldNoteNextStep href="/experience#enterprise-sales">
         See the enterprise selling work behind this approach
       </FieldNoteNextStep>
     </PageMain>

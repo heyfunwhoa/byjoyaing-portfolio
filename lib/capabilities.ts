@@ -34,7 +34,7 @@ export const capabilityViews = [
     title: "Revenue Strategy",
     summary:
       "Connect account priorities, territory coverage and partner strategy to a clear commercial plan.",
-    professionalHref: "/work#enterprise-sales",
+    professionalHref: "/experience#enterprise-sales",
     professionalLabel: "Enterprise selling and account strategy",
     boundary: "The planning simulations use fictional companies and figures. They are independent designs, not employer forecasts.",
     slugs: ["revenue-planning-simulator", "gtm-operating-plan", "revenue-intelligence", "partner-gtm-engine"],
@@ -44,7 +44,7 @@ export const capabilityViews = [
     title: "GTM Engineering",
     summary:
       "Turn recurring sales and research friction into workflows people can inspect, review and reuse.",
-    professionalHref: "/work#gtm-strategy",
+    professionalHref: "/experience#gtm-strategy",
     professionalLabel: "Competitive positioning and field guidance",
     boundary: "Explore the coverage table, related workflow designs and supporting source material.",
     slugs: ["detector-coverage-atlas", "account-intelligence", "competitive-intelligence-engine"],
@@ -64,7 +64,7 @@ export const capabilityViews = [
     title: "AI Product & Systems",
     summary:
       "Design research and product workflows that preserve sources, uncertainty and human judgment.",
-    professionalHref: "/work#gtm-strategy",
+    professionalHref: "/experience#gtm-strategy",
     professionalLabel: "Evidence-led field guidance",
     boundary: "AI-assisted steps are proposed where labeled. These portfolio examples do not call an LLM.",
     slugs: ["detector-coverage-atlas", "competitive-intelligence-engine", "account-intelligence"],
@@ -74,7 +74,7 @@ export const capabilityViews = [
     title: "Sales Enablement",
     summary:
       "Help sellers build product understanding, improve discovery and share useful field knowledge.",
-    professionalHref: "/work#people-leadership",
+    professionalHref: "/experience#people-leadership",
     professionalLabel: "Coaching and onboarding experience",
     boundary: "Professional enablement experience is separate from Truffle Camp, an independent curriculum design that has not been deployed.",
     slugs: ["truffle-camp", "competitive-intelligence-engine", "product-release-intelligence"],

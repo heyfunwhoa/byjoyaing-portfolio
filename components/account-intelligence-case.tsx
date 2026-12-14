@@ -34,8 +34,8 @@ export function AccountIntelligenceCase() {
           The field work that shaped it, threat-intelligence playbooks at Rapid7
           and discovery resources at Truffle Security, is professional experience.
           It lives in{" "}
-          <Link href="/work#gtm-strategy" className="font-semibold text-accent underline underline-offset-4">
-            Work
+          <Link href="/experience#gtm-strategy" className="font-semibold text-accent underline underline-offset-4">
+            Experience
           </Link>
           .
         </p>

@@ -281,8 +281,8 @@ export default function AboutPage() {
           ))}
         </ul>
         <p className="mt-5 max-w-2xl text-sm leading-7 text-muted">
-          <Link href="/work" className="font-medium text-accent underline underline-offset-4">
-            Professional Work
+          <Link href="/experience" className="font-medium text-accent underline underline-offset-4">
+            Professional experience
           </Link>
           <span aria-hidden="true"> · </span>
           <Link href="/side-quests" className="font-medium text-accent underline underline-offset-4">

@@ -12,7 +12,6 @@ export const indexableStaticPaths = [
   "/about/workshop",
   "/about/atlas",
   "/experience",
-  "/work",
   "/side-quests",
   "/builder-academy",
   "/projects",

@@ -51,8 +51,8 @@ test("homepage evidence and Field Notes next steps open their destinations", asy
     await expect(page.locator("#" + id + " button")).toHaveAttribute("aria-expanded", "true");
   }
   for (const [guide, target] of [
-    ["build-the-motion", "/work#gtm-strategy"],
-    ["enterprise-deal", "/work#enterprise-sales"],
+    ["build-the-motion", "/experience#gtm-strategy"],
+    ["enterprise-deal", "/experience#enterprise-sales"],
     ["multithreading", "/field-notes/playbooks#playbook-champion-development"],
   ]) {
     await page.goto("/field-notes/" + guide);

@@ -3,7 +3,6 @@ import { expect, test } from "@playwright/test";
 const routes = [
   "/",
   "/about",
-  "/work",
   "/contact",
   "/experience",
   "/projects",
@@ -290,7 +289,7 @@ for (const slug of [
 test("professional requests retain context without granting private access", async ({
   page,
 }) => {
-  await page.goto("/work#people-leadership");
+  await page.goto("/experience#people-leadership");
   const story = page.getByRole("article", {
     name: "Player-coach: coaching sellers while carrying a number",
     exact: true,

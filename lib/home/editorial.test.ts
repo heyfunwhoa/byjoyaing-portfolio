@@ -29,7 +29,6 @@ test("the homepage renders one validated cover and keeps the bento in code", () 
   assert.match(source, /manufacturer’s security/);
   assert.match(source, /Rapid7’s portfolio team used/);
   assert.match(source, /<AtlasResources/);
-  assert.match(source, /href="\/work"/);
   assert.match(source, /href="\/about"/);
   assert.match(source, /href="\/experience"/);
   assert.doesNotMatch(source, /I sell into complex enterprise security decisions/);

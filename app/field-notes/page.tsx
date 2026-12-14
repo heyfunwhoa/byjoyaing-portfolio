@@ -98,7 +98,7 @@ export default function FieldNotesPage() {
       <section id="private" aria-labelledby="work-heading" className="scroll-mt-24 py-6">
         <h2 id="work-heading" className="font-display text-2xl tracking-tight">See the work behind the ideas</h2>
         <ul className="mt-2 flex flex-wrap gap-x-6">
-          <li><Link className={textLink} href="/work">Professional work</Link></li>
+          <li><Link className={textLink} href="/experience">Professional experience</Link></li>
           <li><Link className={textLink} href="/side-quests">Explore Projects</Link></li>
           <li><Link className={textLink} href="/contact">Request a walkthrough</Link></li>
         </ul>

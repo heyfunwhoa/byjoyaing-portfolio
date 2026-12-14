@@ -39,7 +39,7 @@
     {
       "key": "experience",
       "label": "See my enterprise-selling experience →",
-      "href": "/work#enterprise-sales"
+      "href": "/experience#enterprise-sales"
     },
     {
       "key": "playbook",
@@ -58,8 +58,8 @@
     },
     {
       "key": "related-work",
-      "label": "Professional Work",
-      "href": "/work"
+      "label": "Professional experience",
+      "href": "/experience"
     }
   ],
   "owner": "Kristen Aing",

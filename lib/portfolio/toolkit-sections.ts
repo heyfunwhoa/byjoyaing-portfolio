@@ -39,7 +39,7 @@ const definitions = [
     status: "Professional practice",
     evidence: {
       label: "Explore enterprise selling",
-      href: "/work#enterprise-sales",
+      href: "/experience#enterprise-sales",
     },
     categories: [
       { title: "CRM & pipeline review", ids: ["salesforce", "attio"] },
@@ -56,7 +56,7 @@ const definitions = [
     status: "Professional practice",
     evidence: {
       label: "Explore competitive field work",
-      href: "/work#gtm-strategy",
+      href: "/experience#gtm-strategy",
     },
     categories: [
       { title: "Account signals & enrichment", ids: ["linkedin", "commonroom", "clay"] },
@@ -74,7 +74,7 @@ const definitions = [
     status: "Professional practice",
     evidence: {
       label: "Explore coaching and enablement",
-      href: "/work#people-leadership",
+      href: "/experience#people-leadership",
     },
     categories: [
       { title: "Call review & coaching", ids: ["gong"] },

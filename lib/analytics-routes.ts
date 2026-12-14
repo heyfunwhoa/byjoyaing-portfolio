@@ -11,7 +11,6 @@ export const reviewedPublicPaths = new Set([
   "/about",
   "/experience",
   "/field-notes",
-  "/work",
   "/contact",
   "/side-quests",
   "/builder-academy",

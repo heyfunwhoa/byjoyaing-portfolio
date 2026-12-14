@@ -287,7 +287,7 @@ Celestial geometry is a supporting line language. It is not a space theme, a gam
 
 **December 2026 IA pass (review pending):** primary navigation is **About / Experience / Work / Field Notes / Side Quests / Contact**. Home is the name link at the start of the header, so Experience takes the slot Home used and the header stays at six items. `/experience` is a top-level career timeline, no longer a child of Work. `/projects` is the full Side Quest directory ("All side quests"). `/capabilities` groups side quests by skill and sits under Side Quests. See [information-architecture-2026-12.md](../design/information-architecture-2026-12.md) for the before-and-after maps. Product requirements for the earlier pass live in [portfolio-experience-v2-prd.md](../product/portfolio-experience-v2-prd.md).
 
-**December 2026 staged release (review pending):** to keep the focus on Experience, About, Field Notes and Contact, Work and Side Quests (labelled Projects) leave the header, which drops to four items. Both pages stay live and are still linked from the footer and Home. Builder Academy, both atlases and Selected projects show a non-interactive "Coming soon" or "Work in progress" tag (`components/coming-soon-tag.tsx`) instead of a link, and the Builder Academy footer link and inline Field Notes links are removed. Every URL stays reachable directly, so legacy links keep working. Each item is relinked when Kristen announces it.
+**December 2026 staged release (review pending):** to keep the focus on Experience, About, Field Notes and Contact, Side Quests (labelled Projects) leaves the header and Work merges into Experience, so the header drops to four items. Side Quests stays live in the footer and Home. Builder Academy, both atlases and Selected projects show a non-interactive "Coming soon" or "Work in progress" tag (`components/coming-soon-tag.tsx`) instead of a link, and the Builder Academy footer link and inline Field Notes links are removed. Every URL stays reachable directly, so legacy links keep working. Each item is relinked when Kristen announces it.
 
 Primary destinations: **About / Experience / Work / Field Notes / Side Quests / Contact**, with Home on the name link. Do not break live URLs.
 
@@ -309,7 +309,7 @@ Each public area has one job:
 
 - **Home:** professional positioning → selected professional credibility → three destinations (Work, Field Notes, Side Quests) → one labeled Side Quest → contact close. The primary path is Work. About remains the secondary hero and closing path. See [homepage-simplification.md](../design/homepage-simplification.md).
 - **About:** professional introduction and purpose → working philosophy → enterprise selling and supporting capabilities → career and education → tools and systems → work and writing → compact personal interests and values → contact.
-- **Work:** selling, coaching, and GTM, in that evidence order. Independent projects stay on Side Quests.
+- **Experience (includes former Work):** selling, coaching, and GTM stories in that evidence order, then the operating approach, then the role-by-role timeline. `/work` merged into `/experience` in December 2026 (KRU-434) because about half of Work repeated the timeline. Independent projects stay on Side Quests.
 - **Field Notes:** practical thinking and useful frameworks. Content types: Playbooks (practical repeatable methods), Frameworks (decision tools), Lessons Learned (grounded reflections), and **Operating Systems** (revenue/team cadences and processes that make practices repeatable). Never present planned methods as proven practice.
 - **Side Quests:** an introduction to independent projects and to learning experiences. Builder Academy is the deeper learning destination; during the staged release this page labels it "Coming soon" without a link. It is not a primary navigation item. Older copy may still say "Builds"; that word is not a separate navigation item.
 - **Project pages:** the problem, the contribution, and one useful example come before status and implementation detail.
@@ -317,7 +317,7 @@ Each public area has one job:
 
 **Routing rule:** Current `/projects` and `/work/[slug]` are live legacy routes. Do not change or redirect them until corresponding destination pages exist; maintain durable old links and metadata. A personal technical project is not “Work” merely because its present URL starts with `/work/`.
 
-**Navigation:** the name link (Home), About, Experience (`/experience`), Field Notes (`/field-notes`), and Contact are in the header. The footer repeats them and adds Work (`/work`) and Side Quests (labelled Projects); Builder Academy returns to the footer when it is released. Keep the private Joy Index entirely outside the public portfolio. Do not redirect `/experience` or `/projects` until a reviewed change adds tests for every inbound link.
+**Navigation:** the name link (Home), About, Experience (`/experience`), Field Notes (`/field-notes`), and Contact are in the header. The footer repeats them and adds Side Quests (labelled Projects); `/work` permanently redirects to `/experience`, keeping `#enterprise-sales`, `#people-leadership` and `#gtm-strategy`; Builder Academy returns to the footer when it is released. Keep the private Joy Index entirely outside the public portfolio. Do not redirect `/experience` or `/projects` until a reviewed change adds tests for every inbound link.
 
 **Homepage direction:** The homepage is a cover: positioning, condensed enterprise credibility, a Work-led bento with Field Notes and Side Quests, one labeled Side Quest, and a short close. Detail lives on Work, Experience, Field Notes, Side Quests, and About. See [homepage-simplification.md](../design/homepage-simplification.md) and [personality-interactions.md](../design/personality-interactions.md). `/prototype` is an exploratory page, not an approved replacement for `/`.
 
@@ -407,8 +407,8 @@ Before publication, check attribution, permissions, privacy and accessibility. U
 
 ### Audience paths and navigation migration
 
-- **Experience** maps to `/experience`. **Work** maps to `/work`. **Side Quests** maps to `/side-quests`. **Field Notes** maps to `/field-notes`. `/projects` and `/capabilities` are supporting Side Quest routes. These labels are navigational, not claims that every collection is fully populated.
-- Preserve direct legacy routes `/experience`, `/projects`, `/capabilities` and `/work/[slug]`. Capabilities stays reachable from About and Side Quests. Independent projects never move into Work because of a shared URL prefix.
+- **Experience** maps to `/experience` (and `/work` redirects there). **Side Quests** maps to `/side-quests`. **Field Notes** maps to `/field-notes`. `/projects` and `/capabilities` are supporting Side Quest routes. These labels are navigational, not claims that every collection is fully populated.
+- Preserve direct legacy routes `/experience`, `/projects`, `/capabilities` and `/work/[slug]`. Capabilities stays reachable from About and Side Quests. Independent projects never move into professional experience because of a shared URL prefix.
 - Do not add public Joy Index navigation. Revisit route changes separately after link, SEO and responsive checks.
 
 ## 7. UX and accessibility standards
