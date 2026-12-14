@@ -11,6 +11,12 @@ import Link from "next/link";
  * /experience, Dec 2026). Anchors #enterprise-sales, #people-leadership and
  * #gtm-strategy open the matching story.
  */
+const anchors = {
+  "enterprise-selling": "enterprise-sales",
+  "team-enablement": "people-leadership",
+  "competitive-evidence": "gtm-strategy",
+} as const;
+
 export function SelectedWork() {
   return (
       <section
@@ -43,6 +49,11 @@ export function SelectedWork() {
                 </div>
                 <p className="mt-5 text-sm font-semibold">Go deeper in Field Notes</p>
                 <ul className="mt-1 flex flex-wrap gap-x-6">
+                  <li>
+                    <Link href={`/field-notes/work-stories#${anchors[story.id]}`} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">
+                      Read the full story →
+                    </Link>
+                  </li>
                   {short.deeper.map((link) => (
                     <li key={link.href}>
                       <Link href={link.href} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">

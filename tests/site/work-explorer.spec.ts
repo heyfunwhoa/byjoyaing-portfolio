@@ -17,6 +17,7 @@ test("Work cards open, switch and close evidence with focus return", async ({ pa
   await expect(salesStory).toBeVisible();
   await expect(sales).not.toHaveAttribute("data-work-project", /.+/);
   await expect(salesStory.locator("#anonymized-deal")).toContainText("Won as a new customer, then expanded.");
+  await expect(salesStory.getByRole("link", { name: /Read the full story/ })).toHaveAttribute("href", "/field-notes/work-stories#enterprise-sales");
   await expect(salesStory.getByRole("link", { name: /Strategic Enterprise Deal Anatomy/ })).toHaveAttribute("href", "/field-notes/enterprise-deal");
   await expect(salesStory.getByRole("link", { name: /Stakeholder mapping exercise/ })).toHaveAttribute("href", "/field-notes/multithreading");
   await expect(salesStory.locator("details, summary")).toHaveCount(0);
