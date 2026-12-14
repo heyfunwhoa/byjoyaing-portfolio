@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { AtlasMark } from "@/components/atlas-marks";
 import { MovedPlaybookLinks } from "@/components/field-notes/moved-playbook-links";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { PageMain } from "@/components/page-main";
@@ -34,6 +35,13 @@ const guides = [
   { title: "Use AI in selling", href: "/field-notes/ai-in-the-sales-cycle", summary: "See what I’d delegate to AI and what I’d check myself." },
   { title: "From technical evaluation to buying decision (GitHub)", href: "https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/docs/enterprise-evaluation/case-study.md", summary: "See the executive brief, scorecard, and mutual action plan for a fictional deal." },
 ];
+
+/** Staged release: atlases show "Coming soon" with no links until Kristen announces them. */
+const atlases = [
+  { id: "stack", name: "stack atlas", note: "I built a sourced map to see where security and engineering products overlap." },
+  { id: "scanning", name: "secret scanning atlas", note: "I trace detector claims to their sources so I can compare what each scanner covers." },
+  { id: "partner", name: "partner atlas", note: "I use sample accounts to show what a rep should review before sharing them with a partner." },
+] as const;
 
 const textLink = "inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2";
 const exerciseLink = "inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-card px-2 text-sm sm:px-4 font-semibold text-accent underline underline-offset-4 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2";
@@ -93,6 +101,27 @@ export default function FieldNotesPage() {
         <p className="mt-2 text-sm leading-6 text-muted">Sales and marketing outlines, plus calculators for sales capacity and automation costs.</p>
         <Link href="/field-notes/playbooks" className={textLink}>Browse the Playbook Library</Link>
         <MovedPlaybookLinks />
+      </section>
+
+      <section id="atlases" aria-labelledby="atlases-heading" className="scroll-mt-24 border-b border-border py-6">
+        <h2 id="atlases-heading" className="font-display text-2xl tracking-tight">The atlases</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">I build these research tools in my own time.</p>
+        <ul className="mt-2 divide-y divide-border">
+          {atlases.map((atlas) => (
+            <li key={atlas.id} className="flex gap-3 py-3">
+              <span className="mt-2.5">
+                <AtlasMark atlas={atlas.id} />
+              </span>
+              <div className="min-w-0">
+                <h3 className="flex min-h-11 flex-wrap items-center gap-x-3 text-base font-semibold">
+                  {atlas.name}
+                  <span className="text-xs font-medium text-muted">Coming soon</span>
+                </h3>
+                <p className="max-w-2xl text-sm leading-6 text-muted">{atlas.note}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section id="private" aria-labelledby="work-heading" className="scroll-mt-24 py-6">

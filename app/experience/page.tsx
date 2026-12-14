@@ -1,13 +1,11 @@
 import { completePageMetadata } from "@/lib/page-metadata";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { LeadershipLevels } from "@/components/editorial/leadership-levels";
-import { MoreProfessionalEvidence, SelectedWork } from "@/components/editorial/selected-work";
+import { SelectedWork } from "@/components/editorial/selected-work";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { industriesSold } from "@/lib/work/domains";
-import { contactHref } from "@/lib/contact-reasons";
 import { PageMain } from "@/components/page-main";
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = completePageMetadata(
   {
@@ -33,12 +31,6 @@ const related: Record<string, { href: string; label: string }[]> = {
   "Das Keyboard (Metadot)": [{ href: "#gtm-strategy", label: "Global channel program" }],
 };
 
-const nextSteps = [
-  { href: "/field-notes", label: "Field Notes", detail: "How I approach discovery, deals and coaching." },
-  { href: contactHref("connect"), label: "Contact", detail: "Ask about the work or an anonymized example." },
-  { href: "/private-work", label: "Work samples", detail: "How I share additional materials." },
-] as const;
-
 export default function ExperiencePage() {
   return (
     <PageMain>
@@ -61,23 +53,6 @@ export default function ExperiencePage() {
       <SelectedWork />
       <LeadershipLevels />
       <ExperienceTimeline related={related} />
-      <MoreProfessionalEvidence />
-      <nav aria-labelledby="experience-next-title" className="my-6 rounded-2xl border border-border bg-card p-5 sm:p-6">
-        <h2 id="experience-next-title" className="text-lg font-semibold">Where to go next</h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-          {nextSteps.map((step) => (
-            <li key={step.href}>
-              <Link
-                href={step.href}
-                className="flex min-h-12 flex-col justify-center rounded-lg border border-border bg-background px-4 py-3 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                <span className="text-sm font-semibold text-accent">{step.label} →</span>
-                <span className="mt-1 text-xs leading-5 text-muted">{step.detail}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </PageMain>
   );
 }

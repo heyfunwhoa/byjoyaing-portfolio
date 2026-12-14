@@ -9,7 +9,6 @@ import { socialProfiles } from "@/lib/portfolio/external-links";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -94,30 +93,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <a href="https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/LICENSE" className="underline-offset-4 hover:underline">
                     License
                   </a>
+                  {" · "}
+                  <a href="/privacy" className="underline-offset-4 hover:underline">
+                    Privacy
+                  </a>
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:items-end">
-              <nav
-                aria-label="Footer"
-                className="grid grid-cols-2 gap-x-5 gap-y-1 min-[480px]:grid-cols-3 sm:flex sm:max-w-sm sm:flex-wrap sm:justify-end sm:gap-x-4 lg:max-w-2xl lg:gap-x-3"
-              >
-                {[
-                  ["/about", "About"],
-                  ["/experience", "Experience"],
-                  ["/field-notes", "Field Notes"],
-                  ["/side-quests", "Projects"],
-                  ["/contact", "Contact"],
-                  ["/privacy", "Privacy"],
-                ].map(([href, label]) => (
-                  <Link
-                    key={href}
-                    href={href}
-                    className="inline-flex min-h-11 items-center text-foreground underline-offset-4 hover:underline"
-                  >
-                    {label}
-                  </Link>
-                ))}
-              </nav>
               <div className="flex flex-wrap items-center gap-3">
                 <ThemeChoice />
                 <SocialLinks placement="footer" />
