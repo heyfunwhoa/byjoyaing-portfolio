@@ -75,7 +75,7 @@ test("the two guides render one record and leave routes, labels, and the registr
   );
   assert.equal(
     fieldNoteBodies["enterprise-deal"].links.experience.href,
-    "/work#enterprise-sales",
+    "/experience#enterprise-sales",
   );
   assert.equal(
     fieldNoteBodies.multithreading.links.request.href,

@@ -1,49 +1,26 @@
-import { completePageMetadata } from "@/lib/page-metadata";
 import { EvidencePanel } from "@/components/editorial/evidence-panel";
 import { FieldExamples } from "@/components/editorial/field-examples";
-import { anonymizedDeal } from "@/lib/work/anonymized-deal";
-import { LeadershipLevels } from "@/components/editorial/leadership-levels";
-import { evidencePanels } from "@/lib/work/evidence";
 import { ProfessionalCaseStudy } from "@/components/editorial/professional-case-study";
 import { WorkExplorer } from "@/components/work-explorer";
-import type { Metadata } from "next";
-import Link from "next/link";
-import { contactHref } from "@/lib/contact-reasons";
 import { riseIndex } from "@/lib/motion";
-import { PageMain } from "@/components/page-main";
-import { portfolioEntries } from "@/lib/portfolio-registry";
 import { projects } from "@/lib/portfolio";
+import { portfolioEntries } from "@/lib/portfolio-registry";
 import { publicStories } from "@/lib/public-stories";
+import { anonymizedDeal } from "@/lib/work/anonymized-deal";
+import { evidencePanels } from "@/lib/work/evidence";
+import Link from "next/link";
 
-export const metadata: Metadata = completePageMetadata(
-  {
-    alternates: { canonical: "/work" },
-    openGraph: { url: "/work" },
-    title: "Work: Enterprise Sales, Coaching & GTM",
-    description:
-      "Kristen Aing's verified professional work: hands-on enterprise cybersecurity selling, coaching and enablement alongside a personal quota, and GTM playbooks and channel programs.",
-  },
-  "/work",
-);
-export default function WorkPage() {
-  const work = portfolioEntries.filter((entry) => entry.kind === "work");
+/**
+ * The three professional stories that used to live on /work (merged into
+ * /experience, Dec 2026). Anchors #enterprise-sales, #people-leadership and
+ * #gtm-strategy open the matching story.
+ */
+export function SelectedWork() {
   return (
-    <PageMain>
-      <section className="border-b border-border py-12 sm:py-16">
-        <p className="text-sm font-medium text-muted">
-          Work · People, Strategy, Systems
-        </p>
-        <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[1.16] tracking-normal sm:text-5xl">
-          Enterprise selling, coaching and GTM work.
-        </h1>
-        <p className="mt-4 max-w-2xl leading-7 text-muted">
-          At Truffle Security, I won a manufacturing customer that later expanded.
-          At Rapid7, I wrote the playbooks our portfolio team used to talk with buyers about threat intelligence.
-        </p>
-      </section>
       <section
+        id="selected-work"
         aria-labelledby="featured-work-heading"
-        className="section-enter border-b border-border py-12 sm:py-16"
+        className="section-enter scroll-mt-24 border-b border-border py-12 sm:py-16"
       >
         <h2 id="featured-work-heading" className="mt-2 font-display text-3xl">
           Selected work
@@ -107,8 +84,14 @@ export default function WorkPage() {
           <Link href="/about#how-i-work" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">How I approach the work →</Link>
         </div>
       </section>
-      <LeadershipLevels />
-      <section className="section-enter border-b border-border py-12" aria-label="Related professional work">
+  );
+}
+
+/** Professional case studies (for example Competitive Field Briefs). */
+export function MoreProfessionalEvidence() {
+  const work = portfolioEntries.filter((entry) => entry.kind === "work");
+  return (
+      <section id="more-evidence" className="section-enter scroll-mt-24 border-b border-border py-12" aria-label="Related professional work">
         <h2 className="font-display text-2xl">More professional evidence</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-2">
           {work.map((item, index) => (
@@ -139,43 +122,7 @@ export default function WorkPage() {
               </Link>
             </article>
           ))}
-          <article style={riseIndex(work.length)} className="card-lift rise-in rounded-xl border border-border p-6">
-            <p className="editorial-eyebrow text-muted">Career context</p>
-            <h3 className="mt-2 text-xl font-semibold">
-              Career and leadership experience
-            </h3>
-            <p className="mt-3 text-sm leading-6 text-muted">
-              Employers, roles and the buyers I worked with.
-            </p>
-            <Link
-              href="/experience"
-              className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4"
-            >
-              View professional timeline →
-            </Link>
-          </article>
         </div>
       </section>
-      <section className="section-enter py-12 sm:py-16" aria-labelledby="independent-builds-heading">
-        <h2 id="independent-builds-heading" className="font-display text-2xl">
-          Next steps
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-          Get in touch to discuss my work, or explore my independent projects.
-        </p>
-        <Link
-          href={contactHref("connect")}
-          className="mt-4 mr-6 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        >
-          Get in touch →
-        </Link>
-        <Link
-          href="/side-quests"
-          className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        >
-          See Side Quests →
-        </Link>
-      </section>
-    </PageMain>
   );
 }

@@ -32,7 +32,7 @@ test("operational-only diffs skip Vercel and public content still builds", () =>
   assert.equal(shouldSkipVercelBuild(["docs/audit/README.md", "README.md"]), true);
   assert.equal(shouldSkipVercelBuild(["docs/builder-academy/github-api-deployment-reliability.md"]), false);
   assert.equal(shouldSkipVercelBuild(["lib/ai-academy.ts"]), false);
-  assert.equal(shouldSkipVercelBuild([".github/workflows/ci.yml", "app/work/page.tsx"]), false);
+  assert.equal(shouldSkipVercelBuild([".github/workflows/ci.yml", "app/experience/page.tsx"]), false);
   assert.equal(shouldSkipVercelBuild(["RELEASE.md", ".release/notes/plan.md"]), true);
   assert.equal(shouldSkipVercelBuild(["content/academy/lesson.mdoc"]), false);
   assert.equal(shouldSkipVercelBuild(["docs/operations/script.js"]), false);
@@ -109,10 +109,10 @@ test("a merged commit is not verified without READY alias, SHA, and smoke eviden
   const gaps = smokeGaps([
     { path: "/", status: 200 },
     { path: "/about", status: 200 },
-    { path: "/work", status: 500 },
+    { path: "/experience", status: 500 },
     { path: "/contact", status: 200 },
   ]);
-  assert.deepEqual(gaps, ["/work", "/builder-academy"]);
+  assert.deepEqual(gaps, ["/experience", "/builder-academy"]);
 
   const blocked = assessRelease({
     intendedSha: INTENDED,
@@ -141,7 +141,7 @@ test("a merged commit is not verified without READY alias, SHA, and smoke eviden
     readyState: "ERROR",
     productionAliasOwned: false,
     classes: ["git_provider_rate_limit"],
-    smokeGaps: ["/", "/about", "/work", "/contact", "/builder-academy"],
+    smokeGaps: ["/", "/about", "/experience", "/contact", "/builder-academy"],
   });
   assert.equal(failedFetch.verified, false);
 });

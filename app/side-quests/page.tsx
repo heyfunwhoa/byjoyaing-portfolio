@@ -33,10 +33,10 @@ export default function SideQuestsPage() {
           <p className="mt-4 max-w-2xl leading-7 text-muted">
             I build these on my own time to explore questions I hear in sales and security. My professional experience is in{" "}
             <Link
-              href="/work"
+              href="/experience"
               className="font-semibold text-accent underline underline-offset-4"
             >
-              Work
+              Experience
             </Link>
             .
           </p>

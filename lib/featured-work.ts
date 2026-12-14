@@ -17,9 +17,9 @@ export type FeaturedSlide = {
 };
 
 const storyAnchors: Record<(typeof publicStories)[number]["id"], string> = {
-  "enterprise-selling": "/work#enterprise-sales",
-  "team-enablement": "/work#people-leadership",
-  "competitive-evidence": "/work#gtm-strategy",
+  "enterprise-selling": "/experience#enterprise-sales",
+  "team-enablement": "/experience#people-leadership",
+  "competitive-evidence": "/experience#gtm-strategy",
 };
 
 /** Public Work stories, then registry Work. Independent builds stay on `/side-quests`. */

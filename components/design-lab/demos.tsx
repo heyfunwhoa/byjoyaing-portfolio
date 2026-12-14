@@ -61,9 +61,9 @@ import { BookOpen, Briefcase, Compass } from "lucide-react"
 
 const surfaces = [
   {
-    name: "Work",
-    href: "/work",
-    cta: "Open Work",
+    name: "Experience",
+    href: "/experience",
+    cta: "Open Experience",
     description:
       "Enterprise cybersecurity sales, coaching, and GTM operations.",
     Icon: Briefcase,

@@ -107,7 +107,7 @@ export default function AiInTheSalesCyclePage() {
         status="illustrative"
         limitations="Methodology: how I use AI in my own sales work, not a record of specific deals, customers or results. No customer data appears here. Verified selling experience is in Work."
       />
-      <FieldNoteNextStep href="/work#gtm-strategy">
+      <FieldNoteNextStep href="/experience#gtm-strategy">
         See where this shows up in my work
       </FieldNoteNextStep>
     </PageMain>

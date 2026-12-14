@@ -11,7 +11,7 @@ const sevenParts = [
 ];
 
 test("Work cards open, switch and close evidence with focus return", async ({ page }) => {
-  await page.goto("/work");
+  await page.goto("/experience");
   const sales = page.locator("#enterprise-sales button");
   const people = page.getByRole("button", { name: "Read story for People & Leadership", exact: true });
   await expect(page.getByRole("heading", { name: "People & Leadership", level: 3 })).toBeVisible();
@@ -67,7 +67,7 @@ test("Work cards open, switch and close evidence with focus return", async ({ pa
 for (const width of [375, 768, 1280]) {
   test(`Work deep links and overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/work#gtm-strategy");
+    await page.goto("/experience#gtm-strategy");
     await expect(page.locator("#gtm-strategy button")).toHaveAttribute("aria-expanded", "true");
     const story = page.getByRole("region", { name: "GTM Strategy evidence", exact: true });
     await expect(story).toBeVisible();
@@ -80,16 +80,34 @@ for (const width of [375, 768, 1280]) {
   });
 }
 
-test("Work separates leadership already held from future responsibilities", async ({ page }) => {
-  await page.goto("/work#player-coach");
+test("Experience shows the approach and future responsibilities once, without repeating the roles", async ({ page }) => {
+  await page.goto("/experience#player-coach");
   const section = page.getByRole("region", { name: "How I lead today, and how I'd scale it" });
   await expect(section).toBeVisible();
   await expect(section.locator("h3")).toHaveText([
-    "Where I’ve done this",
     "Try my approach",
     "How I'd scale an early sales motion",
   ]);
   await expect(section.getByText("Operating approach")).toBeVisible();
   await expect(section.getByRole("link", { name: /How I'd build a motion at your stage/ })).toHaveAttribute("href", "/field-notes/build-the-motion");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test("old /work links redirect to Experience and keep their story anchor", async ({ page }) => {
+  const response = await page.request.get("/work", { maxRedirects: 0 });
+  expect(response.status()).toBe(308);
+  expect(response.headers()["location"]).toBe("/experience");
+  await page.goto("/work#people-leadership");
+  await expect(page).toHaveURL(/\/experience#people-leadership$/);
+  await expect(page.locator("#people-leadership button")).toHaveAttribute("aria-expanded", "true");
+  await page.goto("/work/competitive-intelligence-engine");
+  await expect(page).toHaveURL(/\/work\/competitive-intelligence-engine$/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
+test("a role's story link opens that story on the same page", async ({ page }) => {
+  await page.goto("/experience");
+  await page.getByRole("link", { name: "Coaching newer sellers", exact: true }).click();
+  await expect(page).toHaveURL(/\/experience#people-leadership$/);
+  await expect(page.locator("#people-leadership button")).toHaveAttribute("aria-expanded", "true");
 });

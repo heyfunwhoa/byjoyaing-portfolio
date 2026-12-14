@@ -163,7 +163,7 @@ export default function BuildTheMotionPage() {
         status="illustrative"
         limitations="A proposed operating approach, not a record of past roles; timelines flex with stage, market and existing pipeline. Verified selling, coaching and GTM contributions are in Work."
       />
-      <FieldNoteNextStep href="/work#gtm-strategy">
+      <FieldNoteNextStep href="/experience#gtm-strategy">
         See how I built playbooks and channel programs
       </FieldNoteNextStep>
     </PageMain>

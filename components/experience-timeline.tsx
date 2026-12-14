@@ -22,17 +22,24 @@ function RoleHeading({ role, earlier = false }: { role: (typeof roles)[number]; 
 /** Roles before this index are the security selling career; later ones render compactly. */
 const EARLIER_CAREER_START = 4;
 
+const relatedLinkClass =
+  "inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 py-2 text-sm font-medium leading-5 text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
 function RelatedLinks({ company, links }: { company: string; links: RelatedLink[] }) {
   return (
     <ul aria-label={`Related examples for ${company}`} className="mt-4 flex flex-wrap gap-2">
       {links.map((item) => (
         <li key={item.href}>
-          <Link
-            href={item.href}
-            className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 py-2 text-sm font-medium leading-5 text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            {item.label}
-          </Link>
+          {item.href.startsWith("#") ? (
+            // Same-page story anchor: a native link fires hashchange, which opens the story.
+            <a href={item.href} className={relatedLinkClass}>
+              {item.label}
+            </a>
+          ) : (
+            <Link href={item.href} className={relatedLinkClass}>
+              {item.label}
+            </Link>
+          )}
         </li>
       ))}
     </ul>

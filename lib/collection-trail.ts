@@ -5,7 +5,7 @@ export type TrailItem = {
   label: string;
 };
 
-const workCollection = { href: "/work", label: "Work" } as const;
+const workCollection = { href: "/experience", label: "Experience" } as const;
 const sideQuestCollection = { href: "/side-quests", label: "Projects" } as const;
 const fieldNotesCollection = { href: "/field-notes", label: "Field Notes" } as const;
 

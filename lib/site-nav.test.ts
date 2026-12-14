@@ -15,33 +15,32 @@ test("primary navigation keeps the four public destinations", () => {
 test("case-study URLs highlight the registry kind and leave unclassified paths quiet", () => {
   assert.equal(isActive("/", "/"), true);
   assert.equal(isActive("/about", "/"), false);
-  assert.equal(isActive("/work", "/work"), true);
-  assert.equal(isActive("/work/detector-coverage-atlas", "/work"), false);
+  assert.equal(isActive("/experience", "/experience"), true);
+  assert.equal(isActive("/work/detector-coverage-atlas", "/experience"), false);
   assert.equal(isActive("/work/detector-coverage-atlas", "/side-quests"), true);
-  assert.equal(isActive("/work/competitive-intelligence-engine", "/work"), true);
+  assert.equal(isActive("/work/competitive-intelligence-engine", "/experience"), true);
   assert.equal(isActive("/work/competitive-intelligence-engine", "/side-quests"), false);
-  assert.equal(isActive("/work/storytelling-guide", "/work"), true);
+  assert.equal(isActive("/work/storytelling-guide", "/experience"), true);
   assert.equal(isActive("/work/storytelling-guide", "/side-quests"), false);
   assert.equal(isActive("/side-quests", "/side-quests"), true);
   assert.equal(isActive("/builder-academy", "/side-quests"), true);
   assert.equal(isActive("/builder-academy/programming", "/side-quests"), true);
   assert.equal(isActive("/builder-academy/identity-journey", "/side-quests"), true);
-  assert.equal(isActive("/builder-academy", "/work"), false);
+  assert.equal(isActive("/builder-academy", "/experience"), false);
   assert.equal(navCurrent("/builder-academy", "/side-quests"), "true");
   // Supporting pages highlight the same section their breadcrumb names as parent.
   assert.equal(isActive("/projects", "/side-quests"), true);
   assert.equal(isActive("/account-signal", "/side-quests"), true);
   assert.equal(isActive("/experience", "/experience"), true);
-  assert.equal(isActive("/experience", "/work"), false);
   assert.equal(isActive("/capabilities/revenue-strategy", "/side-quests"), true);
-  assert.equal(isActive("/capabilities/revenue-strategy", "/work"), false);
+  assert.equal(isActive("/capabilities/revenue-strategy", "/experience"), false);
   assert.equal(isActive("/private-work", "/field-notes"), true);
   assert.equal(isActive("/experience", "/side-quests"), false);
   assert.equal(isActive("/field-notes/multithreading", "/field-notes"), true);
   assert.equal(isActive("/contact", "/contact"), true);
-  assert.equal(navCurrent("/work", "/work"), "page");
-  assert.equal(navCurrent("/work/competitive-intelligence-engine", "/work"), "true");
-  assert.equal(navCurrent("/work/detector-coverage-atlas", "/work"), undefined);
+  assert.equal(navCurrent("/experience", "/experience"), "page");
+  assert.equal(navCurrent("/work/competitive-intelligence-engine", "/experience"), "true");
+  assert.equal(navCurrent("/work/detector-coverage-atlas", "/experience"), undefined);
   assert.equal(navCurrent("/field-notes/multithreading", "/field-notes"), "true");
 });
 
