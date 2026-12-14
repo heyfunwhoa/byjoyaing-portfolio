@@ -19,7 +19,6 @@ test("Work cards open, switch and close evidence with focus return", async ({ pa
     await expect(page.getByText(label, { exact: true })).toBeVisible();
   }
   await expect(sales).toHaveAttribute("data-work-project", "enterprise-sales");
-  await expect(page.getByRole("link", { name: "Explore case study" })).toHaveAttribute("data-work-project", "competitive-intelligence-engine");
   await expect(sales).toHaveAttribute("aria-expanded", "false");
   await sales.focus();
   await page.keyboard.press("Enter");

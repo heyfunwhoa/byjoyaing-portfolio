@@ -21,7 +21,7 @@ test("Mobile Experience links and Projects directory links have accessible touch
   await page.setViewportSize({ width: 375, height: 900 });
   await page.goto("/experience");
   for (const link of [
-    page.getByRole("link", { name: "Explore case study", exact: false }).first(),
+    page.getByRole("link", { name: "How I approach the work →", exact: true }),
   ]) {
     await expect(link).toBeVisible();
     const bounds = await link.boundingBox();

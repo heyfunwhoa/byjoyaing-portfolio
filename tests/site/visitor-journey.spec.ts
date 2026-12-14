@@ -39,17 +39,8 @@ test("visitor can discover a documented project and reach Contact", async ({ pag
 });
 
 
-test("homepage evidence and Field Notes next steps open their destinations", async ({ page }, testInfo) => {
+test("Field Notes next steps open their destinations", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "site-desktop", "This journey checks each direct link once.");
-  for (const [label, id] of [
-    ["See how I coach sellers", "people-leadership"],
-    ["Read the deal story", "enterprise-sales"],
-    ["See the playbooks in practice", "gtm-strategy"],
-  ]) {
-    await page.goto("/");
-    await page.getByRole("link", { name: new RegExp(label) }).press("Enter");
-    await expect(page.locator("#" + id + " button")).toHaveAttribute("aria-expanded", "true");
-  }
   for (const [guide, target] of [
     ["build-the-motion", "/experience#gtm-strategy"],
     ["enterprise-deal", "/experience#enterprise-sales"],

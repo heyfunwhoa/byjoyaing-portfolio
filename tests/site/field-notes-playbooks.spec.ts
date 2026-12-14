@@ -180,7 +180,7 @@ test("the index leads from the paired exercise to original writing, guides and t
   await page.goto("/field-notes");
   await expect(page.locator("main section > h2")).toHaveText([
     "How I know discovery is working", "Notes from the field", "Sales guides",
-    "Playbooks and calculators", "See the work behind the ideas",
+    "Playbooks and calculators", "The atlases", "See the work behind the ideas",
   ]);
   const practice = page.locator("#discovery-practice");
   await expect(practice.getByRole("link")).toHaveText(["Open the notebook", "Coach this call"]);

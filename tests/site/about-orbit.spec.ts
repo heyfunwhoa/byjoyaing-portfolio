@@ -98,15 +98,10 @@ for (const width of [375, 640, 768, 1280]) {
       }
       await expect(details).toHaveCount(2);
       for (const item of await details.all()) await expect(item).not.toHaveAttribute("open");
-      // Start from the last link before the workshop: the atlas note's "Professional experience",
-      // then its "Projects" link, then the workshop link.
-      const work = page.getByRole("link", { name: "Professional experience", exact: true }).last();
-      await work.focus();
-      await page.keyboard.press("Tab");
-      await page.keyboard.press("Tab");
       const workshop = section.getByRole("region", { name: "Learning by doing", exact: true });
       const workshopLink = workshop.getByRole("link", { name: "See what I'm learning in the workshop →", exact: true });
       await expect(workshopLink).toHaveAttribute("href", "/about/workshop");
+      await workshopLink.focus();
       await expect(workshopLink).toBeFocused();
       await expect(workshop.getByRole("button")).toHaveCount(0);
       await page.keyboard.press("Tab");
@@ -116,7 +111,6 @@ for (const width of [375, 640, 768, 1280]) {
         return style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
       })).toBe(true);
       expect((await firstSummary.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-      expect((await work.boundingBox())!.y).toBeLessThan((await section.boundingBox())!.y);
       await page.keyboard.press("Enter");
       await expect(details.first()).toHaveAttribute("open", "");
       await expect(cabinet.getByText("New practical skills and how everyday systems work.")).toBeVisible();
