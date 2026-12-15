@@ -3,7 +3,7 @@ import { Crosshair, FlaskConical, ListChecks, Route, Telescope, UsersRound, type
 import type { Metadata } from "next";
 import { AtlasMark } from "@/components/atlas-marks";
 import { ArrowUpRight } from "@/components/icons/arrow-up-right";
-import { atlases } from "@/components/atlas-resources";
+import { accountSignals, atlases } from "@/components/atlas-resources";
 import { MovedPlaybookLinks } from "@/components/field-notes/moved-playbook-links";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { OnThisPage } from "@/components/on-this-page";
@@ -206,6 +206,18 @@ export default function FieldNotesPage() {
             </li>
           ))}
         </ul>
+        <div className="flex gap-3 border-t border-border pt-3">
+          <span className="mt-2.5">
+            <AtlasMark atlas={accountSignals.id} />
+          </span>
+          <div className="min-w-0">
+            <h3 className="flex min-h-11 flex-wrap items-center gap-x-3 text-base font-semibold">
+              {accountSignals.name}
+              <span className="text-xs font-medium text-muted">Coming soon</span>
+            </h3>
+            <p className="max-w-2xl text-sm leading-6 text-muted">{accountSignals.summary}</p>
+          </div>
+        </div>
         </div>
       </section>
 

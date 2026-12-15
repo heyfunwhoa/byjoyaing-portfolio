@@ -22,16 +22,18 @@ export const atlases = [
     name: "partner atlas",
     summary: "Matches partner account lists so reps see overlaps and review what’s shared.",
   },
-  {
-    id: "signal" as const,
-    name: "signal atlas",
-    summary: "Funding, hiring, stack and leadership changes across a seller’s accounts, ranked for outreach.",
-  },
 ];
+
+/** Not an atlas: a tool that uses stack atlas research. Shown under the atlases on Field Notes. */
+export const accountSignals = {
+  id: "signal" as const,
+  name: "account signals",
+  summary: "Ranks changes across a seller’s accounts, then uses stack atlas to shape what to say.",
+};
 
 export function AtlasResources() {
   return (
-    <div className="mt-6 grid gap-4 md:grid-cols-2">
+    <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {atlases.map((resource) => (
         <article key={resource.id} className="min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-6">
           <div className="flex items-center gap-3">
