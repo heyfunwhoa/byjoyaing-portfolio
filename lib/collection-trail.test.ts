@@ -61,7 +61,7 @@ test("homepage does not retell the Work field practice; Field Notes does not fak
   assert.match(home, /EditorialBento/);
   assert.match(home, /Independent research &amp; resources/);
   const notes = readFileSync(new URL("../app/field-notes/page.tsx", import.meta.url), "utf8");
-  assert.match(notes, /id="featured"/);
+  assert.match(notes, /id: "featured"/);
   assert.match(notes, /Playbook Library/);
   assert.doesNotMatch(notes, /Browse the collections/);
   assert.doesNotMatch(notes, /publicStories/);

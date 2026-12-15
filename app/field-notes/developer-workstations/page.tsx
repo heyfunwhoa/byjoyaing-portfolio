@@ -11,7 +11,7 @@ export const metadata: Metadata = completePageMetadata(
   {
     alternates: { canonical: "/field-notes/developer-workstations" },
     openGraph: { url: "/field-notes/developer-workstations" },
-    title: "Point of View: The Developer Workstation Is the New Soft Target",
+    title: "Point of view: The developer workstation is the new soft target",
     description:
       "Why developer machines and CI became a primary attack path, who owns the problem, and how I'd test a sales motion around it.",
   },
@@ -56,7 +56,7 @@ export default function DeveloperWorkstationsPage() {
     <PageMain>
       <ReadingProgress />
       <header className="border-b border-border py-14">
-        <FieldNoteBreadcrumb title="The Developer Workstation Is the New Soft Target" />
+        <FieldNoteBreadcrumb title="The developer workstation is the new soft target" />
         <p className="editorial-eyebrow mt-8 text-muted">
           Field note · Point of view · Short read
         </p>

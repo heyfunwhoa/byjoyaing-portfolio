@@ -18,15 +18,15 @@ test("Work cards open, switch and close evidence with focus return", async ({ pa
   await expect(sales).not.toHaveAttribute("data-work-project", /.+/);
   await expect(salesStory.locator("#anonymized-deal")).toContainText("Won as a new customer, then expanded.");
   await expect(salesStory.getByRole("link", { name: /Read the full story/ })).toHaveAttribute("href", "/field-notes/work-stories#enterprise-sales");
-  await expect(salesStory.getByRole("link", { name: /Strategic Enterprise Deal Anatomy/ })).toHaveAttribute("href", "/field-notes/enterprise-deal");
-  await expect(salesStory.getByRole("link", { name: /Stakeholder mapping exercise/ })).toHaveAttribute("href", "/field-notes/multithreading");
+  await expect(salesStory.getByRole("link", { name: /Run an enterprise deal/ })).toHaveAttribute("href", "/field-notes/enterprise-deal");
+  await expect(salesStory.getByRole("link", { name: /Map a buying group/ })).toHaveAttribute("href", "/field-notes/multithreading");
   await expect(salesStory.locator("details, summary")).toHaveCount(0);
   await people.click();
   await expect(sales).toHaveAttribute("aria-expanded", "false");
   const peopleStory = page.getByRole("region", { name: "People & Leadership evidence", exact: true });
   await expect(peopleStory).toBeVisible();
   await expect(peopleStory.getByText(/gave input on sales hires and helped onboard new teammates/i)).toBeVisible();
-  await expect(peopleStory.getByRole("link", { name: /Sample AppSec seller ramp plan/ })).toHaveAttribute("href", "/field-notes/sales-coaching#ramp");
+  await expect(peopleStory.getByRole("link", { name: /Ramp a new AppSec seller/ })).toHaveAttribute("href", "/field-notes/sales-coaching#ramp");
   await page.getByRole("button", { name: "Close story: People & Leadership" }).click();
   await expect(people).toBeFocused();
   await expect(people).toHaveAttribute("aria-expanded", "false");

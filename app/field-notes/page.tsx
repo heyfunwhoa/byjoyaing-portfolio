@@ -9,10 +9,53 @@ import { completePageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = completePageMetadata({
   title: "Field Notes",
-  description: "A working notebook on how I sell, coach, and make sense of security markets. Try a discovery call, read my field notes, or borrow a sales playbook.",
+  description: "A working notebook on how I sell, coach, and make sense of security markets: enterprise deal guides, seller coaching, sales playbooks and market research.",
   alternates: { canonical: "/field-notes" },
   openGraph: { url: "/field-notes" },
 }, "/field-notes");
+
+type Guide = { title: string; href: string; summary: string; extra?: { label: string; href: string } };
+
+// Section ids keep the old anchors (#featured, #coming-later) working.
+const groups: { id: string; heading: string; intro: string; guides: Guide[] }[] = [
+  {
+    id: "featured",
+    heading: "How I sell",
+    intro: "How I run an enterprise security deal, from the first meeting to the handoff.",
+    guides: [
+      {
+        title: "Run an enterprise deal",
+        href: "/field-notes/enterprise-deal",
+        summary: "Follow a fictional security evaluation from discovery to a buying decision.",
+        extra: {
+          label: "See the brief, scorecard and action plan",
+          href: "https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/docs/enterprise-evaluation/case-study.md",
+        },
+      },
+      { title: "Map a buying group", href: "/field-notes/multithreading", summary: "Try the interactive exercise to spot whose perspective is missing." },
+      { title: "Close and hand off", href: "/field-notes/close-to-handoff", summary: "Plan for security review, purchasing, and the handoff to customer success." },
+    ],
+  },
+  {
+    id: "coach",
+    heading: "How I coach and build a team",
+    intro: "How I'd hire, ramp and coach sellers while carrying a number.",
+    guides: [
+      { title: "Coach this call", href: "/field-notes/sales-coaching", summary: "Coach a rep through the discovery call above." },
+      { title: "Ramp a new AppSec seller", href: "/field-notes/sales-coaching#ramp", summary: "Try the hiring scorecard, coach a rep through a release decision and track the cohort’s first two wins." },
+      { title: "Build a sales motion", href: "/field-notes/build-the-motion", summary: "Decide when the first seller needs help and who to hire." },
+    ],
+  },
+  {
+    id: "coming-later",
+    heading: "Playbooks and tools",
+    intro: "Outlines and calculators I reuse across deals.",
+    guides: [
+      { title: "Browse the Playbook Library", href: "/field-notes/playbooks", summary: "Sales and marketing outlines, plus calculators for sales capacity and automation costs." },
+      { title: "Use AI in selling", href: "/field-notes/ai-in-the-sales-cycle", summary: "See what I’d delegate to AI and what I’d check myself." },
+    ],
+  },
+];
 
 const notes = [
   {
@@ -21,20 +64,10 @@ const notes = [
     summary: "An Azure guide looked like a match until I checked which credential it covered. Here’s what I look for now.",
   },
   {
-    title: "The Developer Workstation Is the New Soft Target",
+    title: "The developer workstation is the new soft target",
     href: "/field-notes/developer-workstations",
     summary: "Who owns the risk on a developer’s laptop? That question shapes which buyer I’d talk to first.",
   },
-];
-
-const guides = [
-  { title: "Ramp a new AppSec seller", href: "/field-notes/sales-coaching#ramp", summary: "Try the hiring scorecard, coach a rep through a release decision and track the cohort’s first two wins." },
-  { title: "Build a sales motion", href: "/field-notes/build-the-motion", summary: "Decide when the first seller needs help and who to hire." },
-  { title: "Run an enterprise deal", href: "/field-notes/enterprise-deal", summary: "Follow a fictional security evaluation from discovery to a buying decision." },
-  { title: "Map a buying group", href: "/field-notes/multithreading", summary: "Try the interactive exercise to spot whose perspective is missing." },
-  { title: "Close and hand off", href: "/field-notes/close-to-handoff", summary: "Plan for security review, purchasing, and the handoff to customer success." },
-  { title: "Use AI in selling", href: "/field-notes/ai-in-the-sales-cycle", summary: "See what I’d delegate to AI and what I’d check myself." },
-  { title: "From technical evaluation to buying decision (GitHub)", href: "https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/docs/enterprise-evaluation/case-study.md", summary: "See the executive brief, scorecard, and mutual action plan for a fictional deal." },
 ];
 
 const textLink = "inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2";
@@ -63,9 +96,29 @@ export default function FieldNotesPage() {
         </div>
       </section>
 
-      <section id="notes-from-the-field" aria-labelledby="more-reading" className="scroll-mt-24 border-b border-border pb-8">
-        <h2 id="more-reading" className="sr-only">Notes from the field</h2>
-        <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+      {groups.map((group) => (
+        <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`} className="scroll-mt-24 border-b border-border py-6">
+          <h2 id={`${group.id}-heading`} className="font-display text-2xl tracking-tight">{group.heading}</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{group.intro}</p>
+          <ul className="mt-2 divide-y divide-border">
+            {group.guides.map(({ title, href, summary, extra }) => (
+              <li key={href} className="py-2 sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-center sm:gap-6">
+                <Link href={href} className={textLink}>{title}</Link>
+                <div>
+                  <p className="text-sm leading-6 text-muted">{summary}</p>
+                  {extra ? <a href={extra.href} className={textLink}>{extra.label} (GitHub)</a> : null}
+                </div>
+              </li>
+            ))}
+          </ul>
+          {group.id === "coming-later" ? <MovedPlaybookLinks /> : null}
+        </section>
+      ))}
+
+      <section id="market-research" aria-labelledby="market-research-heading" className="scroll-mt-24 border-b border-border py-6">
+        <h2 id="market-research-heading" className="font-display text-2xl tracking-tight">How I make sense of security markets</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Notes from my own research, and the tools I build in my own time.</p>
+        <ul id="notes-from-the-field" className="mt-4 grid scroll-mt-24 gap-x-8 gap-y-5 sm:grid-cols-2">
           {notes.map(({ title, href, summary }) => (
             <li key={href} className="border-t border-border pt-3">
               <h3 className="font-display text-2xl leading-tight tracking-tight">
@@ -75,41 +128,18 @@ export default function FieldNotesPage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section id="featured" aria-labelledby="featured-heading" className="scroll-mt-24 border-b border-border py-6">
-        <h2 id="featured-heading" className="font-display text-2xl tracking-tight">Sales guides</h2>
-        <ul className="mt-2 divide-y divide-border">
-          {guides.map(({ title, href, summary }) => (
-            <li key={href} className="py-2 sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-center sm:gap-6">
-              <Link href={href} className={textLink}>{title}</Link>
-              <p className="text-sm leading-6 text-muted">{summary}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="coming-later" aria-labelledby="library-heading" className="scroll-mt-24 border-b border-border py-6">
-        <h2 id="library-heading" className="font-display text-2xl tracking-tight">Playbooks and calculators</h2>
-        <p className="mt-2 text-sm leading-6 text-muted">Sales and marketing outlines, plus calculators for sales capacity and automation costs.</p>
-        <Link href="/field-notes/playbooks" className={textLink}>Browse the Playbook Library</Link>
-        <MovedPlaybookLinks />
-      </section>
-
-      <section id="atlases" aria-labelledby="atlases-heading" className="scroll-mt-24 border-b border-border py-6">
-        <h2 id="atlases-heading" className="font-display text-2xl tracking-tight">The atlases</h2>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">I build these research tools in my own time.</p>
-        <ul className="mt-2 divide-y divide-border">
+        <h3 id="atlases" className="mt-8 scroll-mt-24 text-lg font-semibold">The atlases</h3>
+        <ul className="mt-1 divide-y divide-border">
           {atlases.map((atlas) => (
             <li key={atlas.id} className="flex gap-3 py-3">
               <span className="mt-2.5">
                 <AtlasMark atlas={atlas.id} />
               </span>
               <div className="min-w-0">
-                <h3 className="flex min-h-11 flex-wrap items-center gap-x-3 text-base font-semibold">
+                <h4 className="flex min-h-11 flex-wrap items-center gap-x-3 text-base font-semibold">
                   {atlas.name}
                   <span className="text-xs font-medium text-muted">Coming soon</span>
-                </h3>
+                </h4>
                 <p className="max-w-2xl text-sm leading-6 text-muted">{atlas.summary}</p>
               </div>
             </li>

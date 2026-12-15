@@ -25,8 +25,8 @@ export const shortStories: Record<WorkNarrativeId, ShortStory> = {
       text: `${anonymizedDeal.industry} customer at ${anonymizedDeal.company}. Buying group: ${anonymizedDeal.buyingGroup}. ${anonymizedDeal.cycle}. ${anonymizedDeal.outcome}.`,
     },
     deeper: [
-      { label: "Strategic Enterprise Deal Anatomy", href: "/field-notes/enterprise-deal" },
-      { label: "Stakeholder mapping exercise", href: "/field-notes/multithreading" },
+      { label: "Run an enterprise deal", href: "/field-notes/enterprise-deal" },
+      { label: "Map a buying group", href: "/field-notes/multithreading" },
     ],
   },
   "team-enablement": {
@@ -40,8 +40,8 @@ export const shortStories: Record<WorkNarrativeId, ShortStory> = {
       text: "The Truffle Security sales team adopted my discovery, ICP, competitive and proof-of-concept resources.",
     },
     deeper: [
-      { label: "Sales coaching example", href: "/field-notes/sales-coaching" },
-      { label: "Sample AppSec seller ramp plan", href: "/field-notes/sales-coaching#ramp" },
+      { label: "Coach this call", href: "/field-notes/sales-coaching" },
+      { label: "Ramp a new AppSec seller", href: "/field-notes/sales-coaching#ramp" },
     ],
   },
   "competitive-evidence": {
@@ -55,7 +55,7 @@ export const shortStories: Record<WorkNarrativeId, ShortStory> = {
       text: "The Truffle Security sales team adopted my discovery and evaluation resources.",
     },
     deeper: [
-      { label: "How I’d build a motion", href: "/field-notes/build-the-motion" },
+      { label: "Build a sales motion", href: "/field-notes/build-the-motion" },
       { label: "Sales playbooks", href: "/field-notes/playbooks#sales-playbooks" },
     ],
   },

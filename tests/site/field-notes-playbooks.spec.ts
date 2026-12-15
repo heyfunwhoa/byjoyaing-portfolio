@@ -176,41 +176,47 @@ test("outlines remain useful with JavaScript disabled", async ({ browser, baseUR
   }
 });
 
-test("the index leads from the paired exercise to original writing, guides and the library", async ({ page }) => {
+test("the index follows sell, coach, playbooks and market research", async ({ page }) => {
   await page.goto("/field-notes");
   await expect(page.locator("main section > h2")).toHaveText([
-    "How I know discovery is working", "Notes from the field", "Sales guides",
-    "Playbooks and calculators", "The atlases", "See the work behind the ideas",
+    "How I know discovery is working", "How I sell", "How I coach and build a team",
+    "Playbooks and tools", "How I make sense of security markets", "See the work behind the ideas",
   ]);
   const practice = page.locator("#discovery-practice");
   await expect(practice.getByRole("link")).toHaveText(["Open the notebook", "Coach this call"]);
-  const writing = page.getByRole("region", { name: "Notes from the field" });
+
+  const sell = page.getByRole("region", { name: "How I sell" });
+  for (const [name, slug] of [
+    ["Run an enterprise deal", "enterprise-deal"], ["Map a buying group", "multithreading"],
+    ["Close and hand off", "close-to-handoff"],
+  ]) {
+    await expect(sell.getByRole("link", { name, exact: true })).toHaveAttribute("href", "/field-notes/" + slug);
+  }
+  await expect(sell.getByRole("link", { name: /brief, scorecard and action plan.*GitHub/ })).toHaveAttribute(
+    "href", "https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/docs/enterprise-evaluation/case-study.md",
+  );
+  const coach = page.getByRole("region", { name: "How I coach and build a team" });
+  await expect(coach.getByRole("link", { name: "Build a sales motion" })).toHaveAttribute("href", "/field-notes/build-the-motion");
+  await expect(coach.getByRole("link", { name: "Ramp a new AppSec seller" })).toHaveAttribute("href", "/field-notes/sales-coaching#ramp");
+
+  const tools = page.getByRole("region", { name: "Playbooks and tools" });
+  await expect(tools.getByRole("link", { name: "Use AI in selling" })).toHaveAttribute("href", "/field-notes/ai-in-the-sales-cycle");
+
+  const market = page.getByRole("region", { name: "How I make sense of security markets" });
   for (const [title, href] of [
     ["What a rotation-guide audit taught me about evidence", "/field-notes/rotation-audit"],
-    ["The Developer Workstation Is the New Soft Target", "/field-notes/developer-workstations"],
+    ["The developer workstation is the new soft target", "/field-notes/developer-workstations"],
   ]) {
-    const link = writing.getByRole("link", { name: title });
+    const link = market.getByRole("link", { name: title });
     await expect(link).toHaveAttribute("href", href);
     await link.press("Enter");
     await expect(page).toHaveURL((url) => url.pathname === href);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await page.goBack();
   }
+  await expect(market.getByRole("heading", { name: "partner atlas" })).toBeVisible();
 
-  const guides = page.getByRole("region", { name: "Sales guides" });
-  for (const [name, slug] of [
-    ["Build a sales motion", "build-the-motion"], ["Run an enterprise deal", "enterprise-deal"],
-    ["Map a buying group", "multithreading"], ["Close and hand off", "close-to-handoff"],
-    ["Use AI in selling", "ai-in-the-sales-cycle"],
-  ]) {
-    await expect(guides.getByRole("link", { name })).toHaveAttribute("href", "/field-notes/" + slug);
-  }
-  await expect(guides.getByRole("link", { name: /buying decision.*GitHub/ })).toHaveAttribute(
-    "href", "https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/docs/enterprise-evaluation/case-study.md",
-  );
-  const library = page.getByRole("region", { name: "Playbooks and calculators" });
-  await expect(library.getByRole("link")).toHaveCount(1);
-  await library.getByRole("link", { name: "Browse the Playbook Library" }).press("Enter");
+  await tools.getByRole("link", { name: "Browse the Playbook Library" }).press("Enter");
   await expect(page).toHaveURL(/\/field-notes\/playbooks$/);
   await page.getByRole("link", { name: "Back to Field Notes" }).click();
   await expect(page.getByRole("link", { name: "Request a walkthrough" })).toHaveAttribute("href", "/contact");
