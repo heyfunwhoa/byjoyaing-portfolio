@@ -133,8 +133,8 @@ export default function FieldNotesPage() {
       <section id="discovery-practice" aria-labelledby="discovery-practice-heading" className="my-6 scroll-mt-24 rounded-xl border border-border bg-surface-clay/40 p-5 sm:my-8 sm:p-6">
         <h2 id="discovery-practice-heading" className="editorial-section-title">How I know discovery is working</h2>
         <p className="mt-2 max-w-2xl leading-7 text-muted">
-          I start with “Walk me through the last time this happened.” I check what I heard, then ask the buyer what’s worth changing and why.
-          Sometimes we need another perspective. Sometimes we agree to pause.
+          Discovery is working when the buyer can explain what’s worth changing, and why. I start with “Walk me through the last time this
+          happened,” then play back what I heard. From there, we move forward, bring in another perspective, or agree to pause.
         </p>
         <GuideTags tags={["interactive", "illustrative"]} />
         <div className="mt-4 flex flex-wrap gap-2">
