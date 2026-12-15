@@ -13,7 +13,7 @@ Do not fill the "Current" column with estimates. A blank current value means it 
 | Keyboard, zoom, and viewport pass | UX quality | Record viewport and what failed. Automated scans do not prove WCAG 2.2 AA. |
 | Repository checks | Technical quality | Count only jobs that exist in `.github/workflows/`. |
 | Editorial review | Content integrity | Compare the sentence with the public source. |
-| Product analytics | PostHog public-page analytics is implemented, independently gated and disabled by default. Vercel Web Analytics is mounted for the same reviewed public routes, with queries stripped. No verified baseline. | See [Analytics decision and privacy plan](./portfolio-analytics-plan.md) and [issue #74](https://github.com/heyfunwhoa/byjoyaing-portfolio/issues/74). A token or installed package alone does not prove live collection; dashboard verification remains required. |
+| Product analytics | PostHog public-page analytics is implemented, independently gated and disabled by default. Vercel Web Analytics has a separate reviewed published-route scope, with queries stripped. Production ingestion was observed December 9; the KRU-436 expansion requires post-release verification and a forward-only baseline. | See [Analytics decision and privacy plan](./portfolio-analytics-plan.md) and [issue #74](https://github.com/heyfunwhoa/byjoyaing-portfolio/issues/74). A token or installed package alone does not prove live collection; dashboard verification remains required. |
 
 ## Objectives
 

@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         <header className="space-y-3">
           <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">Privacy</h1>
           <p>I’m Kristen Aing. Here’s what happens when you write to me or visit one of my sites.</p>
-          <p className="text-sm">Updated December 10, 2026</p>
+          <p className="text-sm">Updated December 15, 2026</p>
         </header>
 
         <section aria-labelledby="messages" className="space-y-3">
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
           <dl className="space-y-4">
             <div>
               <dt id="portfolio" className="scroll-mt-24 font-semibold text-foreground">Portfolio</dt>
-              <dd>kristenaing.com and byjoyaing.com share one portfolio. On selected pages, I count visits and whether the page is visible for 30 or 60 seconds. On the Work page, I count which stories and case studies readers choose to open. Each open records the page and a short identifier for the public example.</dd>
+              <dd>kristenaing.com and byjoyaing.com share one portfolio. On reviewed published pages, I count visits and whether the page is visible for 30 or 60 seconds. On Experience, I count which public stories and case studies readers open. I also count clicks to my public LinkedIn and GitHub profiles, openings of the sales coaching notes, and accepted contact requests. These events contain only the public page and, where applicable, a short public example or profile label. The discovery notebook measures visits and visible time only; its entries and exercise responses are not included. Private work, unlisted pages, labs and connection pages stay outside portfolio readership tracking.</dd>
             </div>
             <div>
               <dt id="stack-atlas" className="scroll-mt-24 font-semibold text-foreground">Stack Atlas</dt>

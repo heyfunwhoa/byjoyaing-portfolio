@@ -3,7 +3,7 @@ import type { BeforeSendMiddleware } from "@vercel/speed-insights";
 
 type SpeedInsightsEvent = Parameters<BeforeSendMiddleware>[0];
 import { kindBySlug } from "./portfolio-kind.ts";
-import { isReviewedPublicPage } from "./analytics-routes.ts";
+import { isReviewedVercelPublicPage } from "./analytics-routes.ts";
 
 /** Visit any page with ?dontcountme=1 to stop counting this browser; ?dontcountme=0 turns counting back on. */
 export const OPT_OUT_PARAM = "dontcountme";
@@ -57,7 +57,7 @@ export function filterVercelEvent(
 ): AnalyticsEvent | null {
   try {
     const url = new URL(event.url);
-    if (isOptedOut(url, storage) || !isReviewedPublicPage(url)) return null;
+    if (isOptedOut(url, storage) || !isReviewedVercelPublicPage(url)) return null;
     const cleanUrl = url.origin + url.pathname;
     if (event.type === "pageview") return { type: "pageview", url: cleanUrl };
 
@@ -67,6 +67,14 @@ export function filterVercelEvent(
     if (name === "project_opened") {
       if (url.pathname !== "/experience" || !("project" in data) || !isWorkProject(data.project)) return null;
       return { type: "event", url: cleanUrl, payload: { name, data: { page: "/experience", project: data.project } } };
+    }
+    if (name === "social_profile_opened") {
+      if (!("profile" in data) || (data.profile !== "linkedin" && data.profile !== "github")) return null;
+      return { type: "event", url: cleanUrl, payload: { name, data: { page: url.pathname, profile: data.profile } } };
+    }
+    if ((name === "contact_submitted" && url.pathname === "/contact") ||
+        (name === "coaching_notes_opened" && url.pathname === "/field-notes/sales-coaching")) {
+      return { type: "event", url: cleanUrl, payload: { name, data: { page: url.pathname } } };
     }
     if (name !== "page_visible_30s" && name !== "page_visible_60s") return null;
     return { type: "event", url: cleanUrl, payload: { name, data: { page: url.pathname } } };
@@ -82,7 +90,7 @@ export function filterSpeedInsightsEvent(
 ): SpeedInsightsEvent | null {
   try {
     const url = new URL(event.url);
-    if (isOptedOut(url, storage) || !isReviewedPublicPage(url)) return null;
+    if (isOptedOut(url, storage) || !isReviewedVercelPublicPage(url)) return null;
     return { ...event, url: url.origin + url.pathname };
   } catch {
     return null;
