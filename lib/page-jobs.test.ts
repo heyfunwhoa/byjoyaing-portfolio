@@ -50,6 +50,6 @@ test("collection openers state their jobs", () => {
   assert.match(source("app/experience/page.tsx"), /<SelectedWork \/>/);
   assert.match(source("app/experience/page.tsx"), /industriesSold\.join/);
   assert.match(source("app/projects/page.tsx"), /Selected projects/);
-  assert.match(source("app/field-notes/page.tsx"), /A working notebook on how I sell, coach, and make sense of security markets/);
+  assert.match(source("app/field-notes/page.tsx"), /A working notebook on how I sell, coach and make sense of security markets/);
   assert.match(source("app/contact/page.tsx"), /talk about the work/);
 });

@@ -10,19 +10,26 @@ export const atlases = [
   {
     id: "stack" as const,
     name: "stack atlas",
-    summary: "I map security and engineering products with sources, and track real security incidents in the same place.",
+    summary: "A sourced map of security and engineering products, plus a feed of real incidents.",
   },
   {
     id: "scanning" as const,
     name: "secret scanning atlas",
-    summary: "I compare what each secret scanner detects and can verify, and trace every claim to its source.",
+    summary: "What each secret scanner detects and verifies, with every claim sourced.",
   },
   {
     id: "partner" as const,
     name: "partner atlas",
-    summary: "I match partners’ account lists, so reps can see overlaps and review what to share before anything goes out.",
+    summary: "Matches partner account lists so reps see overlaps and review what’s shared.",
   },
 ];
+
+/** Not an atlas: a tool that uses stack atlas research. Shown under the atlases on Field Notes. */
+export const accountSignals = {
+  id: "signal" as const,
+  name: "account signals",
+  summary: "Ranks changes across a seller’s accounts, then uses stack atlas to shape what to say.",
+};
 
 export function AtlasResources() {
   return (

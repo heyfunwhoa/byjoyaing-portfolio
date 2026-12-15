@@ -259,6 +259,9 @@ Each meaning gets one icon, and each icon gets one meaning:
 | Show a QR code | `QrCode` | Connect card | In use since #449 |
 | Save / download a file | `Download` | Connect card ("Save QR image") | In use since #449 |
 | Outline / checklist | `ListChecks` | Field Notes playbook "View outline" | In use since #449 |
+| Selling / enterprise deals | `Crosshair` | Experience Enterprise Sales card, Field Notes "How I sell" | In use |
+| Research tools (the atlases) | `Telescope` | Field Notes "The atlases" | In use since #503 |
+| Notes / writing | `NotebookPen` | Field Notes "Recent notes" | In use since #503 |
 
 For a calendar entry or an editorial graphic, choose the theme that describes what the reader takes away. Pair its written name with the [portable theme icons](../../public/brand/themes). Use a project mark when the project itself is the subject.
 
