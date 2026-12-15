@@ -10,6 +10,7 @@ import {
   ChartLine,
   Compass,
   Cpu,
+  Crosshair,
   Download,
   FlaskConical,
   Funnel,
@@ -20,6 +21,7 @@ import {
   MessagesSquare,
   QrCode,
   Route,
+  Telescope,
   UsersRound,
   Workflow,
   type LucideIcon,
@@ -36,8 +38,8 @@ import { X } from "@/components/icons/x";
 import { brandMarks, iconVocabulary, keylineIcons, type VocabularyEntry } from "@/lib/icon-vocabulary";
 
 const lucide: Record<string, LucideIcon> = {
-  Blocks, BrainCircuit, Briefcase, Building2, Calculator, ChartLine, Compass, Cpu, FlaskConical,
-  Download, Funnel, Gauge, GraduationCap, ListChecks, Map: MapIcon, MessagesSquare, QrCode, Route, UsersRound, Workflow,
+  Blocks, BrainCircuit, Briefcase, Building2, Calculator, ChartLine, Compass, Cpu, Crosshair, FlaskConical,
+  Download, Funnel, Gauge, GraduationCap, ListChecks, Map: MapIcon, MessagesSquare, QrCode, Route, Telescope, UsersRound, Workflow,
 };
 const keyline: Record<(typeof keylineIcons)[number], (props: { size?: number }) => React.ReactNode> = {
   ArrowLeft, ArrowRight, ArrowUpRight, Bell, Mail, Menu, X,

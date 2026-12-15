@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { Crosshair, FlaskConical, ListChecks, Route, Telescope, UsersRound, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { AtlasMark } from "@/components/atlas-marks";
+import { ArrowUpRight } from "@/components/icons/arrow-up-right";
 import { atlases } from "@/components/atlas-resources";
 import { MovedPlaybookLinks } from "@/components/field-notes/moved-playbook-links";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
@@ -14,44 +16,74 @@ export const metadata: Metadata = completePageMetadata({
   openGraph: { url: "/field-notes" },
 }, "/field-notes");
 
-type Guide = { title: string; href: string; summary: string; extra?: { label: string; href: string } };
+type Tag = "illustrative" | "interactive";
+type Guide = { title: string; href: string; summary: string; tags?: Tag[]; outline?: boolean; extra?: { label: string; href: string } };
+
+/** Labels tell a reader what a guide is before they open it. See the brand guide's icon vocabulary. */
+function GuideTags({ tags, outline }: { tags?: Tag[]; outline?: boolean }) {
+  if (!tags?.length && !outline) return null;
+  return (
+    <span className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium text-muted">
+      {outline ? (
+        <span className="inline-flex items-center gap-1"><ListChecks size={14} strokeWidth={1.8} aria-hidden="true" focusable="false" />Outlines</span>
+      ) : null}
+      {tags?.includes("illustrative") ? (
+        <span className="inline-flex items-center gap-1"><FlaskConical size={14} strokeWidth={1.8} aria-hidden="true" focusable="false" />Illustrative</span>
+      ) : null}
+      {tags?.includes("interactive") ? <span>Interactive</span> : null}
+    </span>
+  );
+}
+
+function SectionHeading({ id, icon: Icon, children }: { id: string; icon: LucideIcon; children: string }) {
+  return (
+    <h2 id={id} className="flex items-center gap-2.5 font-display text-2xl tracking-tight">
+      <Icon size={22} strokeWidth={1.8} aria-hidden="true" focusable="false" className="shrink-0 text-accent" />
+      {children}
+    </h2>
+  );
+}
 
 // Section ids keep the old anchors (#featured, #coming-later) working.
-const groups: { id: string; heading: string; intro: string; guides: Guide[] }[] = [
+const groups: { id: string; heading: string; icon: LucideIcon; intro: string; guides: Guide[] }[] = [
   {
     id: "featured",
     heading: "How I sell",
+    icon: Crosshair,
     intro: "An enterprise security deal, first meeting to handoff.",
     guides: [
       {
         title: "Run an enterprise deal",
         href: "/field-notes/enterprise-deal",
         summary: "A fictional security evaluation, from discovery to decision.",
+        tags: ["illustrative"],
         extra: {
           label: "See the brief, scorecard and action plan",
           href: "https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/docs/enterprise-evaluation/case-study.md",
         },
       },
-      { title: "Map a buying group", href: "/field-notes/multithreading", summary: "An interactive exercise: spot whose view is missing." },
+      { title: "Map a buying group", href: "/field-notes/multithreading", summary: "An interactive exercise: spot whose view is missing.", tags: ["interactive"] },
       { title: "Close and hand off", href: "/field-notes/close-to-handoff", summary: "Security review, purchasing and the handoff to customer success." },
     ],
   },
   {
     id: "coach",
     heading: "How I coach and build a team",
+    icon: UsersRound,
     intro: "Hiring, ramping and coaching sellers while carrying a number.",
     guides: [
-      { title: "Coach this call", href: "/field-notes/sales-coaching", summary: "Coach a rep through the discovery call above." },
-      { title: "Ramp a new AppSec seller", href: "/field-notes/sales-coaching#ramp", summary: "A hiring scorecard, a coaching session and a plan to the first two wins." },
+      { title: "Coach this call", href: "/field-notes/sales-coaching", summary: "Coach a rep through the discovery call above.", tags: ["illustrative"] },
+      { title: "Ramp a new AppSec seller", href: "/field-notes/sales-coaching#ramp", summary: "A hiring scorecard, a coaching session and a plan to the first two wins.", tags: ["illustrative"] },
       { title: "Build a sales motion", href: "/field-notes/build-the-motion", summary: "When the first seller needs help, and who to hire." },
     ],
   },
   {
     id: "coming-later",
     heading: "Playbooks and tools",
+    icon: Route,
     intro: "Outlines and calculators I reuse across deals.",
     guides: [
-      { title: "Browse the Playbook Library", href: "/field-notes/playbooks", summary: "Sales and marketing outlines, plus capacity and automation-cost calculators." },
+      { title: "Browse the Playbook Library", href: "/field-notes/playbooks", summary: "Sales and marketing outlines, plus capacity and automation-cost calculators.", outline: true, tags: ["interactive"] },
       { title: "Use AI in selling", href: "/field-notes/ai-in-the-sales-cycle", summary: "What I’d hand to AI, and what I’d check myself." },
     ],
   },
@@ -90,6 +122,7 @@ export default function FieldNotesPage() {
           I start with “Walk me through the last time this happened.” I check what I heard, then ask the buyer what’s worth changing and why.
           Sometimes we need another perspective. Sometimes we agree to pause.
         </p>
+        <GuideTags tags={["interactive", "illustrative"]} />
         <div className="mt-4 flex flex-wrap gap-2">
           <a href="/field-notes/discovery-notebook" className={exerciseLink}>Open the notebook</a>
           <Link href="/field-notes/sales-coaching" className={exerciseLink}>Coach this call</Link>
@@ -98,15 +131,24 @@ export default function FieldNotesPage() {
 
       {groups.map((group) => (
         <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`} className="scroll-mt-24 border-b border-border py-6">
-          <h2 id={`${group.id}-heading`} className="font-display text-2xl tracking-tight">{group.heading}</h2>
+          <SectionHeading id={`${group.id}-heading`} icon={group.icon}>{group.heading}</SectionHeading>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{group.intro}</p>
           <ul className="mt-2 divide-y divide-border">
-            {group.guides.map(({ title, href, summary, extra }) => (
+            {group.guides.map(({ title, href, summary, tags, outline, extra }) => (
               <li key={href} className="py-2 sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-center sm:gap-6">
-                <Link href={href} className={textLink}>{title}</Link>
+                <div>
+                  <Link href={href} className={textLink}>{title}</Link>
+                  <GuideTags tags={tags} outline={outline} />
+                </div>
                 <div>
                   <p className="text-sm leading-6 text-muted">{summary}</p>
-                  {extra ? <a href={extra.href} className={textLink}>{extra.label} (GitHub)</a> : null}
+                  {extra ? (
+                    <a href={extra.href} className={textLink} target="_blank" rel="noopener noreferrer">
+                      {extra.label} (GitHub)
+                      <ArrowUpRight size={14} className="ml-0.5 inline-block align-[-0.1em]" />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : null}
                 </div>
               </li>
             ))}
@@ -116,7 +158,7 @@ export default function FieldNotesPage() {
       ))}
 
       <section id="market-research" aria-labelledby="market-research-heading" className="scroll-mt-24 border-b border-border py-6">
-        <h2 id="market-research-heading" className="font-display text-2xl tracking-tight">How I make sense of security markets</h2>
+        <SectionHeading id="market-research-heading" icon={Telescope}>How I make sense of security markets</SectionHeading>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">My own research, and the tools I build on the side.</p>
         <ul id="notes-from-the-field" className="mt-4 grid scroll-mt-24 gap-x-8 gap-y-5 sm:grid-cols-2">
           {notes.map(({ title, href, summary }) => (
