@@ -82,7 +82,7 @@ const groups: { id: string; heading: string; icon: LucideIcon; intro: string; gu
     id: "coming-later",
     heading: "Playbooks and tools",
     icon: Route,
-    intro: "Outlines and calculators I reuse across deals.",
+    intro: "Outlines and calculators I come back to.",
     guides: [
       { title: "Browse the Playbook Library", href: "/field-notes/playbooks", summary: "Sales and marketing outlines, plus capacity and automation-cost calculators.", outline: true, tags: ["interactive"] },
       { title: "Use AI in selling", href: "/field-notes/ai-in-the-sales-cycle", summary: "What I’d hand to AI, and what I’d check myself." },
@@ -115,7 +115,7 @@ export default function FieldNotesPage() {
       <header className="grid items-center gap-5 border-b border-border py-6 sm:py-8 md:grid-cols-[minmax(0,1fr)_7rem]">
         <div>
           <h1 className="editorial-title">Field Notes</h1>
-          <p className="mt-3 max-w-2xl leading-7 text-muted">A working notebook on how I sell, coach, and make sense of security markets.</p>
+          <p className="mt-3 max-w-2xl leading-7 text-muted">A working notebook on how I sell, coach and make sense of security markets.</p>
         </div>
         <div className="hidden md:block"><OrbitStudyIllustration variant="field-notes" /></div>
       </header>
@@ -224,9 +224,9 @@ export default function FieldNotesPage() {
       <section id="private" aria-labelledby="work-heading" className="scroll-mt-24 py-6">
         <h2 id="work-heading" className="font-display text-2xl tracking-tight">See the work behind the ideas</h2>
         <ul className="mt-2 flex flex-wrap gap-x-6">
-          <li><Link className={textLink} href="/experience">Professional experience</Link></li>
-          <li><Link className={textLink} href="/side-quests">Explore Projects</Link></li>
-          <li><Link className={textLink} href="/contact">Request a walkthrough</Link></li>
+          <li><Link className={textLink} href="/experience">Experience</Link></li>
+          <li><Link className={textLink} href="/side-quests">Projects</Link></li>
+          <li><Link className={textLink} href="/contact">Request a walkthrough of any guide</Link></li>
         </ul>
       </section>
     </PageMain>
