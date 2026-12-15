@@ -9,7 +9,7 @@ import { completePageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = completePageMetadata({
   title: "Field Notes",
-  description: "A working notebook on how I sell, coach, and make sense of security markets: enterprise deal guides, seller coaching, sales playbooks and market research.",
+  description: "How I sell, coach and make sense of security markets: deal guides, coaching, playbooks and research.",
   alternates: { canonical: "/field-notes" },
   openGraph: { url: "/field-notes" },
 }, "/field-notes");
@@ -21,29 +21,29 @@ const groups: { id: string; heading: string; intro: string; guides: Guide[] }[] 
   {
     id: "featured",
     heading: "How I sell",
-    intro: "How I run an enterprise security deal, from the first meeting to the handoff.",
+    intro: "An enterprise security deal, first meeting to handoff.",
     guides: [
       {
         title: "Run an enterprise deal",
         href: "/field-notes/enterprise-deal",
-        summary: "Follow a fictional security evaluation from discovery to a buying decision.",
+        summary: "A fictional security evaluation, from discovery to decision.",
         extra: {
           label: "See the brief, scorecard and action plan",
           href: "https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/docs/enterprise-evaluation/case-study.md",
         },
       },
-      { title: "Map a buying group", href: "/field-notes/multithreading", summary: "Try the interactive exercise to spot whose perspective is missing." },
-      { title: "Close and hand off", href: "/field-notes/close-to-handoff", summary: "Plan for security review, purchasing, and the handoff to customer success." },
+      { title: "Map a buying group", href: "/field-notes/multithreading", summary: "An interactive exercise: spot whose view is missing." },
+      { title: "Close and hand off", href: "/field-notes/close-to-handoff", summary: "Security review, purchasing and the handoff to customer success." },
     ],
   },
   {
     id: "coach",
     heading: "How I coach and build a team",
-    intro: "How I'd hire, ramp and coach sellers while carrying a number.",
+    intro: "Hiring, ramping and coaching sellers while carrying a number.",
     guides: [
       { title: "Coach this call", href: "/field-notes/sales-coaching", summary: "Coach a rep through the discovery call above." },
-      { title: "Ramp a new AppSec seller", href: "/field-notes/sales-coaching#ramp", summary: "Try the hiring scorecard, coach a rep through a release decision and track the cohort’s first two wins." },
-      { title: "Build a sales motion", href: "/field-notes/build-the-motion", summary: "Decide when the first seller needs help and who to hire." },
+      { title: "Ramp a new AppSec seller", href: "/field-notes/sales-coaching#ramp", summary: "A hiring scorecard, a coaching session and a plan to the first two wins." },
+      { title: "Build a sales motion", href: "/field-notes/build-the-motion", summary: "When the first seller needs help, and who to hire." },
     ],
   },
   {
@@ -51,8 +51,8 @@ const groups: { id: string; heading: string; intro: string; guides: Guide[] }[] 
     heading: "Playbooks and tools",
     intro: "Outlines and calculators I reuse across deals.",
     guides: [
-      { title: "Browse the Playbook Library", href: "/field-notes/playbooks", summary: "Sales and marketing outlines, plus calculators for sales capacity and automation costs." },
-      { title: "Use AI in selling", href: "/field-notes/ai-in-the-sales-cycle", summary: "See what I’d delegate to AI and what I’d check myself." },
+      { title: "Browse the Playbook Library", href: "/field-notes/playbooks", summary: "Sales and marketing outlines, plus capacity and automation-cost calculators." },
+      { title: "Use AI in selling", href: "/field-notes/ai-in-the-sales-cycle", summary: "What I’d hand to AI, and what I’d check myself." },
     ],
   },
 ];
@@ -61,7 +61,7 @@ const notes = [
   {
     title: "What a rotation-guide audit taught me about evidence",
     href: "/field-notes/rotation-audit",
-    summary: "An Azure guide looked like a match until I checked which credential it covered. Here’s what I look for now.",
+    summary: "An Azure guide looked like a match until I checked which credential it covered. What I check now.",
   },
   {
     title: "The developer workstation is the new soft target",
@@ -117,7 +117,7 @@ export default function FieldNotesPage() {
 
       <section id="market-research" aria-labelledby="market-research-heading" className="scroll-mt-24 border-b border-border py-6">
         <h2 id="market-research-heading" className="font-display text-2xl tracking-tight">How I make sense of security markets</h2>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Notes from my own research, and the tools I build in my own time.</p>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">My own research, and the tools I build on the side.</p>
         <ul id="notes-from-the-field" className="mt-4 grid scroll-mt-24 gap-x-8 gap-y-5 sm:grid-cols-2">
           {notes.map(({ title, href, summary }) => (
             <li key={href} className="border-t border-border pt-3">
