@@ -6,6 +6,7 @@ import { ArrowUpRight } from "@/components/icons/arrow-up-right";
 import { atlases } from "@/components/atlas-resources";
 import { MovedPlaybookLinks } from "@/components/field-notes/moved-playbook-links";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
+import { OnThisPage } from "@/components/on-this-page";
 import { PageMain } from "@/components/page-main";
 import { completePageMetadata } from "@/lib/page-metadata";
 
@@ -102,6 +103,9 @@ const notes = [
   },
 ];
 
+// Heading and intro on the left, guides on the right from md up; stacked on phones.
+const twoColumn = "scroll-mt-32 border-b border-border py-8 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:content-start md:gap-x-10";
+
 const textLink = "inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2";
 const exerciseLink = "inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-card px-2 text-sm sm:px-4 font-semibold text-accent underline underline-offset-4 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2";
 
@@ -115,6 +119,16 @@ export default function FieldNotesPage() {
         </div>
         <div className="hidden md:block"><OrbitStudyIllustration variant="field-notes" /></div>
       </header>
+
+      <OnThisPage
+        compact
+        items={[
+          { id: "featured", label: "Sell" },
+          { id: "coach", label: "Coach" },
+          { id: "coming-later", label: "Playbooks" },
+          { id: "market-research", label: "Market research" },
+        ]}
+      />
 
       <section id="discovery-practice" aria-labelledby="discovery-practice-heading" className="my-6 scroll-mt-24 rounded-xl border border-border bg-surface-clay/40 p-5 sm:my-8 sm:p-6">
         <h2 id="discovery-practice-heading" className="editorial-section-title">How I know discovery is working</h2>
@@ -130,12 +144,12 @@ export default function FieldNotesPage() {
       </section>
 
       {groups.map((group) => (
-        <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`} className="scroll-mt-24 border-b border-border py-6">
+        <section key={group.id} id={group.id} aria-labelledby={`${group.id}-heading`} className={twoColumn}>
           <SectionHeading id={`${group.id}-heading`} icon={group.icon}>{group.heading}</SectionHeading>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{group.intro}</p>
-          <ul className="mt-2 divide-y divide-border">
+          <p className="mt-2 max-w-sm text-sm leading-6 text-muted md:col-start-1">{group.intro}</p>
+          <ul className="mt-2 divide-y divide-border md:col-start-2 md:row-span-3 md:row-start-1 md:mt-0">
             {group.guides.map(({ title, href, summary, tags, outline, extra }) => (
-              <li key={href} className="py-2 sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-center sm:gap-6">
+              <li key={href} className="grid gap-1 py-3 first:pt-0">
                 <div>
                   <Link href={href} className={textLink}>{title}</Link>
                   <GuideTags tags={tags} outline={outline} />
@@ -157,12 +171,17 @@ export default function FieldNotesPage() {
         </section>
       ))}
 
-      <section id="market-research" aria-labelledby="market-research-heading" className="scroll-mt-24 border-b border-border py-6">
+      <section
+        id="market-research"
+        aria-labelledby="market-research-heading"
+        className="my-8 scroll-mt-32 rounded-xl border border-border bg-surface-clay/40 p-5 sm:p-6 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:content-start md:gap-x-10"
+      >
         <SectionHeading id="market-research-heading" icon={Telescope}>How I make sense of security markets</SectionHeading>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">My own research, and the tools I build on the side.</p>
-        <ul id="notes-from-the-field" className="mt-4 grid scroll-mt-24 gap-x-8 gap-y-5 sm:grid-cols-2">
+        <p className="mt-2 max-w-sm text-sm leading-6 text-muted md:col-start-1">My own research, and the tools I build on the side.</p>
+        <div className="mt-4 md:col-start-2 md:row-span-3 md:row-start-1 md:mt-0">
+        <ul id="notes-from-the-field" className="grid scroll-mt-24 gap-y-5">
           {notes.map(({ title, href, summary }) => (
-            <li key={href} className="border-t border-border pt-3">
+            <li key={href} className="border-t border-border pt-3 first:border-t-0 first:pt-0">
               <h3 className="font-display text-2xl leading-tight tracking-tight">
                 <Link href={href} className="inline-flex min-h-11 items-center rounded-sm underline decoration-accent/50 underline-offset-4 hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2">{title}</Link>
               </h3>
@@ -187,6 +206,7 @@ export default function FieldNotesPage() {
             </li>
           ))}
         </ul>
+        </div>
       </section>
 
       <section id="private" aria-labelledby="work-heading" className="scroll-mt-24 py-6">
