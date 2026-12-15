@@ -4,6 +4,7 @@ const files = {
   stack: "stack-atlas-mark",
   scanning: "secret-scanning-atlas-mark",
   partner: "partner-atlas-mark",
+  signal: "account-signals-mark",
 } as const;
 
 export type AtlasId = keyof typeof files;
