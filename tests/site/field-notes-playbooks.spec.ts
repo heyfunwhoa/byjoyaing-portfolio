@@ -180,7 +180,7 @@ test("the index follows sell, coach, playbooks and market research", async ({ pa
   await page.goto("/field-notes");
   await expect(page.locator("main section > h2")).toHaveText([
     "How I know discovery is working", "How I sell", "How I coach and build a team",
-    "Playbooks and tools", "How I make sense of security markets", "See the work behind the ideas",
+    "Playbooks and tools", "Recent notes", "The atlases", "See the work behind the ideas",
   ]);
   const practice = page.locator("#discovery-practice");
   await expect(practice.getByRole("link")).toHaveText(["Open the notebook", "Coach this call"]);
@@ -202,7 +202,7 @@ test("the index follows sell, coach, playbooks and market research", async ({ pa
   const tools = page.getByRole("region", { name: "Playbooks and tools" });
   await expect(tools.getByRole("link", { name: "Use AI in selling" })).toHaveAttribute("href", "/field-notes/ai-in-the-sales-cycle");
 
-  const market = page.getByRole("region", { name: "How I make sense of security markets" });
+  const market = page.getByRole("region", { name: "Recent notes" });
   for (const [title, href] of [
     ["What a rotation-guide audit taught me about evidence", "/field-notes/rotation-audit"],
     ["The developer workstation is the new soft target", "/field-notes/developer-workstations"],
@@ -214,7 +214,7 @@ test("the index follows sell, coach, playbooks and market research", async ({ pa
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await page.goBack();
   }
-  await expect(market.getByRole("heading", { name: "partner atlas" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "The atlases" }).getByRole("heading", { name: "partner atlas" })).toBeVisible();
 
   await tools.getByRole("link", { name: "Browse the Playbook Library" }).press("Enter");
   await expect(page).toHaveURL(/\/field-notes\/playbooks$/);

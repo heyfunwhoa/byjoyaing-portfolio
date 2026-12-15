@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Crosshair, FlaskConical, ListChecks, Route, Telescope, UsersRound, type LucideIcon } from "lucide-react";
+import { Crosshair, FlaskConical, ListChecks, NotebookPen, Route, Telescope, UsersRound, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { AtlasMark } from "@/components/atlas-marks";
 import { ArrowUpRight } from "@/components/icons/arrow-up-right";
@@ -12,7 +12,7 @@ import { completePageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = completePageMetadata({
   title: "Field Notes",
-  description: "How I sell, coach and make sense of security markets: deal guides, coaching, playbooks and research.",
+  description: "How I sell, coach and make sense of security markets: deal guides, coaching, playbooks, notes and research tools.",
   alternates: { canonical: "/field-notes" },
   openGraph: { url: "/field-notes" },
 }, "/field-notes");
@@ -126,7 +126,8 @@ export default function FieldNotesPage() {
           { id: "featured", label: "Sell" },
           { id: "coach", label: "Coach" },
           { id: "coming-later", label: "Playbooks" },
-          { id: "market-research", label: "Market research" },
+          { id: "notes-from-the-field", label: "Notes" },
+          { id: "atlases", label: "Atlases" },
         ]}
       />
 
@@ -171,15 +172,11 @@ export default function FieldNotesPage() {
         </section>
       ))}
 
-      <section
-        id="market-research"
-        aria-labelledby="market-research-heading"
-        className="my-8 scroll-mt-32 rounded-xl border border-border bg-surface-clay/40 p-5 sm:p-6 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:content-start md:gap-x-10"
-      >
-        <SectionHeading id="market-research-heading" icon={Telescope}>How I make sense of security markets</SectionHeading>
-        <p className="mt-2 max-w-sm text-sm leading-6 text-muted md:col-start-1">My own research, and the tools I build on the side.</p>
-        <div className="mt-4 md:col-start-2 md:row-span-3 md:row-start-1 md:mt-0">
-        <ul id="notes-from-the-field" className="grid scroll-mt-24 gap-y-5">
+      {/* Notes grow over time: add new ones at the top of `notes`. */}
+      <section id="notes-from-the-field" aria-labelledby="notes-heading" className={twoColumn}>
+        <SectionHeading id="notes-heading" icon={NotebookPen}>Recent notes</SectionHeading>
+        <p className="mt-2 max-w-sm text-sm leading-6 text-muted md:col-start-1">What I’m learning about security markets, newest first.</p>
+        <ul className="mt-4 grid gap-y-5 md:col-start-2 md:row-span-3 md:row-start-1 md:mt-0">
           {notes.map(({ title, href, summary }) => (
             <li key={href} className="border-t border-border pt-3 first:border-t-0 first:pt-0">
               <h3 className="font-display text-2xl leading-tight tracking-tight">
@@ -189,35 +186,44 @@ export default function FieldNotesPage() {
             </li>
           ))}
         </ul>
-        <h3 id="atlases" className="mt-8 scroll-mt-24 text-lg font-semibold">The atlases</h3>
-        <ul className="mt-1 divide-y divide-border">
-          {atlases.map((atlas) => (
-            <li key={atlas.id} className="flex gap-3 py-3">
-              <span className="mt-2.5">
-                <AtlasMark atlas={atlas.id} />
-              </span>
-              <div className="min-w-0">
-                <h4 className="flex min-h-11 flex-wrap items-center gap-x-3 text-base font-semibold">
-                  {atlas.name}
-                  <span className="text-xs font-medium text-muted">Coming soon</span>
-                </h4>
-                <p className="max-w-2xl text-sm leading-6 text-muted">{atlas.summary}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <div className="flex gap-3 border-t border-border pt-3">
-          <span className="mt-2.5">
-            <AtlasMark atlas={accountSignals.id} />
-          </span>
-          <div className="min-w-0">
-            <h3 className="flex min-h-11 flex-wrap items-center gap-x-3 text-base font-semibold">
-              {accountSignals.name}
-              <span className="text-xs font-medium text-muted">Coming soon</span>
-            </h3>
-            <p className="max-w-2xl text-sm leading-6 text-muted">{accountSignals.summary}</p>
+      </section>
+
+      <section
+        id="atlases"
+        aria-labelledby="atlases-heading"
+        className="my-8 scroll-mt-32 rounded-xl border border-border bg-surface-clay/40 p-5 sm:p-6 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:content-start md:gap-x-10"
+      >
+        <SectionHeading id="atlases-heading" icon={Telescope}>The atlases</SectionHeading>
+        <p className="mt-2 max-w-sm text-sm leading-6 text-muted md:col-start-1">Sourced research tools I build on the side.</p>
+        <div className="mt-2 md:col-start-2 md:row-span-3 md:row-start-1 md:mt-0">
+          <ul className="divide-y divide-border">
+            {atlases.map((atlas) => (
+              <li key={atlas.id} className="flex gap-3 py-3 first:pt-0">
+                <span className="mt-2.5">
+                  <AtlasMark atlas={atlas.id} />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="flex min-h-11 flex-wrap items-center gap-x-3 text-base font-semibold">
+                    {atlas.name}
+                    <span className="text-xs font-medium text-muted">Coming soon</span>
+                  </h3>
+                  <p className="max-w-2xl text-sm leading-6 text-muted">{atlas.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="flex gap-3 border-t border-border pt-3">
+            <span className="mt-2.5">
+              <AtlasMark atlas={accountSignals.id} />
+            </span>
+            <div className="min-w-0">
+              <h3 className="flex min-h-11 flex-wrap items-center gap-x-3 text-base font-semibold">
+                {accountSignals.name}
+                <span className="text-xs font-medium text-muted">Coming soon</span>
+              </h3>
+              <p className="max-w-2xl text-sm leading-6 text-muted">{accountSignals.summary}</p>
+            </div>
           </div>
-        </div>
         </div>
       </section>
 

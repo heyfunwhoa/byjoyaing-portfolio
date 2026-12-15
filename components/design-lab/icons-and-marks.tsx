@@ -19,6 +19,7 @@ import {
   ListChecks,
   Map as MapIcon,
   MessagesSquare,
+  NotebookPen,
   QrCode,
   Route,
   Telescope,
@@ -39,7 +40,7 @@ import { brandMarks, iconVocabulary, keylineIcons, type VocabularyEntry } from "
 
 const lucide: Record<string, LucideIcon> = {
   Blocks, BrainCircuit, Briefcase, Building2, Calculator, ChartLine, Compass, Cpu, Crosshair, FlaskConical,
-  Download, Funnel, Gauge, GraduationCap, ListChecks, Map: MapIcon, MessagesSquare, QrCode, Route, Telescope, UsersRound, Workflow,
+  Download, Funnel, Gauge, GraduationCap, ListChecks, Map: MapIcon, MessagesSquare, NotebookPen, QrCode, Route, Telescope, UsersRound, Workflow,
 };
 const keyline: Record<(typeof keylineIcons)[number], (props: { size?: number }) => React.ReactNode> = {
   ArrowLeft, ArrowRight, ArrowUpRight, Bell, Mail, Menu, X,

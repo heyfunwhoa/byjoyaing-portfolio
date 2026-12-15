@@ -39,7 +39,8 @@ export const iconVocabulary: readonly VocabularyEntry[] = [
   { meaning: "Save / download a file", icon: "Download", source: "lucide", where: "Connect card", status: "In use", note: "Since #449" },
   { meaning: "Outline / checklist", icon: "ListChecks", source: "lucide", where: "Field Notes playbook outlines", status: "In use", note: "Since #449" },
   { meaning: "Selling / enterprise deals", icon: "Crosshair", source: "lucide", where: "Experience Enterprise Sales card, Field Notes \"How I sell\"", status: "In use" },
-  { meaning: "Market research", icon: "Telescope", source: "lucide", where: "Field Notes \"How I make sense of security markets\"", status: "In use", note: "Since #503" },
+  { meaning: "Research tools (the atlases)", icon: "Telescope", source: "lucide", where: "Field Notes \"The atlases\"", status: "In use", note: "Since #503" },
+  { meaning: "Notes / writing", icon: "NotebookPen", source: "lucide", where: "Field Notes \"Recent notes\"", status: "In use", note: "Since #503" },
 ];
 
 /** Project and identity marks in public/brand/logos, plus the joy. sun (drawn in code). */
