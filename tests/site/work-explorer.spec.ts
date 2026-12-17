@@ -6,7 +6,7 @@ test("Work cards open, switch and close evidence with focus return", async ({ pa
   const sales = page.locator("#enterprise-sales button");
   const people = page.getByRole("button", { name: "Read story for People & Leadership", exact: true });
   await expect(page.getByRole("heading", { name: "People & Leadership", level: 3 })).toBeVisible();
-  for (const label of ["Complex cybersecurity deals", "Seller coaching and onboarding", "Playbooks and channel programs"]) {
+  for (const label of ["From signal to signed deal", "From hire to first win", "From field questions to team playbooks"]) {
     await expect(page.getByText(label, { exact: true })).toBeVisible();
   }
   await expect(sales).toHaveAttribute("data-work-project", "enterprise-sales");

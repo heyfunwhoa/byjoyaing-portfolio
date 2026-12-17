@@ -79,6 +79,10 @@ export default function FieldNotesPage() {
 
       <section id="featured" aria-labelledby="featured-heading" className="scroll-mt-24 border-b border-border py-6">
         <h2 id="featured-heading" className="font-display text-2xl tracking-tight">Sales guides</h2>
+        <p className="mt-2 text-sm leading-6 text-muted">
+          Want the full workflow, with real outcomes?{" "}
+          <Link href="/field-notes/work-stories" className={textLink}>Start with the work stories →</Link>
+        </p>
         <ul className="mt-2 divide-y divide-border">
           {guides.map(({ title, href, summary }) => (
             <li key={href} className="py-2 sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-center sm:gap-6">
