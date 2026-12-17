@@ -87,11 +87,13 @@ test("homepage puts professional evidence before supporting work, in reading ord
   assert.match(source, /href="\/contact"/);
   assert.doesNotMatch(read("public/llms.txt"), /Open to Strategic Enterprise AE/i);
   const resources = read("components/atlas-resources.tsx");
-  // Staged release: both atlases are named but labelled coming soon, not linked.
+  // Staged release: the atlases are named and offer a walkthrough request, not a link to the live sites.
   assert.match(resources, /name: "stack atlas"/);
   assert.match(resources, /name: "secret scanning atlas"/);
-  assert.match(resources, /<ComingSoonTag \/>/);
-  assert.doesNotMatch(resources, /href=/);
+  assert.match(resources, /contactHref\(`walkthrough-\$\{resource\.id\}`\)/);
+  assert.doesNotMatch(resources, /kristenaing\.com"/);
+  // The only link is the walkthrough request; no link to the live atlas sites yet.
+  assert.doesNotMatch(resources, /href="https?:/);
   const atlas = JSON.parse(read("content/work/studies/detector-coverage-atlas.json"));
   assert.doesNotMatch(atlas.summary, /TruffleHog|Truffle Security/i);
   // Claims the evidence audit marks as unconfirmed stay off Home.

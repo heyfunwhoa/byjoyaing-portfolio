@@ -1,9 +1,11 @@
 import { AtlasMark } from "@/components/atlas-marks";
-import { ComingSoonTag } from "@/components/coming-soon-tag";
+import { contactHref } from "@/lib/contact-reasons";
+import Link from "next/link";
 
 /**
  * The atlas family, shared by Home, Projects and Field Notes.
- * Staged release: shown as coming soon, not linked, until Kristen announces them.
+ * Staged release: not linked to the live sites until Kristen announces them. Each card
+ * offers a walkthrough request instead (Dec 17, 2026), with no screenshot yet.
  * Live URLs: stack.kristenaing.com and secrets.kristenaing.com.
  */
 export const atlases = [
@@ -34,7 +36,12 @@ export function AtlasResources() {
             <h3 className="font-display text-xl">{resource.name}</h3>
           </div>
           <p className="mt-3 text-base leading-7 text-muted">{resource.summary}</p>
-          <ComingSoonTag />
+          <Link
+            href={contactHref(`walkthrough-${resource.id}`)}
+            className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4"
+          >
+            Request a walkthrough<span className="sr-only"> of {resource.name}</span>{" "}→
+          </Link>
         </article>
       ))}
     </div>
