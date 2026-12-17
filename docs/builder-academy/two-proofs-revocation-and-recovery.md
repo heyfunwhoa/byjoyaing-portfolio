@@ -5,13 +5,12 @@
 > **Status:** draft for owner review. This is not a registered catalog lesson and has no route. It does not change the 39-lesson catalog, any learning path or the live Academy. Publishing it as a lesson experience needs a separate approval.
 >
 > - **Format:** a short lesson, a written evidence-classification exercise, an explanation check and a transfer task. Part 1 is for learners. The answers are in Part 2, so you can test yourself first. Estimated time: 15 minutes, an author estimate, not measured learner timing.
-> - **Prerequisites:** [Why secrets, non-human identities, and IAM belong together](secrets-non-human-identity.md). Pairs with the Remediate stage of the existing Credential-to-Identity Risk Explorer ([source](../../app/builder-academy/credential-risk/page.tsx), live at `/builder-academy/credential-risk`).
-> - **Output of:** editorial record `EDIT-CREDENTIAL-001`, kept privately in GTM Revenue OS with the claim ledger and review gates. This lesson is one educational output of that record, not a second research record. It uses claims C1, C3, C4 and C9 from the record, plus the record's editorial interpretations C5 and C8, labelled as such.
-> - **Related outputs of the same record:** the draft Field Note "Finding a secret is not the same as containing it" ([PR #494](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/494)) and a private seller adaptation. Each has its own review gate.
+> - **Prerequisites:** [Why secrets, non-human identities, and IAM belong together](secrets-non-human-identity.md). Pairs with the Remediate stage of the [Credential-to-Identity Risk Explorer](https://www.kristenaing.com/builder-academy/credential-risk).
+> - **Sources and review record:** see Part 3. This lesson is an output of editorial record `EDIT-CREDENTIAL-001`.
 
-# Part 1: Learn and try
+## Part 1: Learn and try
 
-## Learning objectives
+### Learning objectives
 
 After this lesson you can:
 
@@ -20,7 +19,7 @@ After this lesson you can:
 3. Explain, without notes, why a case cannot be closed when either proof is missing, and why the two proofs together still do not close it by themselves.
 4. Turn those two proofs into a neutral discovery question for a security buyer, including the answer "there may be no project here".
 
-## Plain-language explanation
+### Plain-language explanation
 
 A **credential** (a password, API key or token) lets a piece of software prove who it is to another service. Three roles matter when one leaks, and they are easy to blur:
 
@@ -44,7 +43,7 @@ Where rotation leaves the old value valid, the leaked credential keeps working. 
 
 **Editorial interpretation (record claim C5, owner-approved as interpretation):** this lesson frames containment as two separate proofs. *Proof of revocation* is evidence from the issuer or the enforcing service that the old credential no longer authenticates. *Proof of recovery* is evidence that each consumer is healthy on the replacement. This framing is the author's reading of the sources below, the same reading the Stack Atlas guide uses. It is a teaching model, not a quotation from a standard.
 
-## What the two proofs do not cover
+### What the two proofs do not cover
 
 The two proofs are necessary, but they do not close an incident by themselves. Closing it also needs, at least:
 
@@ -54,7 +53,7 @@ The two proofs are necessary, but they do not close an incident by themselves. C
 
 This lesson practises the two proofs only. It is not a full incident-closure checklist.
 
-## What the sources say
+### What the sources say
 
 These three points are **verified source principles**, checked against the primary sources on 2026-12-13 (record claims C3, C4 and C9).
 
@@ -64,11 +63,11 @@ These three points are **verified source principles**, checked against the prima
 
 The sources are linked in Part 3. This lesson paraphrases them and does not reproduce their text.
 
-## Fictional scenario
+### Fictional scenario
 
 **Label: fictional case facts.** No real company, credential format or product. Never practise with a live credential.
 
-**What the scanner detection establishes.** At 09:10 on Tuesday, a secrets scanner raises an alert: a string in a public CI log matches the pattern of an API key for a fictional internal reporting service. On its own, that alert establishes only a possible exposure. It does not show that the string is the genuine key, or that the key still works.
+**What the scanner detection establishes.** At 09:10 on Tuesday, a secrets scanner raises an alert: a string in a public CI (continuous integration) log matches the pattern of an API key for a fictional internal reporting service. On its own, that alert establishes only a possible exposure. It does not show that the string is the genuine key, or that the key still works.
 
 **Case facts given for this exercise.** The following facts are part of the fictional scenario. You do not have to establish them. In a real incident, someone would have to confirm them first.
 
@@ -83,18 +82,18 @@ The key is used by three consumers:
 
 In this scenario, the reporting service both issues the key and enforces it on every request. Its owner is a different team from the ones that run the consumers. The platform team also stores a copy of the key in a secrets manager with a 24-hour lease.
 
-## Exercise: classify the evidence
+### Exercise: classify the evidence
 
 It is now **08:00 on Wednesday, the morning after the alert.** Here is the evidence the team has. Write your answers before you open Part 2.
 
-For each item, choose one:
+For each item, choose one answer:
 
-- **R:** proof of revocation
-- **V:** proof of recovery, for the named consumer
-- **N:** not proof of either, even if it is useful
-- **U:** not enough yet; name the missing evidence
+- **Revocation:** proof of revocation
+- **Recovery:** proof of recovery, for the named consumer
+- **Neither:** not proof of either, even if it is useful
+- **Not enough yet:** name the missing evidence
 
-| # | Evidence the team has at 08:00 on Wednesday |
+| Item | Evidence the team has at 08:00 on Wednesday |
 | --- | --- |
 | 1 | The secrets manager shows a new version of the key, created at 09:40 on Tuesday. |
 | 2 | The reporting service's admin console shows the old key's status as "revoked" from 09:55 on Tuesday. |
@@ -108,11 +107,11 @@ For each item, choose one:
 
 Then write a three-line status note: what is proven, what is not, and who owns the next step.
 
-## Unaided explanation check
+### Unaided explanation check
 
 Close this page. In four sentences or fewer, explain to a colleague why "we rotated the key" is not enough to close this case, what two things you would need to see, and what would still be left after that. Then compare your answer with the rubric in Part 2.
 
-## Transfer: security buyer discovery and commercial conversations
+### Transfer: security buyer discovery and commercial conversations
 
 The same two proofs make a useful, neutral discovery question. They help a seller, partner or advisor understand a buyer's real process without assuming there is a problem to sell into.
 
@@ -136,33 +135,33 @@ Ground rules for commercial use:
 
 **Transfer task:** a fictional buyer says, "Our scanner checks whether a key is live, so we know when we're safe." In two sentences, explain what that check does and does not show, using the two proofs, and ask one follow-up question. A model answer is in Part 2.
 
-## Go deeper
+### Go deeper
 
 - [Exposed machine credentials: a buyer decision guide](https://stack.kristenaing.com/use-cases/secrets-detection/decide) on Stack Atlas walks through the same question. Its worksheet keeps what you type in your browser and builds downloads on your device; the page itself, like the rest of the site, counts visits with privacy-filtered analytics.
-- The [Credential-to-Identity Risk Explorer](../../app/builder-academy/credential-risk/page.tsx) (live at `/builder-academy/credential-risk`) covers the stages before this one: detect, identify, verify, assess and investigate.
+- The [Credential-to-Identity Risk Explorer](https://www.kristenaing.com/builder-academy/credential-risk) covers the stages before this one: detect, identify, verify, assess and investigate. Its [source code is in this repository](../../app/builder-academy/credential-risk/page.tsx).
 - [Why pre-commit alone cannot stop every secret](pre-commit-secrets-defense-in-depth.md) covers prevention and the wider response checklist.
 
-# Part 2: Answers and self-review
+## Part 2: Answers and self-review
 
 Open this part only after you have written your own answers.
 
-## Exercise answer key and explanations
+### Exercise answer key and explanations
 
-1. **N.** A new version in the vault is rotation of the stored copy. It says nothing about whether the enforcing service still accepts the old key (C3).
-2. **R.** Status recorded by the issuer is the clearest proof of revocation, as long as it comes from the issuer itself.
-3. **R,** supporting item 2. An observed rejection of the old key after revocation shows the service enforcing it. One rejected request is corroboration; the issuer's status is the primary record.
-4. **N.** A lease ending in a secrets manager does not invalidate the credential unless the enforcing service honours it or the manager revokes it (C4). At 08:00 it has not even ended yet.
-5. **N.** Closing an alert records a decision about the alert. It is not evidence about the credential.
-6. **N.** Removing the exposed copy is the last containment step in the source's order (C3). It matters for closing the incident, but it proves neither revocation nor recovery, and anyone who copied the key already has it.
-7. **U.** A green health check may not exercise the call that needs the key. Ask for a check that actually authenticates to the reporting service, such as a dashboard that loads report data.
-8. **V,** for the nightly export only. It ran this morning, after the rotation, and shows that consumer working on the replacement with a checked result.
-9. **U.** Recovery for this consumer is unproven until it runs, or until a safe test run shows it can authenticate with the new key. Rarely run jobs like this one are an easy place to close a case too early.
+1. **Neither.** A new version in the vault is rotation of the stored copy. It says nothing about whether the enforcing service still accepts the old key (C3).
+2. **Revocation.** Status recorded by the issuer is the clearest proof of revocation, as long as it comes from the issuer itself.
+3. **Revocation,** supporting item 2. An observed rejection of the old key after revocation shows the service enforcing it. One rejected request is corroboration; the issuer's status is the primary record.
+4. **Neither.** A lease ending in a secrets manager does not invalidate the credential unless the enforcing service honours it or the manager revokes it (C4). At 08:00 it has not even ended yet.
+5. **Neither.** Closing an alert records a decision about the alert. It is not evidence about the credential.
+6. **Neither.** Removing the exposed copy is the last containment step in the source's order (C3). It matters for closing the incident, but it proves neither revocation nor recovery, and anyone who copied the key already has it.
+7. **Not enough yet.** A green health check may not exercise the call that needs the key. Ask for a check that actually authenticates to the reporting service, such as a dashboard that loads report data.
+8. **Recovery,** for the nightly export only. It ran this morning, after the rotation, and shows that consumer working on the replacement with a checked result.
+9. **Not enough yet.** Recovery for this consumer is unproven until it runs, or until a safe test run shows it can authenticate with the new key. Rarely run jobs like this one are an easy place to close a case too early.
 
 **Model status note:** "Revocation proven by the issuer at 09:55 Tuesday (items 2 and 3). Recovery proven for the nightly export only, at 02:00 Wednesday. Dashboard and month-end billing not yet shown; their owners must confirm with an authenticated check or a test run. Even then, the case stays open until the exposure-window review is done."
 
 These are self-review answers. This written exercise does not save or grade a submission, and a correct answer here is not proof that you can run a real incident.
 
-## Explanation check rubric
+### Explanation check rubric
 
 | Criterion | Meets | Not yet |
 | --- | --- | --- |
@@ -173,11 +172,11 @@ These are self-review answers. This written exercise does not save or grade a su
 
 An answer that meets all four is ready for the transfer task. If you miss one, reread the matching part of Part 1, then try again with a new colleague in mind.
 
-## Transfer task model answer
+### Transfer task model answer
 
 A liveness or validity check, where the scanner is authorized to run one, shows whether a key works at the moment it is checked. It does not show that the key was deliberately revoked, or that every workload recovered on a replacement. Follow-up: "After a key is replaced, how do you confirm the jobs that run monthly are working?"
 
-## Common misconceptions
+### Common misconceptions
 
 - **"The vault has a new version, so we're contained."** Rotation of a stored copy is not revocation (C3), unless your platform's rotation also invalidates the old value, and you have checked that it does.
 - **"The lease expires tomorrow, so it will stop working anyway."** Only if the enforcing service honours it or the manager revokes it (C4).
@@ -185,7 +184,11 @@ A liveness or validity check, where the scanner is authorized to run one, shows 
 - **"Both proofs are in, so the case is closed."** The exposure-window review and the rest of your incident process still apply.
 - **"Short-lived identity means none of this applies."** Short-lived identity documents shorten what can leak and for how long (C9). You still need to show revocation where it applies, and that workloads recovered after any change.
 
-# Part 3: Sources, revision and corrections
+## Part 3: Sources, revision and corrections
+
+**Editorial record:** this lesson is an output of editorial record `EDIT-CREDENTIAL-001`, kept privately in GTM Revenue OS with the claim ledger and review gates. It is one educational output of that record, not a second research record. It uses claims C1, C3, C4 and C9 from the record, plus the record's editorial interpretations C5 and C8, labelled as such.
+
+**Related outputs of the same record:** the draft Field Note "Finding a secret is not the same as containing it" ([PR #494](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/494)) and a private seller adaptation. Each has its own review gate.
 
 **Source record** (link and paraphrase only; nothing reproduced):
 
@@ -205,15 +208,16 @@ The published OWASP and SPIFFE pages could not be opened from the authoring envi
 
 | Field | Value |
 | --- | --- |
-| Lesson revision | 3 (draft) |
+| Lesson revision | 4 (draft) |
 | Derived from | `EDIT-CREDENTIAL-001`, claims C1, C3, C4, C9 and interpretations C5, C8, as of 2026-12-13 |
 | Author | Prepared by an agent session on 2026-12-13 for Kristen |
-| Reviewer | Kristen. C5 and C8 approved as labeled editorial interpretation on 2026-12-13; lesson content review pending |
-| Lesson gate | Not started: owner content review, accessibility review, one learner test |
+| Reviewer | Kristen. C5 and C8 approved as labeled editorial interpretation on 2026-12-13. Revision 3 approved on 2026-12-17; revision 4 awaits her re-review |
+| Lesson gate | In review at revision 4. Accessibility review of revision 3 run on 2026-12-17; its fixes are in revision 4. One learner test not run |
 | Review due | 2027-06-11, or sooner when a trigger below occurs |
 
 **Revision notes**
 
+- **Revision 4, 2026-12-17 (draft):** accessibility fixes from the review of revision 3. The Risk Explorer links now open the live explorer, and its source code link is named. Parts are level-2 headings under the title, with their sections at level 3. The exercise table's first column is headed "Item". Answer choices are spelled out (Revocation, Recovery, Neither, Not enough yet) instead of single letters. "CI" is expanded on first use. The record and related-output details moved from the status block to Part 3. Content, exercise items, answers and rubric are otherwise unchanged.
 - **Revision 3, 2026-12-13 (draft):** described a detection alert as a possible exposure, using Kristen's wording for record claim C1. In the scenario, separated what the scanner detection establishes from the fictional case facts given for the exercise (the match is the genuine key and was still valid). The exercise, answers and rubric are unchanged.
 - **Revision 2, 2026-12-13 (draft):** after technical review. Fixed the exercise timeline: the evidence is now dated 08:00 on Wednesday, so the 02:00 nightly export can count as evidence. Separated issuer authority, enforcement and consumers. Qualified rotation, revocation and short-lived identity by credential type and platform. Added what the two proofs do not cover. Moved the answers, rubric, model answer and misconceptions into Part 2 for self-testing. Corrected how the Stack Atlas worksheet and page analytics are described.
 - **Revision 1, 2026-12-13 (draft):** first draft. In git history.

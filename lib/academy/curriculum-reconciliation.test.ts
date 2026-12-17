@@ -91,14 +91,14 @@ test("two-proofs companion stays an unregistered draft output of its editorial r
 
 test("two-proofs companion keeps answers out of the learner part and a consistent timeline", () => {
   const companion = readFileSync("docs/builder-academy/two-proofs-revocation-and-recovery.md", "utf8");
-  const answers = companion.indexOf("# Part 2: Answers and self-review");
+  const answers = companion.indexOf("## Part 2: Answers and self-review");
   assert.ok(answers > 0, "answers live in their own part");
   const learner = companion.slice(0, answers);
   for (const spoiler of ["Answer key", "Model status note", "Assessment rubric", "Explanation check rubric", "*Model answer:*", "Misconceptions"]) {
     assert.equal(learner.includes(spoiler), false, `learner part must not contain "${spoiler}"`);
   }
   // The exercise includes the 02:00 run on the following morning, so the evidence is dated after it.
-  assert.match(learner, /\| # \| Evidence the team has at 08:00 on Wednesday \|/);
+  assert.match(learner, /\| Item \| Evidence the team has at 08:00 on Wednesday \|/);
   assert.match(learner, /The nightly export ran at 02:00 this morning/);
   assert.match(learner, /The two proofs are necessary, but they do not close an incident by themselves\./);
   assert.ok(
