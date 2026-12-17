@@ -5,7 +5,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { isReviewedPublicPage } from "@/lib/analytics-routes";
+import { isReviewedVercelPublicPage } from "@/lib/analytics-routes";
+import { socialProfiles } from "@/lib/portfolio/external-links";
 import { observePageEngagement } from "@/lib/page-engagement";
 import { filterSpeedInsightsEvent, filterVercelEvent, isOptedOut, isWorkProject } from "@/lib/vercel-analytics";
 
@@ -14,7 +15,7 @@ export function VercelAnalytics() {
 
   useEffect(() => {
     const url = new URL(window.location.href);
-    if (!pathname || !isReviewedPublicPage(url)) return;
+    if (!pathname || !isReviewedVercelPublicPage(url)) return;
     return observePageEngagement(pathname, (seconds) => {
       if (!isOptedOut(new URL(window.location.href))) {
         track(`page_visible_${seconds}s`, { page: pathname });
@@ -23,22 +24,38 @@ export function VercelAnalytics() {
   }, [pathname]);
 
   useEffect(() => {
-    if (pathname !== "/experience") return;
-    function onProjectOpen(event: MouseEvent) {
-      const control = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-work-project]") : null;
-      if (!control || event.button !== (event.type === "auxclick" ? 1 : 0)) return;
-      if (event.type === "auxclick" && !(control instanceof HTMLAnchorElement)) return;
+    if (!pathname || !isReviewedVercelPublicPage(new URL(window.location.href))) return;
+    let coachingOpened = false;
+    function onSelection(event: MouseEvent) {
+      if (!(event.target instanceof Element) || event.button !== (event.type === "auxclick" ? 1 : 0)) return;
       const url = new URL(window.location.href);
+      if (url.pathname !== pathname || !isReviewedVercelPublicPage(url) || isOptedOut(url)) return;
+      const anchor = event.target.closest<HTMLAnchorElement>("a[href]");
+      const profile = anchor && socialProfiles.find((item) => item.href === anchor.href);
+      if (profile) track("social_profile_opened", { page: pathname, profile: profile.id });
+
+      const control = event.target.closest<HTMLElement>("[data-work-project]");
+      if (pathname !== "/experience" || !control) return;
+      if (event.type === "auxclick" && !(control instanceof HTMLAnchorElement)) return;
       const project = control.dataset.workProject;
-      if (url.pathname === "/experience" && isReviewedPublicPage(url) && !isOptedOut(url) && isWorkProject(project)) {
-        track("project_opened", { page: "/experience", project });
-      }
+      if (isWorkProject(project)) track("project_opened", { page: "/experience", project });
     }
-    document.addEventListener("click", onProjectOpen, true);
-    document.addEventListener("auxclick", onProjectOpen, true);
+    function onCoachingReveal(event: Event) {
+      if (pathname !== "/field-notes/sales-coaching" || coachingOpened ||
+          !(event.target instanceof HTMLDetailsElement) || !event.target.open ||
+          !event.target.hasAttribute("data-coaching-reveal")) return;
+      const url = new URL(window.location.href);
+      if (url.pathname !== pathname || !isReviewedVercelPublicPage(url) || isOptedOut(url)) return;
+      coachingOpened = true;
+      track("coaching_notes_opened", { page: pathname });
+    }
+    document.addEventListener("click", onSelection, true);
+    document.addEventListener("auxclick", onSelection, true);
+    document.addEventListener("toggle", onCoachingReveal, true);
     return () => {
-      document.removeEventListener("click", onProjectOpen, true);
-      document.removeEventListener("auxclick", onProjectOpen, true);
+      document.removeEventListener("click", onSelection, true);
+      document.removeEventListener("auxclick", onSelection, true);
+      document.removeEventListener("toggle", onCoachingReveal, true);
     };
   }, [pathname]);
 

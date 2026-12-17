@@ -1,5 +1,8 @@
 "use client";
 
+import { track } from "@vercel/analytics";
+import { isReviewedVercelPublicPage } from "@/lib/analytics-routes";
+import { isOptedOut } from "@/lib/vercel-analytics";
 import { contactFieldError, contactFields, EMAIL_MAX, minMessageLength, minNameLength, type ContactField } from "@/lib/contact-fields";
 import Link from "next/link";
 import { CircleAlert, CircleCheck, Mail } from "lucide-react";
@@ -84,7 +87,7 @@ export function InquiryForm({
           startedAt: startedAt.current,
         }),
       });
-      const payload = (await response.json()) as { error?: string;
+      const payload = (await response.json()) as { ok?: boolean; error?: string;
         field?: ContactField;
       };
 
@@ -102,6 +105,15 @@ export function InquiryForm({
       form.reset();
       setStatus("sent");
       setMessage("Message sent. I’ll reply if I can help.");
+      // Analytics is best effort and must never affect delivery or expose form data.
+      try {
+        const url = new URL(window.location.href);
+        if (payload.ok === true && url.pathname === "/contact" && isReviewedVercelPublicPage(url) && !isOptedOut(url)) {
+          track("contact_submitted", { page: "/contact" });
+        }
+      } catch {
+        // A measurement failure does not change the accepted message.
+      }
     } catch {
       setStatus("error");
       setMessage(

@@ -64,7 +64,7 @@ export default function SalesCoachingPage() {
       <section className="border-b border-border py-8" aria-labelledby="stage-call">
         <h2 id="stage-call" className="editorial-section-title">Make the stage call</h2>
         <p className="mt-3 max-w-2xl leading-7">Eli will send an agenda. Maya will bring the audit lead. Does that earn an evaluation?</p>
-        <details className="mt-3 max-w-2xl">
+        <details data-coaching-reveal="" className="mt-3 max-w-2xl">
           <summary className="min-h-11 cursor-pointer content-center rounded-sm py-2 font-semibold text-accent focus-visible:outline-2 focus-visible:outline-offset-4">Compare your decision with the coaching notes</summary>
           <p className="mt-2 leading-7"><strong>Stay in Discovery. Keep the forecast in Pipeline.</strong> The buyer agreed to another conversation. Ask the audit lead what the last request cost and what improvement would justify a purchase. Use that measure in the evaluation and revisit it with customer success if the deal closes.</p>
         </details>
