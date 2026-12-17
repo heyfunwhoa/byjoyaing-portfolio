@@ -55,9 +55,10 @@ test("Projects landing leads with the two resources, one academy entry and a cur
   await page.goto("/side-quests");
   await expect(page.getByRole("heading", { name: "GTM Revenue OS" })).toHaveCount(0);
   await expect(page.locator("main a[href^='https://stack.kristenaing.com'], main a[href^='https://secrets.kristenaing.com']")).toHaveCount(0);
-  // Staged release: the three atlases, Builder Academy and Selected projects show a label, not a link.
-  await expect(page.getByText("Coming soon", { exact: true })).toHaveCount(4);
-  await expect(page.getByText("Work in progress", { exact: true })).toBeVisible();
+  // Staged release: Builder Academy shows a label; the three atlases offer a walkthrough request, not a link to the live sites. Account Signals is described with sample data, no link.
+  await expect(page.getByText("Coming soon", { exact: true })).toHaveCount(1);
+  await expect(page.locator("main a[href^='/contact?reason=walkthrough-']")).toHaveCount(3);
+  await expect(page.getByRole("heading", { name: "Account Signals" })).toBeVisible();
   await expect(page.locator("main a[href='/builder-academy'], main a[href='/projects#directory']")).toHaveCount(0);
   await expect(page.getByText("Prototype", { exact: true })).toHaveCount(0);
   await expect(page.locator("a[href*='gtm-revenue-os'], a[href*='vercel.app']")).toHaveCount(0);

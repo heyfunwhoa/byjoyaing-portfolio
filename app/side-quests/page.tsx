@@ -3,6 +3,7 @@ import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { AtlasResources } from "@/components/atlas-resources";
 import { ComingSoonTag } from "@/components/coming-soon-tag";
 import { PageMain } from "@/components/page-main";
+import { SampleDataNote } from "@/components/sample-data-note";
 import { academyEntry } from "@/lib/project-presentation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -77,7 +78,15 @@ export default function SideQuestsPage() {
       <section id="look-closer" aria-labelledby="look-closer-title" className="scroll-mt-24 py-12">
         <h2 id="look-closer-title" className="font-display text-3xl">Selected projects</h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">Published examples and personal experiments. New work is added as it is reviewed.</p>
-        <ComingSoonTag label="Work in progress" />
+        <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <article className="min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-6">
+            <h3 className="font-display text-xl">Account Signals</h3>
+            <p className="mt-3 text-base leading-7 text-muted">
+              A seller desk that sits under the atlases. It follows a book of accounts, scores what changed, and gives each one a short brief: why now, my angle, and the sources. It shows how I&rsquo;d work a territory from day one.
+            </p>
+            <SampleDataNote className="mt-4">Shown with fictional accounts only.</SampleDataNote>
+          </article>
+        </div>
       </section>
     </PageMain>
   );

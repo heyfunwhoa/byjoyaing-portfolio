@@ -13,7 +13,8 @@ test("the homepage renders one validated cover and keeps the bento in code", () 
   assert.equal(page.headlineAccent, "Hands-on Operator.");
   assert.equal(page.philosophy, "People first. Problem-driven. Systems-minded.");
   assert.equal(page.eyebrow, "Enterprise Cybersecurity Sales & GTM Leadership");
-  assert.match(page.body, /Senior Enterprise Account Executive/);
+  assert.match(page.body, /10\+ years/);
+  assert.match(page.body, /enterprise cybersecurity/);
   assert.doesNotMatch(page.body, /Head of Sales|Founding AE/);
   assert.match(page.body, /I'm Kristen Aing/);
   assert.equal(page.caption, "Curious by nature. Builder by instinct.");
@@ -86,11 +87,13 @@ test("homepage puts professional evidence before supporting work, in reading ord
   assert.match(source, /href="\/contact"/);
   assert.doesNotMatch(read("public/llms.txt"), /Open to Strategic Enterprise AE/i);
   const resources = read("components/atlas-resources.tsx");
-  // Staged release: both atlases are named but labelled coming soon, not linked.
+  // Staged release: the atlases are named and offer a walkthrough request, not a link to the live sites.
   assert.match(resources, /name: "stack atlas"/);
   assert.match(resources, /name: "secret scanning atlas"/);
-  assert.match(resources, /<ComingSoonTag \/>/);
-  assert.doesNotMatch(resources, /href=/);
+  assert.match(resources, /contactHref\(`walkthrough-\$\{resource\.id\}`\)/);
+  assert.doesNotMatch(resources, /kristenaing\.com"/);
+  // The only link is the walkthrough request; no link to the live atlas sites yet.
+  assert.doesNotMatch(resources, /href="https?:/);
   const atlas = JSON.parse(read("content/work/studies/detector-coverage-atlas.json"));
   assert.doesNotMatch(atlas.summary, /TruffleHog|Truffle Security/i);
   // Claims the evidence audit marks as unconfirmed stay off Home.
