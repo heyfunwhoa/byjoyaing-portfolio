@@ -22,6 +22,7 @@ const reconciledDocs = [
   "docs/builder-academy/kubernetes-platform-engineering.md",
   "docs/builder-academy/observability-reliability-incidents.md",
   "docs/builder-academy/background-job-recovery.md",
+  "docs/builder-academy/two-proofs-revocation-and-recovery.md",
 ];
 
 function headingSlug(heading: string) {
@@ -71,6 +72,42 @@ test("reconciliation keeps the registered nine-path catalog and recovery disclai
   assert.match(recovery, /not independent proof that you can operate a production queue/);
   assert.equal(existsSync("examples/academy/alert-handoff/server.mjs"), true);
   assert.equal(existsSync("docs/academy/DATA-ARCHITECTURE-INTEGRATION-MAP.md"), false);
+});
+
+test("two-proofs companion stays an unregistered draft output of its editorial record", () => {
+  const companion = readFileSync("docs/builder-academy/two-proofs-revocation-and-recovery.md", "utf8");
+  assert.match(companion, /not a registered catalog lesson and has no route/);
+  assert.match(companion, /`EDIT-CREDENTIAL-001`/);
+  assert.match(companion, /\*\*Editorial interpretation \(record claim C5, owner-approved as interpretation\):\*\*/);
+  assert.match(companion, /\*\*Editorial interpretation \(record claim C8, owner-approved as interpretation\):\*\*/);
+  assert.match(companion, /does not save or grade a submission/);
+  assert.equal(companion.includes("\u2014"), false, "no em dashes in owner-voice lesson copy");
+  assert.equal(
+    lessons.some((lesson) => /two-proofs|revocation-and-recovery/.test(lesson.slug)),
+    false,
+  );
+  assert.equal(existsSync("app/builder-academy/two-proofs"), false);
+});
+
+test("two-proofs companion keeps answers out of the learner part and a consistent timeline", () => {
+  const companion = readFileSync("docs/builder-academy/two-proofs-revocation-and-recovery.md", "utf8");
+  const answers = companion.indexOf("## Part 2: Answers and self-review");
+  assert.ok(answers > 0, "answers live in their own part");
+  const learner = companion.slice(0, answers);
+  for (const spoiler of ["Answer key", "Model status note", "Assessment rubric", "Explanation check rubric", "*Model answer:*", "Misconceptions"]) {
+    assert.equal(learner.includes(spoiler), false, `learner part must not contain "${spoiler}"`);
+  }
+  // The exercise includes the 02:00 run on the following morning, so the evidence is dated after it.
+  assert.match(learner, /\| Item \| Evidence the team has at 08:00 on Wednesday \|/);
+  assert.match(learner, /The nightly export ran at 02:00 this morning/);
+  assert.match(learner, /The two proofs are necessary, but they do not close an incident by themselves\./);
+  assert.ok(
+    learner.includes("A detection alert indicates a possible credential exposure. It does not, on its own, establish whether the match is a genuine credential or whether it remains valid."),
+    "learner part carries the owner's C1 wording",
+  );
+  const detection = learner.indexOf("**What the scanner detection establishes.**");
+  const caseFacts = learner.indexOf("**Case facts given for this exercise.**");
+  assert.ok(detection > 0 && caseFacts > detection, "scenario separates the detection from the fictional case facts");
 });
 
 test("reconciled curriculum links resolve and both delivery exercises stay distinct", () => {
