@@ -6,23 +6,71 @@
 
 ## 1. Brand fundamentals
 
+### Brand at a glance
+
+| Element | Statement |
+| --- | --- |
+| Vision (the world I'm working toward) | Anyone can learn, build and secure what's next. |
+| Purpose (why I do the work) | Help people see what's possible and give them the clarity, confidence and tools to move forward. |
+| Brand promise (what people can count on) | Complex work made clearer, with less unnecessary friction, so people can build, buy and adopt security with confidence. |
+| Positioning (who I am) | Revenue & GTM Leader · Hands-on Operator |
+| Differentiator (why me) | An enterprise security seller who builds real tools, and explains security and agent tech so buyers, sellers and partners can act on it. |
+| Lead values | Curiosity · Responsibility · Education for all |
+| Philosophy | People first. Problem-driven. Systems-minded. |
+| Personality | *Curious by nature. Builder by instinct.* |
+| Signature | joy. |
+
+Each line has one job. Use the full set inside this guide; on public pages, use the positioning plus one relevant line, never the whole stack.
+
+### Identity
+
 - **Signature:** `joy.`
 - **Name:** Kristen Aing
 - **Name treatment:** Public copy, metadata, accessibility labels, and email signatures use Kristen Aing. The signature `joy.` stays. The header reveals `joy.` on hover and keyboard focus. The footer shows `joy.` beside the name.
-- **Primary positioning:** **Revenue & GTM Leader · Curious Builder**
+- **Primary positioning:** **Revenue & GTM Leader · Hands-on Operator**
+- **LinkedIn positioning line:** *A GTM operator who builds. I translate security and agent tech for the people who buy it, sell it, and partner on it.* (LinkedIn only; it supports the primary positioning and does not replace the site headline.)
+- **Differentiator:** an enterprise security seller who builds real tools and explains security and agent tech so buyers, sellers and partners can act on it. Proof comes from the work (Work case studies, Field Notes, the atlases), never from self-description alone.
 - **Brand expression:** *Curious by nature. Builder by instinct.*
 - **Guiding philosophy:** **People first. Problem-driven. Systems-minded.**
 - **Core domains:** Enterprise cybersecurity, technical sales and GTM strategy, people development, product thinking, AI-assisted research and practical systems.
 
-**Purpose:** Help people see what’s possible and give them the clarity, confidence, and tools to move forward.
+### Vision
+
+**Vision:** Anyone can learn, build and secure what's next. Whatever their title, with curiosity and care.
+
+**Short form for public use:** *Anyone can learn, build and secure what's next.*
+
+How the vision maps to the lead values: *anyone, whatever their title* is education for all; *learn* and *curiosity* are curiosity; *secure* and *care* are responsibility. Keep the vision positive. The feeling of being left behind belongs in posts that name it and then show a next step, not in the vision itself. The vision is an aspiration, not a claim of impact; pair it with evidence of the work, never with promised outcomes.
+
+**What makes the vision strong (check any future revision against this):**
+
+| Component | How this vision meets it |
+| --- | --- |
+| Future-focused | Describes a world to build toward, not today's tasks |
+| Names who it serves | "Anyone, whatever their title," not only engineers or security teams |
+| Describes a change, not an activity | People who can learn, build and secure the tools changing their work |
+| Rooted in values | Curiosity, responsibility ("care") and education for all |
+| Short and memorable | Short form fits a headline: *Anyone can learn, build and secure what's next.* |
+| Distinctive | "Secure" and "build" tie it to my world (security and building); it could not be any tech company's tagline |
+| Inspiring but believable | Aspiration, not a claim of impact; the work supplies the evidence |
+| Lasting | Not tied to one employer, product or tool; survives role changes |
+| Guides decisions | Use it as a filter (below) |
+
+**Decision filter:** before starting a project, post or role conversation, ask: *Does this help someone learn, build or secure the tools changing their work, with curiosity and care?* If not, it is a lower priority.
+
+### Purpose and promise
+
+**Purpose:** Help people see what's possible and give them the clarity, confidence, and tools to move forward.
 
 **Brand promise:** Make complex work clearer and reduce unnecessary friction so people can build, buy, and adopt security with confidence.
 
-Empowerment is the aspiration; clarity, learning, coaching and useful systems are how it becomes practical. Security and GTM are the primary domains, not a requirement to frame every independent project as a security product. Commercial experience remains the anchor, with projects showing how I think and solve problems.
+The vision is broad on purpose; the promise is specific to security, where the professional work happens. Empowerment is the aspiration; clarity, learning, coaching and useful systems are how it becomes practical. Security and GTM are the primary domains, not a requirement to frame every independent project as a security product. Commercial experience remains the anchor, with projects showing how I think and solve problems.
 
 **Message use:** Keep the full hierarchy in this guide. Public pages need only the positioning and a short relevant purpose statement, with the existing brand expression as supporting personality. Do not stack every brand line into the homepage hero.
 
 **Evidence rule:** Describe the person being helped and the specific obstacle: unclear permissions, difficult comparisons, manual steps, fragmented discovery or handoffs. Treat empowerment and reduced friction as intended benefits unless observed outcomes support a stronger claim. Avoid promises of seamless security or eliminating necessary checks.
+
+### How I operate
 
 **Foundational themes (preserved):** **People** (mentorship, collaboration and development), **Strategy** (buyers, market understanding and decisions), and **Systems** (repeatable workflows, useful tools and thoughtful automation). These are the enduring substance of the original brand, not superseded by the identity framing below.
 
@@ -37,19 +85,28 @@ Empowerment is the aspiration; clarity, learning, coaching and useful systems ar
 
 **Important boundary:** This is a revenue and GTM leader who builds, not a software engineer persona with sales appended. Do not claim an unheld Head of Sales title, exaggerate engineering ownership, or obscure individual versus team contributions.
 
-### Personal values and supporting principles
+### Values
 
-Core values remain **Curiosity, Authenticity, Connection, Growth and Independence**. Exploration with purpose connects personal interests and professional work without requiring every hobby to demonstrate achievement.
+Three lead values carry the brand. Each is defined by what it looks like in practice and what it is not, so it can guide real decisions.
 
-| Supporting principle | Practice |
+| Lead value | In practice | Not |
+| --- | --- | --- |
+| **Curiosity** | Explore, ask questions, learn in public, share what's still being figured out | Chasing every new tool or trend |
+| **Responsibility** | Intentional, sourced and secure use of AI and data; privacy and accessibility; a human reviews what ships | Fear-based caution or avoiding new tools |
+| **Education for all** | Write for true beginners; share frameworks, lessons and tools so anyone can start, whatever their title | Gatekeeping, jargon, or teaching only to experts |
+
+**Also held:** **Authenticity** (original stories, honest about limits), **Connection** (relationships and accessible design), **Growth** (reflection and getting better), **Independence** (self-directed learning and building). Exploration with purpose connects personal interests and professional work without requiring every hobby to demonstrate achievement.
+
+**Operating principles (how the values show up in the work):**
+
+| Principle | Practice |
 | --- | --- |
 | Integrity | Evidence over unsupported claims; disclose uncertainty, limitations and individual contribution. |
-| Responsibility | Privacy, accessibility, security and responsible AI use; assess risks before publishing or automating. |
 | Empowerment | Help others develop confidence, understanding and independent capabilities. |
 | Humility | Acknowledge unknowns, seek feedback and revise conclusions. |
 | Intentionality | Start from a meaningful problem or experience; avoid unnecessary complexity and decorative interaction. |
 
-These are operating commitments, not replacements for the five personal values. Curiosity informs exploration; authenticity informs original stories; connection informs relationships and accessible design; growth informs reflection; independence informs self-directed learning. Preserve the existing people-first philosophy and commercial positioning.
+Responsibility is listed once, as a lead value, and covers what was previously its operating principle (privacy, accessibility, security, responsible AI use and assessing risks before publishing or automating). Preserve the existing people-first philosophy and commercial positioning.
 
 ## 2. Audience and tasks
 
@@ -69,7 +126,7 @@ These paths are **design hypotheses**, not measured visitor behavior. Verify thr
 Sound confident but not corporate, curious but grounded, warm but concise, credible rather than grandiose. Use plain language and active verbs. Favor concrete decisions and evidence over buzzwords. The professional story comes first; playful touches can follow.
 
 **Message hierarchy:**
-1. Who: Revenue & GTM Leader · Curious Builder, grounded in enterprise cybersecurity.
+1. Who: Revenue & GTM Leader · Hands-on Operator, grounded in enterprise cybersecurity.
 2. Why: help people see what’s possible and move forward with clarity, confidence and practical tools.
 3. How: people, strategy and systems make complex work clearer and reduce unnecessary friction.
 4. Proof: professional outcomes and transparent project artifacts.
@@ -81,7 +138,7 @@ Sound confident but not corporate, curious but grounded, warm but concise, credi
 
 **Dual-audience requirement:** Never imply a Head of Sales title already held, and never bury evidence of individual enterprise selling beneath team-building claims. Each professional case study should identify scope of ownership, decision makers, sales-cycle complexity, collaborators, and verified personal outcomes. Leadership case studies should differentiate direct management from informal coaching or team-lead contributions.
 
-**Homepage hero copy baseline (December 2026 hiring-clarity revision):** Eyebrow: “Enterprise Cybersecurity Sales & GTM Leadership”; headline unchanged: “Revenue & GTM Leader. Curious Builder.”; philosophy below: “People first. Problem-driven. Systems-minded.”; body states the current title, tenure as stated in the career record (10+ years in enterprise sales, specialized in cybersecurity across application, cloud, data, network and developer security and threat intelligence), complex security selling, coaching sellers and building repeatable sales practices. A short supporting line names the roles Kristen is open to (Strategic Enterprise AE, Founding AE / GTM Lead, Head of Sales) as future roles, never as titles held. The hero’s primary action is Work; Experience is the secondary hero action, and About stays in the closing section. Below the hero, professional evidence (experience, leadership and GTM, selected Work) comes before the Field Notes and Side Quests bento, and the single featured Side Quest stays visually smaller than the professional sections.
+**Homepage hero copy baseline (December 2026 hiring-clarity revision):** Eyebrow: “Enterprise Cybersecurity Sales & GTM Leadership”; headline unchanged: “Revenue & GTM Leader. Hands-on Operator.”; philosophy below: “People first. Problem-driven. Systems-minded.”; body leads with 10+ years selling enterprise cybersecurity, coaching the sellers around her, and field playbooks sales teams adopted (December 17, 2026: the Senior Enterprise Account Executive title moved out of the hero so it doesn't undercut the leadership headline; titles stay on Experience). Experience carries the domain list. Professional evidence conveys leadership and GTM capability; the public site does not list role availability. The hero’s primary action is Work; Experience is the secondary hero action, and About stays in the closing section. Below the hero, the manufacturing customer win and playbooks the teams used link directly to Work before the Field Notes and Side Quests bento, and two marquee Atlas resources follow professional evidence.
 
 **About hero:** “Strategist. Leader. Builder.” expresses the three operating modes. The introduction names the revenue/GTM positioning and enterprise cybersecurity context. Content marketing belongs within the existing approach and evidence, with personal interests kept lower on the page.
 
@@ -150,7 +207,7 @@ Home retains its approved portrait at `/brand/avatar/home-portrait.webp`. About 
 
 - Use `joy.` as a recognizable **personal signature**, paired with readable “Kristen Aing” where identity clarity matters.
 - **Signature mark (December 2026): the joy. sun.** The original open-orbit ring keeps its bronze dot at the opening and gains five short rays that curve as if turning. Geometry lives in `components/mark.tsx` (24px grid, 1.8 stroke, round caps). The ring and the dot never move. In the header only, the rays make one turn on page load (1.4s) and one more on intentional hover or keyboard focus (0.9s); under `prefers-reduced-motion: reduce` the mark is completely still. The rays never spin continuously, so the mark is never mistaken for a loading indicator. The favicon (`app/icon.tsx`) uses the same sun in bronze on ivory.
-- **Project family.** Independent builds can carry their own mark while sharing the bronze dot, the 1.8 stroke and Geist. The project mark is an open rounded tile with the dot in its open corner and a project symbol inside: **stack atlas** (formerly the Security Market Map) uses three stacked lanes, **secret scanning atlas** a keyhole, and **partner atlas** two overlapping circles. See [Atlas family](#atlas-family). Project names are lowercase; “Kristen Aing” stays capitalized in every endorsement (“by Kristen Aing”). Projects keep their own functional palettes; only the bronze dot is shared, except on secret scanning atlas (see [Atlas family](#atlas-family)).
+- **Project family.** Independent builds can carry their own mark while sharing the bronze dot, the 1.8 stroke and Geist. The project mark is an open rounded tile with the dot in its open corner and a project symbol inside: **stack atlas** (formerly the Security Market Map) uses three stacked lanes, **secret scanning atlas** a keyhole, and **partner atlas** two overlapping circles. See [Atlas family](#atlas-family). Project names are lowercase; “Kristen Aing” stays capitalized in every endorsement (“by Kristen Aing”). Projects share kristenaing.com's base colors and add one accent each; see [Atlas family](#atlas-family).
 - The current topographic/engraved portrait is an existing visual exploration, **not a mandatory future brand asset**.
 - Favor original diagrams, product screenshots, source artifacts, systems maps, and intentional editorial compositions over stock photos or fabricated app mockups.
 - Keep shape language simple: measured rounded panels, fine borders, aligned grids and generous whitespace. Avoid decorative clutter, gratuitous shadows and over-animated transitions.
@@ -167,7 +224,18 @@ The atlases are kristenaing.com's project sites: **stack atlas** (`heyfunwhoa/se
 - **Exception, secret scanning atlas:** its dot is midnight ink (the text color), with no bronze anywhere, because bronze sits close to Truffle's Sienna (#7C503A) and this site stays visually independent of Truffle. Owner decision, December 4, 2026 (heyfunwhoa/secret-scanning-atlas#505, closed).
 - **Names:** lowercase in product UI. "Kristen Aing" stays capitalized in every endorsement.
 
-Light bronze is #8a6040 wherever it's used. Dark bronze differs: stack atlas uses `oklch(0.762 0.084 61.8)`, partner atlas uses `oklch(0.804 0.051 66.0)`.
+- **Bronze:** `#8A6040` in light and `#D6B99D` in dark, on every site that uses it. Owner decision, December 12, 2026.
+- **Shared status colors:** status only, always with a text label, never an accent.
+
+  | Token | Light | Dark | Use |
+  | --- | --- | --- | --- |
+  | verified | `#286E50` | `#6CC49A` | Evidence that checks out, matched, accepted. Fill behind it: `#DCEDE4` / `#1D3328` |
+  | signal | `#E8B84A` | `#E8B84A` | Needs review, unknown. A fill with ink `#232936` text, never text on the page |
+  | danger | `#A33A2A` | `#E8806E` | Errors only, never decoration |
+
+  Verified light is `#286E50` (not `#2F7D5B`) so green text on its own fill passes AA. Owner decision, December 12, 2026.
+- **Person and product shapes differ on purpose:** kristenaing.com uses softer corners (6, 12 and 18px) and 600-weight headings; the atlases use 4, 8 and 10px corners and 500-weight headings. Keep the split; it separates the person from the products.
+- **Design-system kits:** each atlas and kristenaing.com has a design-system kit for making decks and designs. This guide wins when they disagree; update the kit after a change here.
 
 ### Icon vocabulary
 
@@ -219,6 +287,8 @@ Celestial geometry is a supporting line language. It is not a space theme, a gam
 
 **December 2026 IA pass (review pending):** primary navigation is **About / Experience / Work / Field Notes / Side Quests / Contact**. Home is the name link at the start of the header, so Experience takes the slot Home used and the header stays at six items. `/experience` is a top-level career timeline, no longer a child of Work. `/projects` is the full Side Quest directory ("All side quests"). `/capabilities` groups side quests by skill and sits under Side Quests. See [information-architecture-2026-12.md](../design/information-architecture-2026-12.md) for the before-and-after maps. Product requirements for the earlier pass live in [portfolio-experience-v2-prd.md](../product/portfolio-experience-v2-prd.md).
 
+**December 2026 staged release (review pending):** to keep the focus on Experience, About, Field Notes and Contact, Side Quests (labelled Projects) leaves the header and Work merges into Experience, so the header drops to four items. Side Quests stays live in the footer and Home. Builder Academy shows a non-interactive "Coming soon" tag (`components/coming-soon-tag.tsx`) instead of a link; since December 17, 2026 the three atlases offer "Request a walkthrough" (an allowlisted contact reason) instead of a tag, and Selected projects shows Account Signals with sample data, and the Builder Academy footer link and inline Field Notes links are removed. Every URL stays reachable directly, so legacy links keep working. Each item is relinked when Kristen announces it.
+
 Primary destinations: **About / Experience / Work / Field Notes / Side Quests / Contact**, with Home on the name link. Do not break live URLs.
 
 **Page-flow review:** Evaluate each page with its likely entry point and next destinations. State the reader question, the new context this page contributes, its primary action, and the path onward. Repeat identity and essential brand language consistently; give each page distinct supporting detail. Verify the reading order and actual links, then update the documented sequence when an approved flow changes. Visitors may enter on any page and should not need a prescribed tour.
@@ -239,15 +309,15 @@ Each public area has one job:
 
 - **Home:** professional positioning → selected professional credibility → three destinations (Work, Field Notes, Side Quests) → one labeled Side Quest → contact close. The primary path is Work. About remains the secondary hero and closing path. See [homepage-simplification.md](../design/homepage-simplification.md).
 - **About:** professional introduction and purpose → working philosophy → enterprise selling and supporting capabilities → career and education → tools and systems → work and writing → compact personal interests and values → contact.
-- **Work:** selling, coaching, and GTM, in that evidence order. Independent projects stay on Side Quests.
+- **Experience (includes former Work):** selling, coaching, and GTM stories in that evidence order, then the operating approach, then the role-by-role timeline. `/work` merged into `/experience` in December 2026 (KRU-434) because about half of Work repeated the timeline. Independent projects stay on Side Quests.
 - **Field Notes:** practical thinking and useful frameworks. Content types: Playbooks (practical repeatable methods), Frameworks (decision tools), Lessons Learned (grounded reflections), and **Operating Systems** (revenue/team cadences and processes that make practices repeatable). Never present planned methods as proven practice.
-- **Side Quests:** an introduction to independent projects and to learning experiences. Builder Academy is the deeper learning destination and is linked from this page. It is not a primary navigation item. Older copy may still say "Builds"; that word is not a separate navigation item.
+- **Side Quests:** an introduction to independent projects and to learning experiences. Builder Academy is the deeper learning destination; during the staged release this page labels it "Coming soon" without a link. It is not a primary navigation item. Older copy may still say "Builds"; that word is not a separate navigation item.
 - **Project pages:** the problem, the contribution, and one useful example come before status and implementation detail.
 - **Contact:** a short invitation, then email, calendar, and the existing message form.
 
 **Routing rule:** Current `/projects` and `/work/[slug]` are live legacy routes. Do not change or redirect them until corresponding destination pages exist; maintain durable old links and metadata. A personal technical project is not “Work” merely because its present URL starts with `/work/`.
 
-**Navigation:** the name link (Home), About, Experience (`/experience`), Work (`/work`), Field Notes (`/field-notes`), Side Quests (`/side-quests`), and Contact are in the header. The footer repeats them and adds Builder Academy. Keep the private Joy Index entirely outside the public portfolio. Do not redirect `/experience` or `/projects` until a reviewed change adds tests for every inbound link.
+**Navigation:** the name link (Home), About, Experience (`/experience`), Field Notes (`/field-notes`), and Contact are in the header. The footer repeats them and adds Side Quests (labelled Projects); `/work` permanently redirects to `/experience`, keeping `#enterprise-sales`, `#people-leadership` and `#gtm-strategy`; Builder Academy returns to the footer when it is released. Keep the private Joy Index entirely outside the public portfolio. Do not redirect `/experience` or `/projects` until a reviewed change adds tests for every inbound link.
 
 **Homepage direction:** The homepage is a cover: positioning, condensed enterprise credibility, a Work-led bento with Field Notes and Side Quests, one labeled Side Quest, and a short close. Detail lives on Work, Experience, Field Notes, Side Quests, and About. See [homepage-simplification.md](../design/homepage-simplification.md) and [personality-interactions.md](../design/personality-interactions.md). `/prototype` is an exploratory page, not an approved replacement for `/`.
 
@@ -318,7 +388,7 @@ Values posts start once the habit is set (about week 4 or 5) and run about every
 
 **Phases:**
 
-1. **Set up the profile.** The headline matches the site positioning (Revenue & GTM Leader · Curious Builder, grounded in enterprise cybersecurity). Featured links to kristenaing.com, one Work case study and one Side Quest.
+1. **Set up the profile.** The headline matches the site positioning (Revenue & GTM Leader · Hands-on Operator, grounded in enterprise cybersecurity). Featured links to kristenaing.com, one Work case study and one Side Quest.
 2. **Weeks 1–4: build the habit.** Two posts a week, rotating the three themes, each with an original diagram or screenshot and a link to the site.
 3. **Months 2–3: run it as a system.** One new Field Note every two weeks, turned into two or three posts. A short weekly review of which posts drew profile views, comments or conversations from the intended audience. Keep those observations private; do not publish them as metrics.
 4. **Later: assisted drafting.** A drafting workflow can turn an approved Field Note into post drafts in Kristen's voice, once the formats that work are known. Kristen reviews and publishes every post herself.
@@ -327,10 +397,18 @@ Values posts start once the habit is set (about week 4 or 5) and run about every
 
 **Rules carried over from this guide:** no metrics, quota or deal sizes; no implied Head of Sales title; no self-labeling as a thought leader; no confidential customer details; fictional example companies instead of named outside vendors; Field Notes labels (Used in practice, Illustrative model, Exploring) apply to the material a post links to.
 
+### Evidence-led editorial pilot
+
+Use the existing editorial calendar for planning and the portfolio CMS for Field Notes. Start with one series, one reader and one decision per piece. Choose Field Notes or LinkedIn as the primary channel and adapt the piece once if the second channel serves a clear reader need. For this pilot, the flexible editorial calendar takes precedence over the LinkedIn schedule above. Use that schedule for ideas about sequencing and set publication dates based on evidence, readiness and capacity. Ask a genuine reader question and use feedback to assess usefulness and decide whether to correct, maintain or archive the piece.
+
+For an article response, read the original in full where permitted. Record the author, date, link, thesis and claims being addressed. Represent the strongest point fairly. Check material factual claims against primary evidence appropriate to their consequence, look for counterevidence and record scope and limitations. Attribute claims precisely, quote minimally within applicable rights and label personal interpretation, uncertainty and provisional conclusions. For a retrospective, write from actual experience and describe what the evidence supports in your own voice.
+
+Before publication, check attribution, permissions, privacy and accessibility. Use public or explicitly approved evidence and keep private reflections and confidential material out of drafts intended for publication. Kristen reviews every piece and approves any correction or publication. Publishing is manual.
+
 ### Audience paths and navigation migration
 
-- **Experience** maps to `/experience`. **Work** maps to `/work`. **Side Quests** maps to `/side-quests`. **Field Notes** maps to `/field-notes`. `/projects` and `/capabilities` are supporting Side Quest routes. These labels are navigational, not claims that every collection is fully populated.
-- Preserve direct legacy routes `/experience`, `/projects`, `/capabilities` and `/work/[slug]`. Capabilities stays reachable from About and Side Quests. Independent projects never move into Work because of a shared URL prefix.
+- **Experience** maps to `/experience` (and `/work` redirects there). **Side Quests** maps to `/side-quests`. **Field Notes** maps to `/field-notes`. `/projects` and `/capabilities` are supporting Side Quest routes. These labels are navigational, not claims that every collection is fully populated.
+- Preserve direct legacy routes `/experience`, `/projects`, `/capabilities` and `/work/[slug]`. Capabilities stays reachable from About and Side Quests. Independent projects never move into professional experience because of a shared URL prefix.
 - Do not add public Joy Index navigation. Revisit route changes separately after link, SEO and responsive checks.
 
 ## 7. UX and accessibility standards
@@ -367,7 +445,7 @@ When a proposed change contradicts this guide, describe the tradeoff in the PR a
 
 ## 10. Review before launch
 
-- [ ] Hero clearly communicates Revenue & GTM Leader · Curious Builder.
+- [ ] Hero clearly communicates Revenue & GTM Leader · Hands-on Operator.
 - [ ] `joy.` and full name are legible and consistent.
 - [ ] Work and Side Quests are clearly distinct.
 - [ ] Both Head of Sales and Strategic Enterprise AE audiences can find relevant evidence without scrolling through only frameworks.

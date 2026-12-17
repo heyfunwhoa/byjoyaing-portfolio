@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-test("Work shows the Rapid7 and Truffle field examples with their sources", async ({
+test("the full GTM story keeps the Rapid7 and Truffle field examples with their sources", async ({
   page,
 }) => {
-  await page.goto("/work#gtm-strategy");
+  await page.goto("/field-notes/work-stories#gtm-strategy");
   const workflow = page.locator("#field-examples");
   await expect(
     workflow.getByRole("link", { name: /acquisition announcement/ }),
@@ -22,8 +22,8 @@ test("Work shows the Rapid7 and Truffle field examples with their sources", asyn
   ).toBeVisible();
   await expect(
     workflow.getByRole("link", { name: "My enablement work" }),
-  ).toHaveAttribute("href", "/work#people-leadership");
-  await expect(workflow.getByRole("button", { name: "LimaCharlie" })).toHaveCount(0);
+  ).toHaveAttribute("href", "/experience#people-leadership");
+  await expect(workflow.getByRole("button", { name: "Acme Security" })).toHaveCount(0);
 });
 
 test("Account Signals is a personal design and points to the field work in Work", async ({ page }) => {
@@ -31,7 +31,7 @@ test("Account Signals is a personal design and points to the field work in Work"
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("A signal feed for the accounts a seller owns");
   await expect(page.locator("#workflow")).toHaveCount(0);
   await expect(page.getByText(/not employer software/).first()).toBeVisible();
-  await expect(page.locator("main header").getByRole("link", { name: "Work", exact: true })).toHaveAttribute("href", "/work#gtm-strategy");
+  await expect(page.locator("main header").getByRole("link", { name: "Experience", exact: true })).toHaveAttribute("href", "/experience#gtm-strategy");
 });
 
 test("the retired research route returns to the case study", async ({ page }) => {

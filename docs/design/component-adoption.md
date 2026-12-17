@@ -330,7 +330,7 @@ Destination: /builder-academy/systems, components/academy/systems-illustrations.
 
 ## Interactive systems examples · KRU-168 · 2026-10-30
 
-This supersedes the static-only scope above for the two selected examples. Status: implemented in PR #225, not merged. User explicitly approved this narrow extension; the other planned labs remain planned. Delivery tier 2, baseline tier A. Tracking: https://linear.app/krusty/issue/KRU-168
+This supersedes the static-only scope above for the two selected examples. Status: implemented in PR #225, not merged. User explicitly approved this narrow extension; the other planned labs remain planned. Delivery tier 2, baseline tier A. Tracking: KRU-168
 
 - Existing WebhookScene and access illustration are reused inside the same component. New pure fixture logic lives in lib/academy/systems-demo.ts. No third-party source copied, additional package, real webhook, auth check, model call, timer or persistent state.
 - Explicit advance controls teach initial failure, backoff, successful retry and repeated delivery of demo-001. Business actions stay at one across duplicates. Reset restores all counters. The middle receiver changes from a waiting symbol to a check; the illustration remains decorative and the complete state is visible in text.
@@ -652,7 +652,7 @@ The discovery notebook pairs a numbered contents list with keyboard-operable tab
 
 ## Field Notes index and Playbook Library
 
-The index starts with the seller’s notebook and the manager’s coaching exercise for the same fictional call. Three task-based guide cards follow. The Playbook Library holds the sales and marketing outlines and both planning calculators. More published reading and professional work follow the library links on the index.
+The index starts with the seller’s notebook and the manager’s coaching exercise for the same fictional call. The two actions share one panel on phones and wider screens. Notes from the field follows immediately, with linked titles and short summaries. Sales guides use compact rows, including the fictional GitHub case. One link opens the Playbook Library for sales and marketing outlines and planning calculators. Professional work and contact links close the index.
 
 Adapted the Field Notes portion of PR #386 for the current notebook and coaching routes. The index uses the collection illustration, existing color tokens, a paired mobile-first panel and native links. The library uses the existing section menu and native disclosures. Each outline has a shareable fragment. Legacy fragments on the index forward to the library and expose ordinary links without JavaScript. The calculator inputs and calculations are unchanged.
 
@@ -682,3 +682,7 @@ The shared car body uses [Innerscene’s original SUV side elevation](https://ww
 - **Responsive:** tiles stack with no connector below 768px. Chips wrap as before; the mobile selector has no icons.
 - **Verified (dev server, Chromium):** 375px and 1280px screenshots of `/projects?category=revenue` and `/work/revenue-planning-simulator`, with no horizontal overflow or page errors, and a reduced-motion render. Not yet checked: 768px, 200% zoom, screen reader, and the Playwright site suite (`next build` can't fetch Google Fonts in the agent sandbox).
 - **Rollback:** revert the PR.
+
+### December 9, 2026 · Portfolio concision and Academy entry (KRU-413)
+
+The Home destination cards, Work examples, categorized About tools and Projects directory reuse their existing components. The GTM Revenue OS feature follows the filter results. Academy reuses the lesson catalog, path picker and lesson panel. The catalog opens first on every screen size. A lesson link, path selection or same-tab resume action opens the existing reading view. Keyboard selection focuses the lesson heading or the requested section. Returning to the catalog focuses search. Verification and release status belong in the implementation PR.

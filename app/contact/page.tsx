@@ -37,12 +37,10 @@ export default async function ContactPage({
             Let&apos;s talk about the work.
           </h1>
           <p className="max-w-xl text-base leading-7 text-muted">
-            Looking for someone to own complex enterprise deals and help build
-            the sales motion? Send me a message about the role or the team, or
-            ask for a closer look at my work.
+            Reach out to compare notes, ask about my work, or start a conversation.
           </p>
           <p className="text-sm font-medium text-muted">
-            US-based, open to remote
+            US-based
           </p>
           <div aria-hidden="true" className="hidden w-40 lg:block">
             <OrbitStudyIllustration variant="contact" />

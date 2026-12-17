@@ -9,10 +9,11 @@ export const reviewedPublicOrigins = new Set([
 export const reviewedPublicPaths = new Set([
   "/",
   "/about",
-  "/work",
+  "/experience",
+  "/field-notes",
   "/contact",
   "/side-quests",
-  "/academy",
+  "/builder-academy",
 ]);
 
 export function isReviewedPublicPage(url: URL) {

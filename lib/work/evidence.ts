@@ -8,8 +8,8 @@
  * Security review, procurement and legal, negotiation and customer handoff (Truffle Security
  * and Forcepoint), the close plan template and handoff brief, and AI-assisted selling
  * workflows (Truffle Security) were confirmed by the owner on 2026-12-01.
- * Co-leading the Truffle Security sales team (hiring input, onboarding) and deal sizes were
- * confirmed by the owner on 2026-12-01 and are now published.
+ * Truffle deal sizes were confirmed on 2026-12-01. On 2026-12-09 the owner clarified
+ * her team role as hiring input, onboarding support and peer coaching.
  */
 export type EvidenceLine = { company: string; text: string };
 
@@ -164,18 +164,6 @@ const enterpriseSellingStages: readonly EvidenceItem[] = [
 
 const peopleLeadershipAreas: readonly EvidenceItem[] = [
   {
-    id: "co-leading",
-    title: "Co-leading the sales team",
-    need: "A growing sales team needs someone close to the deals to help choose who joins and get them productive.",
-    record: [
-      { company: "Truffle Security", text: "Co-led the sales team, with hiring input and onboarding for new hires across sales, solutions architecture and customer success." },
-      { company: "Forcepoint", text: "As team lead, held coaching 1:1s with AEs and helped train SDRs." },
-    ],
-    withWhom: "Sales leadership, new hires, AEs and SDRs.",
-    relevance: "Hiring input and onboarding are the first leadership responsibilities in an early sales team, and I have done both while carrying a quota.",
-    method: { label: "How I'd choose the first hires", href: "/field-notes/build-the-motion#first-hire", category: "Field Notes" },
-  },
-  {
     id: "coaching",
     title: "Coaching and developing sellers",
     need: "Newer sellers need help running discovery, positioning against competitors and talking about value, from someone who is still in live deals.",
@@ -187,6 +175,18 @@ const peopleLeadershipAreas: readonly EvidenceItem[] = [
     withWhom: "SDRs, newer AEs and solution architects.",
     relevance: "Coaching from inside live deals is the core of a player-coach role: the advice comes from what is working this quarter.",
     method: { label: "Sales coaching exercise", href: "/field-notes/sales-coaching", category: "Field Notes" },
+  },
+  {
+    id: "sales-team-support",
+    title: "Giving input on sales hires",
+    need: "Sales leaders need the field team’s perspective on candidates and help getting new teammates up to speed.",
+    record: [
+      { company: "Truffle Security", text: "Gave input on sales hires and helped onboard teammates across sales, solutions architecture, and customer success." },
+      { company: "Forcepoint", text: "As team lead, held coaching 1:1s with AEs and helped train SDRs." },
+    ],
+    withWhom: "Sales leadership, new hires, AEs and SDRs.",
+    relevance: "I could share what I was hearing in live deals while new teammates learned the product.",
+    method: { label: "How I'd choose the first hires", href: "/field-notes/build-the-motion#first-hire", category: "Field Notes" },
   },
   {
     id: "onboarding",
@@ -303,7 +303,7 @@ export const evidencePanels: Record<string, EvidencePanelData> = {
     id: "people-areas",
     eyebrow: "Professional experience",
     title: "Coaching and enablement, area by area",
-    intro: "Each area names the need, what my career record shows, who I worked with and why it matters for leading a team. All of it alongside my own quota, without direct reports.",
+    intro: "Each area names the need, what my career record shows, who I worked with and why it matters for leading a team. All of it alongside my own quota.",
     items: peopleLeadershipAreas,
   },
   "competitive-evidence": {
@@ -326,37 +326,11 @@ export type LeadershipLevel = {
   note?: string;
 };
 
-/**
- * Four kinds of leadership evidence, kept separate on purpose.
- * Only `held` and `influence` describe the past. `method` links to illustrative Field Notes.
- * `next` lists future responsibilities, never past titles.
- */
+/** Roles and contributions, illustrative exercises, and future responsibilities. */
 export const leadershipLevels: readonly LeadershipLevel[] = [
   {
-    id: "held",
-    title: "Responsibilities I have held",
-    label: "From my career record",
-    items: [
-      { text: "Truffle Security: co-led the sales team, with hiring input and onboarding for new hires." },
-      { text: "Forcepoint, Senior Account Executive, Lead: coaching 1:1s with AEs, SDR training, and field lead for discovery and account strategy." },
-      { text: "Das Keyboard (Metadot), Manager, Global Accounts & Channel: helped stand up a global channel program with executive leadership and managed distributors and resellers." },
-      { text: "Rapid7: field resource for the threat-intelligence motion." },
-    ],
-  },
-  {
-    id: "influence",
-    title: "Leadership through influence and coaching",
-    label: "From my career record",
-    items: [
-      { text: "Coached SDRs, newer AEs and solution architects at Truffle Security, and newer sellers at Darktrace." },
-      { text: "Created product training for new hires at Darktrace and Truffle Security." },
-      { text: "Built resources the Truffle Security sales team adopted, and playbooks Rapid7's portfolio team used." },
-      { text: "Did all of this while carrying my own quota." },
-    ],
-  },
-  {
     id: "method",
-    title: "Capability shown through methodology",
+    title: "Try my approach",
     label: "Field Notes, illustrative",
     items: [
       { text: "How I'd build a motion at your stage", href: "/field-notes/build-the-motion" },
@@ -367,8 +341,8 @@ export const leadershipLevels: readonly LeadershipLevel[] = [
   },
   {
     id: "next",
-    title: "What I'm ready to take on next",
-    label: "Future responsibilities, not past titles",
+    title: "How I'd scale an early sales motion",
+    label: "Operating approach",
     items: [
       { text: "Carry a number while writing the first repeatable playbook." },
       { text: "Choose the first hires by the bottleneck: AE, SE or outbound support." },

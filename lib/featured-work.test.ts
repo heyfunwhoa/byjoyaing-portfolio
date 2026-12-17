@@ -14,7 +14,7 @@ test("featured Work slides are employer stories only", () => {
     slides.slice(0, 3).map((slide) => slide.id),
     publicStories.map((story) => story.id),
   );
-  assert.equal(slides[0].href, "/work#enterprise-sales");
+  assert.equal(slides[0].href, "/experience#enterprise-sales");
   for (const slide of slides) {
     assert.equal(slide.collection, "Work");
     assert.equal(slide.source, "employer");
@@ -28,7 +28,7 @@ test("Side Quest slides stay on /side-quests and are not mixed into Work", () =>
   const quests = featuredSideQuestSlides();
   assert.ok(quests.length >= 3);
   for (const slide of quests) {
-    assert.equal(slide.collection, "Side Quests");
+    assert.equal(slide.collection, "Projects");
     assert.equal(slide.source, "independent");
     assert.ok(slide.status);
     const slug = slide.href.replace("/work/", "");
@@ -44,11 +44,11 @@ test("independent builds stay side quests", () => {
 });
 
 test("source guard: Work uses the bento explorer, homepage omits it, and lab carousel has no autoplay", () => {
-  const work = readFileSync(new URL("../app/work/page.tsx", import.meta.url), "utf8");
+  // Work merged into Experience (Dec 2026); the stories live in the shared Selected work section.
+  const work = readFileSync(new URL("../components/editorial/selected-work.tsx", import.meta.url), "utf8");
   assert.match(work, /<WorkExplorer/);
   const explorer = readFileSync(new URL("../components/work-explorer.tsx", import.meta.url), "utf8");
-  assert.match(work, /href="\/side-quests"/);
-  // Work stays professional: independent builds are one link to Side Quests.
+  // Professional evidence stays professional: no independent builds.
   assert.doesNotMatch(work, /account-intelligence|detector-coverage-atlas/);
   assert.doesNotMatch(work, /Account Workshop|publisher documentation|corrected source/);
   assert.match(explorer, /id: "enterprise-sales"/);
@@ -67,8 +67,8 @@ test("source guard: Work uses the bento explorer, homepage omits it, and lab car
 
 test("source guard: Side Quests mounts a snap strip, not Embla", () => {
   const quests = readFileSync(new URL("../app/side-quests/page.tsx", import.meta.url), "utf8");
-  assert.match(quests, /<FeaturedSideQuestStrip/);
-  assert.match(quests, /featuredSideQuestSlides\(\)/);
+  assert.match(quests, /<AtlasResources/);
+  assert.doesNotMatch(quests, /featuredSideQuestSlides\(\)/);
   assert.match(quests, /<OrbitStudyIllustration variant="side-quests" \/>/);
   assert.doesNotMatch(quests, /FeaturedWorkCarousel|@\/components\/ui\/carousel|embla-carousel-react/);
   const strip = readFileSync(new URL("../components/featured-side-quest-strip.tsx", import.meta.url), "utf8");

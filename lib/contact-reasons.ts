@@ -8,6 +8,9 @@ const contactReasons = {
   project: "I have a question about one of your projects. ",
   connect: "Great to connect. ",
   place: "A place you should visit: \nWhat to do there: ",
+  "walkthrough-stack": "I'd like a walkthrough of stack atlas. ",
+  "walkthrough-scanning": "I'd like a walkthrough of secret scanning atlas. ",
+  "walkthrough-partner": "I'd like a walkthrough of partner atlas. ",
 } as const;
 
 export type ContactReason = keyof typeof contactReasons;

@@ -10,6 +10,13 @@ import { projects, type Project, type ProjectStatus } from "./portfolio.ts";
 
 export { kindBySlug, type PortfolioKind };
 export type PublicationEvidence = "requires-review" | "approved-public";
+export type PublicationVisibility = "listed" | "unlisted";
+
+/** Editorial discovery, not access control. Existing unlisted routes remain public-safe. */
+const listedSlugs = new Set(["detector-coverage-atlas", "competitive-intelligence-engine", "a-keys-day"]);
+export function isListedProject(slug: string): boolean {
+  return listedSlugs.has(slug);
+}
 
 export type PortfolioEntry = {
   slug: string;
@@ -20,6 +27,7 @@ export type PortfolioEntry = {
   summary: string;
   evidenceNote: string;
   evidenceReview: PublicationEvidence;
+  visibility: PublicationVisibility;
 };
 
 /** Existing case study paths are retained while a future IA migration is planned. */
@@ -35,6 +43,7 @@ export function asPortfolioEntry(project: Project): PortfolioEntry {
     summary: project.problem.summary,
     evidenceNote: project.evidence,
     evidenceReview: "requires-review",
+    visibility: isListedProject(project.slug) ? "listed" : "unlisted",
   };
 }
 

@@ -49,24 +49,19 @@ test("method links stay internal and Work links never point at a Side Quest", ()
       assert.ok(!sideQuestSlugs.some((slug) => item.method?.href === `/work/${slug}`));
     }
   }
-  const page = read("app/work/page.tsx");
-  assert.match(page, /<EvidencePanel panel=\{evidencePanels\[story\.id\]\} \/>/);
-  assert.match(page, /<LeadershipLevels \/>/);
+  const page = read("components/editorial/selected-work.tsx");
+  assert.match(page, /Go deeper in Field Notes/);
+  assert.match(read("app/experience/page.tsx"), /<LeadershipLevels \/>/);
   assert.doesNotMatch(page, /EnterpriseStakeholderMap/);
 });
 
-test("leadership levels keep past, influence, method and future separate", () => {
-  assert.deepEqual(leadershipLevels.map((level) => level.id), ["held", "influence", "method", "next"]);
-  const held = leadershipLevels[0];
-  assert.equal(held.note, undefined);
-  for (const item of held.items) {
-    const company = item.text.split(",")[0];
-    assert.ok(companies.has(company) || companies.has(item.text.split(":")[0]), item.text);
-  }
+test("leadership levels distinguish past contributions, exercises and future responsibilities", () => {
+  // The per-employer list moved out: Experience shows it once, in the timeline.
+  assert.deepEqual(leadershipLevels.map((level) => level.id), ["method", "next"]);
   const method = leadershipLevels.find((level) => level.id === "method");
   assert.ok(method?.items.every((item) => item.href?.startsWith("/field-notes/")));
   const next = leadershipLevels.find((level) => level.id === "next");
-  assert.match(next?.label ?? "", /not past titles/);
+  assert.match(next?.label ?? "", /Operating approach/);
   assert.ok(next?.items.every((item) => !item.href));
 });
 
@@ -84,7 +79,8 @@ test("the anonymized deal publishes only owner-supplied fields, with no name or 
   assert.deepEqual(Object.keys(anonymizedDeal), ["company", "industry", "buyingGroup", "cycle", "outcome", "privacy"]);
   assert.ok(companies.has(anonymizedDeal.company));
   assert.doesNotMatch(JSON.stringify(anonymizedDeal), /\$|%|\b(Inc|LLC|Corp)\b/);
-  assert.match(read("app/work/page.tsx"), /id="anonymized-deal"/);
+  assert.match(read("components/editorial/selected-work.tsx"), /"anonymized-deal"/);
+  assert.match(read("lib/work/short-stories.ts"), /anonymizedDeal\.outcome/);
 });
 
 test("the late-stage guide is labeled methodology and makes no deal claims", async () => {
@@ -116,5 +112,5 @@ test("domains and buyers cover the four security roles and match the career reco
     assert.equal(row.years, role.years);
   }
   assert.ok(industriesSold.length >= 1);
-  assert.match(read("app/experience/page.tsx"), /Domains and buyers/);
+  assert.match(read("components/experience-timeline.tsx"), /market\.buyers/);
 });

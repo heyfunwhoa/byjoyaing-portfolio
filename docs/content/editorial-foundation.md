@@ -2,7 +2,7 @@
 
 **Status:** Adoption record for this repository's Keystatic editor. It does not replace the brand guide, the product requirements, the content model, the route taxonomy, or the URL migration map.  
 **Date:** 2026-10-16<br>
-**Issue:** [KRU-109](https://linear.app/krusty/issue/KRU-109) for About. [KRU-111](https://linear.app/krusty/issue/KRU-111) for the Home cover. [KRU-112](https://linear.app/krusty/issue/KRU-112) for Work narratives. [KRU-77](https://linear.app/krusty/issue/KRU-77) for the two Academy lesson singletons. [KRU-115](https://linear.app/krusty/issue/KRU-115) for the two published Field Notes guides. [KRU-116](https://linear.app/krusty/issue/KRU-116) for case-study summaries.  
+**Issue:** KRU-109 for About. KRU-111 for the Home cover. KRU-112 for Work narratives. KRU-77 for the two Academy lesson singletons. KRU-115 for the two published Field Notes guides. KRU-116 for case-study summaries.  
 **Baseline:** `main` after merged [PR #155](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/155) (KRU-75 verification lesson), then reconciled with merged [PR #171](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/171) (CMS decision guide) and merged [PR #173](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/173) (CMS Fundamentals module, KRU-110).  
 **Editor:** the existing Keystatic install. Local loopback mode remains available. KRU-124 prepares an optional hosted GitHub mode; it is not enabled until the GitHub App and host environment are configured and the authenticated preview is verified. No second CMS, registry, or cross-repository sync.
 

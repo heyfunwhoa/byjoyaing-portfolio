@@ -33,14 +33,14 @@ export function ProjectReturnLink({ sidebar = false }: { sidebar?: boolean }) {
   const filters = directoryFilters(params);
   const query = filters.toString();
   const fromDirectory = params?.get("from") === "projects";
-  // Professional Work cases return to Work unless the reader arrived from the directory.
+  // Professional cases return to Experience (which absorbed /work) unless the reader arrived from the directory.
   const work = kindForPathname(pathname ?? "") === "work" && !fromDirectory;
-  const href = work ? "/work" : `/projects${query ? `?${query}` : ""}#directory`;
+  const href = work ? "/experience#more-evidence" : `/projects${query ? `?${query}` : ""}#directory`;
   return (
     <Link href={href} className={sidebar
       ? "link-rule inline-flex min-h-11 w-fit items-center text-sm font-medium text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       : "inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"}>
-      {fromDirectory ? "Back to your project results" : work ? "Back to Work" : sidebar ? "Browse all side quests" : "Back to all side quests"}
+      {fromDirectory ? "Back to your project results" : work ? "Back to Experience" : sidebar ? "Browse all projects" : "Back to all projects"}
     </Link>
   );
 }

@@ -7,9 +7,7 @@ import { kindForPathname } from "./portfolio-kind.ts";
 export const primaryNav = [
   { href: "/about", label: "About" },
   { href: "/experience", label: "Experience" },
-  { href: "/work", label: "Work" },
   { href: "/field-notes", label: "Field Notes" },
-  { href: "/side-quests", label: "Side Quests" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
@@ -17,8 +15,9 @@ export function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   // /work/[slug] serves both collections. Highlight the registry kind, not the prefix.
   const kind = kindForPathname(pathname);
-  if (href === "/work") {
-    if (pathname === "/work" || pathname === "/work/storytelling-guide") return true;
+  // Experience absorbed /work (Dec 2026); professional /work/[slug] cases still belong to it.
+  if (href === "/experience") {
+    if (pathname === "/experience" || pathname === "/work/storytelling-guide") return true;
     return kind === "work";
   }
   if (href === "/side-quests") {

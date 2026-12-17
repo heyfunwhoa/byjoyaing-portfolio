@@ -6,6 +6,9 @@ const bookmarks = [
   ...[...salesPlaybooks, ...marketingPlaybooks].map(({ id, title }) => ({
     from: `playbook-${id}`, to: `playbook-${id}`, label: title,
   })),
+  { from: "sales-playbooks", to: "sales-playbooks", label: "Sales playbooks" },
+  { from: "marketing-playbooks", to: "marketing-playbooks", label: "Marketing playbooks" },
+  { from: "interactive-planning", to: "interactive-planning", label: "Planning calculators" },
   { from: "interactive-planning-heading", to: "interactive-planning", label: "Planning calculators" },
   { from: "sales-playbooks-heading", to: "sales-playbooks", label: "Sales playbooks" },
   { from: "marketing-playbooks-heading", to: "marketing-playbooks", label: "Marketing playbooks" },

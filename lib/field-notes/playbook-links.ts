@@ -1,5 +1,6 @@
 import { connectedSources, type ConnectedSourceId } from "../field-notes.ts";
 import { directoryProjects } from "../project-directory.ts";
+import { isListedProject } from "../portfolio-registry.ts";
 import type { CaseStudySlug } from "../case-studies/summaries.ts";
 
 export type PlaybookOutline = {
@@ -23,15 +24,19 @@ export type PlaybookOutline = {
   }[];
 };
 
-/** Resolve editorial connections through the existing source and project registries. */
+/**
+ * Resolve editorial connections through the existing source and project registries.
+ * Unlisted projects stay reachable by URL but are not promoted from Field Notes.
+ */
 export function resolvePlaybookConnections(playbook: PlaybookOutline) {
-  return playbook.connections.map((connection) => {
+  return playbook.connections.flatMap((connection) => {
     const source = connectedSources.find((item) => item.id === connection.sourceId);
     if (!source) throw new Error(`Unknown playbook source: ${connection.sourceId}`);
     const slug = connection.projectSlug ?? ("publicProjectSlug" in source ? source.publicProjectSlug : undefined);
     if (slug) {
       const project = directoryProjects.find((item) => item.slug === slug);
       if (!project) throw new Error(`Missing playbook project: ${slug}`);
+      if (!isListedProject(slug)) return [];
       return { source: source.name, label: project.title, href: project.caseStudyUrl, contribution: connection.contribution };
     }
     if (source.visibility === "public" && "url" in source) {

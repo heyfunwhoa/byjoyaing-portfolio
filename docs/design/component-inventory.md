@@ -184,7 +184,7 @@ The directory listed 434 registries on 2026-10-11 (350 healthy, 44 degraded, 38 
 
 `components/toolkit-explorer.tsx` is a scoped adoption of existing `ui/tabs`, `ui/button`, and Radix Collapsible from the installed `radix-ui` package. No new dependencies or global UI exemption. The adoption allowlist in `lib/shadcn-setup.test.ts` names this wrapper only.
 
-Five workflow summaries lead into a labeled example, three approach steps, a relevant public evidence/learning destination, and a collapsed supporting-tool grid. Revenue execution opens first. Field experience, independent building and proposed AI learning remain distinct. Existing tools and usage notes are preserved; multi-purpose tools appear under a primary purpose.
+Five workflow summaries lead into a short example, a related Work or learning link, and expandable categories of supporting tools such as pipeline review, partner mapping and call coaching. Revenue execution opens first. Tool labels distinguish field experience, this site’s stack, personal workflows and learning. Existing tools and usage notes are preserved; multi-purpose tools appear under a primary purpose.
 
 Tabs provide arrow-key navigation; disclosures use an explicit button and expanded state. Panel entry (180ms), expansion (220ms), collapse (160ms), and chevron rotation honor reduced motion. Nothing auto-advances. Existing legacy anchors remain available.
 

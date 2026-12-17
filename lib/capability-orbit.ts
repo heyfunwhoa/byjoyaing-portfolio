@@ -3,7 +3,7 @@
  * docs/brand/brand-guidelines.md, `roles`, and `publicStories`. Coaching figures
  * are omitted until they are re-verified (see `publicStories`).
  */
-export type OrbitCollection = "Work" | "Experience" | "Side Quests";
+export type OrbitCollection = "Work" | "Experience" | "Projects";
 export type EvidenceSource = "employer" | "independent";
 
 export type OrbitLink = { label: string; href: string; collection: OrbitCollection };
@@ -22,8 +22,8 @@ export const orbitCenter = {
   summary: "Full-cycle enterprise cybersecurity sales across security, engineering, and executive buyers.",
   detail:
     "Full-cycle work comes first. The public record describes responsibilities and selected agreements; customers, contract details and unsupported metrics are omitted.",
-  href: "/work#enterprise-sales",
-  links: [{ label: "Enterprise deal execution", href: "/work#enterprise-sales", collection: "Work" }],
+  href: "/experience#enterprise-sales",
+  links: [{ label: "Enterprise deal execution", href: "/experience#enterprise-sales", collection: "Work" }],
 } as const;
 
 export const orbitPillars: readonly OrbitPillar[] = [
@@ -39,7 +39,7 @@ export const orbitPillars: readonly OrbitPillar[] = [
       { text: "Threat-intelligence playbooks the Rapid7 portfolio team used.", source: "employer" },
     ],
     links: [
-      { label: "GTM strategy and professional evidence", href: "/work#gtm-strategy", collection: "Work" },
+      { label: "GTM strategy and professional evidence", href: "/experience#gtm-strategy", collection: "Work" },
       { label: "Competitive evidence field approach", href: "/work/competitive-intelligence-engine", collection: "Work" },
     ],
   },
@@ -59,7 +59,7 @@ export const orbitPillars: readonly OrbitPillar[] = [
     ],
     boundary: "Coaching and onboarding support alongside a quota. Not a direct-management title.",
     links: [
-      { label: "People and leadership", href: "/work#people-leadership", collection: "Work" },
+      { label: "People and leadership", href: "/experience#people-leadership", collection: "Work" },
       { label: "Career timeline", href: "/experience", collection: "Experience" },
     ],
   },
@@ -73,14 +73,14 @@ export const orbitPillars: readonly OrbitPillar[] = [
         source: "employer",
       },
       {
-        text: "On my own: personal builds and research live in Side Quests. They are not employer deployments.",
+        text: "On my own: personal builds and research live in Projects. They are not employer deployments.",
         source: "independent",
       },
     ],
     links: [
       { label: "Career timeline", href: "/experience", collection: "Experience" },
-      { label: "Side Quests", href: "/side-quests", collection: "Side Quests" },
-      { label: "secret scanning atlas", href: "/work/detector-coverage-atlas", collection: "Side Quests" },
+      { label: "Projects", href: "/side-quests", collection: "Projects" },
+      { label: "secret scanning atlas", href: "/work/detector-coverage-atlas", collection: "Projects" },
     ],
   },
 ];

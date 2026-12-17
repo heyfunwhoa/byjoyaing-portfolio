@@ -1,60 +1,59 @@
 # Homepage simplification
 
 **Status:** Implementation reference, with the hiring-evidence refinement proposed in draft PR #359 / KRU-364. Home and About copy, wayfinding, and page-flow review guidance were merged in [PR #219](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/219).  
-**Updated:** 2026-11-07  
+**Updated:** 2026-12-11
 **Source:** `app/page.tsx`, `content/home/page.json`, and `components/editorial-bento.tsx`.  
 **Brand:** [canonical brand guidelines](../brand/brand-guidelines.md).
 
 The homepage is an editorial cover. It introduces Kristen Aing, shows selected professional credibility, and helps a reader choose Work, About, Field Notes, Side Quests, or Contact. The destination pages provide the depth.
 
-Positioning stays **Revenue & GTM Leader · Curious Builder**. The philosophy is **People first. Problem-driven. Systems-minded.** The signature, Geist typography, existing palette, approved homepage portrait, and six-item primary navigation stay consistent.
+Positioning stays **Revenue & GTM Leader · Hands-on Operator**. The philosophy is **People first. Problem-driven. Systems-minded.** The signature, Geist typography, existing palette, approved homepage portrait, and primary navigation stay consistent (four items during the December 2026 staged release; Projects is in the footer and Work is merged into Experience).
 
 ## 1. Each area has one job
 
 | Area | Its job | Reader question | Next step |
 | --- | --- | --- | --- |
-| Home | Introduce Kristen and point visitors toward the strongest work | Who is Kristen, and which work should I open first? | Explore Work. About, Field Notes, Side Quests, or Contact when that is the question. |
+| Home | Introduce Kristen and point visitors toward the strongest work | Who is Kristen, and which work should I open first? | Explore Experience. About, Field Notes, Side Quests, or Contact when that is the question. |
 | About | Explain background, approach, values, and interests | What shaped the approach, and what matters besides the résumé? | Relevant professional work or writing, then a conversation. |
-| Experience | List employers, titles, dates and responsibilities | Where has Kristen worked, in what roles, and when? | Work for what she did in those roles, Field Notes, or Contact. |
-| Work | Show professional contributions in selling, coaching, and GTM | What has Kristen done in the field? | A project page, Experience, or Contact. |
-| Field Notes | Share practical thinking and useful frameworks | How does she approach a selling or coaching problem? | Practice the discovery call or coach it, read a sales guide, or browse the Playbook Library. Related reading and links to Work and Contact close the index. |
+| Experience | Show professional contributions in selling, coaching and GTM, then employers, titles, dates and responsibilities (absorbed `/work`, Dec 2026) | What has Kristen done in the field, and where? | A story or case study, Field Notes, or Contact. |
+| Field Notes | Share practical thinking and useful frameworks | How does she approach a selling or coaching problem? | Practice or coach the same discovery call, read Notes from the field, then browse sales guides and the Playbook Library. Links to Work, Side Quests and Contact close the index. |
 | Side Quests | Introduce independent projects and learning experiences | What has she built or studied on her own? | One project, or Builder Academy for the deeper lesson. |
 | Project pages | Explain a problem, show the contribution, and offer one useful example | What was hard, what did she do, and what can I try? | The example, then a **Next step** block: the field work behind the build (from the capability mapping in `lib/capabilities.ts`) and Ask about this build (`/contact?reason=project`). |
 | Builder Academy | Hold the deeper learning experience, reached through Side Quests | Where do I practice the idea? | A lesson or lab, then back to Side Quests. |
 | Contact | Make a conversation easy | How do I reach Kristen? | Send a message through the form or reach out on LinkedIn. Links can pass `?reason=role`, `project` or `connect` (allowlisted in `lib/contact-reasons.ts`), which starts the message; anything else leaves it blank. |
 
-Home and About still differ. Repeat the name, enterprise cybersecurity context, positioning, and philosophy where needed for direct visitors. Home states the philosophy; About explains how it shows up in practice. Keep the expanded education, toolkit, writing excerpts, and personal interests on About. Keep the four security role cards, the leadership lists, the selected Work stories and the destination bento on Home.
+Home and About still differ. Repeat the name, enterprise cybersecurity context, positioning, and philosophy where needed for direct visitors. Home states the philosophy; About explains how it shows up in practice. Keep the expanded education, toolkit, writing excerpts, and personal interests on About. Home leads with the manufacturing win and adopted playbooks. Experience owns the full career timeline.
 
 Visuals support these roles: Home uses the dark editorial hero and approved portrait; About uses the quieter orbit-only introduction. They share a visual identity while giving the reader different information.
 
 ## 2. Current Home sequence
 
-Revised December 2026 for hiring clarity. See [the professional evidence audit](../audit/professional-evidence-audit-2026-12.md). A reader should know within 30 seconds that Kristen is an experienced enterprise cybersecurity seller who owns complex opportunities herself, coaches sellers and helps build repeatable sales practices, and is open to Strategic Enterprise AE, Founding AE / GTM Lead and Head of Sales roles.
+Revised December 2026 for hiring clarity. A reader should know within 30 seconds that Kristen is an experienced enterprise cybersecurity seller who owns complex opportunities herself, coaches sellers and helps build repeatable sales practices without listing role availability.
 
-1. **Hero:** eyebrow "Enterprise Cybersecurity Sales & GTM Leadership", canonical headline, philosophy line, a body naming title, tenure and what she does, one line naming the roles she is open to, portrait and caption. Explore Work is the primary action; View Experience is secondary.
-2. **01 / Experience:** four security roles (Truffle Security, Darktrace, Rapid7, Forcepoint) with title, years and the first career-record point, then one sentence for earlier roles and a Full career timeline link.
-3. **02 / Leadership & GTM:** two lists restating the career record (coaching and enablement; GTM motions and playbooks), then the labeled illustrative sales-motion plan.
-4. **03 / Selected work:** the three professional Work stories, each linking to its Work explorer section.
-5. **04 / Beyond the case studies:** the destination bento. Work stays the large tile, then Field Notes, then Side Quests.
-6. **05 / A side quest:** Secret Scanning Atlas in a compact block (status, summary, independent-work note, links). No tech stack or problem breakdown on Home.
-7. **06 / A note:** the hiring invitation, one line of personal interests, Get in touch and About Me.
+1. **Hero:** eyebrow "Enterprise Cybersecurity Sales & GTM Leadership", canonical headline, philosophy line, a body naming title, tenure and what she does, portrait and caption. Explore Experience is the primary action; About me is secondary.
+2. **From the field.** Two cards introduce the anonymized manufacturing win and the playbooks field teams used. They open the enterprise and GTM stories on Experience. Nearby links lead to coaching and the first-hire Field Note.
+3. **Beyond the case studies.** The destination bento links to Work, Field Notes and Side Quests.
+4. **Independent research & resources.** Stack Atlas and Secret Scanning Atlas are equally visible after professional evidence. During the staged release both show a "Coming soon" tag instead of a link.
+5. **A note.** A general professional invitation, one personal detail and links to Contact and About.
 
-Every professional statement on Home restates `lib/portfolio.ts` `roles` or the Work stories. Claims the audit marks "requires confirmation" (for example the Darktrace ramp outcome) are not used on Home. There is no separate competitive field-practice section on Home. The full career history belongs on Experience, and practical guide detail belongs in Field Notes.
+Every professional statement on Home comes from the published career record, Work stories or owner-supplied `lib/work/anonymized-deal.ts`. Claims the audit marks "requires confirmation" (for example the Darktrace ramp outcome) are not used on Home. There is no separate competitive field-practice section on Home. The full career history belongs on Experience, and practical guide detail belongs in Field Notes.
 
 ## 3. Entry and destination map
 
 | Entry on Home | Destination and purpose |
 | --- | --- |
-| Explore Work | `/work`: professional evidence and contributions |
+| Explore Experience | `/experience`: professional stories, operating approach and career timeline |
 | About Me | `/about`: background, working approach and personal context |
-| View Experience, Full career timeline | `/experience`, `/experience#career-details` |
-| Selected work links | Relevant Work explorer section (`/work#enterprise-sales`, `#people-leadership`, `#gtm-strategy`) |
+| About me | `/about` for background and approach |
+| Selected work links | Relevant story on Experience (`/experience#enterprise-sales`, `#people-leadership`, `#gtm-strategy`) |
 | Field Notes tile | `/field-notes`: practical guides and frameworks |
 | Side Quests tile | `/side-quests`: independent projects, then Builder Academy for the deeper learning experience |
 | Secret Scanning Atlas sample | `/work/detector-coverage-atlas`: the existing case-study route, labeled as an independent project |
-| Get in touch | `/contact?reason=role`: the conversation and contact options |
+| Get in touch | `/contact`: the conversation and contact options |
 
-On About, the on-page links follow the section order and include **Work & writing**. **The atlases** (`/about#atlases`) is where the atlas sites' "by Kristen Aing" credits land: what each atlas is, then Professional Work and Side Quests. The capability and career sections offer professional evidence paths. The writing section links directly to two illustrative guides and the relevant collections. The compact personal section comes near the end, followed by Start a conversation.
+On About, the on-page links follow the section order and include **Work & writing**. **The atlases** (`/about#atlases`) is where the atlas sites' "by Kristen Aing" credits land: what each atlas is, then Professional experience and Side Quests. During the staged release the atlases show "Coming soon" with no links. The capability and career sections offer professional evidence paths. The writing section links to two illustrative guides and the Field Notes index. About opens with Kristen’s advertising background and the team responsibility she wants next. Experience groups buyers and security domains under each employer in one timeline. The compact personal section comes near the end, followed by Start a conversation.
+
+The three Home tiles use a destination label and one descriptive link. Experience opens with the three stories, then illustrative exercises and the operating approach, then the timeline (the only per-employer list), then professional case studies, and closes with one group of onward links. Projects puts directory filters and results before the GTM Revenue OS feature. Builder Academy opens on the catalog and shows the full lesson when a learner starts, resumes or follows a lesson link.
 
 Visitors can enter on any page. Preserve clear onward and return paths without requiring everyone to follow the same tour.
 
@@ -76,7 +75,7 @@ The canonical brand guide owns positioning and evidence rules. This note explain
 
 Home keeps the same DOM order on phone, tablet and desktop. Hero actions stack below 420px and sit together when space permits. The portrait and text remain within their existing responsive containers.
 
-Experience role cards stack on phones and use two columns from 640px. The two Leadership & GTM lists stack until 768px. Selected work cards stack until 1024px, then sit in three columns. The bento keeps Work before Field Notes and Side Quests. About's on-page links wrap naturally; all destinations remain native links with existing target sizes, focus treatment and scroll offsets.
+The deal and playbook cards stack on phones and sit side by side from 768px. The bento keeps Experience before Field Notes and Side Quests. About's on-page links wrap naturally; all destinations remain native links with existing target sizes, focus treatment and scroll offsets.
 
 Reuse `PageMain`, `BrandAvatar`, `CelestialFrame`, `EditorialBento`, `Marginalia`, existing role/project data and site tokens. The page-flow refinement adds no dependency, global navigation item, motion or new interaction system.
 

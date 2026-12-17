@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 test("filters preserve focus, scroll and an open matching preview without route requests", async ({ page }) => {
-  await page.goto("/projects?category=customer#directory");
+  await page.goto("/projects?category=technical#directory");
   await page.evaluate(() => document.fonts.ready);
   const card = page.locator("#directory article").filter({
-    has: page.getByRole("heading", { name: "Voice of the Customer", exact: true }),
-  });
+    has: page.locator('a[href^="/work/detector-coverage-atlas"]'),
+  }).filter({ has: page.locator("details") });
   const preview = card.locator("details");
   await preview.locator("summary").click();
   const mobile = page.getByRole("combobox", { name: "Project focus", exact: true });

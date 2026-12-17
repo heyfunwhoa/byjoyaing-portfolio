@@ -14,23 +14,23 @@ const categories = [
   {
     id: "enterprise-sales",
     title: "Enterprise Sales",
-    evidenceLabel: "Complex cybersecurity deals",
+    evidenceLabel: "From signal to signed deal",
     description:
-      "Hands-on, full-cycle enterprise selling at Truffle Security, Darktrace, Rapid7 and Forcepoint: new logos, expansion, greenfield territory and strategic threat-intelligence opportunities, through security review, procurement and handoff, with evidence for each stage of the sale.",
+      "Application security, product security, R&D and engineering were all part of the manufacturing deal. It took three to six months from first meeting to signature.",
     Icon: Crosshair,
   },
   {
     id: "people-leadership",
     title: "People & Leadership",
-    evidenceLabel: "Seller coaching and onboarding",
-    description: "Player-coach work alongside my own quota: co-leading the Truffle Security sales team with hiring input and onboarding, coaching SDRs, AEs and solution architects, and team lead 1:1s at Forcepoint.",
+    evidenceLabel: "From hire to first win",
+    description: "At Truffle Security and Forcepoint, I coached SDRs through research, campaigns, call reviews and deal management while carrying my own quota. One SDR I coached was promoted to AE.",
     Icon: editorialThemeIcons.People,
   },
   {
     id: "gtm-strategy",
     title: "GTM Strategy",
-    evidenceLabel: "Playbooks and channel programs",
-    description: "Targeting playbooks at Quantcast, a global channel program at Das Keyboard, threat-intelligence playbooks at Rapid7, and field feedback to Product and Marketing and AI-assisted selling workflows at Truffle.",
+    evidenceLabel: "From field questions to team playbooks",
+    description: "At Truffle Security, the same questions kept coming up in evaluations. I turned them into guides our sales team used.",
     Icon: editorialThemeIcons.Strategy,
   },
 ] as const;
@@ -93,6 +93,7 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
                   <button
                     ref={(node) => { triggers.current[id] = node; }}
                     type="button"
+                    data-work-project={active === id ? undefined : id}
                     aria-controls={`${id}-evidence`}
                     className="mt-auto flex min-h-11 w-full items-center justify-between gap-3 pt-6 text-left text-sm font-semibold after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >

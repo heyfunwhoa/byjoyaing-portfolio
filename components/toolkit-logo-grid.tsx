@@ -6,6 +6,7 @@ import { gtmSystemsToolkit } from "@/lib/portfolio/toolkit-registry";
 const stanceClass: Record<TechStance, string> = {
   built: "text-accent",
   professional: "text-muted",
+  personal: "text-muted",
   learning: "text-muted",
 };
 

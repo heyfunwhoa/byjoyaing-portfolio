@@ -28,7 +28,7 @@ export function LessonLibrary({
   onSelect,
 }: {
   lessons: Lesson[];
-  active: string;
+  active: string | null;
   reviewed: string[];
   onSelect: (slug: string) => void;
 }) {
@@ -66,7 +66,7 @@ export function LessonLibrary({
         .includes(term),
     ),
   );
-  const activeTopic = getLessonTopic(active)?.id;
+  const activeTopic = getLessonTopic(active ?? lessons[0].slug)?.id;
   const titleOf = (slug: string) =>
     lessons.find((lesson) => lesson.slug === slug)?.title ?? slug;
   /** Prerequisites from other topics; same-topic ones are the rows above. */
@@ -106,12 +106,12 @@ export function LessonLibrary({
         <h2 id="lesson-library-title" className="font-semibold">
           Lesson library
         </h2>
-        <a
+        {active && <a
           href="#academy-lesson-heading"
           className="inline-flex min-h-11 items-center gap-1 text-sm text-accent underline underline-offset-4"
         >
           Current lesson <ArrowDown size={14} aria-hidden="true" />
-        </a>
+        </a>}
       </div>
       <label htmlFor="lesson-search" className="mb-2 block text-sm font-medium">
         Search lessons
@@ -275,8 +275,7 @@ export function LessonLibrary({
         <div className="mt-3 rounded-lg border border-dashed border-border p-4 text-sm leading-6">
           <p className="font-semibold">No lessons found</p>
           <p className="mt-1 text-muted">
-            Try a broader topic or clear your search. Your current lesson is
-            still open.
+            Try a broader topic or clear your search.
           </p>
         </div>
       )}

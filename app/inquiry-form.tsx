@@ -1,6 +1,7 @@
 "use client";
 
 import { contactFieldError, contactFields, EMAIL_MAX, minMessageLength, minNameLength, type ContactField } from "@/lib/contact-fields";
+import Link from "next/link";
 import { CircleAlert, CircleCheck, Mail } from "lucide-react";
 import { linkedinProfile } from "@/lib/portfolio/external-links";
 import {
@@ -162,6 +163,10 @@ export function InquiryForm({
         />
         {errorMessage("message")}
       </div>
+      <p className="text-sm leading-6 text-muted">
+        I use your email to reply to your message.{" "}
+        <Link href="/privacy#messages" className="text-foreground underline underline-offset-4">Privacy</Link>
+      </p>
       <button
         type="submit"
         aria-disabled={status === "sending"}

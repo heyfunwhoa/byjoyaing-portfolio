@@ -1,6 +1,6 @@
 # Open-source tool radar for Design Lab
 
-**Status:** reference-only, proposed. **Reviewed:** 2026-11-06. **Tracking:** [KRU-225](https://linear.app/krusty/issue/KRU-225). No new UI components, dependencies, network access or production changes.
+**Status:** reference-only, proposed. **Reviewed:** 2026-11-06. **Tracking:** KRU-225. No new UI components, dependencies, network access or production changes.
 
 ## Where to browse candidates
 

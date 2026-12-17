@@ -33,18 +33,18 @@ const sectionContract: Record<FieldNoteId, Record<string, readonly PartName[]>> 
 /** Routes stay in code. The editor may change a label; it may not point the link somewhere new. */
 const linkContract: Record<FieldNoteId, Record<string, string>> = {
   "enterprise-deal": {
-    experience: "/work#enterprise-sales",
+    experience: "/experience#enterprise-sales",
     playbook: "/field-notes/multithreading",
     request: "/contact?playbook=enterprise-deal",
     "related-note": "/field-notes/multithreading",
-    "related-work": "/work",
+    "related-work": "/experience",
   },
   multithreading: {
-    experience: "/work#enterprise-sales",
+    experience: "/experience#enterprise-sales",
     request: "/contact?playbook=multithreading#access",
     deal: "/field-notes/enterprise-deal",
     "related-note": "/field-notes/enterprise-deal",
-    "related-work": "/work",
+    "related-work": "/experience",
   },
 };
 

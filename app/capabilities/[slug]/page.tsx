@@ -11,6 +11,13 @@ import { riseIndex } from "@/lib/motion";
 import { Item, ItemContent, ItemDescription, ItemFooter, ItemGroup, ItemHeader } from "@/components/ui/item";
 import { notFound } from "next/navigation";
 
+// Single-sentence cards keep contribution and evidence limits together.
+const planningExamples: Record<string, string> = {
+  "revenue-planning-simulator": "I built a one-year planner for a fictional company to show how much ARR needs to come from retention, expansion and new business.",
+  "gtm-operating-plan": "I modeled a fictional territory so a team can see how a new hire changes estimated capacity while bookings stay fixed.",
+  "revenue-intelligence": "I used synthetic stage histories and bookings to show pipeline health, calculating win rate from closed deals.",
+};
+
 type PageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
@@ -40,7 +47,7 @@ export default async function CapabilityPage({ params }: PageProps) {
   return (
     <PageMain>
       <section className="border-b border-border py-12">
-        <CollectionBreadcrumb items={[{ href: "/", label: "Home" }, { href: "/side-quests", label: "Side Quests" }, { href: "/capabilities", label: "Capabilities" }, { label: view.title }]} />
+        <CollectionBreadcrumb items={[{ href: "/", label: "Home" }, { href: "/side-quests", label: "Projects" }, { href: "/capabilities", label: "Capabilities" }, { label: view.title }]} />
         <CapabilityIcon slug={view.slug} className="mt-5 size-8" />
         <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[1.08] tracking-tight sm:text-5xl">{view.title}</h1>
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted">{view.summary}</p>
@@ -66,8 +73,10 @@ export default async function CapabilityPage({ params }: PageProps) {
             </ItemHeader>
             <ItemContent className="basis-auto gap-2 px-5 pt-4 pb-5">
               <h3 className="text-xl font-semibold tracking-tight text-balance">{project.title}</h3>
-              <ItemDescription className="line-clamp-none leading-6 text-pretty text-muted">{project.summary}</ItemDescription>
-              <p className="border-l-2 border-accent/50 pl-3 text-sm leading-6">{project.role}</p>
+              <ItemDescription className="line-clamp-none leading-6 text-pretty text-muted">{planningExamples[project.slug] ?? project.summary}</ItemDescription>
+              {!planningExamples[project.slug] && (
+                <p className="border-l-2 border-accent/50 pl-3 text-sm leading-6">{project.role}</p>
+              )}
             </ItemContent>
             <ItemFooter className="mt-auto basis-auto border-t border-border px-5">
               <Link

@@ -21,6 +21,7 @@ const noindexSource: Record<string, string> = {
   "/work/storytelling-guide": "app/work/storytelling-guide/page.tsx",
   "/prototype": "app/prototype/page.tsx",
   "/private-work": "app/private-work/page.tsx",
+  "/field-notes/work-stories": "app/field-notes/work-stories/page.tsx",
   "/account-signal": "app/account-signal/page.tsx",
   "/design-lab": "app/design-lab/page.tsx",
 };
@@ -35,7 +36,7 @@ test("the sitemap list and the noindex list do not overlap", () => {
   assert.equal(indexed.has("/"), true);
   const sitemap = readFileSync(path.join(root, "app/sitemap.ts"), "utf8");
   assert.match(sitemap, /indexableStaticPaths/);
-  assert.match(sitemap, /projects\.map/);
+  assert.match(sitemap, /projects\.filter/);
   assert.equal(sitemap.includes("programming"), false);
   assert.equal(sitemap.includes("storytelling-guide"), false);
 });

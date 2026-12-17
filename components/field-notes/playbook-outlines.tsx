@@ -55,6 +55,7 @@ export function PlaybookOutlines({ playbooks }: { playbooks: readonly PlaybookOu
                   </div>
                 ))}
               </dl>
+              {resolvePlaybookConnections(playbook).length > 0 && (
               <div className="mt-4 border-t border-border pt-4">
                 <p className="text-xs font-medium text-muted">Connected work</p>
                 <ul className="mt-2 space-y-3 text-sm leading-6">
@@ -69,6 +70,7 @@ export function PlaybookOutlines({ playbooks }: { playbooks: readonly PlaybookOu
                   ))}
                 </ul>
               </div>
+              )}
               {playbook.guide && (
                 <Link href={playbook.guide.href} className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">
                   {playbook.guide.label} →

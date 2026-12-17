@@ -264,7 +264,7 @@ export default function DesignLabPage() {
             <CollectionBreadcrumb
               items={[
                 { href: "/", label: "Home" },
-                { href: "/work", label: "Work" },
+                { href: "/experience", label: "Experience" },
                 { label: "Competitive Field Briefs" },
               ]}
             />

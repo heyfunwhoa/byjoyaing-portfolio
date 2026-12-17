@@ -1,4 +1,8 @@
 import type { BeforeSendEvent } from "@vercel/analytics/next";
+import type { BeforeSendMiddleware } from "@vercel/speed-insights";
+
+type SpeedInsightsEvent = Parameters<BeforeSendMiddleware>[0];
+import { kindBySlug } from "./portfolio-kind.ts";
 import { isReviewedPublicPage } from "./analytics-routes.ts";
 
 /** Visit any page with ?dontcountme=1 to stop counting this browser; ?dontcountme=0 turns counting back on. */
@@ -34,17 +38,52 @@ export function isOptedOut(url: URL, storage = browserStorage()): boolean {
   }
 }
 
-/** Keep aggregate pageviews on reviewed public URLs and drop queries, hashes, and other events. */
-export function filterVercelPageview(
-  event: BeforeSendEvent,
+// The hosted analytics script supplies payload on custom events. Fail closed when it is missing.
+type AnalyticsEvent = BeforeSendEvent & {
+  payload?: { name?: unknown; data?: unknown };
+};
+
+// The three Selected work cards and the published professional case-study links.
+export function isWorkProject(value: unknown): value is string {
+  return typeof value === "string" && (
+    value === "enterprise-sales" || value === "people-leadership" || value === "gtm-strategy" ||
+    (kindBySlug[value] === "work")
+  );
+}
+
+export function filterVercelEvent(
+  event: AnalyticsEvent,
   storage = browserStorage(),
-): BeforeSendEvent | null {
-  if (event.type !== "pageview") return null;
+): AnalyticsEvent | null {
   try {
     const url = new URL(event.url);
-    if (isOptedOut(url, storage)) return null;
-    if (!isReviewedPublicPage(url)) return null;
-    return { type: "pageview", url: `${url.origin}${url.pathname}` };
+    if (isOptedOut(url, storage) || !isReviewedPublicPage(url)) return null;
+    const cleanUrl = url.origin + url.pathname;
+    if (event.type === "pageview") return { type: "pageview", url: cleanUrl };
+
+    const name = event.payload?.name;
+    const data = event.payload?.data;
+    if (!data || typeof data !== "object" || !("page" in data) || data.page !== url.pathname) return null;
+    if (name === "project_opened") {
+      if (url.pathname !== "/experience" || !("project" in data) || !isWorkProject(data.project)) return null;
+      return { type: "event", url: cleanUrl, payload: { name, data: { page: "/experience", project: data.project } } };
+    }
+    if (name !== "page_visible_30s" && name !== "page_visible_60s") return null;
+    return { type: "event", url: cleanUrl, payload: { name, data: { page: url.pathname } } };
+  } catch {
+    return null;
+  }
+}
+
+/** Page speed (Core Web Vitals) follows the same rules as page views: reviewed public pages only, no query or hash, and the opt-out applies. */
+export function filterSpeedInsightsEvent(
+  event: SpeedInsightsEvent,
+  storage = browserStorage(),
+): SpeedInsightsEvent | null {
+  try {
+    const url = new URL(event.url);
+    if (isOptedOut(url, storage) || !isReviewedPublicPage(url)) return null;
+    return { ...event, url: url.origin + url.pathname };
   } catch {
     return null;
   }

@@ -9,7 +9,6 @@ import { socialProfiles } from "@/lib/portfolio/external-links";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -26,12 +25,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(publicSiteOrigin),
   title: {
     default: "Kristen Aing | Cybersecurity Sales & GTM Leadership",
-    template: "%s — Kristen Aing",
+    template: "%s | Kristen Aing",
   },
   description:
     "Enterprise cybersecurity sales, team development and practical GTM systems from Kristen Aing.",
   openGraph: {
-    siteName: "joy. — Kristen Aing",
+    siteName: "joy. | Kristen Aing",
     title: "Kristen Aing | Cybersecurity Sales & GTM Leadership",
     description:
       "Curious by nature. Builder by instinct. Revenue, relationships, teams and repeatable GTM systems.",
@@ -87,32 +86,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   <span>Kristen Aing</span>
                 </span>
                 <p className="text-xs leading-5">
-                  Revenue & GTM Leader · Curious Builder · 2026
+                  Revenue & GTM Leader · Hands-on Operator · 2026
+                </p>
+                <p className="text-xs leading-5">
+                  © 2026 Kristen Aing. All rights reserved.{" "}
+                  <a href="https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/main/LICENSE" className="underline-offset-4 hover:underline">
+                    License
+                  </a>
+                  {" · "}
+                  <a href="/privacy" className="underline-offset-4 hover:underline">
+                    Privacy
+                  </a>
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:items-end">
-              <nav
-                aria-label="Footer"
-                className="grid grid-cols-2 gap-x-5 gap-y-1 min-[480px]:grid-cols-3 sm:flex sm:max-w-sm sm:flex-wrap sm:justify-end sm:gap-x-4 lg:max-w-2xl lg:gap-x-3"
-              >
-                {[
-                  ["/about", "About"],
-                  ["/experience", "Experience"],
-                  ["/work", "Work"],
-                  ["/field-notes", "Field Notes"],
-                  ["/side-quests", "Side Quests"],
-                  ["/builder-academy", "Builder Academy"],
-                  ["/contact", "Contact"],
-                ].map(([href, label]) => (
-                  <Link
-                    key={href}
-                    href={href}
-                    className="inline-flex min-h-11 items-center text-foreground underline-offset-4 hover:underline"
-                  >
-                    {label}
-                  </Link>
-                ))}
-              </nav>
               <div className="flex flex-wrap items-center gap-3">
                 <ThemeChoice />
                 <SocialLinks placement="footer" />

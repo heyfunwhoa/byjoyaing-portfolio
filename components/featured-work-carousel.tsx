@@ -177,7 +177,7 @@ function FeaturedWorkCard({
       </h3>
       <p className="mt-3 text-sm leading-6 text-muted">{slide.summary}</p>
       <p className="editorial-link mt-auto inline-flex min-h-11 items-end pt-5 text-sm font-semibold text-accent underline">
-        {slide.collection === "Work" ? "Read the work" : "Read the Side Quest"}
+        {slide.collection === "Work" ? "Read the work" : "Read the project"}
         <ArrowRight size={16} className="nudge-link ml-2 inline-block size-4" />
       </p>
     </article>

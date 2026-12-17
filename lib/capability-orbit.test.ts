@@ -17,10 +17,10 @@ function allText() {
 
 test("enterprise selling is the center and the three pillars keep brand order", () => {
   assert.equal(orbitCenter.label, "Enterprise selling");
-  assert.equal(orbitCenter.href, "/work#enterprise-sales");
+  assert.equal(orbitCenter.href, "/experience#enterprise-sales");
   assert.deepEqual(
     orbitCenter.links.map((link) => [link.href, link.collection, link.label]),
-    [["/work#enterprise-sales", "Work", "Enterprise deal execution"]],
+    [["/experience#enterprise-sales", "Work", "Enterprise deal execution"]],
   );
   assert.deepEqual(orbitPillars.map((p) => p.label), ["Strategist", "Leader", "Builder"]);
   for (const pillar of orbitPillars) {
@@ -35,23 +35,23 @@ test("copy carries no unverified figures, titles, or private content", () => {
 });
 
 test("links stay on existing public routes and respect the Work / Side Quest split", () => {
-  const routes = /^\/(work(#[a-z-]+)?|work\/[a-z0-9-]+|experience|about|side-quests)$/;
+  const routes = /^\/(experience(#[a-z-]+)?|work\/[a-z0-9-]+|about|side-quests)$/;
   for (const link of [...orbitCenter.links, ...orbitPillars.flatMap((pillar) => pillar.links)]) {
     assert.match(link.href, routes, link.href);
     const slug = link.href.startsWith("/work/") ? link.href.slice("/work/".length) : null;
     if (slug) {
       const kind = kindBySlug[slug];
       assert.ok(kind, `unclassified ${slug}`);
-      assert.equal(kind === "side-quest", link.collection === "Side Quests", link.href);
+      assert.equal(kind === "side-quest", link.collection === "Projects", link.href);
     }
-    if (link.href === "/side-quests") assert.equal(link.collection, "Side Quests");
+    if (link.href === "/side-quests") assert.equal(link.collection, "Projects");
   }
 });
 
 test("only the Builder pillar mentions independent work, and it says so", () => {
   for (const pillar of orbitPillars) {
     const independent = pillar.evidence.filter((e) => e.source === "independent");
-    const sideQuestLinks = pillar.links.filter((l) => l.collection === "Side Quests");
+    const sideQuestLinks = pillar.links.filter((l) => l.collection === "Projects");
     if (pillar.id === "builder") {
       assert.equal(independent.length, 1);
       assert.match(independent[0].text, /not employer deployments/);

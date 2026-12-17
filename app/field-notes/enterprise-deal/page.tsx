@@ -62,7 +62,7 @@ export default function EnterpriseDealPage() {
         status="illustrative"
         limitations="Both examples are fictional. The walkthrough ends with a pending decision. The packet uses synthetic test results and offers a recommendation without recording any actual purchase or approval."
       />
-      <FieldNoteNextStep href="/work#enterprise-sales">
+      <FieldNoteNextStep href="/experience#enterprise-sales">
         See how I run enterprise deals
       </FieldNoteNextStep>
       </article>

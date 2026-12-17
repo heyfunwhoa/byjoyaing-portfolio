@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { siteSecurityHeaders } from "./lib/security-headers.ts";
 
 const nextConfig: NextConfig = {
   // The dev server treats its advertised host as localhost. Browsers and
@@ -8,14 +9,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:path*",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          {
-            key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
-          },
-        ],
+        headers: siteSecurityHeaders(process.env.NODE_ENV === "development"),
       },
       {
         source: "/connect/:path*",
@@ -34,6 +28,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/approach", destination: "/about", permanent: true },
+      // Work merged into Experience (Dec 2026). #enterprise-sales, #people-leadership
+      // and #gtm-strategy anchors carry over; /work/[slug] case studies are unchanged.
+      { source: "/work", destination: "/experience", permanent: true },
       // Builder Academy moved from /ai-academy (Nov 2026). Keep old links working.
       { source: "/ai-academy", destination: "/builder-academy", permanent: true },
       {
