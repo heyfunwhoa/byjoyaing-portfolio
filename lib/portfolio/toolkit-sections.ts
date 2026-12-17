@@ -39,7 +39,7 @@ const definitions = [
     status: "Professional practice",
     evidence: {
       label: "Explore enterprise selling",
-      href: "/work#enterprise-sales",
+      href: "/experience#enterprise-sales",
     },
     categories: [
       { title: "CRM & pipeline review", ids: ["salesforce", "attio"] },
@@ -56,7 +56,7 @@ const definitions = [
     status: "Professional practice",
     evidence: {
       label: "Explore competitive field work",
-      href: "/work#gtm-strategy",
+      href: "/experience#gtm-strategy",
     },
     categories: [
       { title: "Account signals & enrichment", ids: ["linkedin", "commonroom", "clay"] },
@@ -74,7 +74,7 @@ const definitions = [
     status: "Professional practice",
     evidence: {
       label: "Explore coaching and enablement",
-      href: "/work#people-leadership",
+      href: "/experience#people-leadership",
     },
     categories: [
       { title: "Call review & coaching", ids: ["gong"] },
@@ -107,7 +107,7 @@ const definitions = [
     example:
       "I use AI for drafting support and am learning how structured, source-grounded information could support research workflows.",
     status: "Learning · proposed workflow",
-    evidence: { label: "Explore my AI learning lab", href: "/builder-academy" },
+    evidence: { label: "Read how I use AI in the sales cycle", href: "/field-notes/ai-in-the-sales-cycle" },
     categories: [
       { title: "AI writing & research", ids: ["chatgpt", "claude"] },
       { title: "Data & structured outputs", ids: ["postgres", "aisdk", "schema", "ingest"] },

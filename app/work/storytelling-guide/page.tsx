@@ -15,7 +15,7 @@ export const metadata: Metadata = completePageMetadata({
 
 export default function StorytellingGuide() {
   return <PageMain><div className="py-12 sm:py-16">
-    <CollectionBreadcrumb items={[{ href: "/", label: "Home" }, { href: "/work", label: "Work" }, { label: "Storytelling Guide" }]} />
+    <CollectionBreadcrumb items={[{ href: "/", label: "Home" }, { href: "/experience", label: "Experience" }, { label: "Storytelling Guide" }]} />
     <p className="editorial-eyebrow mt-4 text-accent">Portfolio design / Editorial templates</p>
     <h1 className="editorial-title mt-3">Two kinds of work. Two ways to tell the story.</h1>
     <p className="editorial-intro my-6 text-muted">Explore two case-study structures through fictional examples: a commercial decision and a software project.</p>
@@ -44,6 +44,6 @@ export default function StorytellingGuide() {
         next:["Test source validation","Review the user experience on mobile"],
       }} />
     </div>
-    <Link href="/work" className="editorial-link mt-8 inline-block text-sm font-semibold text-accent underline">Return to professional work →</Link>
+    <Link href="/experience" className="editorial-link mt-8 inline-block text-sm font-semibold text-accent underline">Return to Experience →</Link>
   </div></PageMain>;
 }

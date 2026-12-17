@@ -23,15 +23,15 @@ export function VercelAnalytics() {
   }, [pathname]);
 
   useEffect(() => {
-    if (pathname !== "/work") return;
+    if (pathname !== "/experience") return;
     function onProjectOpen(event: MouseEvent) {
       const control = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-work-project]") : null;
       if (!control || event.button !== (event.type === "auxclick" ? 1 : 0)) return;
       if (event.type === "auxclick" && !(control instanceof HTMLAnchorElement)) return;
       const url = new URL(window.location.href);
       const project = control.dataset.workProject;
-      if (url.pathname === "/work" && isReviewedPublicPage(url) && !isOptedOut(url) && isWorkProject(project)) {
-        track("project_opened", { page: "/work", project });
+      if (url.pathname === "/experience" && isReviewedPublicPage(url) && !isOptedOut(url) && isWorkProject(project)) {
+        track("project_opened", { page: "/experience", project });
       }
     }
     document.addEventListener("click", onProjectOpen, true);

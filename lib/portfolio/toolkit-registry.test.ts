@@ -132,7 +132,7 @@ test("workflow examples link to existing evidence with truthful practice labels"
     if (anchor)
       assert.ok(
         readFileSync(page, "utf8").includes(`id="${anchor}"`) ||
-          (route === "/work" && readFileSync(page, "utf8").includes("<WorkExplorer") &&
+          (route === "/experience" && readFileSync(page, "utf8").includes("<SelectedWork") &&
             readFileSync(path.join(root, "components/work-explorer.tsx"), "utf8").includes(`id: "${anchor}"`)),
         section.evidence.href,
       );

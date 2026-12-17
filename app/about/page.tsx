@@ -10,41 +10,11 @@ import { aboutPage } from "@/lib/about/editorial";
 import { EducationCredentials } from "@/components/education-credentials";
 import { riseIndex } from "@/lib/motion";
 import { careerRailNodes } from "@/lib/career-rail";
-import { fieldNoteBodies } from "@/lib/field-notes/bodies";
 import { Headphones, Palette, Plane, Wrench } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OnThisPage } from "@/components/on-this-page";
-import { AtlasMark } from "@/components/atlas-marks";
 import { contactHref } from "@/lib/contact-reasons";
-
-/** The atlas family, as each site describes itself. Only public sites get a link. */
-const atlasSites = [
-  {
-    id: "stack",
-    name: "stack atlas",
-    href: "https://stack.kristenaing.com/",
-    status: "Live",
-    note: "I built a sourced map to see where security and engineering products overlap.",
-    caseStudy: null,
-  },
-  {
-    id: "scanning",
-    name: "secret scanning atlas",
-    href: "https://secrets.kristenaing.com/",
-    status: "Live",
-    note: "I trace detector claims to their sources so I can compare what each scanner covers.",
-    caseStudy: "/work/detector-coverage-atlas",
-  },
-  {
-    id: "partner",
-    name: "partner atlas",
-    href: null,
-    status: "Internal pilot",
-    note: "I use sample accounts to show what a rep should review before sharing them with a partner.",
-    caseStudy: null,
-  },
-] as const;
 
 const interestIcons = new Map([
   ["travel", Plane],
@@ -98,8 +68,6 @@ export default function AboutPage() {
           { id: "how-i-work", label: aboutPage.approachEyebrow },
           { id: "career-progression", label: "Career & education" },
           { id: "technologies", label: "Tools & systems" },
-          { id: "work-and-writing", label: "Work & writing" },
-          { id: "atlases", label: "The atlases" },
           { id: "beyond-work", label: "Beyond work" },
         ]}
       />
@@ -199,92 +167,6 @@ export default function AboutPage() {
             <ToolsMap withBuildNotes={false} />
           </div>
         </details>
-      </section>
-
-      <section
-        id="work-and-writing"
-        aria-labelledby="work-and-writing-heading"
-        className="section-enter scroll-mt-24 border-b border-border py-8"
-      >
-        <h2 id="work-and-writing-heading" className="font-display text-2xl">
-          {aboutPage.exploreHeading}
-        </h2>
-        <ul
-          aria-label="Featured illustrative guides"
-          className="mt-5 divide-y divide-border border-y border-border"
-        >
-          {(["enterprise-deal", "multithreading"] as const).map((id, index) => {
-            const guide = fieldNoteBodies[id];
-            return (
-              <li key={id} style={riseIndex(index)} className="rise-in py-4">
-                <p className="text-xs font-medium text-muted">Illustrative guide</p>
-                <h3 className="text-base font-semibold">
-                  <Link
-                    href={`/field-notes/${id}`}
-                    className="inline-flex min-h-11 items-center text-accent underline underline-offset-4"
-                  >
-                    {guide.title}
-                  </Link>
-                </h3>
-              </li>
-            );
-          })}
-        </ul>
-        <Link href="/field-notes" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">
-          All Field Notes
-        </Link>
-      </section>
-
-      <section
-        id="atlases"
-        aria-labelledby="atlases-heading"
-        className="section-enter scroll-mt-24 border-b border-border py-8"
-      >
-        <h2 id="atlases-heading" className="font-display text-2xl">
-          The atlases
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-          I build these research tools in my own time.
-        </p>
-        <ul className="mt-5 divide-y divide-border border-y border-border">
-          {atlasSites.map((site) => (
-            <li key={site.name} className="flex gap-3 py-4">
-              <span className="mt-2.5">
-                <AtlasMark atlas={site.id} />
-              </span>
-              <div className="min-w-0">
-                <h3 className="flex flex-wrap items-center gap-x-3 text-base font-semibold">
-                  {site.href ? (
-                    <a href={site.href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
-                      {site.name}
-                    </a>
-                  ) : (
-                    <span className="inline-flex min-h-11 items-center">{site.name}</span>
-                  )}
-                  <span className="text-xs font-medium text-muted">{site.status}</span>
-                </h3>
-                <p className="max-w-2xl text-sm leading-6 text-muted">{site.note}</p>
-
-                {site.caseStudy ? (
-                  <Link href={site.caseStudy} className="group mt-1 inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">
-                    How I built it
-                    <span aria-hidden="true" className="nudge-link ml-1.5 inline-block">→</span>
-                    <span className="sr-only">: {site.name}</span>
-                  </Link>
-                ) : null}
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-5 max-w-2xl text-sm leading-7 text-muted">
-          <Link href="/work" className="font-medium text-accent underline underline-offset-4">
-            Professional Work
-          </Link>
-          <span aria-hidden="true"> · </span>
-          <Link href="/side-quests" className="font-medium text-accent underline underline-offset-4">
-            Side Quests
-          </Link>
-        </p>
       </section>
 
       <section

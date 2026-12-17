@@ -1,7 +1,9 @@
 import { completePageMetadata } from "@/lib/page-metadata";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { AtlasResources } from "@/components/atlas-resources";
+import { ComingSoonTag } from "@/components/coming-soon-tag";
 import { PageMain } from "@/components/page-main";
+import { SampleDataNote } from "@/components/sample-data-note";
 import { academyEntry } from "@/lib/project-presentation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -25,17 +27,17 @@ export default function SideQuestsPage() {
           <OrbitStudyIllustration variant="side-quests" />
         </div>
         <div className="order-1 lg:order-2">
-          <p className="editorial-eyebrow text-accent">Independent projects</p>
+          <p className="editorial-eyebrow text-accent">Projects</p>
           <h1 className="mt-3 font-display text-4xl leading-[1.16] tracking-normal sm:text-5xl">
             Research, tools &amp; experiments.
           </h1>
           <p className="mt-4 max-w-2xl leading-7 text-muted">
             I build these on my own time to explore questions I hear in sales and security. My professional experience is in{" "}
             <Link
-              href="/work"
+              href="/experience"
               className="font-semibold text-accent underline underline-offset-4"
             >
-              Work
+              Experience
             </Link>
             .
           </p>
@@ -68,20 +70,23 @@ export default function SideQuestsPage() {
             <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
               {academyEntry.summary}
             </p>
-            <Link
-              href="/builder-academy"
-              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
-            >
-              Open Builder Academy
-            </Link>
+            <ComingSoonTag />
           </div>
         </div>
       </section>
 
       <section id="look-closer" aria-labelledby="look-closer-title" className="scroll-mt-24 py-12">
         <h2 id="look-closer-title" className="font-display text-3xl">Selected projects</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">Explore published examples and personal experiments. New work is added as it is reviewed.</p>
-        <Link href="/projects#directory" className="mt-4 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">Browse selected projects</Link>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">Published examples and personal experiments. New work is added as it is reviewed.</p>
+        <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <article className="min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-6">
+            <h3 className="font-display text-xl">Account Signals</h3>
+            <p className="mt-3 text-base leading-7 text-muted">
+              A seller desk that sits under the atlases. It follows a book of accounts, scores what changed, and gives each one a short brief: why now, my angle, and the sources. It shows how I&rsquo;d work a territory from day one.
+            </p>
+            <SampleDataNote className="mt-4">Shown with fictional accounts only.</SampleDataNote>
+          </article>
+        </div>
       </section>
     </PageMain>
   );

@@ -7,17 +7,19 @@ function source(path: string) {
   return readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 }
 
-test("primary navigation stays six items and Academy is reached through Side Quests", () => {
-  // Home is the name link in the header; Experience takes its slot for hiring readers.
+test("primary navigation is four items and Academy is shown as coming soon, not linked", () => {
+  // Home is the name link in the header. Work and Projects are held back from the header for the staged release.
   assert.deepEqual(
     primaryNav.map((link) => link.label),
-    ["About", "Experience", "Work", "Field Notes", "Projects", "Contact"],
+    ["About", "Experience", "Field Notes", "Contact"],
   );
   const sideQuests = source("app/side-quests/page.tsx");
-  const academyLink = sideQuests.indexOf('href="/builder-academy"');
-  assert.ok(academyLink > 0);
-  assert.match(sideQuests, /Open Builder Academy/);
-  assert.ok(academyLink < sideQuests.indexOf('href="/projects#directory"'));
+  assert.doesNotMatch(sideQuests, /href="\/builder-academy"/);
+  assert.doesNotMatch(sideQuests, /href="\/projects#directory"/);
+  assert.match(sideQuests, /<ComingSoonTag \/>/);
+  assert.match(sideQuests, /Account Signals/);
+  assert.match(sideQuests, /<SampleDataNote/);
+  assert.doesNotMatch(source("app/layout.tsx"), /"\/builder-academy"/);
   assert.doesNotMatch(sideQuests, /Other explorations/);
   const academy = source("components/ai-academy/academy.tsx");
   assert.match(academy, /<LearningPathPicker/);
@@ -46,7 +48,7 @@ test("collection openers state their jobs", () => {
   assert.match(source("components/editorial-bento.tsx"), /How I sell and coach/);
   assert.match(source("components/editorial-bento.tsx"), /What I’m learning in the field/);
   assert.match(source("components/editorial-bento.tsx"), /What I build on my own/);
-  assert.match(source("app/work/page.tsx"), /Enterprise selling, coaching and GTM work/);
+  assert.match(source("app/experience/page.tsx"), /<SelectedWork \/>/);
   assert.match(source("app/experience/page.tsx"), /industriesSold\.join/);
   assert.match(source("app/projects/page.tsx"), /Selected projects/);
   assert.match(source("app/field-notes/page.tsx"), /A working notebook on how I sell, coach, and make sense of security markets/);

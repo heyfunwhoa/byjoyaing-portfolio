@@ -14,7 +14,7 @@ const categories = [
   {
     id: "enterprise-sales",
     title: "Enterprise Sales",
-    evidenceLabel: "Complex cybersecurity deals",
+    evidenceLabel: "From signal to signed deal",
     description:
       "Application security, product security, R&D and engineering were all part of the manufacturing deal. It took three to six months from first meeting to signature.",
     Icon: Crosshair,
@@ -22,14 +22,14 @@ const categories = [
   {
     id: "people-leadership",
     title: "People & Leadership",
-    evidenceLabel: "Seller coaching and onboarding",
-    description: "At Forcepoint, I coached AEs in one-on-ones while carrying my own quota. At Truffle Security, I gave hiring input and helped onboard new teammates.",
+    evidenceLabel: "From hire to first win",
+    description: "At Truffle Security and Forcepoint, I coached SDRs through research, campaigns, call reviews and deal management while carrying my own quota. One SDR I coached was promoted to AE.",
     Icon: editorialThemeIcons.People,
   },
   {
     id: "gtm-strategy",
     title: "GTM Strategy",
-    evidenceLabel: "Playbooks and channel programs",
+    evidenceLabel: "From field questions to team playbooks",
     description: "At Truffle Security, the same questions kept coming up in evaluations. I turned them into guides our sales team used.",
     Icon: editorialThemeIcons.Strategy,
   },

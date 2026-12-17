@@ -303,7 +303,7 @@ export const evidencePanels: Record<string, EvidencePanelData> = {
     id: "people-areas",
     eyebrow: "Professional experience",
     title: "Coaching and enablement, area by area",
-    intro: "Each area names the need, what my career record shows, who I worked with and why it matters for leading a team. All of it alongside my own quota, without direct reports.",
+    intro: "Each area names the need, what my career record shows, who I worked with and why it matters for leading a team. All of it alongside my own quota.",
     items: peopleLeadershipAreas,
   },
   "competitive-evidence": {
@@ -328,18 +328,6 @@ export type LeadershipLevel = {
 
 /** Roles and contributions, illustrative exercises, and future responsibilities. */
 export const leadershipLevels: readonly LeadershipLevel[] = [
-  {
-    id: "held",
-    title: "Where I’ve done this",
-    label: "Professional experience",
-    items: [
-      { text: "Truffle Security: I created new-hire product training, coached SDRs, newer AEs and solution architects, gave input on sales hires, and helped onboard teammates. Our sales team used the guides I wrote." },
-      { text: "Darktrace: I coached newer sellers and created product training for new hires." },
-      { text: "Forcepoint: As an AE lead, I held one-on-ones with AEs, helped train SDRs and supported discovery and account strategy." },
-      { text: "Rapid7: I wrote the threat-intelligence playbooks our portfolio team used and was their field resource." },
-      { text: "Das Keyboard (Metadot): I helped build the global channel program with executive leadership and managed distributors and resellers." },
-    ],
-  },
   {
     id: "method",
     title: "Try my approach",

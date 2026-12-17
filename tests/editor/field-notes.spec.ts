@@ -25,7 +25,7 @@ test("edit a Field Note, render it, then roll back through the editor", async ({
       .toBe(edited);
     const saved = JSON.parse(readFileSync(path, "utf8"));
     expect(saved.links.find((link: { key: string }) => link.key === "experience").href).toBe(
-      "/work#enterprise-sales",
+      "/experience#enterprise-sales",
     );
     const reader = await context.newPage();
     await reader.goto("/field-notes/enterprise-deal");

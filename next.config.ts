@@ -28,6 +28,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/approach", destination: "/about", permanent: true },
+      // Work merged into Experience (Dec 2026). #enterprise-sales, #people-leadership
+      // and #gtm-strategy anchors carry over; /work/[slug] case studies are unchanged.
+      { source: "/work", destination: "/experience", permanent: true },
       // Builder Academy moved from /ai-academy (Nov 2026). Keep old links working.
       { source: "/ai-academy", destination: "/builder-academy", permanent: true },
       {

@@ -244,7 +244,7 @@ export default function DeveloperWorkstationsPage() {
             category: "Field Notes",
           },
           {
-            href: "/work",
+            href: "/experience",
             title: "Enterprise sales and team leadership",
             category: "Work",
           },

@@ -22,8 +22,8 @@ export const orbitCenter = {
   summary: "Full-cycle enterprise cybersecurity sales across security, engineering, and executive buyers.",
   detail:
     "Full-cycle work comes first. The public record describes responsibilities and selected agreements; customers, contract details and unsupported metrics are omitted.",
-  href: "/work#enterprise-sales",
-  links: [{ label: "Enterprise deal execution", href: "/work#enterprise-sales", collection: "Work" }],
+  href: "/experience#enterprise-sales",
+  links: [{ label: "Enterprise deal execution", href: "/experience#enterprise-sales", collection: "Work" }],
 } as const;
 
 export const orbitPillars: readonly OrbitPillar[] = [
@@ -39,7 +39,7 @@ export const orbitPillars: readonly OrbitPillar[] = [
       { text: "Threat-intelligence playbooks the Rapid7 portfolio team used.", source: "employer" },
     ],
     links: [
-      { label: "GTM strategy and professional evidence", href: "/work#gtm-strategy", collection: "Work" },
+      { label: "GTM strategy and professional evidence", href: "/experience#gtm-strategy", collection: "Work" },
       { label: "Competitive evidence field approach", href: "/work/competitive-intelligence-engine", collection: "Work" },
     ],
   },
@@ -59,7 +59,7 @@ export const orbitPillars: readonly OrbitPillar[] = [
     ],
     boundary: "Coaching and onboarding support alongside a quota. Not a direct-management title.",
     links: [
-      { label: "People and leadership", href: "/work#people-leadership", collection: "Work" },
+      { label: "People and leadership", href: "/experience#people-leadership", collection: "Work" },
       { label: "Career timeline", href: "/experience", collection: "Experience" },
     ],
   },

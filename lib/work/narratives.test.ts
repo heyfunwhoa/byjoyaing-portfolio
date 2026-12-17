@@ -22,7 +22,7 @@ test("the Work page joins prose to code-owned links", () => {
   assert.match(source, /enterprise-selling/);
   assert.match(source, /href: "\/experience"/);
   assert.doesNotMatch(source, /Navigating complex enterprise/);
-  assert.match(read("app/work/page.tsx"), /<WorkExplorer/);
+  assert.match(read("components/editorial/selected-work.tsx"), /<WorkExplorer/);
   assert.match(read("lib/featured-work.ts"), /storyAnchors/);
 });
 

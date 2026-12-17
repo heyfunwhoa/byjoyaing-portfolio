@@ -54,18 +54,17 @@ test("Projects landing leads with the two resources, one academy entry and a cur
 
   await page.goto("/side-quests");
   await expect(page.getByRole("heading", { name: "GTM Revenue OS" })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Explore Stack Atlas" })).toHaveAttribute("href", "https://stack.kristenaing.com/");
-  await expect(page.getByRole("link", { name: "Explore Secret Scanning Atlas" })).toHaveAttribute("href", "https://secrets.kristenaing.com/");
-  const academy = page.getByRole("link", { name: "Open Builder Academy" });
-  await expect(academy).toHaveAttribute("href", "/builder-academy");
-  await expect(page.getByRole("link", { name: "Browse selected projects" })).toHaveAttribute("href", "/projects#directory");
+  await expect(page.locator("main a[href^='https://stack.kristenaing.com'], main a[href^='https://secrets.kristenaing.com']")).toHaveCount(0);
+  // Staged release: Builder Academy shows a label; the three atlases offer a walkthrough request, not a link to the live sites. Account Signals is described with sample data, no link.
+  await expect(page.getByText("Coming soon", { exact: true })).toHaveCount(1);
+  await expect(page.locator("main a[href^='/contact?reason=walkthrough-']")).toHaveCount(3);
+  await expect(page.getByRole("heading", { name: "Account Signals" })).toBeVisible();
+  await expect(page.locator("main a[href='/builder-academy'], main a[href='/projects#directory']")).toHaveCount(0);
   await expect(page.getByText("Prototype", { exact: true })).toHaveCount(0);
   await expect(page.locator("a[href*='gtm-revenue-os'], a[href*='vercel.app']")).toHaveCount(0);
 
-  await academy.focus();
-  await expect(academy).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/builder-academy$/);
+  // The Academy page stays reachable by direct URL so older links keep working.
+  await page.goto("/builder-academy");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
   for (const width of [375, 768, 1280]) {

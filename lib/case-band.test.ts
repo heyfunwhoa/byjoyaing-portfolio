@@ -26,7 +26,7 @@ test("source guard: Work case studies keep the seven-part structure in order, wi
   );
   assert.doesNotMatch(study, /heading: "Outcome"/);
   assert.match(study, /<CaseBandSteps/);
-  assert.match(read("app/work/page.tsx"), /<ProfessionalCaseStudy/);
+  assert.match(read("components/editorial/selected-work.tsx"), /shortStories\[story\.id\]/);
 });
 
 test("source guard: one Work expansion exposes the complete story and related evidence", () => {

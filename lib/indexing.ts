@@ -12,7 +12,6 @@ export const indexableStaticPaths = [
   "/about/workshop",
   "/about/atlas",
   "/experience",
-  "/work",
   "/side-quests",
   "/builder-academy",
   "/projects",
@@ -49,6 +48,7 @@ export const noindexPaths = [
   "/work/storytelling-guide",
   "/prototype",
   "/private-work",
+  "/field-notes/work-stories",
   "/account-signal",
   "/design-lab",
 ] as const;

@@ -32,7 +32,7 @@ test("edit and save the Home cover, render the change, then roll back through th
       reader.getByRole("heading", { level: 1, name: original.headline }),
     ).toBeVisible();
     await expect(
-      reader.getByRole("link", { name: "Explore Work", exact: true }),
+      reader.getByRole("link", { name: "Explore Experience", exact: true }),
     ).toBeVisible();
     await expect(reader.getByText("03 / A side quest")).toBeVisible();
     await page.reload();

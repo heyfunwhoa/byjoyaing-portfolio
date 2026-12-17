@@ -6,7 +6,7 @@ import { fieldNoteTrail, workCaseTrail } from "./collection-trail.ts";
 test("Work and Side Quest trails follow kind, not the /work/ URL", () => {
   assert.deepEqual(workCaseTrail("competitive-intelligence-engine", "Competitive Field Briefs"), [
     { href: "/", label: "Home" },
-    { href: "/work", label: "Work" },
+    { href: "/experience", label: "Experience" },
     { label: "Competitive Field Briefs" },
   ]);
   assert.deepEqual(workCaseTrail("detector-coverage-atlas", "secret scanning atlas"), [
