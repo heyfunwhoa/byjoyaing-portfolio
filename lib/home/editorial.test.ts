@@ -13,7 +13,8 @@ test("the homepage renders one validated cover and keeps the bento in code", () 
   assert.equal(page.headlineAccent, "Hands-on Operator.");
   assert.equal(page.philosophy, "People first. Problem-driven. Systems-minded.");
   assert.equal(page.eyebrow, "Enterprise Cybersecurity Sales & GTM Leadership");
-  assert.match(page.body, /Senior Enterprise Account Executive/);
+  assert.match(page.body, /10\+ years/);
+  assert.match(page.body, /enterprise cybersecurity/);
   assert.doesNotMatch(page.body, /Head of Sales|Founding AE/);
   assert.match(page.body, /I'm Kristen Aing/);
   assert.equal(page.caption, "Curious by nature. Builder by instinct.");
