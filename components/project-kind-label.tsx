@@ -2,7 +2,7 @@ import { kindBySlug, type PortfolioKind } from "@/lib/portfolio-kind";
 import Link from "next/link";
 
 const copy: Record<PortfolioKind, { href: string; label: string }> = {
-  work: { href: "/work", label: "Professional field practice" },
+  work: { href: "/experience", label: "Professional field practice" },
   "side-quest": { href: "/side-quests", label: "Independent project" },
 };
 

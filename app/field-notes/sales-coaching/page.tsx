@@ -81,7 +81,7 @@ export default function SalesCoachingPage() {
         <ol aria-label="30/60/90-day ramp milestones" className="mt-5 grid gap-4 md:grid-cols-3">{checkpoints.map(([day, task]) => (
           <li key={day} className="rounded-xl border border-border p-4"><h3 className="font-semibold">{day}</h3><p className="mt-2 leading-7 text-muted">{task}</p></li>
         ))}</ol>
-        <Link className={guideLink} href="/work#people-leadership">See my coaching and onboarding experience</Link>
+        <Link className={guideLink} href="/experience#people-leadership">See my coaching and onboarding experience</Link>
         <h3 id="hiring-scorecard" tabIndex={-1} className="mt-6 scroll-mt-24 font-display text-xl">Hiring scorecard for a discovery call</h3>
         <p className="mt-2 max-w-2xl leading-7">
           Give each candidate five minutes. “I’m an engineering lead. A scan flagged a library before release. What would you ask?”

@@ -74,7 +74,7 @@
     {
       "key": "experience",
       "label": "See my enterprise-selling experience →",
-      "href": "/work#enterprise-sales"
+      "href": "/experience#enterprise-sales"
     },
     {
       "key": "request",
@@ -94,7 +94,7 @@
     {
       "key": "related-work",
       "label": "Enterprise sales and team leadership",
-      "href": "/work"
+      "href": "/experience"
     }
   ],
   "owner": "Kristen Aing",

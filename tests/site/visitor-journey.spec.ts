@@ -12,8 +12,9 @@ test("visitor can discover a documented project and reach Contact", async ({ pag
     await page.goto("/");
     await page.locator('main a[href="/side-quests"]').first().click();
     await expect(page).toHaveURL(/\/side-quests$/);
-    await page.getByRole("link", { name: "Browse selected projects" }).click();
-    await expect(page).toHaveURL(/\/projects#directory$/);
+    // Selected projects shows Account Signals without a link for the staged release, so the directory is reached by its URL.
+    await expect(page.getByRole("heading", { name: "Account Signals" })).toBeVisible();
+    await page.goto("/projects#directory");
 
     const search = page.getByRole("searchbox", { name: "Search projects" });
     await search.fill("secret scanning atlas");
@@ -38,20 +39,11 @@ test("visitor can discover a documented project and reach Contact", async ({ pag
 });
 
 
-test("homepage evidence and Field Notes next steps open their destinations", async ({ page }, testInfo) => {
+test("Field Notes next steps open their destinations", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "site-desktop", "This journey checks each direct link once.");
-  for (const [label, id] of [
-    ["See how I coach sellers", "people-leadership"],
-    ["Read the deal story", "enterprise-sales"],
-    ["See the playbooks in practice", "gtm-strategy"],
-  ]) {
-    await page.goto("/");
-    await page.getByRole("link", { name: new RegExp(label) }).press("Enter");
-    await expect(page.locator("#" + id + " button")).toHaveAttribute("aria-expanded", "true");
-  }
   for (const [guide, target] of [
-    ["build-the-motion", "/work#gtm-strategy"],
-    ["enterprise-deal", "/work#enterprise-sales"],
+    ["build-the-motion", "/experience#gtm-strategy"],
+    ["enterprise-deal", "/experience#enterprise-sales"],
     ["multithreading", "/field-notes/playbooks#playbook-champion-development"],
   ]) {
     await page.goto("/field-notes/" + guide);

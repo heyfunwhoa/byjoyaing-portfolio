@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 /** The takeaway and related links live behind the story card and its full-story disclosure. */
 async function showEnterpriseTakeaway(reader: Page) {
-  await reader.goto("/work#enterprise-sales");
+  await reader.goto("/experience#enterprise-sales");
   const sales = reader.locator("#enterprise-sales button");
   await expect(sales).toHaveAttribute("aria-expanded", "true");
   const evidence = reader.getByRole("region", {

@@ -52,7 +52,7 @@ test("monitoring and analytics have independent explicit gates", () => {
 test("pageviews retain only reviewed routes and discard nested and person data", () => {
   const result = sanitizePageview({
     ...event("$pageview", {
-      $current_url: "https://www.kristenaing.com/work?token=secret#private",
+      $current_url: "https://www.kristenaing.com/experience?token=secret#private",
       email: "secret",
       nested: { private: "secret" },
       $referrer: "secret",
@@ -60,15 +60,15 @@ test("pageviews retain only reviewed routes and discard nested and person data",
     $set: { name: "secret" },
   });
   assert.deepEqual(result?.properties, {
-    $current_url: "https://www.kristenaing.com/work",
-    $pathname: "/work",
+    $current_url: "https://www.kristenaing.com/experience",
+    $pathname: "/experience",
     $process_person_profile: false,
   });
   assert.equal(JSON.stringify(result).includes("secret"), false);
   for (const url of [
     "https://www.kristenaing.com/work/private-client",
     "https://www.kristenaing.com/design-lab",
-    "https://preview.vercel.app/work",
+    "https://preview.vercel.app/experience",
     "invalid",
   ]) {
     assert.equal(

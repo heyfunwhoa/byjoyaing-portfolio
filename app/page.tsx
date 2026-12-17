@@ -43,17 +43,17 @@ export default function Home() {
           </p>
           <div className="mt-7 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap">
             <Link
-              href="/work"
+              href="/experience"
               className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 py-3 text-center text-sm font-semibold text-accent-foreground hover:bg-foreground"
             >
-              Explore Work {" "}
+              Explore Experience {" "}
               <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
             </Link>
             <Link
-              href="/experience"
+              href="/about"
               className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#D4CEC4] px-5 py-3 text-center text-sm font-semibold text-[#F3EFE6] hover:bg-white/10"
             >
-              View Experience {" "}
+              About me {" "}
               <ArrowRight size={16} className="ml-2 inline-block size-4 shrink-0" />
             </Link>
           </div>
@@ -66,41 +66,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="selected-work-title" className="section-enter border-b border-border py-10 sm:py-12">
-        <h2 id="selected-work-title" className="editorial-section-title">From the field</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <article aria-labelledby="experience-title" className="rounded-2xl border border-border bg-card p-5 sm:p-6">
-            <h3 id="experience-title" className="font-display text-xl">Winning a manufacturing customer</h3>
-            <p className="mt-3 text-base leading-7 text-muted">
-              At Truffle Security, I worked with a manufacturer’s security, R&amp;D and engineering teams.
-              They signed with us in three to six months and later expanded.
-            </p>
-            <Link href="/work#enterprise-sales" className="editorial-link mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">
-              Read the deal story <ArrowRight size={16} className="ml-2 size-4 shrink-0" />
-            </Link>
-          </article>
-          <article aria-labelledby="leadership-title" className="rounded-2xl border border-border bg-card p-5 sm:p-6">
-            <h3 id="leadership-title" className="font-display text-xl">Playbooks the team used</h3>
-            <p className="mt-3 text-base leading-7 text-muted">
-              Rapid7’s portfolio team used the threat intelligence playbooks I wrote.
-              At Truffle Security, I turned recurring buyer questions into discovery and evaluation guides our sales team adopted.
-            </p>
-            <Link href="/work#gtm-strategy" className="editorial-link mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">
-              See the playbooks in practice <ArrowRight size={16} className="ml-2 size-4 shrink-0" />
-            </Link>
-          </article>
-        </div>
-        <div className="mt-4 flex flex-wrap gap-x-6">
-          <Link href="/work#people-leadership" className="editorial-link inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">
-            See how I coach sellers
-          </Link>
-          <Link href="/field-notes/build-the-motion" className="editorial-link inline-flex min-h-11 items-center text-sm font-semibold text-accent underline">
-            How I’d choose the first sales hire
-          </Link>
-        </div>
-      </section>
-
-      <EditorialBento title="How I think and what I build." />
+      <EditorialBento hideTitle />
 
       <section aria-labelledby="build-title" className="section-enter border-b border-border py-10 sm:py-12">
         <h2 id="build-title" className="editorial-section-title">Independent research &amp; resources</h2>
@@ -109,8 +75,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="close-title" className="section-enter py-14 sm:py-20">
-        <p className="editorial-eyebrow text-accent">A note</p>
-        <h2 id="close-title" className="editorial-quotation mt-4 max-w-[24ch]">
+        <h2 id="close-title" className="editorial-quotation max-w-[24ch]">
           Let’s connect.
         </h2>
         <p className="mt-5 max-w-xl text-base leading-7 text-muted">

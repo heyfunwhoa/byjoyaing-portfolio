@@ -71,7 +71,7 @@ test("supporting pages have one wrapping breadcrumb and working parent links", a
 });
 
 test("primary destinations do not repeat the header hierarchy", async ({ page }) => {
-  for (const url of ["/", "/about", "/experience", "/work", "/field-notes", "/side-quests", "/contact"]) {
+  for (const url of ["/", "/about", "/experience", "/field-notes", "/side-quests", "/contact"]) {
     await page.goto(url);
     await expect(page.getByRole("navigation", { name: "Breadcrumb", exact: true })).toHaveCount(0);
   }
@@ -100,7 +100,7 @@ test("case study trails follow the project's section", async ({ page }) => {
   await expect(trail.getByRole("link", { name: "Projects", exact: true })).toHaveAttribute("href", "/side-quests");
   await page.goto("/work/competitive-intelligence-engine");
   trail = page.getByRole("navigation", { name: "Breadcrumb", exact: true });
-  await expect(trail.getByRole("link", { name: "Work", exact: true })).toHaveAttribute("href", "/work");
+  await expect(trail.getByRole("link", { name: "Experience", exact: true })).toHaveAttribute("href", "/experience");
   await expect(trail.getByRole("link", { name: "All projects", exact: true })).toHaveCount(0);
 });
 

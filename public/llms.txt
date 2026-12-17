@@ -11,8 +11,7 @@ How to read this site:
 
 ## Professional
 
-- [Experience](https://www.kristenaing.com/experience): roles, domains and buyers, role by role
-- [Work](https://www.kristenaing.com/work): enterprise sales, people and leadership, and GTM evidence by employer
+- [Experience](https://www.kristenaing.com/experience): enterprise sales, people and leadership, and GTM evidence, then roles, domains and buyers, role by role
 - [About](https://www.kristenaing.com/about): background and how I work
 
 ## Field Notes

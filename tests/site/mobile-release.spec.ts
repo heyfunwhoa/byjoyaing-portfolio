@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 // Focused release reflow smoke tests. These are viewport checks, not manual browser zoom.
-test("Work, Projects, Experience and Field Notes fit small viewports", async ({ page }, testInfo) => {
+test("Projects, Experience and Field Notes fit small viewports", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "site-desktop", "Run the explicit mobile matrix once.");
   for (const width of [320, 375, 640, 768]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const route of ["/work", "/projects", "/experience", "/field-notes"]) {
+    for (const route of ["/projects", "/experience", "/field-notes"]) {
       await page.goto(route);
       await expect(page.getByRole("main")).toBeVisible();
       expect(
@@ -16,13 +16,12 @@ test("Work, Projects, Experience and Field Notes fit small viewports", async ({ 
   }
 });
 
-test("Mobile Work links and Projects directory links have accessible touch targets", async ({ page }, testInfo) => {
+test("Mobile Experience links and Projects directory links have accessible touch targets", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "site-desktop", "Run the explicit mobile matrix once.");
   await page.setViewportSize({ width: 375, height: 900 });
-  await page.goto("/work");
+  await page.goto("/experience");
   for (const link of [
-    page.getByRole("link", { name: "Explore case study", exact: false }).first(),
-    page.getByRole("link", { name: "View professional timeline", exact: false }),
+    page.getByRole("link", { name: "How I approach the work →", exact: true }),
   ]) {
     await expect(link).toBeVisible();
     const bounds = await link.boundingBox();
@@ -75,7 +74,7 @@ test("About career disclosure and Work cards adapt to phone widths", async ({ pa
   await summary.press("Enter");
   await expect(summary.locator("..")).toHaveAttribute("open", "");
 
-  await page.goto("/work");
+  await page.goto("/experience");
   const card = page.locator("#enterprise-sales");
   const trigger = card.getByRole("button", { name: "Read story for Enterprise Sales" });
   const cardBounds = await card.boundingBox();
@@ -120,8 +119,8 @@ for (const width of [320, 375, 640, 768]) {
     await expect(menu).toBeFocused();
 
     await menu.click();
-    await nav.getByRole("link", { name: "Work", exact: true }).click();
-    await expect(page).toHaveURL(/\/work$/);
+    await nav.getByRole("link", { name: "Experience", exact: true }).click();
+    await expect(page).toHaveURL(/\/experience$/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(nav.getByRole("button", { name: "Open navigation menu" })).toHaveAttribute("aria-expanded", "false");
     await expect(page.locator("#main-content")).not.toHaveAttribute("inert", "");

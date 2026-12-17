@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { AtlasMark } from "@/components/atlas-marks";
+import { atlases } from "@/components/atlas-resources";
 import { MovedPlaybookLinks } from "@/components/field-notes/moved-playbook-links";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { PageMain } from "@/components/page-main";
@@ -55,16 +57,15 @@ export default function FieldNotesPage() {
           I start with “Walk me through the last time this happened.” I check what I heard, then ask the buyer what’s worth changing and why.
           Sometimes we need another perspective. Sometimes we agree to pause.
         </p>
-        <p className="mt-3 text-sm leading-6 text-muted">Try it as the seller or the coach on a fictional call with Juniper Ferry.</p>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="mt-4 flex flex-wrap gap-2">
           <a href="/field-notes/discovery-notebook" className={exerciseLink}>Open the notebook</a>
           <Link href="/field-notes/sales-coaching" className={exerciseLink}>Coach this call</Link>
         </div>
       </section>
 
       <section id="notes-from-the-field" aria-labelledby="more-reading" className="scroll-mt-24 border-b border-border pb-8">
-        <h2 id="more-reading" className="editorial-section-title scroll-mt-24">Notes from the field</h2>
-        <ul className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        <h2 id="more-reading" className="sr-only">Notes from the field</h2>
+        <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
           {notes.map(({ title, href, summary }) => (
             <li key={href} className="border-t border-border pt-3">
               <h3 className="font-display text-2xl leading-tight tracking-tight">
@@ -78,6 +79,10 @@ export default function FieldNotesPage() {
 
       <section id="featured" aria-labelledby="featured-heading" className="scroll-mt-24 border-b border-border py-6">
         <h2 id="featured-heading" className="font-display text-2xl tracking-tight">Sales guides</h2>
+        <p className="mt-2 text-sm leading-6 text-muted">
+          Want the full workflow, with real outcomes?{" "}
+          <Link href="/field-notes/work-stories" className={textLink}>Start with the work stories →</Link>
+        </p>
         <ul className="mt-2 divide-y divide-border">
           {guides.map(({ title, href, summary }) => (
             <li key={href} className="py-2 sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-center sm:gap-6">
@@ -95,10 +100,31 @@ export default function FieldNotesPage() {
         <MovedPlaybookLinks />
       </section>
 
+      <section id="atlases" aria-labelledby="atlases-heading" className="scroll-mt-24 border-b border-border py-6">
+        <h2 id="atlases-heading" className="font-display text-2xl tracking-tight">The atlases</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">I build these research tools in my own time.</p>
+        <ul className="mt-2 divide-y divide-border">
+          {atlases.map((atlas) => (
+            <li key={atlas.id} className="flex gap-3 py-3">
+              <span className="mt-2.5">
+                <AtlasMark atlas={atlas.id} />
+              </span>
+              <div className="min-w-0">
+                <h3 className="flex min-h-11 flex-wrap items-center gap-x-3 text-base font-semibold">
+                  {atlas.name}
+                  <span className="text-xs font-medium text-muted">Coming soon</span>
+                </h3>
+                <p className="max-w-2xl text-sm leading-6 text-muted">{atlas.summary}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section id="private" aria-labelledby="work-heading" className="scroll-mt-24 py-6">
         <h2 id="work-heading" className="font-display text-2xl tracking-tight">See the work behind the ideas</h2>
         <ul className="mt-2 flex flex-wrap gap-x-6">
-          <li><Link className={textLink} href="/work">Professional work</Link></li>
+          <li><Link className={textLink} href="/experience">Professional experience</Link></li>
           <li><Link className={textLink} href="/side-quests">Explore Projects</Link></li>
           <li><Link className={textLink} href="/contact">Request a walkthrough</Link></li>
         </ul>

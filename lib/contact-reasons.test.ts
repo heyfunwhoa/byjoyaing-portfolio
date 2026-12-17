@@ -15,4 +15,6 @@ test("known reasons start the message; unknown or repeated values leave it blank
 
 test("contact links use the allowlisted reason", () => {
   assert.equal(contactHref("role"), "/contact?reason=role");
+  assert.equal(contactHref("walkthrough-stack"), "/contact?reason=walkthrough-stack");
+  assert.match(resolveContactReason("walkthrough-partner") ?? "", /walkthrough of partner atlas/);
 });

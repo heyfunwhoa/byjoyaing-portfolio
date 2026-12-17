@@ -65,8 +65,8 @@ export function filterVercelEvent(
     const data = event.payload?.data;
     if (!data || typeof data !== "object" || !("page" in data) || data.page !== url.pathname) return null;
     if (name === "project_opened") {
-      if (url.pathname !== "/work" || !("project" in data) || !isWorkProject(data.project)) return null;
-      return { type: "event", url: cleanUrl, payload: { name, data: { page: "/work", project: data.project } } };
+      if (url.pathname !== "/experience" || !("project" in data) || !isWorkProject(data.project)) return null;
+      return { type: "event", url: cleanUrl, payload: { name, data: { page: "/experience", project: data.project } } };
     }
     if (name !== "page_visible_30s" && name !== "page_visible_60s") return null;
     return { type: "event", url: cleanUrl, payload: { name, data: { page: url.pathname } } };

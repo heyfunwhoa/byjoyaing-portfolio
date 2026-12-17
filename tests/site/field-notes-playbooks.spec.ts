@@ -180,7 +180,7 @@ test("the index leads from the paired exercise to original writing, guides and t
   await page.goto("/field-notes");
   await expect(page.locator("main section > h2")).toHaveText([
     "How I know discovery is working", "Notes from the field", "Sales guides",
-    "Playbooks and calculators", "See the work behind the ideas",
+    "Playbooks and calculators", "The atlases", "See the work behind the ideas",
   ]);
   const practice = page.locator("#discovery-practice");
   await expect(practice.getByRole("link")).toHaveText(["Open the notebook", "Coach this call"]);
@@ -239,7 +239,7 @@ test("shared and legacy links open the exact outline, while index fragments stay
   await expect(page).toHaveURL(/\/field-notes\/playbooks#marketing-playbooks$/);
   await page.goto("/field-notes#private");
   const next = page.getByRole("region", { name: "See the work behind the ideas" });
-  await expect(next.getByRole("link", { name: "Professional work" })).toHaveAttribute("href", "/work");
+  await expect(next.getByRole("link", { name: "Professional experience" })).toHaveAttribute("href", "/experience");
   await expect(next.getByRole("link", { name: "Explore Projects" })).toHaveAttribute("href", "/side-quests");
   await expect(next.getByRole("link", { name: "Request a walkthrough" })).toBeInViewport();
   await expect(page).toHaveURL(/\/field-notes#private$/);

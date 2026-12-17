@@ -3,7 +3,6 @@ import { expect, test } from "@playwright/test";
 const routes = [
   "/",
   "/about",
-  "/work",
   "/contact",
   "/experience",
   "/projects",
@@ -96,10 +95,10 @@ test("primary navigation works by keyboard on desktop and mobile", async ({
     await menu.press("Enter");
     await expect(menu).toHaveAttribute("aria-expanded", "true");
   }
-  const work = nav.getByRole("link", { name: "Work", exact: true });
+  const work = nav.getByRole("link", { name: "Experience", exact: true });
   await work.focus();
   await work.press("Enter");
-  await expect(page).toHaveURL(/\/work$/);
+  await expect(page).toHaveURL(/\/experience$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   if (await menu.isVisible())
     await expect(menu).toHaveAttribute("aria-expanded", "false");
@@ -290,19 +289,10 @@ for (const slug of [
 test("professional requests retain context without granting private access", async ({
   page,
 }) => {
-  await page.goto("/work#people-leadership");
-  const story = page.getByRole("article", {
-    name: "Player-coach: coaching sellers while carrying a number",
-    exact: true,
-  });
+  await page.goto("/experience#people-leadership");
+  const story = page.getByRole("region", { name: "People & Leadership evidence", exact: true });
   await expect(
-    story.getByText("My role", { exact: true }),
-  ).toBeVisible();
-  await expect(
-    story.getByText(
-      "At Truffle Security, I coached SDRs, newer AEs, and solution architects while carrying my own quota. I also coached AEs as team lead at Forcepoint and helped train sellers at Websense and Darktrace.",
-      { exact: true },
-    ),
+    story.getByText(/At Forcepoint, as team lead, I ran coaching 1:1s with AEs/),
   ).toBeVisible();
   await story
     .getByRole("link", { name: "Request more context", exact: false })
