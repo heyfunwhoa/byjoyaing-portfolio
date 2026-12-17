@@ -330,7 +330,7 @@ export type LeadershipLevel = {
 export const leadershipLevels: readonly LeadershipLevel[] = [
   {
     id: "method",
-    title: "Try my approach",
+    title: "Explore my approach",
     label: "Field Notes, illustrative",
     items: [
       { text: "How I'd build a motion at your stage", href: "/field-notes/build-the-motion" },
@@ -341,14 +341,14 @@ export const leadershipLevels: readonly LeadershipLevel[] = [
   },
   {
     id: "next",
-    title: "How I'd scale an early sales motion",
-    label: "Operating approach",
+    title: "How I’d build and scale a sales motion",
+    label: "Operating approach · Proposed",
     items: [
-      { text: "Carry a number while writing the first repeatable playbook." },
-      { text: "Choose the first hires by the bottleneck: AE, SE or outbound support." },
-      { text: "Run a weekly pipeline and forecast review the team uses." },
-      { text: "Onboard new sellers against a ramp plan built from real deals." },
-      { text: "Bring buyer feedback to Product and Marketing on a regular cadence." },
+      { text: "Commercial strategy: agree on ICP, priority segments, territory coverage and partner opportunities." },
+      { text: "Revenue execution: carry a number, define qualification and evaluation standards, and turn deal lessons into repeatable playbooks." },
+      { text: "People: identify the hiring bottleneck, set ramp milestones and coach against live opportunities." },
+      { text: "Operating discipline: review pipeline coverage, forecast evidence, conversion and capacity weekly; act on gaps." },
+      { text: "Cross-functional alignment: work with solution architects and customer success on evaluations and handoffs, and bring recurring buyer feedback to Product and Marketing." },
     ],
   },
 ];

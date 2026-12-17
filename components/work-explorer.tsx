@@ -9,31 +9,18 @@ import {
 import { editorialThemeIcons } from "@/components/icons/editorial-theme";
 import { BentoGrid } from "@/components/ui/bento-grid";
 import styles from "./work-explorer.module.css";
+import { storyHighlights } from "@/lib/work/short-stories";
 
-const categories = [
-  {
-    id: "enterprise-sales",
-    title: "Enterprise Sales",
-    evidenceLabel: "From signal to signed deal",
-    description:
-      "Application security, product security, R&D and engineering were all part of the manufacturing deal. It took three to six months from first meeting to signature.",
-    Icon: Crosshair,
-  },
-  {
-    id: "people-leadership",
-    title: "People & Leadership",
-    evidenceLabel: "From hire to first win",
-    description: "At Truffle Security and Forcepoint, I coached SDRs through research, campaigns, call reviews and deal management while carrying my own quota. One SDR I coached was promoted to AE.",
-    Icon: editorialThemeIcons.People,
-  },
-  {
-    id: "gtm-strategy",
-    title: "GTM Strategy",
-    evidenceLabel: "From field questions to team playbooks",
-    description: "At Truffle Security, the same questions kept coming up in evaluations. I turned them into guides our sales team used.",
-    Icon: editorialThemeIcons.Strategy,
-  },
-] as const;
+const icons = {
+  "enterprise-selling": Crosshair,
+  "team-enablement": editorialThemeIcons.People,
+  "competitive-evidence": editorialThemeIcons.Strategy,
+} as const;
+
+const categories = Object.entries(storyHighlights).map(([key, highlight]) => ({
+  ...highlight,
+  Icon: icons[key as keyof typeof icons],
+}));
 
 /** Bento composition from the local Magic UI bank; Radix owns disclosure semantics. */
 export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
@@ -57,7 +44,7 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
   return (
     <BentoGrid className="mt-7 auto-rows-auto items-start md:auto-rows-auto md:grid-cols-2 lg:grid-cols-3">
       {categories.map(
-        ({ id, title, evidenceLabel, description, Icon }, index) => (
+        ({ id, title, outcome, description, Icon }, index) => (
           <Collapsible.Root
             key={id}
             open={active === id}
@@ -84,7 +71,7 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
                   {title}
                 </h3>
                 <p className={`mt-2 text-sm font-semibold ${index === 0 ? `${styles.leadAccent} text-surface-clay` : "text-muted"}`}>
-                  {evidenceLabel}
+                  {outcome}
                 </p>
                 <span className="mt-3 max-w-md text-sm leading-6">
                   {description}

@@ -686,3 +686,11 @@ The shared car body uses [Innerscene’s original SUV side elevation](https://ww
 ### December 9, 2026 · Portfolio concision and Academy entry (KRU-413)
 
 The Home destination cards, Work examples, categorized About tools and Projects directory reuse their existing components. The GTM Revenue OS feature follows the filter results. Academy reuses the lesson catalog, path picker and lesson panel. The catalog opens first on every screen size. A lesson link, path selection or same-tab resume action opens the existing reading view. Keyboard selection focuses the lesson heading or the requested section. Returning to the catalog focuses search. Verification and release status belong in the implementation PR.
+
+
+## Leadership evidence refinement — KRU-364 (Phase 1 proposal)
+
+- Maintainer: portfolio owner. Home `/`, Experience `/experience`, About `/about`. Reuse the existing editorial link/card treatment in `app/page.tsx`, the existing `WorkExplorer` disclosure with `BentoGrid` and Radix, and `LeadershipLevels`. `lib/work/short-stories.ts` owns one shared highlight record for each existing story and its anchor. No new component family, external source, dependency, tracking, or interaction.
+- Task: hiring readers can scan three real outcomes and open the original Experience story rather than encounter duplicated studies. Actual work is distinct from illustrative Field Notes and proposed future operating responsibilities. Preserve PR #500’s streamlined layout and KRU-434’s single Experience timeline.
+- Phone: compact links stack; decorative Experience art is hidden below 768px. Tablet/desktop: links in three columns; existing responsive card disclosures and keyboard focus return retained. Native link actions, existing focus tokens, no new animation; no loading/empty/error state for the static content.
+- Status: proposed until review/merge. Verify native site tests, all three deep links, focus, reduced motion and viewport reflow. Manual zoom, real-device and screen-reader acceptance remain separate. Rollback: revert the focused PR, leaving date correction and existing route redirects intact.

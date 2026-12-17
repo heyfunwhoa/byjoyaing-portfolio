@@ -38,14 +38,13 @@ export default function ExperiencePage() {
         <div className="min-w-0">
           <p className="editorial-eyebrow text-accent">Experience</p>
           <h1 className="editorial-title mt-3 max-w-[18ch]">
-            Enterprise security sales, role by role.
+            Winning complex deals. Building repeatable sales motions.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-            I’ve sold to teams in {industriesSold.join(", ")}. At Truffle Security, I won a manufacturing customer that later expanded.
-            At Rapid7, I wrote the playbooks our portfolio team used to talk with buyers about threat intelligence.
+            My experience spans enterprise cybersecurity sales, coaching sellers, and building repeatable GTM practices. I’ve sold to teams in {industriesSold.join(", ")}. The work below shows my own contributions and how I would build on them to lead a sales team.
           </p>
         </div>
-        <div className="mx-auto w-full max-w-[12rem]">
+        <div className="mx-auto hidden w-full max-w-[12rem] md:block">
           <OrbitStudyIllustration variant="experience" />
           <p className="editorial-eyebrow mt-3 text-center text-muted">Leader / Experience</p>
         </div>

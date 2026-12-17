@@ -7,6 +7,7 @@ import { EditorialBento } from "@/components/editorial-bento";
 import { AtlasResources } from "@/components/atlas-resources";
 import { PageMain } from "@/components/page-main";
 import { homePage } from "@/lib/home/editorial";
+import { storyHighlights } from "@/lib/work/short-stories";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -64,6 +65,26 @@ export default function Home() {
           </CelestialFrame>
           <p className="editorial-subtle mt-3 text-center text-xs leading-5">{homePage.caption}</p>
         </div>
+      </section>
+
+      <section aria-labelledby="professional-evidence-title" className="border-b border-border py-6 sm:py-8">
+        <h2 id="professional-evidence-title" className="editorial-section-title">Professional evidence</h2>
+        <ul className="mt-4 grid gap-2 md:grid-cols-3 md:gap-4">
+          {Object.values(storyHighlights).map((story) => (
+            <li key={story.id} className="min-w-0">
+              <Link
+                href={`/experience#${story.id}`}
+                className="group flex h-full min-h-12 flex-col justify-between gap-2 rounded-xl border border-border bg-card p-4 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              >
+                <span className="text-xs font-semibold text-muted">{story.title}</span>
+                <span className="flex items-start justify-between gap-2 text-sm font-semibold leading-6 text-foreground">
+                  {story.outcome}
+                  <ArrowRight aria-hidden="true" size={16} className="mt-1 size-4 shrink-0 text-accent" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <EditorialBento hideTitle />

@@ -6,7 +6,7 @@ test("Work cards open, switch and close evidence with focus return", async ({ pa
   const sales = page.locator("#enterprise-sales button");
   const people = page.getByRole("button", { name: "Read story for People & Leadership", exact: true });
   await expect(page.getByRole("heading", { name: "People & Leadership", level: 3 })).toBeVisible();
-  for (const label of ["From signal to signed deal", "From hire to first win", "From field questions to team playbooks"]) {
+  for (const label of ["Manufacturing customer won and expanded", "An SDR I coached was promoted to AE", "Sales playbooks adopted by teams"]) {
     await expect(page.getByText(label, { exact: true })).toBeVisible();
   }
   await expect(sales).toHaveAttribute("data-work-project", "enterprise-sales");
@@ -48,13 +48,13 @@ for (const width of [375, 768, 1280]) {
 
 test("Experience shows the approach and future responsibilities once, without repeating the roles", async ({ page }) => {
   await page.goto("/experience#player-coach");
-  const section = page.getByRole("region", { name: "How I lead today, and how I'd scale it" });
+  const section = page.getByRole("region", { name: "How I would operate a sales team" });
   await expect(section).toBeVisible();
   await expect(section.locator("h3")).toHaveText([
-    "Try my approach",
-    "How I'd scale an early sales motion",
+    "Explore my approach",
+    "How I’d build and scale a sales motion",
   ]);
-  await expect(section.getByText("Operating approach")).toBeVisible();
+  await expect(section.getByText("Operating approach · Proposed")).toBeVisible();
   await expect(section.getByRole("link", { name: /How I'd build a motion at your stage/ })).toHaveAttribute("href", "/field-notes/build-the-motion");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
@@ -76,4 +76,25 @@ test("a role's story link opens that story on the same page", async ({ page }) =
   await page.getByRole("link", { name: "Coaching newer sellers", exact: true }).click();
   await expect(page).toHaveURL(/\/experience#people-leadership$/);
   await expect(page.locator("#people-leadership button")).toHaveAttribute("aria-expanded", "true");
+});
+
+
+test("Home evidence opens each existing Experience story and keeps the reader in the professional journey", async ({ page }) => {
+  const cases = [
+    ["Manufacturing customer won and expanded", "enterprise-sales", "Enterprise Sales evidence"],
+    ["An SDR I coached was promoted to AE", "people-leadership", "People & Leadership evidence"],
+    ["Sales playbooks adopted by teams", "gtm-strategy", "GTM Strategy evidence"],
+  ];
+  for (const [outcome, id, region] of cases) {
+    await page.goto("/");
+    const evidence = page.getByRole("region", { name: "Professional evidence" });
+    await expect(evidence.getByRole("link")).toHaveCount(3);
+    const link = evidence.getByRole("link", { name: new RegExp(outcome) });
+    await expect(link).toHaveAttribute("href", `/experience#${id}`);
+    await link.press("Enter");
+    await expect(page).toHaveURL((url) => url.pathname + url.hash === `/experience#${id}`);
+    await expect(page.locator(`#${id} button`)).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByRole("region", { name: region, exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  }
 });

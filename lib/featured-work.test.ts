@@ -4,6 +4,7 @@ import test from "node:test";
 import { featuredSideQuestSlides, featuredWorkSlides } from "./featured-work.ts";
 import { kindBySlug } from "./portfolio-kind.ts";
 import { publicStories } from "./public-stories.ts";
+import { storyHighlights } from "./work/short-stories.ts";
 
 const forbidden = [/\$/, /Head of Sales/i, /Joy Index/i, /\d{3}[-. ]\d{3}[-. ]\d{4}/];
 
@@ -51,9 +52,8 @@ test("source guard: Work uses the bento explorer, homepage omits it, and lab car
   // Professional evidence stays professional: no independent builds.
   assert.doesNotMatch(work, /account-intelligence|detector-coverage-atlas/);
   assert.doesNotMatch(work, /Account Workshop|publisher documentation|corrected source/);
-  assert.match(explorer, /id: "enterprise-sales"/);
-  assert.match(explorer, /id: "people-leadership"/);
-  assert.match(explorer, /id: "gtm-strategy"/);
+  assert.match(explorer, /Object.entries\(storyHighlights\)/);
+  assert.deepEqual(Object.values(storyHighlights).map((story) => story.id), ["enterprise-sales", "people-leadership", "gtm-strategy"]);
   const carousel = readFileSync(new URL("../components/featured-work-carousel.tsx", import.meta.url), "utf8");
   assert.match(carousel, /@\/components\/ui\/carousel/);
   assert.match(readFileSync(new URL("../components/ui/carousel.tsx", import.meta.url), "utf8"), /aria-roledescription="carousel"/);

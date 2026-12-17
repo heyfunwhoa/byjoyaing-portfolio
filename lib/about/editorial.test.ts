@@ -10,6 +10,9 @@ const read = (file: string) =>
 test("the About page renders one validated record and keeps interaction in code", () => {
   const page = readAboutEditorial(record);
   assert.equal(page.headline, "Strategist. Leader. Builder.");
+  assert.match(page.lead[0], /enterprise cybersecurity sales, team development and GTM strategy/);
+  assert.match(page.lead[1], /advertising background at UT Austin/);
+  assert.match(page.lead[1], /broader sales and team ownership/);
   assert.equal(
     page.philosophyHeading,
     "People first. Problem-driven. Systems-minded.",
