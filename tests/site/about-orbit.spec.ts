@@ -79,13 +79,15 @@ for (const width of [375, 640, 768, 1280]) {
       await page.goto("/about");
       const hero = page.locator("main > section").first();
       const image = hero.locator("img:visible");
-      await expect(image).toHaveCount(1);
-      await expect(image).toHaveAttribute("alt", "");
-      await expect(image).toHaveAttribute("src", /orbit-filled-nodes/);
-      await expect.poll(() => image.evaluate((element: HTMLImageElement) =>
-        element.complete && element.naturalWidth > 0,
-      )).toBe(true);
-      expect(await image.evaluate((element) => element.closest('[aria-hidden="true"]') !== null)).toBe(true);
+      await expect(image).toHaveCount(width < 768 ? 0 : 1);
+      if (width >= 768) {
+        await expect(image).toHaveAttribute("alt", "");
+        await expect(image).toHaveAttribute("src", /orbit-filled-nodes/);
+        await expect.poll(() => image.evaluate((element: HTMLImageElement) =>
+          element.complete && element.naturalWidth > 0,
+        )).toBe(true);
+        expect(await image.evaluate((element) => element.closest('[aria-hidden="true"]') !== null)).toBe(true);
+      }
 
       const section = page.getByRole("region", { name: "A life in progress.", exact: true });
       const cabinet = section.getByRole("region", { name: "Still exploring", exact: true });
@@ -115,7 +117,7 @@ for (const width of [375, 640, 768, 1280]) {
       await expect(details.first()).toHaveAttribute("open", "");
       await expect(cabinet.getByText("New practical skills and how everyday systems work.")).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      for (const element of [image, firstSummary, section]) {
+      for (const element of [hero, ...(width >= 768 ? [image] : []), firstSummary, section]) {
         const bounds = (await element.boundingBox())!;
         expect(bounds.x).toBeGreaterThanOrEqual(0);
         expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
@@ -258,16 +260,20 @@ test("About orbit switches artwork with the explicit theme", async ({ page }) =>
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/about");
   const hero = page.locator("main > section").first();
-  await expect(hero.locator("img:visible")).toHaveCount(1);
-  await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-filled-nodes/);
+  const displayArtwork = (page.viewportSize()?.width ?? 0) >= 768;
+  await expect(hero.locator("img:visible")).toHaveCount(displayArtwork ? 1 : 0);
+  if (displayArtwork) await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-filled-nodes/);
   const theme = page.getByRole("group", { name: "Color theme" });
   await theme.getByRole("button", { name: "Dark" }).click();
   await expect(page.locator("html")).toHaveClass(/\bdark\b/);
-  await expect(hero.locator("img:visible")).toHaveCount(1);
-  await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-outlined-nodes-on-charcoal/);
-  await hero.locator("img:visible").scrollIntoViewIfNeeded();
-  await expect.poll(() => hero.locator("img:visible").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0), { timeout: 20_000 }).toBe(true);
+  await expect(hero.locator("img:visible")).toHaveCount(displayArtwork ? 1 : 0);
+  if (displayArtwork) {
+    await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-outlined-nodes-on-charcoal/);
+    await hero.locator("img:visible").scrollIntoViewIfNeeded();
+    await expect.poll(() => hero.locator("img:visible").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0), { timeout: 20_000 }).toBe(true);
+  }
   await theme.getByRole("button", { name: "Light" }).click();
   await expect(page.locator("html")).not.toHaveClass(/\bdark\b/);
-  await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-filled-nodes/);
+  await expect(hero.locator("img:visible")).toHaveCount(displayArtwork ? 1 : 0);
+  if (displayArtwork) await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-filled-nodes/);
 });

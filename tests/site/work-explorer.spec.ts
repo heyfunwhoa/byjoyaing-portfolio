@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 
 
 test("Work cards open, switch and close evidence with focus return", async ({ page }) => {
@@ -98,3 +99,80 @@ test("Home evidence opens each existing Experience story and keeps the reader in
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   }
 });
+
+// Use actual viewport media queries and the resolved theme. Equal font sizes,
+// aligned text/action rows and above-the-fold proof are intentionally checked
+// in addition to the earlier overflow and disclosure tests.
+for (const colorScheme of ["light", "dark"] as const) {
+  for (const width of [320, 375, 640, 768, 1024, 1280]) {
+    test(`Hiring page spacing and peer evidence alignment: ${width}px ${colorScheme}`, async ({ page }, testInfo) => {
+      test.skip(testInfo.project.name !== "site-desktop", "Run the explicit viewport/theme matrix once.");
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+
+      await page.goto("/");
+      await expect(page.locator("html")).toHaveClass(new RegExp(`\\b${colorScheme}\\b`));
+      await page.evaluate(() => document.fonts.ready);
+      const homeEvidence = page.getByRole("region", { name: "Professional evidence" });
+      const proofTitle = await homeEvidence.getByRole("heading").boundingBox();
+      expect(proofTitle!.y + proofTitle!.height).toBeLessThan(900);
+      const portrait = page.locator('img[data-avatar-variant="leader"]').first();
+      if (width < 640) await expect(portrait).toBeHidden();
+      else await expect(portrait).toBeVisible();
+      const proofLinks = homeEvidence.getByRole("link");
+      await expect(proofLinks).toHaveCount(3);
+      const proofLayout = await proofLinks.evaluateAll((links) => links.map((link) => ({
+        x: link.getBoundingClientRect().x,
+        height: link.getBoundingClientRect().height,
+        labelY: link.querySelector("span")!.getBoundingClientRect().y,
+        outcomeY: link.querySelector("span > span")!.getBoundingClientRect().y,
+        arrowY: link.querySelector("svg")!.getBoundingClientRect().y,
+      })));
+      if (width >= 1024) {
+        for (const key of ["height", "labelY", "outcomeY", "arrowY"] as const) {
+          expect(Math.max(...proofLayout.map((item) => item[key])) - Math.min(...proofLayout.map((item) => item[key]))).toBeLessThanOrEqual(1);
+        }
+      } else {
+        expect(new Set(proofLayout.map((item) => item.x)).size).toBe(1);
+        expect(proofLayout[0].labelY).toBeLessThan(proofLayout[1].labelY);
+        expect(proofLayout[1].labelY).toBeLessThan(proofLayout[2].labelY);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      expect((await new AxeBuilder({ page }).include("main > section:first-of-type").include('[aria-labelledby="professional-evidence-title"]').withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations).toEqual([]);
+
+      await page.goto("/experience");
+      await page.evaluate(() => document.fonts.ready);
+      const cards = page.locator("#selected-work").locator("#enterprise-sales, #people-leadership, #gtm-strategy");
+      const layouts = await cards.evaluateAll((items) => items.map((item) => {
+        const heading = item.querySelector("h3")!;
+        const outcome = item.querySelector("p")!;
+        const action = item.querySelector("button")!;
+        const style = getComputedStyle(heading);
+        return { font: style.fontSize, line: style.lineHeight, headingY: heading.getBoundingClientRect().y,
+          outcomeY: outcome.getBoundingClientRect().y, actionY: action.getBoundingClientRect().y,
+          cardHeight: item.getBoundingClientRect().height, x: item.getBoundingClientRect().x };
+      }));
+      expect(layouts).toHaveLength(3);
+      expect(new Set(layouts.map(({ font, line }) => `${font}/${line}`)).size).toBe(1);
+      if (width >= 1024) {
+        for (const key of ["headingY", "outcomeY", "actionY", "cardHeight"] as const) {
+          expect(Math.max(...layouts.map((item) => item[key])) - Math.min(...layouts.map((item) => item[key]))).toBeLessThanOrEqual(1);
+        }
+      } else {
+        expect(new Set(layouts.map(({ x }) => x)).size).toBe(1);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      expect((await new AxeBuilder({ page }).include("main > section:first-of-type").include("#selected-work").withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations).toEqual([]);
+
+      await page.goto("/about");
+      await page.evaluate(() => document.fonts.ready);
+      const aboutHero = page.locator("main > section").first();
+      const aboutArtwork = aboutHero.locator('img[alt=""]').filter({ visible: true });
+      await expect(aboutArtwork).toHaveCount(width < 768 ? 0 : 1);
+      const bounds = await aboutHero.boundingBox();
+      expect(bounds!.y + bounds!.height).toBeLessThan(900);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      expect((await new AxeBuilder({ page }).include("main > section:first-of-type").withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze()).violations).toEqual([]);
+    });
+  }
+}

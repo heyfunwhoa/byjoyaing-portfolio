@@ -34,17 +34,18 @@ const related: Record<string, { href: string; label: string }[]> = {
 export default function ExperiencePage() {
   return (
     <PageMain>
-      <section className="grid items-center gap-8 border-b border-border py-12 sm:py-16 md:grid-cols-[minmax(0,1fr)_12rem]">
+      <section className="grid items-center gap-6 border-b border-border py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_12rem] lg:gap-8 lg:py-16">
         <div className="min-w-0">
           <p className="editorial-eyebrow text-accent">Experience</p>
-          <h1 className="editorial-title mt-3 max-w-[18ch]">
-            Winning complex deals. Building repeatable sales motions.
+          <h1 className="editorial-title mt-3 max-w-[24ch]">
+            <span className="block">Winning complex deals.</span>{" "}
+            <span className="block">Building repeatable sales motions.</span>
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
+          <p className="mt-4 max-w-2xl text-base leading-7 text-muted text-pretty">
             My experience spans enterprise cybersecurity sales, coaching sellers, and building repeatable GTM practices. I’ve sold to teams in {industriesSold.join(", ")}. The work below shows my own contributions and how I would build on them to lead a sales team.
           </p>
         </div>
-        <div className="mx-auto hidden w-full max-w-[12rem] md:block">
+        <div className="mx-auto hidden w-full max-w-[12rem] lg:block">
           <OrbitStudyIllustration variant="experience" />
           <p className="editorial-eyebrow mt-3 text-center text-muted">Leader / Experience</p>
         </div>

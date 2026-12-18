@@ -42,7 +42,7 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
   }
 
   return (
-    <BentoGrid className="mt-7 auto-rows-auto items-start md:auto-rows-auto md:grid-cols-2 lg:grid-cols-3">
+    <BentoGrid className="mt-7 auto-rows-auto items-start md:auto-rows-auto md:grid-cols-1 lg:grid-cols-3">
       {categories.map(
         ({ id, title, outcome, description, Icon }, index) => (
           <Collapsible.Root
@@ -53,27 +53,27 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
           >
             <div
               id={id}
-              className={`min-w-0 scroll-mt-24 self-stretch ${index === 0 ? "md:col-span-2 lg:col-span-1" : ""}`}
+              className="min-w-0 scroll-mt-24 self-stretch"
             >
               <div
                 data-state={active === id ? "open" : "closed"}
-                className={`${styles.card} relative flex h-full min-h-60 w-full flex-col rounded-2xl border p-5 text-left sm:min-h-72 sm:p-7 ${index === 0 ? `${styles.lead} border-foreground bg-foreground text-background` : "border-border bg-card text-foreground"}`}
+                className={`${styles.card} relative flex h-full min-h-60 w-full flex-col rounded-2xl border border-border bg-card p-5 text-left text-foreground lg:min-h-72 lg:p-7`}
               >
                 <span
                   aria-hidden="true"
-                  className={`${styles.symbol} mb-4 flex size-12 items-center justify-center sm:mb-6 sm:size-14 rounded-2xl border border-current/25`}
+                  className={`${styles.symbol} mb-4 flex size-12 items-center justify-center rounded-2xl border border-current/25 lg:mb-5 lg:size-14`}
                 >
                   <Icon strokeWidth={1.8} focusable="false" className="size-6 sm:size-7" />
                 </span>
                 <h3
-                  className={`font-display leading-tight ${index === 0 ? "text-3xl sm:text-4xl" : "text-2xl"}`}
+                  className="font-display text-2xl leading-tight text-balance"
                 >
                   {title}
                 </h3>
-                <p className={`mt-2 text-sm font-semibold ${index === 0 ? `${styles.leadAccent} text-surface-clay` : "text-muted"}`}>
+                <p className="mt-2 text-sm font-semibold leading-5 text-pretty text-muted lg:min-h-10">
                   {outcome}
                 </p>
-                <span className="mt-3 max-w-md text-sm leading-6">
+                <span className="mt-3 max-w-xl text-sm leading-6 text-pretty">
                   {description}
                 </span>
                 <Collapsible.Trigger asChild>
@@ -87,7 +87,7 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
                     <span>{active === id ? "Close story" : "Read story"}<span className="sr-only"> for {title}</span></span>
                     <ChevronDown
                       aria-hidden="true"
-                      className={`${styles.chevron} size-5 shrink-0 ${index === 0 ? `${styles.leadAccent} text-surface-clay` : "text-accent"} ${active === id ? "rotate-180" : ""}`}
+                      className={`${styles.chevron} size-5 shrink-0 text-accent ${active === id ? "rotate-180" : ""}`}
                     />
                   </button>
                 </Collapsible.Trigger>
@@ -95,7 +95,7 @@ export function WorkExplorer({ stories }: { stories: ReactNode[] }) {
             </div>
             <Collapsible.Content
               id={`${id}-evidence`}
-              className={`${styles.panel} col-span-full min-w-0 md:order-1`}
+              className={`${styles.panel} col-span-full min-w-0 lg:order-1`}
             >
               <section
                 aria-label={`${title} evidence`}

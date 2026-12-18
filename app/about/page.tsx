@@ -36,15 +36,15 @@ export const metadata: Metadata = completePageMetadata(
 export default function AboutPage() {
   return (
     <PageMain>
-      <section className="grid items-center gap-10 border-b border-border py-12 sm:py-16 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
-        <div className="order-2 mx-auto w-full max-w-[12rem] lg:order-1 lg:mx-0 lg:max-w-none">
+      <section className="grid items-center gap-6 border-b border-border py-8 sm:py-12 md:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-10 lg:py-16">
+        <div className="hidden w-full md:block">
           <OrbitArtwork
             treatment="transparent"
             surface="ivory"
-            sizes="(min-width: 1024px) 22rem, 12rem"
+            sizes="(min-width: 1024px) 22rem, 10rem"
           />
         </div>
-        <div className="order-1 lg:order-2">
+        <div className="min-w-0">
           <p className="editorial-eyebrow text-accent">{aboutPage.eyebrow}</p>
           <h1 className="editorial-title mt-3 max-w-2xl">
             {aboutPage.headline}
@@ -52,7 +52,7 @@ export default function AboutPage() {
           {aboutPage.lead.map((paragraph) => (
             <p
               key={paragraph}
-              className="mt-4 max-w-2xl text-base leading-7 text-muted"
+              className="mt-4 max-w-2xl text-base leading-7 text-muted text-pretty"
             >
               {paragraph}
             </p>

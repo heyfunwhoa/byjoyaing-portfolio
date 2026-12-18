@@ -28,21 +28,21 @@ export default function Home() {
     <PageMain>
       <section
         aria-labelledby="home-title"
-        className="editorial-dark -mx-5 grid min-w-0 items-center gap-8 px-5 py-12 sm:-mx-8 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1.45fr)_minmax(13rem,0.55fr)] lg:gap-12 lg:py-20"
+        className="editorial-dark -mx-5 grid min-w-0 items-center gap-6 px-5 py-8 sm:-mx-8 sm:grid-cols-[minmax(0,1fr)_minmax(8rem,0.32fr)] sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,1.45fr)_minmax(13rem,0.55fr)] lg:gap-12 lg:py-16"
       >
         <div className="min-w-0">
-          <p className="editorial-eyebrow text-surface-dark-accent">{homePage.eyebrow}</p>
-          <h1 id="home-title" className="editorial-title mt-5 max-w-[15ch]">
+          <p className="editorial-eyebrow text-surface-dark-accent text-balance">{homePage.eyebrow}</p>
+          <h1 id="home-title" className="editorial-title mt-4 max-w-[21ch]">
             {homePage.headline}{" "}
             <span className="mt-2 block italic text-surface-dark-accent">{homePage.headlineAccent}</span>
           </h1>
-          <p className="mt-5 max-w-[38rem] text-base font-medium leading-7 sm:text-lg sm:leading-8">
+          <p className="mt-4 max-w-[38rem] text-base font-medium leading-7 text-pretty sm:text-lg sm:leading-8">
             <KeepPhrases text={homePage.philosophy} />
           </p>
-          <p className="editorial-subtle mt-3 max-w-[38rem] text-base leading-7">
+          <p className="editorial-subtle mt-3 max-w-[38rem] text-base leading-7 text-pretty">
             {homePage.body}
           </p>
-          <div className="mt-7 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap">
+          <div className="mt-6 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap">
             <Link
               href="/experience"
               className="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 py-3 text-center text-sm font-semibold text-accent-foreground hover:bg-foreground"
@@ -59,26 +59,26 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className="mx-auto w-full max-w-[10rem] sm:max-w-[15rem] lg:max-w-[19rem]">
+        <div className="mx-auto hidden w-full max-w-[12rem] sm:block lg:max-w-[19rem]">
           <CelestialFrame>
             <BrandAvatar variant="leader" portrait={homeBrandAvatarPortrait} />
           </CelestialFrame>
-          <p className="editorial-subtle mt-3 text-center text-xs leading-5">{homePage.caption}</p>
+          <p className="editorial-subtle mt-2 text-center text-xs leading-5 text-balance">{homePage.caption}</p>
         </div>
       </section>
 
       <section aria-labelledby="professional-evidence-title" className="border-b border-border py-6 sm:py-8">
         <h2 id="professional-evidence-title" className="editorial-section-title">Professional evidence</h2>
-        <ul className="mt-4 grid gap-2 md:grid-cols-3 md:gap-4">
+        <ul className="mt-4 grid gap-3 lg:grid-cols-3 lg:gap-4">
           {Object.values(storyHighlights).map((story) => (
             <li key={story.id} className="min-w-0">
               <Link
                 href={`/experience#${story.id}`}
-                className="group flex h-full min-h-12 flex-col justify-between gap-2 rounded-xl border border-border bg-card p-4 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                className="group flex h-full min-h-12 flex-col justify-start gap-2 rounded-xl border border-border bg-card p-4 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
               >
                 <span className="text-xs font-semibold text-muted">{story.title}</span>
                 <span className="flex items-start justify-between gap-2 text-sm font-semibold leading-6 text-foreground">
-                  {story.outcome}
+                  <span className="min-w-0 flex-1 text-pretty">{story.outcome}</span>
                   <ArrowRight aria-hidden="true" size={16} className="mt-1 size-4 shrink-0 text-accent" />
                 </span>
               </Link>
