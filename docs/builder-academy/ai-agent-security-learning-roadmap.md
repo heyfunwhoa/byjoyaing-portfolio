@@ -2,9 +2,9 @@
 
 **Builder Academy · Vendor-neutral curriculum · Beginner to applied | Draft / review only**
 
-**Pathway ID:** `ai-systems-cloud-security` in the existing Builder Academy path picker (under More paths, to preserve the four featured choices). The selectable path reuses currently registered lessons. The AWS/GCP comparison and product-study chapters remain linked draft companions rather than represented as completed selectable lessons.
+**Draft pathway ID:** `ai-systems-cloud-security`. PR #496 proposes an entry under More paths using existing lesson slugs and preserving the four featured choices. This is source configuration, not verified live navigation. AWS/GCP comparisons and product chapters are draft companions; a rendered roadmap link and completed new lessons are not established.
 
-**Follow the [10-week practical study plan](ai-systems-cloud-security-10-week-study-plan.md)** for a calendar-based sequence, exercises, cross-cloud comparisons and capstone. This is draft material, not a live completion tracker.
+**Use the [learning framework and 10-week study plan](ai-systems-cloud-security-10-week-study-plan.md#learning-framework)** for competency outcomes, exercises and evidence checks. Apply Learn / Use / Build / Evaluate / Govern / Lead to each topic and record Learning / Practicing / Demonstrated / Repeatable only when learner evidence supports it. Week numbers are flexible study blocks; preserve the learner's current checkpoint and existing capstone.
 
 ## Intent
 
@@ -21,7 +21,7 @@ Every module follows one educational structure: **plain-English explanation → 
 | 3. APIs, MCP and skills | How do agents connect to the world? | `mcp-vs-rest-api`; `skills` | Compare direct API, MCP tool and skill |
 | 4. Files, cloud and runtimes | Where do agents run and what can they reach? | `reading-code-and-yaml`; `database-branching-recovery` | Endpoint vs SaaS vs cloud/runtime example |
 
-**Checkpoint:** Draw user → agent/harness → model → tool/MCP → resource. Explain identity, credentials and authorization at each relevant boundary.
+**Checkpoint:** Diagram the person, application/harness, model service, tool/MCP and resource. Distinguish the inference request/response from the application-authorized tool request/result; a model proposal is not permission to execute. Explain identity, credentials and authorization at each relevant boundary.
 
 ## Parallel learning lane: AWS, Google Cloud and frontier models
 
@@ -114,3 +114,4 @@ Use one **fictional agent** across the sequence: a research assistant reads publ
 - No production secrets, customer assets, exploit demonstrations, external API mutations, or paid calls in learner exercises.
 - Review lesson navigation, mobile, accessibility, existing tests, and the existing publication contract before catalog registration.
 - Do not claim merged or live until merge, deployment and route verification.
+
