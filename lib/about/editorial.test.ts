@@ -24,8 +24,8 @@ test("the About page renders one validated record and keeps interaction in code"
   assert.equal("publicationStatus" in page, false);
   const source = read("app/about/page.tsx");
   assert.match(source, /aboutPage/);
-  assert.match(source, /<OrbitArtwork/);
-  assert.doesNotMatch(source, /OrbitPortrait|BrandAvatar/);
+  assert.match(source, /<CelestialFrame/);
+  assert.match(source, /<BrandAvatar variant="leader" portrait={heroBrandAvatarPortrait}/);
   assert.match(source, /<CapabilityOrbit/);
   assert.match(source, /<CareerRail/);
   assert.match(source, /<ToolsMap/);

@@ -2,7 +2,8 @@ import { completePageMetadata } from "@/lib/page-metadata";
 import { KeepPhrases } from "@/components/keep-phrases";
 import { ArrowUpRight } from "@/components/icons/arrow-up-right";
 import { CapabilityOrbit } from "@/components/capability-orbit";
-import { OrbitArtwork } from "@/components/orbit-artwork";
+import { BrandAvatar, heroBrandAvatarPortrait } from "@/components/brand-avatar";
+import { CelestialFrame } from "@/components/celestial-frame";
 import { CareerRail } from "@/components/career-rail";
 import { PageMain } from "@/components/page-main";
 import { ToolsMap } from "@/components/tools-map";
@@ -36,13 +37,11 @@ export const metadata: Metadata = completePageMetadata(
 export default function AboutPage() {
   return (
     <PageMain className="about-page">
-      <section className="grid grid-cols-[minmax(0,1fr)_6rem] items-center gap-x-3 border-b border-border py-8 sm:py-12 md:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] md:gap-x-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-x-10 lg:py-16">
+      <section className="grid grid-cols-[minmax(0,1fr)_6rem] items-center gap-x-3 border-b border-border py-8 sm:grid-cols-[minmax(0,1fr)_10rem] sm:py-12 md:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] md:gap-x-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-x-10 lg:py-16">
         <div className="col-start-2 row-start-1 w-full md:col-start-1">
-          <OrbitArtwork
-            treatment="transparent"
-            surface="ivory"
-            sizes="(min-width: 1024px) 22rem, (min-width: 768px) 10rem, 6rem"
-          />
+          <CelestialFrame surface="page" compactOnPhone>
+            <BrandAvatar variant="leader" portrait={heroBrandAvatarPortrait} sizes="(min-width: 1024px) 320px, (min-width: 640px) 128px, 84px" />
+          </CelestialFrame>
         </div>
         <div className="contents md:block md:min-w-0">
           <div className="col-start-1 row-start-1 min-w-0">

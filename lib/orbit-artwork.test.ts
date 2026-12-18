@@ -35,7 +35,7 @@ test("the shared portrait sits beside the orbit folder", () => {
   assert.match(avatar, /\/brand\/avatar\/illustrated-portrait\.png/);
   assert.match(avatar, /\/brand\/avatar\/home-portrait\.webp/);
   const homePage = read("app/page.tsx");
-  assert.match(homePage, /<BrandAvatar variant="leader" portrait={homeBrandAvatarPortrait} \/>/);
+  assert.match(homePage, /<BrandAvatar variant="leader" portrait={heroBrandAvatarPortrait}/);
   assert.doesNotMatch(avatar, /src="\/avatar\.png"/);
 });
 
@@ -88,15 +88,17 @@ test("the charcoal plate cannot be requested for an ivory surface", () => {
   assert.throws(() => orbitArtFor("charcoal", "ivory"), /charcoal/);
 });
 
-test("public placement keeps only the orbit on About and the plate on the charcoal control", () => {
+test("public hero placement shares the approved portrait and keeps the plate on the charcoal control", () => {
   const about = read("app/about/page.tsx");
   const home = read("app/page.tsx");
   const orbit = read("components/capability-orbit.tsx");
   const lab = read("app/design-lab/page.tsx");
   const artwork = read("components/orbit-artwork.tsx");
 
-  assert.match(about, /<OrbitArtwork[\s\S]*?treatment="transparent"[\s\S]*?surface="ivory"/);
-  assert.doesNotMatch(about, /OrbitPortrait|BrandAvatar/);
+  assert.match(about, /<CelestialFrame surface="page" compactOnPhone>/);
+  assert.match(about, /<BrandAvatar variant="leader" portrait={heroBrandAvatarPortrait}/);
+  assert.doesNotMatch(about, /OrbitPortrait|OrbitArtwork/);
+  assert.match(home, /<CelestialFrame compactOnPhone>/);
   assert.doesNotMatch(about, /treatment="charcoal"/);
   assert.match(orbit, /treatment="charcoal"[\s\S]*?surface="charcoal"/);
   // The plate is transparent now, so the card must stay dark in both themes.

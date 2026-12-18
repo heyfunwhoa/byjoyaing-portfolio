@@ -471,22 +471,22 @@ body:has([data-connect-page]) [data-site-chrome] {
 html:has([data-on-this-page]) section[id],
 html:has([data-on-this-page]) :target { scroll-margin-top: calc(var(--site-header-offset, 4rem) + 3.75rem); }
 
-/* About is a long reading page. On phones keep the document, sticky header and
-   section menu on stable geometry instead of animating against mobile scroll.
+/* Home and About are reading pages. On phones keep the document, sticky header
+   and section menu on stable geometry instead of animating against mobile scroll.
    Remove the fixed viewport background and scroll-linked entrance transforms;
    the same content and links remain available without scroll-dependent motion. */
 @media (max-width: 767px) {
-  html:has(.about-page) {
+  html:has(:is(.home-page, .about-page)) {
     background-attachment: scroll;
     background-size: 100% 100svh;
   }
-  html:has(.about-page) .site-header-motion nav {
+  html:has(:is(.home-page, .about-page)) .site-header-motion nav {
     padding-block: 0.625rem;
     transition: none;
   }
   .about-page .section-nav-motion { transition: none; }
-  .about-page .section-enter,
-  .about-page .rise-in {
+  :is(.home-page, .about-page) .section-enter,
+  :is(.home-page, .about-page) .rise-in {
     animation: none;
     opacity: 1;
     transform: none;

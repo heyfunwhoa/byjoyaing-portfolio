@@ -116,9 +116,20 @@ for (const colorScheme of ["light", "dark"] as const) {
       const homeEvidence = page.getByRole("region", { name: "Professional evidence" });
       const proofTitle = await homeEvidence.getByRole("heading").boundingBox();
       expect(proofTitle!.y + proofTitle!.height).toBeLessThan(900);
-      const portrait = page.locator('img[data-avatar-variant="leader"]').first();
-      if (width < 640) await expect(portrait).toBeHidden();
-      else await expect(portrait).toBeVisible();
+      const homeHero = page.locator("main > section").first();
+      const portrait = homeHero.getByRole("img", { name: "Illustrated portrait of Kristen Aing" });
+      await expect(portrait).toHaveCount(1);
+      await expect(portrait).toHaveAttribute("src", /home-portrait\.webp/);
+      await expect.poll(() => portrait.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+      const portraitBounds = (await portrait.boundingBox())!;
+      expect(portraitBounds.width).toBeGreaterThanOrEqual(64);
+      expect(portraitBounds.x).toBeGreaterThanOrEqual(0);
+      expect(portraitBounds.x + portraitBounds.width).toBeLessThanOrEqual(width);
+      if (width < 640) {
+        const heading = (await homeHero.getByRole("heading", { level: 1 }).boundingBox())!;
+        expect(portraitBounds.x).toBeGreaterThanOrEqual(heading.x + heading.width);
+        expect(portraitBounds.y).toBeLessThan(heading.y + heading.height);
+      }
       const proofLinks = homeEvidence.getByRole("link");
       await expect(proofLinks).toHaveCount(3);
       const proofLayout = await proofLinks.evaluateAll((links) => links.map((link) => ({
@@ -167,9 +178,14 @@ for (const colorScheme of ["light", "dark"] as const) {
       await page.goto("/about");
       await page.evaluate(() => document.fonts.ready);
       const aboutHero = page.locator("main > section").first();
-      const aboutArtwork = aboutHero.locator('img[alt=""]').filter({ visible: true });
-      await expect(aboutArtwork).toHaveCount(1);
-      await expect.poll(() => aboutArtwork.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+      const aboutPortrait = aboutHero.getByRole("img", { name: "Illustrated portrait of Kristen Aing" });
+      await expect(aboutPortrait).toHaveCount(1);
+      await expect(aboutPortrait).toHaveAttribute("src", /home-portrait\.webp/);
+      await expect.poll(() => aboutPortrait.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+      const aboutPortraitBounds = (await aboutPortrait.boundingBox())!;
+      expect(aboutPortraitBounds.width).toBeGreaterThanOrEqual(64);
+      expect(aboutPortraitBounds.x).toBeGreaterThanOrEqual(0);
+      expect(aboutPortraitBounds.x + aboutPortraitBounds.width).toBeLessThanOrEqual(width);
       const bounds = await aboutHero.boundingBox();
       expect(bounds!.y + bounds!.height).toBeLessThan(900);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

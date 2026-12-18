@@ -1,6 +1,6 @@
 # joy. — Character and avatar system
 
-**Status:** Design specification. The homepage portrait at `/brand/avatar/home-portrait.webp` has been separately approved by the subject; this document does not approve additional character variants.
+**Status:** Design specification. The hero portrait at `/brand/avatar/home-portrait.webp` has been approved by the subject for Home and About; this document does not approve additional character variants.
 
 ## Intent
 The illustrated character supports a real person's professional identity; it must not replace evidence, commercial outcomes, full-name attribution or readable interface content. One master identity, three contextual expressions. This is not a mascot brand.
@@ -11,7 +11,7 @@ These are character concepts, not a requirement to put portraits on the named pa
 
 | Variant | Placement | Expression/props | Relative emphasis |
 | --- | --- | --- | --- |
-| Leader (default) | Approved homepage and connection-card placements | Open, confident, welcoming editorial portrait; no gimmicky props | Secondary to evidence and headline |
+| Leader (default) | Approved Home, About and connection-card placements | Open, confident, welcoming editorial portrait; no gimmicky props | Secondary to evidence and headline |
 | Explorer | Optional personal research or reflection | Curious; notebook, map, optional binoculars | Supporting editorial motif |
 | Builder | Optional personal building or learning reflection | Creating or arranging modules, components and diagrams | Supporting learning/lab motif |
 
@@ -26,15 +26,15 @@ These are character concepts, not a requirement to put portraits on the named pa
 - Master source: a separately reviewed editable vector source stored in an approved design workflow; do not commit fonts or personal reference photos.
 - Export optimized SVG when safe and supported; use raster WebP/PNG fallbacks for complex illustration or unsupported features.
 - Approved future variants: `/avatar-leader.webp`, `/avatar-explorer.webp`, `/avatar-builder.webp`. Optional circular crop `/avatar-icon.webp`.
-- The existing shared portrait is `/brand/avatar/illustrated-portrait.png`, retained for approved personal and connection-card placements. The homepage uses `/brand/avatar/home-portrait.webp` through an explicit per-instance source. About uses transparent orbit artwork without a portrait, and Work is text first. Other collection and learning headers use the existing geometric illustrations in the [component inventory](../design/component-inventory.md); individual guides and project detail pages retain their own treatment. Leader, Explorer, and Builder remain contextual labels, not separate files. Never point production markup at hypothetical `/avatar-leader.webp`, `/avatar-explorer.webp`, or `/avatar-builder.webp` files.
+- The existing shared portrait is `/brand/avatar/illustrated-portrait.png`, retained for approved personal and connection-card placements. Home and About use `/brand/avatar/home-portrait.webp` through the same explicit hero source. Work is text first. Other collection and learning headers use the existing geometric illustrations in the [component inventory](../design/component-inventory.md); individual guides and project detail pages retain their own treatment. Leader, Explorer, and Builder remain contextual labels, not separate files. Never point production markup at hypothetical `/avatar-leader.webp`, `/avatar-explorer.webp`, or `/avatar-builder.webp` files.
 - Do not embed scripts, remote resources, event handlers, or untrusted markup in SVG. Review SVG before inclusion.
 - Preserve natural aspect ratio; avoid face clipping at 375, 768 and 1280px and at 200% zoom. Ensure optimized image dimensions and no layout shift.
 - Simple static illustration by default. Do not animate facial movement. A hover or focus state may move the crop marks around the shared portrait. It may not swap the face, tilt the portrait, or point at an unapproved file. Respect `prefers-reduced-motion`.
-- The homepage hero may wrap that same file in static orbital lines. The lines are the celestial geometry in [brand-guidelines.md](./brand-guidelines.md). They are not a new illustration, they do not spin, and they are not a Leader, Explorer, or Builder variant.
+- The Home and About heroes may wrap that same file in static orbital lines. The lines are the celestial geometry in [brand-guidelines.md](./brand-guidelines.md). They are not a new illustration, they do not spin, and they are not a Leader, Explorer, or Builder variant.
 
 ## Component rules
-`<BrandAvatar variant="leader" />`, `variant="explorer"`, and `variant="builder"` are valid. The default is Leader. About uses `OrbitArtwork` with the transparent treatment on ivory, empty alt text and no portrait overlay. The collection and learning headers listed in the inventory use `OrbitStudyIllustration`, whose source map selects page-specific geometric SVGs, instead of `BrandAvatar`.
-- The shared portrait remains the default. Home explicitly passes its separately approved portrait source. Other variant props remain contextual labels, not distinct image files.
+`<BrandAvatar variant="leader" />`, `variant="explorer"`, and `variant="builder"` are valid. The default is Leader. Home and About use `CelestialFrame` and `BrandAvatar` with the same approved hero portrait, meaningful alt text and static decorative lines; About uses the active page theme. Both show a compact portrait beside the phone headline with full-width reading copy. The collection and learning headers listed in the inventory use `OrbitStudyIllustration`, whose source map selects page-specific geometric SVGs, instead of `BrandAvatar`.
+- The shared portrait remains the default. Home and About explicitly pass their shared approved hero portrait source. Other variant props remain contextual labels, not distinct image files.
 - Provide a meaningful description when the portrait establishes identity. For repeat purely decorative illustrations, pass `decorative` to use empty alt text.
 - The full name must remain visible in text where required; image alt is not a substitute for identifying copy.
 - Avatar must not act as the only CTA or convey essential information unavailable elsewhere.
