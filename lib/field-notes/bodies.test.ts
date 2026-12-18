@@ -170,12 +170,15 @@ test("a changed id, new href, or empty sentence fails closed", () => {
   assert.equal(edited.links.deal.href, "/field-notes/enterprise-deal");
 });
 
-test("reading progress appears on the six long guides only, and is decorative CSS", () => {
-  const guides = ["ai-in-the-sales-cycle", "build-the-motion", "close-to-handoff", "developer-workstations", "enterprise-deal", "multithreading"];
+test("reading progress appears on the long guides and the article template only, and is decorative CSS", () => {
+  // [slug] renders every Field Notes article (ai-in-the-sales-cycle, build-the-motion, close-to-handoff, ...).
+  const guides = ["[slug]", "developer-workstations", "enterprise-deal", "multithreading"];
   const dirs = readdirSync(new URL("../../app/field-notes/", import.meta.url), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
   for (const dir of dirs) {
     let page = "";
-    try { page = readFileSync(new URL(`../../app/field-notes/${dir}/page.tsx`, import.meta.url), "utf8"); } catch { continue; }
+    // The template route renders through the shared article component.
+    const file = dir === "[slug]" ? "../../components/field-notes/article-template.tsx" : `../../app/field-notes/${dir}/page.tsx`;
+    try { page = readFileSync(new URL(file, import.meta.url), "utf8"); } catch { continue; }
     assert.equal(page.includes("<ReadingProgress />"), guides.includes(dir), dir);
   }
   const component = readFileSync(new URL("../../components/field-notes/reading-progress.tsx", import.meta.url), "utf8");

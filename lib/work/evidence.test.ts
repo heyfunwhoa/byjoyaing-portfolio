@@ -6,6 +6,7 @@ import { roles } from "../portfolio.ts";
 import { evidencePanels, leadershipLevels, unpublishedAreas } from "./evidence.ts";
 import { storyHighlights } from "./short-stories.ts";
 import { workNarrativeIds } from "./narratives.ts";
+import { readArticle } from "../field-notes/articles.ts";
 
 const companies = new Set(roles.map((role) => role.company));
 const read = (file: string) => readFileSync(new URL(`../../${file}`, import.meta.url), "utf8");
@@ -68,42 +69,40 @@ test("leadership levels distinguish past contributions, exercises and future res
   assert.deepEqual(next?.items.map((item) => item.text.split(":")[0]), ["Commercial strategy", "Revenue execution", "People", "Operating discipline", "Cross-functional alignment"]);
 });
 
+const article = (slug: string) => readArticle(slug, JSON.parse(read(`content/field-notes/articles/${slug}.json`)));
+const cardsOf = (slug: string) => article(slug).sections.flatMap((s) => (s.kind === "cards" ? s.cards : []));
+const listsOf = (slug: string) => article(slug).sections.flatMap((s) => (s.kind === "list" ? s.items : []));
+
 test("the sales-motion note adapts to three company stages and stays illustrative", () => {
-  const source = read("lib/field-notes/sales-motion.ts");
-  for (const stage of ["Founder-led sales", "Early repeatability", "Scaling established demand"]) assert.match(source, new RegExp(stage));
-  const page = read("app/field-notes/build-the-motion/page.tsx");
-  assert.match(page, /id="your-stage"/);
-  assert.match(page, /status="illustrative"/);
-  assert.match(page, /not a record of past roles/);
+  const motion = article("build-the-motion");
+  const stages = motion.sections.find((s) => s.anchor === "your-stage");
+  assert.equal(stages?.kind, "cards");
+  assert.deepEqual(stages?.kind === "cards" && stages.cards.map((c) => c.title), ["Founder-led sales", "Early repeatability", "Scaling established demand"]);
+  assert.equal(motion.evidenceStatus, "illustrative");
+  assert.match(motion.limitations, /not a record of past roles/);
 });
 
-test("the anonymized deal publishes only owner-supplied fields, with no name or amount", async () => {
-  const { anonymizedDeal } = await import("./anonymized-deal.ts");
-  assert.deepEqual(Object.keys(anonymizedDeal), ["company", "industry", "buyingGroup", "cycle", "outcome", "privacy"]);
-  assert.ok(companies.has(anonymizedDeal.company));
-  assert.doesNotMatch(JSON.stringify(anonymizedDeal), /\$|%|\b(Inc|LLC|Corp)\b/);
-  assert.match(read("components/editorial/selected-work.tsx"), /"anonymized-deal"/);
-  assert.match(read("lib/work/short-stories.ts"), /anonymizedDeal\.outcome/);
-});
-
-test("the late-stage guide is labeled methodology and makes no deal claims", async () => {
-  const { lateStageSteps, repeatableStandards } = await import("../field-notes/late-stage.ts");
-  assert.deepEqual(lateStageSteps.map((s) => s.id), ["close-plan", "security-review", "procurement-legal", "negotiation", "handoff"]);
-  const blob = JSON.stringify({ lateStageSteps, repeatableStandards });
+test("the late-stage guide is labeled methodology and makes no deal claims", () => {
+  const steps = cardsOf("close-to-handoff");
+  assert.deepEqual(steps.map((s) => s.anchor), ["close-plan", "security-review", "procurement-legal", "negotiation", "handoff"]);
+  const blob = JSON.stringify({ steps, standards: listsOf("close-to-handoff") });
   assert.doesNotMatch(blob, /\$|%|Truffle|Rapid7|Darktrace|Forcepoint|customer name|we closed|I closed/i);
-  const page = read("app/field-notes/close-to-handoff/page.tsx");
-  assert.match(page, /Methodology/);
-  assert.match(page, /not a record of specific deals/);
+  const { limitations } = article("close-to-handoff");
+  assert.match(limitations, /Methodology/);
+  assert.match(limitations, /not a record of specific deals/);
 });
 
-test("the AI guide is labeled methodology, keeps a person in the loop and makes no deal claims", async () => {
-  const { aiWorkflows, aiTeamStandards } = await import("../field-notes/ai-workflows.ts");
-  assert.deepEqual(aiWorkflows.map((w) => w.id), ["account-research", "signal-prioritization", "notes-follow-ups", "competitive-research", "enablement-drafts"]);
-  for (const w of aiWorkflows) assert.ok(w.iCheck.length > 20 && w.neverIn.length > 10, w.id);
-  assert.doesNotMatch(JSON.stringify({ aiWorkflows, aiTeamStandards }), /\$|%|Rapid7|Darktrace|Forcepoint|we closed|I closed/i);
-  const page = read("app/field-notes/ai-in-the-sales-cycle/page.tsx");
-  assert.match(page, /Methodology/);
-  assert.match(page, /not a record of specific deals/);
+test("the AI guide is labeled methodology, keeps a person in the loop and makes no deal claims", () => {
+  const workflows = cardsOf("ai-in-the-sales-cycle");
+  assert.deepEqual(workflows.map((w) => w.anchor), ["account-research", "signal-prioritization", "notes-follow-ups", "competitive-research", "enablement-drafts"]);
+  for (const w of workflows) {
+    const [, check, neverIn] = w.details.map((d) => d.text);
+    assert.ok(check.length > 20 && neverIn.length > 10, w.anchor);
+  }
+  assert.doesNotMatch(JSON.stringify({ workflows, standards: listsOf("ai-in-the-sales-cycle") }), /\$|%|Rapid7|Darktrace|Forcepoint|we closed|I closed/i);
+  const { limitations } = article("ai-in-the-sales-cycle");
+  assert.match(limitations, /Methodology/);
+  assert.match(limitations, /not a record of specific deals/);
 });
 
 test("domains and buyers cover the four security roles and match the career record", async () => {

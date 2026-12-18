@@ -7,6 +7,7 @@ import { technologies } from "./technology-registry.ts";
 import { gtmSystemsToolkit, siteHowBuilt } from "./toolkit-registry.ts";
 
 import { toolkitSections } from "./toolkit-sections.ts";
+import { loadRenderedArticles } from "../field-notes/article-files.ts";
 import { techCategories } from "../portfolio.ts";
 import { storyHighlights } from "../work/short-stories.ts";
 
@@ -128,6 +129,13 @@ test("workflow examples link to existing evidence with truthful practice labels"
     assert.ok(section.mobileLabel.length > 0 && section.mobileLabel.length <= 24);
     assert.ok(section.example.length > 30);
     const [route, anchor] = section.evidence.href.split("#");
+    const article = loadRenderedArticles().find((item) => `/field-notes/${item.slug}` === route);
+    if (article) {
+      // Template-rendered Field Notes article: the anchor must be one of its sections or cards.
+      const anchors = article.sections.flatMap((s) => [s.anchor, ...(s.kind === "cards" ? s.cards.map((c) => c.anchor) : [])]);
+      if (anchor) assert.ok(anchors.includes(anchor), section.evidence.href);
+      continue;
+    }
     const page = path.join(root, "app", route, "page.tsx");
     assert.ok(existsSync(page), section.evidence.href);
     if (anchor)

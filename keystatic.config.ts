@@ -227,6 +227,225 @@ export default config({
         ...governanceFields(),
       },
     }),
+    fieldNoteArticles: collection({
+      label: "Field Notes articles",
+      slugField: "title",
+      path: "content/field-notes/articles/*",
+      format: { data: "json" },
+      columns: ["title", "publicationStatus"],
+      schema: {
+        title: fields.slug({
+          name: {
+            label: "Title",
+            description: "Shown in the breadcrumb, browser tab and search results.",
+            validation: { isRequired: true },
+          },
+          slug: {
+            label: "Page address (/field-notes/…)",
+            description:
+              "Set once. Changing it later breaks links that were shared. It cannot match a hand-built page such as enterprise-deal.",
+            validation: {
+              pattern: {
+                regex: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+                message: "Use lowercase words joined by dashes",
+              },
+            },
+          },
+        }),
+        metaDescription: text("Search description (one or two sentences)", true),
+        eyebrow: text("Eyebrow, e.g. Field practice · Methodology · Short read"),
+        headline: text("Headline"),
+        standfirst: text("Opening paragraph", true),
+        headerNotes: fields.array(
+          fields.object({
+            label: text("Label, e.g. Use this when"),
+            text: text("Text", true),
+            linkLabel: fields.text({ label: "Link text (optional)" }),
+            href: fields.text({
+              label: "Link path (optional)",
+              description: "A page on this site, starting with /, e.g. /experience#enterprise-sales",
+            }),
+          }),
+          {
+            label: "Notes under the opening paragraph",
+            itemLabel: (props) => props.fields.label.value || "Note",
+          },
+        ),
+        jumpLinks: fields.array(
+          fields.object({
+            label: text("Link text"),
+            target: slug("Section anchor to jump to"),
+          }),
+          {
+            label: "Jump links in the header",
+            itemLabel: (props) => props.fields.label.value || "Jump link",
+          },
+        ),
+        sections: fields.blocks(
+          {
+            cards: {
+              label: "Cards",
+              itemLabel: (props) => props.fields.heading.value || "Cards",
+              schema: fields.object({
+                anchor: slug("Section anchor (used in #links)"),
+                divider: fields.select({
+                  label: "Divider line",
+                  options: [
+                    { label: "None", value: "none" },
+                    { label: "Above", value: "top" },
+                    { label: "Below", value: "bottom" },
+                  ],
+                  defaultValue: "none",
+                }),
+                kicker: fields.text({ label: "Small label above the heading (optional)" }),
+                heading: text("Heading"),
+                intro: fields.text({ label: "Introduction (optional)", multiline: true }),
+                columns: fields.select({
+                  label: "Columns on wide screens",
+                  options: [
+                    { label: "Two", value: "2" },
+                    { label: "Three", value: "3" },
+                  ],
+                  defaultValue: "2",
+                }),
+                style: fields.select({
+                  label: "Card style",
+                  options: [
+                    { label: "Full card", value: "card" },
+                    { label: "Compact (title and paragraph)", value: "compact" },
+                  ],
+                  defaultValue: "card",
+                }),
+                numberLabel: fields.text({
+                  label: "Number the cards (optional)",
+                  description: "Type Step or Workflow to show Step 1, Step 2 … above each title.",
+                }),
+                featureFirst: fields.checkbox({
+                  label: "Make the first card full width",
+                  defaultValue: false,
+                }),
+                cards: fields.array(
+                  fields.object({
+                    anchor: fields.text({ label: "Card anchor (optional, lowercase-with-dashes)" }),
+                    kicker: fields.text({ label: "Small label above the title (optional)" }),
+                    title: text("Title"),
+                    body: fields.text({ label: "Paragraph (optional)", multiline: true }),
+                    leadLabel: fields.text({ label: "Bold lead label (optional), e.g. Start" }),
+                    leadText: fields.text({ label: "Bold lead text (optional)", multiline: true }),
+                    bullets: fields.array(text("Bullet", true), {
+                      label: "Bullets",
+                      itemLabel: (props) => props.value,
+                    }),
+                    details: fields.array(
+                      fields.object({ term: text("Term"), text: text("Text", true) }),
+                      { label: "Term and description pairs", itemLabel: (props) => props.fields.term.value },
+                    ),
+                    footer: fields.array(
+                      fields.object({ label: text("Label"), text: text("Text", true) }),
+                      { label: "Footer lines (Label: text)", itemLabel: (props) => props.fields.label.value },
+                    ),
+                  }),
+                  {
+                    label: "Cards",
+                    itemLabel: (props) => props.fields.title.value || "Card",
+                    validation: { length: { min: 1 } },
+                  },
+                ),
+                noteLabel: fields.text({ label: "Note label after the cards (optional)" }),
+                noteText: fields.text({ label: "Note text after the cards (optional)", multiline: true }),
+              }),
+            },
+            list: {
+              label: "List of short points",
+              itemLabel: (props) => props.fields.heading.value || "List",
+              schema: fields.object({
+                anchor: slug("Section anchor (used in #links)"),
+                divider: fields.select({
+                  label: "Divider line",
+                  options: [
+                    { label: "Above", value: "top" },
+                    { label: "None", value: "none" },
+                    { label: "Below", value: "bottom" },
+                  ],
+                  defaultValue: "top",
+                }),
+                heading: text("Heading"),
+                intro: fields.text({ label: "Introduction (optional)", multiline: true }),
+                columns: fields.select({
+                  label: "Columns on wide screens",
+                  options: [
+                    { label: "Two", value: "2" },
+                    { label: "Three", value: "3" },
+                  ],
+                  defaultValue: "2",
+                }),
+                items: fields.array(
+                  fields.object({
+                    label: fields.text({ label: "Bold label (optional)" }),
+                    text: text("Text", true),
+                  }),
+                  {
+                    label: "Points",
+                    itemLabel: (props) => props.fields.text.value,
+                    validation: { length: { min: 1 } },
+                  },
+                ),
+              }),
+            },
+            cta: {
+              label: "Call to action",
+              itemLabel: (props) => props.fields.heading.value || "Call to action",
+              schema: fields.object({
+                anchor: slug("Section anchor (used in #links)"),
+                divider: fields.select({
+                  label: "Divider line",
+                  options: [
+                    { label: "Above", value: "top" },
+                    { label: "None", value: "none" },
+                    { label: "Below", value: "bottom" },
+                  ],
+                  defaultValue: "top",
+                }),
+                heading: text("Heading"),
+                body: fields.text({ label: "Paragraph (optional)", multiline: true }),
+                linkLabel: text("Button text"),
+                href: fields.text({
+                  label: "Button path",
+                  description: "A page on this site, starting with /, e.g. /contact",
+                  validation: { isRequired: true },
+                }),
+              }),
+            },
+          },
+          { label: "Sections", validation: { length: { min: 1 } } },
+        ),
+        evidenceStatus: fields.select({
+          label: "Evidence label",
+          options: [
+            { label: "Used in practice", value: "used-in-practice" },
+            { label: "Illustrative model", value: "illustrative" },
+            { label: "Exploring", value: "exploring" },
+          ],
+          defaultValue: "illustrative",
+        }),
+        limitations: text("Evidence boundary (what this is not)", true),
+        nextStepLabel: text("Next step link text"),
+        nextStepHref: fields.text({
+          label: "Next step path",
+          description: "A page on this site, starting with /",
+          validation: { isRequired: true },
+        }),
+        ...governanceFields(),
+        // New articles start as drafts: a draft file builds and validates but gets no page.
+        publicationStatus: fields.select({
+          label: "Editorial status (draft and retired get no page)",
+          options: ["draft", "review", "pilot", "published", "retired"].map(
+            (value) => ({ label: value, value }),
+          ),
+          defaultValue: "draft",
+        }),
+      },
+    }),
     caseStudies: collection({
       label: "Case study summaries",
       slugField: "summary",

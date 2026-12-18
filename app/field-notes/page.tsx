@@ -58,6 +58,8 @@ export default function FieldNotesPage() {
           Sometimes we need another perspective. Sometimes we agree to pause.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
+          {/* The notebook is a route handler serving standalone HTML, not a page; the [slug] article route makes the lint rule think otherwise. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a href="/field-notes/discovery-notebook" className={exerciseLink}>Open the notebook</a>
           <Link href="/field-notes/sales-coaching" className={exerciseLink}>Coach this call</Link>
         </div>
