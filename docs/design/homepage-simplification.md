@@ -24,7 +24,7 @@ Positioning stays **Revenue & GTM Leader · Hands-on Operator**. The philosophy 
 
 Home and About still differ. Repeat the name, enterprise cybersecurity context, positioning, and philosophy where needed for direct visitors. Home states the philosophy; About explains how it shows up in practice. Keep the expanded education, toolkit, writing excerpts, and personal interests on About. Home leads with the manufacturing win and adopted playbooks. Experience owns the full career timeline.
 
-Visuals support these roles: Home uses the dark editorial hero and approved portrait; About uses the quieter orbit-only introduction. They share a visual identity while giving the reader different information.
+Visuals support these roles: Home uses the dark editorial hero; About keeps a quieter page-themed introduction. Both reuse the same approved illustrated portrait and static celestial frame, placed beside the headline on phones and beside the introduction on wider screens. They share a visual identity while giving the reader different information.
 
 ## 2. Current Home sequence
 

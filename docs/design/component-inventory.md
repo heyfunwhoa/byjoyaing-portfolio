@@ -15,14 +15,14 @@ Templates are compositions of the components below. Do not add a template compon
 | --- | --- | --- | --- |
 | T1 Preview | Home | Hero, three responsive role-proof cards, three-tile `EditorialBento`, one side quest, contact close | Sequence is [homepage-simplification.md](homepage-simplification.md) |
 | T2 Collection index | Work, Field Notes, Side Quests | Hero with its matching treatment (Work text-first, Field Notes layers, Side Quests branching path), in-page collection links, one lead section, shorter following sections | Work's lead is Enterprise Sales |
-| T3 Profile | About | Decorative orbit, origin, in-page section links, philosophy, capability orbit, career/education, toolkit, evidence links, compact interests, contact | Toolkit precedes the travel-led note; interest details use native disclosure with small Lucide symbols |
+| T3 Profile | About | Approved hero portrait and static celestial frame, origin, in-page section links, philosophy, capability orbit, career/education, toolkit, evidence links, compact interests, contact | Toolkit precedes the travel-led note; interest details use native disclosure with small Lucide symbols |
 | T4 Utility | Contact | Headline, links, `InquiryForm` | Work-example requests add a focus select. The general message does not. |
 | T5 Article | Field Notes guides | Evidence label, title, body, related links | Optional contents only when the guide is long |
 | T6 Case study | `/work/[slug]` | `work-story-template` or `build-story-template` by kind | Do not invent a third template |
 | T7 Timeline | `/experience` | Role rows from `roles` | Not a primary nav template |
 | T8 Directory | `/projects` | Filters plus `projects-directory` | Supporting. Side Quests is the introduction |
 
-Artwork by template: Home retains its existing portrait and is outside this change. Work is text-first. Projects uses connected nodes; Field Notes uses stacked shapes; Side Quests uses a branching path. Experience uses a milestone path and Builder Academy uses an open book. About retains its transparent orbit. Connection cards retain portraits for recognition. Detail pages keep their existing explanatory visuals rather than new decorative header art.
+Artwork by template: Home and About share the existing approved hero portrait at every viewport. Work is text-first. Projects uses connected nodes; Field Notes uses stacked shapes; Side Quests uses a branching path. Experience uses a milestone path and Builder Academy uses an open book. Connection cards retain portraits for recognition. Detail pages keep their existing explanatory visuals rather than new decorative header art.
 
 About interest symbols: `app/about/page.tsx` reuses the installed `lucide-react` package for Plane (travel), Headphones (electronic music), Wrench (making and fixing), and Palette (creative exploration). The 20px static outlines use the existing muted token beside visible text inside the native disclosure. One wrapping column at every width, no icon focus stops, and `aria-hidden` / `focusable="false"` keep the symbols decorative. Unknown future interest IDs retain their text without an icon. No new dependency, CMS field, interaction, or motion. Lucide's [ISC license and retained MIT notices](https://lucide.dev/license) stay with the existing package. Scoped implementation; verification and release status are recorded in the adopting PR.
 
@@ -39,8 +39,8 @@ This inventory does not prescribe a rebuild. Names in the "Possible later role" 
 | `editorial-section.tsx` | Section framing | Editorial section header | Partial. Prefer this over a new header component. |
 | `editorial-bento.tsx` | Three links: Work, Field Notes, Side Quests | Editorial bento | Implemented. Work stays the large tile. Do not wrap every section in a bento. |
 | `geometric-motif.tsx` | Decorative orbits and three nodes, `aria-hidden` | Geometric decoration | Public use is the Work tile. The About capability card uses it only when the Recraft plate is off. The design lab may preview it. Static. Do not spin it. |
-| `orbit-artwork.tsx` | Decorative PNG from `public/brand/orbits`. Empty alt. | Orbit drawing | About uses the transparent file on ivory without a portrait. Transparent artwork also supports charcoal; the charcoal plate stays on charcoal inside `CapabilityOrbit`. Not a control. |
-| `orbit-portrait.tsx` | Transparent orbit around the shared portrait | Portrait framing | Retained in the Design Lab. About uses the orbit artwork without a portrait. The homepage keeps `CelestialFrame`. |
+| `orbit-artwork.tsx` | Decorative PNG from `public/brand/orbits`. Empty alt. | Orbit drawing | Transparent artwork remains in Design Lab previews and supports ivory and charcoal; the charcoal plate stays on charcoal inside `CapabilityOrbit` on About. Not a control. |
+| `orbit-portrait.tsx` | Transparent orbit around the shared portrait | Portrait framing | Retained in the Design Lab. The Home and About heroes share `CelestialFrame` and the approved hero portrait instead. |
 | `marginalia.tsx` | One short aside | Annotation | One per section at most. |
 | `crop-frame.tsx` | Crop marks around either portrait | Avatar frame | Marks may ease outward. The shared portrait is `/brand/avatar/illustrated-portrait.png`; Home uses `/brand/avatar/home-portrait.webp`. |
 | `kicker.tsx` | Small label | Eyebrow | Exists. Editorial pages often use `.editorial-eyebrow` instead. |
@@ -70,7 +70,7 @@ This inventory does not prescribe a rebuild. Names in the "Possible later role" 
 | Component | What it does now | Action |
 | --- | --- | --- |
 | `brand-avatar.tsx` | Shared portrait is the default; Home passes `/brand/avatar/home-portrait.webp` explicitly. | Keep. Do not point at `/avatar-leader.webp` until that file is approved and committed. Collection index orbit studies are handled by `orbit-study-illustration.tsx`. |
-| `celestial-frame.tsx` | Static orbit and nodes around the homepage portrait | Public use is the homepage hero. The design lab may preview it. `aria-hidden` geometry. No spin, no face motion. |
+| `celestial-frame.tsx` | Static orbit and nodes around the approved hero portrait | Public use is Home and About; About uses the active page theme and both use compact framing on phones. The design lab may preview it. `aria-hidden` geometry. No spin, no face motion. |
 | `project-constellation.tsx` | Three linked projects plus a sentence for each edge | Public use is `/experience`. The design lab previews the same component. Not a live integration diagram. |
 | `capability-orbit.tsx` | Enterprise selling at the center opens a short About panel; Strategist, Leader, and Builder are ARIA tabs with arrow, Home, and End keys. The selling panel offers a same-tab deeper dive to `/work#enterprise-sales`. Pillar panels show evidence tagged employer or independent, plus links. | Public use is `/about`. The charcoal orbit PNG sits behind the same controls. CSS color and reveal transitions only, collapsed by reduced motion. No Motion package. Only Builder may link to Side Quests. |
 | `crop-frame.tsx` | Corner crop frame | Keep |

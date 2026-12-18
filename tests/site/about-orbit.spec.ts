@@ -78,15 +78,19 @@ for (const width of [375, 640, 768, 1280]) {
       await page.emulateMedia({ reducedMotion, colorScheme: "light" });
       await page.goto("/about");
       const hero = page.locator("main > section").first();
-      const image = hero.locator("img:visible");
-      await expect(image).toHaveCount(width < 768 ? 0 : 1);
-      if (width >= 768) {
-        await expect(image).toHaveAttribute("alt", "");
-        await expect(image).toHaveAttribute("src", /orbit-filled-nodes/);
-        await expect.poll(() => image.evaluate((element: HTMLImageElement) =>
-          element.complete && element.naturalWidth > 0,
-        )).toBe(true);
-        expect(await image.evaluate((element) => element.closest('[aria-hidden="true"]') !== null)).toBe(true);
+      const image = hero.getByRole("img", { name: "Illustrated portrait of Kristen Aing" });
+      await expect(image).toHaveCount(1);
+      await expect(image).toHaveAttribute("alt", "Illustrated portrait of Kristen Aing");
+      await expect(image).toHaveAttribute("src", /home-portrait\.webp/);
+      await expect.poll(() => image.evaluate((element: HTMLImageElement) =>
+        element.complete && element.naturalWidth > 0,
+      )).toBe(true);
+      expect(await image.evaluate((element) => element.closest('[aria-hidden="true"]') === null)).toBe(true);
+      if (width < 768) {
+        const heading = await hero.getByRole("heading", { level: 1 }).boundingBox();
+        const picture = await image.boundingBox();
+        expect(picture!.x).toBeGreaterThanOrEqual(heading!.x + heading!.width);
+        expect(picture!.y).toBeLessThan(heading!.y + heading!.height);
       }
 
       const section = page.getByRole("region", { name: "A life in progress.", exact: true });
@@ -117,7 +121,7 @@ for (const width of [375, 640, 768, 1280]) {
       await expect(details.first()).toHaveAttribute("open", "");
       await expect(cabinet.getByText("New practical skills and how everyday systems work.")).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      for (const element of [hero, ...(width >= 768 ? [image] : []), firstSummary, section]) {
+      for (const element of [hero, image, firstSummary, section]) {
         const bounds = (await element.boundingBox())!;
         expect(bounds.x).toBeGreaterThanOrEqual(0);
         expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
@@ -256,24 +260,91 @@ test("Workshop page previews automotive and returns to About", async ({ page }, 
   await expect(page.getByRole("link", { name: "← Back to About", exact: true })).toHaveAttribute("href", "/about#beyond-work");
 });
 
-test("About orbit switches artwork with the explicit theme", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/about");
-  const hero = page.locator("main > section").first();
-  const displayArtwork = (page.viewportSize()?.width ?? 0) >= 768;
-  await expect(hero.locator("img:visible")).toHaveCount(displayArtwork ? 1 : 0);
-  if (displayArtwork) await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-filled-nodes/);
-  const theme = page.getByRole("group", { name: "Color theme" });
-  await theme.getByRole("button", { name: "Dark" }).click();
-  await expect(page.locator("html")).toHaveClass(/\bdark\b/);
-  await expect(hero.locator("img:visible")).toHaveCount(displayArtwork ? 1 : 0);
-  if (displayArtwork) {
-    await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-outlined-nodes-on-charcoal/);
-    await hero.locator("img:visible").scrollIntoViewIfNeeded();
-    await expect.poll(() => hero.locator("img:visible").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0), { timeout: 20_000 }).toBe(true);
-  }
-  await theme.getByRole("button", { name: "Light" }).click();
-  await expect(page.locator("html")).not.toHaveClass(/\bdark\b/);
-  await expect(hero.locator("img:visible")).toHaveCount(displayArtwork ? 1 : 0);
-  if (displayArtwork) await expect(hero.locator("img:visible")).toHaveAttribute("src", /orbit-filled-nodes/);
-});
+for (const route of ["/", "/about"] as const) {
+  test(`${route} retains one approved portrait across explicit themes`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto(route);
+    const hero = page.locator("main > section").first();
+    const portrait = hero.getByRole("img", { name: "Illustrated portrait of Kristen Aing" });
+    await expect(portrait).toHaveCount(1);
+    await expect(portrait).toHaveAttribute("src", /home-portrait\.webp/);
+    await expect.poll(() => portrait.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+    const theme = page.getByRole("group", { name: "Color theme" });
+    await theme.getByRole("button", { name: "Dark" }).click();
+    await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+    await expect(portrait).toBeVisible();
+    await expect(portrait).toHaveAttribute("src", /home-portrait\.webp/);
+    await expect.poll(() => portrait.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+    await theme.getByRole("button", { name: "Light" }).click();
+    await expect(page.locator("html")).not.toHaveClass(/\bdark\b/);
+    await expect(portrait).toHaveCount(1);
+    await expect(portrait).toHaveAttribute("src", /home-portrait\.webp/);
+  });
+}
+
+// Touch input via Chromium, not just programmatic scrollTo or desktop wheel input.
+// iOS Safari on real hardware still needs its own acceptance check.
+for (const route of ["/", "/about"] as const) {
+  test(`Phone ${route} can swipe through the document and resume after menus`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "site-mobile", "Run native touch input once.");
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto(route);
+    const header = page.locator("header[data-site-chrome]");
+    const image = page.locator("main > section").first().getByRole("img", { name: "Illustrated portrait of Kristen Aing" });
+    await expect(image).toHaveCount(1);
+    await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
+    const headerHeight = (await header.boundingBox())!.height;
+    expect(await page.locator("main .section-enter").first().evaluate((section) => getComputedStyle(section).animationName)).toBe("none");
+    const session = await page.context().newCDPSession(page);
+    const position = () => page.evaluate(() => window.scrollY);
+    const swipe = async (up: boolean) => {
+      const start = up ? 680 : 300;
+      const end = up ? 300 : 680;
+      await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 195, y: start }] });
+      for (let i = 1; i <= 12; i++) {
+        await session.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 195, y: start + (end - start) * i / 12 }] });
+        await page.waitForTimeout(25);
+      }
+      await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    };
+    await swipe(true);
+    await expect.poll(position).toBeGreaterThan(100);
+    expect((await header.boundingBox())!.height).toBeCloseTo(headerHeight, 0);
+    // A tap during momentum scrolling stops the fling instead of activating the button.
+    await expect.poll(async () => {
+      const before = await position();
+      await page.waitForTimeout(200);
+      return Math.abs(await position() - before);
+    }).toBeLessThan(2);
+    const menu = header.getByRole("button", { name: "Open navigation menu" });
+    await menu.tap();
+    await expect(header.getByRole("button", { name: "Close navigation menu" })).toBeVisible();
+    await header.getByRole("button", { name: "Close navigation menu" }).tap();
+    await expect.poll(() => page.evaluate(() => document.body.style.overflow)).not.toBe("hidden");
+    if (route === "/about") {
+      const sectionNav = page.getByRole("navigation", { name: "On this page", exact: true });
+      await sectionNav.locator("summary").tap();
+      await sectionNav.getByRole("link", { name: "How I work", exact: true }).tap();
+      await expect(sectionNav.locator("details")).not.toHaveAttribute("open", "");
+      await expect(page.locator("#how-i-work")).toBeInViewport();
+    }
+    const before = await position();
+    await swipe(true);
+    await expect.poll(position).toBeGreaterThan(before + 50);
+    // Reach the end with native swipe gestures rather than scrolling via script.
+    for (let i = 0; i < 22; i++) {
+      const remaining = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight - scrollY);
+      if (remaining < 5) break;
+      const prior = await position();
+      await swipe(true);
+      await expect.poll(position).toBeGreaterThan(prior);
+    }
+    await expect(page.locator("footer[data-site-chrome]")).toBeInViewport();
+    const bottom = await position();
+    await swipe(false);
+    await expect.poll(position).toBeLessThan(bottom - 50);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}

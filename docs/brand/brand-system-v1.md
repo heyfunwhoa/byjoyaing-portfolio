@@ -131,7 +131,7 @@ These are conceptual directions, not required literal assets:
 
 The avatar remains an optional personal-brand asset, not the primary visual system.
 
-Use the avatar where a human presence helps, including approved homepage and connection-card placements. About currently uses orbit artwork without a portrait. Follow the current [placement inventory](../design/component-inventory.md) and existing likeness and accessibility rules in [avatar-system.md](avatar-system.md). Do not require avatar variants across every product.
+Use the avatar where a human presence helps, including approved Home, About and connection-card placements. Home and About reuse the same owner-approved hero illustration with static orbital framing. Follow the current [placement inventory](../design/component-inventory.md) and existing likeness and accessibility rules in [avatar-system.md](avatar-system.md). Do not require avatar variants across every product.
 
 ## 7. Signature and lockups
 
