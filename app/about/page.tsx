@@ -35,29 +35,33 @@ export const metadata: Metadata = completePageMetadata(
 
 export default function AboutPage() {
   return (
-    <PageMain>
-      <section className="grid items-center gap-6 border-b border-border py-8 sm:py-12 md:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-10 lg:py-16">
-        <div className="hidden w-full md:block">
+    <PageMain className="about-page">
+      <section className="grid grid-cols-[minmax(0,1fr)_6rem] items-center gap-x-3 border-b border-border py-8 sm:py-12 md:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] md:gap-x-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-x-10 lg:py-16">
+        <div className="col-start-2 row-start-1 w-full md:col-start-1">
           <OrbitArtwork
             treatment="transparent"
             surface="ivory"
-            sizes="(min-width: 1024px) 22rem, 10rem"
+            sizes="(min-width: 1024px) 22rem, (min-width: 768px) 10rem, 6rem"
           />
         </div>
-        <div className="min-w-0">
-          <p className="editorial-eyebrow text-accent">{aboutPage.eyebrow}</p>
-          <h1 className="editorial-title mt-3 max-w-2xl">
-            {aboutPage.headline}
-          </h1>
-          {aboutPage.lead.map((paragraph) => (
-            <p
-              key={paragraph}
-              className="mt-4 max-w-2xl text-base leading-7 text-muted text-pretty"
-            >
-              {paragraph}
-            </p>
-          ))}
-          <p className="mt-4 text-sm font-medium text-muted">US-based</p>
+        <div className="contents md:block md:min-w-0">
+          <div className="col-start-1 row-start-1 min-w-0">
+            <p className="editorial-eyebrow text-accent">{aboutPage.eyebrow}</p>
+            <h1 className="editorial-title mt-3 max-w-2xl">
+              {aboutPage.headline}
+            </h1>
+          </div>
+          <div className="col-span-2 min-w-0">
+            {aboutPage.lead.map((paragraph) => (
+              <p
+                key={paragraph}
+                className="mt-4 max-w-2xl text-base leading-7 text-muted text-pretty"
+              >
+                {paragraph}
+              </p>
+            ))}
+            <p className="mt-4 text-sm font-medium text-muted">US-based</p>
+          </div>
         </div>
       </section>
 

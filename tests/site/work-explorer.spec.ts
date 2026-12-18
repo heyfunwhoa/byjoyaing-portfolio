@@ -168,7 +168,8 @@ for (const colorScheme of ["light", "dark"] as const) {
       await page.evaluate(() => document.fonts.ready);
       const aboutHero = page.locator("main > section").first();
       const aboutArtwork = aboutHero.locator('img[alt=""]').filter({ visible: true });
-      await expect(aboutArtwork).toHaveCount(width < 768 ? 0 : 1);
+      await expect(aboutArtwork).toHaveCount(1);
+      await expect.poll(() => aboutArtwork.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
       const bounds = await aboutHero.boundingBox();
       expect(bounds!.y + bounds!.height).toBeLessThan(900);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
