@@ -172,6 +172,27 @@ The November palette evolution retains warm ivory and restrained celestial geome
 | Celestial accent | `#B4A4B9` | Decorative lavender; not small text on light backgrounds |
 | Dark-surface accent | `#D6B99D` | Light bronze for text/interactive accents on midnight |
 
+#### Dark mode shade ladder
+
+Dark mode shows depth with shades, not borders or shadows: anything that sits higher is a little lighter, all in the same midnight navy (OKLCH hue about 265°). Owner decision, December 18, 2026. kristenaing.com and every atlas use these values.
+
+| Step | Hex | Use |
+| --- | --- | --- |
+| Sunken | `#151922` | Table headers, wells, inset areas |
+| Page | `#1B202B` | Page background |
+| Card | `#292F3C` | Content blocks (was `#252B38`) |
+| Raised | `#343A49` | Menus, popovers, dialogs, the selected tab, chips (the existing quiet surface) |
+| Border | `#424855` | Decorative rules and outlines (was `#505664`); the shades do the separating |
+| Input boundary | `#81899A` | Form fields and other functional control edges; keep at least 3:1 on the card |
+| Text / muted text | `#F3EFE6` / `#B9BFCA` | Unchanged |
+
+Rules:
+
+- Use only kit colors for fills, text and borders. Do not use Tailwind's built-in palette colors (stone, sky, violet, amber and the rest) for brand surfaces or status; each site's check fails the build when a new one appears.
+- Status colors stay status only: verified green, signal yellow ("needs review", a fill with ink text) and danger red. Do not use signal yellow or an accent as a category or type color; neutral type tags use the raised fill with muted text.
+- Red error text on the raised shade measures 4.19:1, so errors inside menus or dialogs use bold or 18px+ text, or sit on the card.
+- Images keep their own colors and are never inverted or recolored. An image with a light background of its own may be softened slightly in dark mode (the portraits use 88% brightness); a dedicated dark version is preferred when one exists.
+
 Do not recolor third-party logos, employer artwork, or semantic status indicators to match the personal palette. Color is never the only state cue. Validate actual foreground/background, focus and control boundaries against WCAG 2.2 AA; use light bronze on dark surfaces. Existing hardcoded artwork and component colors require a separate inventory and browser review before declaring a complete rollout.
 
 ### Section usage
@@ -218,7 +239,7 @@ Home retains its approved portrait at `/brand/avatar/home-portrait.webp`. About 
 
 The atlases are kristenaing.com's project sites: **stack atlas** (`heyfunwhoa/security-market-map`), **Secret Scanning Atlas** (`heyfunwhoa/secret-scanning-atlas`, formerly `detector-coverage-atlas`) and **partner atlas** (`heyfunwhoa/channel-territory-mapping`). Each repo keeps a short brand page for its own details. This section holds the rules they share.
 
-- **Shared base:** kristenaing.com's page, text, card, border and dark-mode colors, Geist and Geist Mono, and the System / Light / Dark appearance control.
+- **Shared base:** kristenaing.com's page, text, card, border and dark-mode colors (including the dark mode shade ladder above), Geist and Geist Mono, and the System / Light / Dark appearance control: the same pill track with a raised selected choice on every site.
 - **One accent per atlas:** stack atlas is harbor blue, Secret Scanning Atlas is indigo, partner atlas is plum. An atlas never borrows another's accent.
 - **Mark:** an open rounded tile on the 24px grid with a 1.8 stroke and round caps, a project symbol inside, and a dot (r 1.75) at the open corner. The dot is **bronze** on stack atlas and partner atlas. It appears only in marks and beside the "by Kristen Aing" credit.
 - **Exception, secret scanning atlas:** its dot is midnight ink (the text color), with no bronze anywhere, because bronze sits close to Truffle's Sienna (#7C503A) and this site stays visually independent of Truffle. Owner decision, December 4, 2026 (heyfunwhoa/secret-scanning-atlas#505, closed).
