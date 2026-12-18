@@ -67,6 +67,7 @@ export default function SalesCoachingPage() {
         <details className="mt-3 max-w-2xl">
           <summary className="min-h-11 cursor-pointer content-center rounded-sm py-2 font-semibold text-accent focus-visible:outline-2 focus-visible:outline-offset-4">Compare your decision with the coaching notes</summary>
           <p className="mt-2 leading-7"><strong>Stay in Discovery. Keep the forecast in Pipeline.</strong> The buyer agreed to another conversation. Ask the audit lead what the last request cost and what improvement would justify a purchase. Use that measure in the evaluation and revisit it with customer success if the deal closes.</p>
+          <Link className={guideLink + " mt-2"} href="/field-notes/discovery-to-evaluation">When does a discovery call earn an evaluation?</Link>
         </details>
         <section className="mt-5 max-w-2xl border-s-2 border-accent ps-4" aria-labelledby="coaching-note">
           <h3 id="coaching-note" className="font-semibold">Sample coaching note</h3>
