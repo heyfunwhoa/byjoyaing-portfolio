@@ -1,7 +1,7 @@
 # Homepage simplification
 
 **Status:** Implementation reference, with the hiring-evidence refinement proposed in draft PR #359 / KRU-364. Home and About copy, wayfinding, and page-flow review guidance were merged in [PR #219](https://github.com/heyfunwhoa/byjoyaing-portfolio/pull/219).  
-**Updated:** 2026-12-11
+**Updated:** 2026-12-17 (Phase 1 proposal, pending review)
 **Source:** `app/page.tsx`, `content/home/page.json`, and `components/editorial-bento.tsx`.  
 **Brand:** [canonical brand guidelines](../brand/brand-guidelines.md).
 
@@ -31,7 +31,7 @@ Visuals support these roles: Home uses the dark editorial hero and approved port
 Revised December 2026 for hiring clarity. A reader should know within 30 seconds that Kristen is an experienced enterprise cybersecurity seller who owns complex opportunities herself, coaches sellers and helps build repeatable sales practices without listing role availability.
 
 1. **Hero:** eyebrow "Enterprise Cybersecurity Sales & GTM Leadership", canonical headline, philosophy line, a body naming title, tenure and what she does, portrait and caption. Explore Experience is the primary action; About me is secondary.
-2. **From the field.** Two cards introduce the anonymized manufacturing win and the playbooks field teams used. They open the enterprise and GTM stories on Experience. Nearby links lead to coaching and the first-hire Field Note.
+2. **Professional evidence.** Three compact outcome links introduce the anonymized manufacturing win and expansion, SDR promotion after coaching, and playbooks adopted by field teams. Each opens its existing story on Experience. This is a slimmer alternative to the former From the field section removed in PR #500; no case-study content is duplicated.
 3. **Beyond the case studies.** The destination bento links to Work, Field Notes and Side Quests.
 4. **Independent research & resources.** Stack Atlas and Secret Scanning Atlas are equally visible after professional evidence. During the staged release both show a "Coming soon" tag instead of a link.
 5. **A note.** A general professional invitation, one personal detail and links to Contact and About.
@@ -51,9 +51,9 @@ Every professional statement on Home comes from the published career record, Wor
 | Secret Scanning Atlas sample | `/work/detector-coverage-atlas`: the existing case-study route, labeled as an independent project |
 | Get in touch | `/contact`: the conversation and contact options |
 
-On About, the on-page links follow the section order and include **Work & writing**. **The atlases** (`/about#atlases`) is where the atlas sites' "by Kristen Aing" credits land: what each atlas is, then Professional experience and Side Quests. During the staged release the atlases show "Coming soon" with no links. The capability and career sections offer professional evidence paths. The writing section links to two illustrative guides and the Field Notes index. About opens with Kristen’s advertising background and the team responsibility she wants next. Experience groups buyers and security domains under each employer in one timeline. The compact personal section comes near the end, followed by Start a conversation.
+On About, the on-page links follow the section order and include **Work & writing**. **The atlases** (`/about#atlases`) is where the atlas sites' "by Kristen Aing" credits land: what each atlas is, then Professional experience and Side Quests. During the staged release the atlases show "Coming soon" with no links. The capability and career sections offer professional evidence paths. The writing section links to two illustrative guides and the Field Notes index. About opens with Kristen’s enterprise cybersecurity, coaching and GTM background, then explains how advertising shaped her approach and the broader sales and team ownership she wants next. Experience groups buyers and security domains under each employer in one timeline. The compact personal section comes near the end, followed by Start a conversation.
 
-The three Home tiles use a destination label and one descriptive link. Experience opens with the three stories, then illustrative exercises and the operating approach, then the timeline (the only per-employer list), then professional case studies, and closes with one group of onward links. Projects puts directory filters and results before the GTM Revenue OS feature. Builder Academy opens on the catalog and shows the full lesson when a learner starts, resumes or follows a lesson link.
+The three Home tiles use a destination label and one descriptive link. Experience opens with commercial context and three outcome-led stories, followed by the existing player-coach section (illustrative exercises and explicitly proposed operating responsibilities), then the timeline (the only per-employer list). Projects puts directory filters and results before the GTM Revenue OS feature. Builder Academy opens on the catalog and shows the full lesson when a learner starts, resumes or follows a lesson link.
 
 Visitors can enter on any page. Preserve clear onward and return paths without requiring everyone to follow the same tour.
 
@@ -75,7 +75,7 @@ The canonical brand guide owns positioning and evidence rules. This note explain
 
 Home keeps the same DOM order on phone, tablet and desktop. Hero actions stack below 420px and sit together when space permits. The portrait and text remain within their existing responsive containers.
 
-The deal and playbook cards stack on phones and sit side by side from 768px. The bento keeps Experience before Field Notes and Side Quests. About's on-page links wrap naturally; all destinations remain native links with existing target sizes, focus treatment and scroll offsets.
+The three evidence links stack on phones and sit side by side from 768px. Experience keeps its decorative orbit artwork on tablet and desktop, omitting it below 768px to bring professional evidence closer to the opening. The bento keeps Experience before Field Notes and Side Quests. About's on-page links wrap naturally; all destinations remain native links with existing target sizes, focus treatment and scroll offsets.
 
 Reuse `PageMain`, `BrandAvatar`, `CelestialFrame`, `EditorialBento`, `Marginalia`, existing role/project data and site tokens. The page-flow refinement adds no dependency, global navigation item, motion or new interaction system.
 

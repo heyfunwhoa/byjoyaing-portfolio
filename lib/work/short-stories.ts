@@ -7,6 +7,28 @@ import type { WorkNarrativeId } from "./narratives.ts";
  * The long case studies were retired from the page (Dec 14, 2026); Field Notes
  * holds the method, so each story ends with links there.
  */
+/** One outcome/anchor per existing story, shared by Home and Experience. */
+export const storyHighlights = {
+  "enterprise-selling": {
+    id: "enterprise-sales",
+    title: "Enterprise Sales",
+    outcome: "Manufacturing customer won and expanded",
+    description: "At Truffle Security, I won a manufacturing customer after a three-to-six-month sale involving application security, product security, R&D and engineering. The customer later expanded.",
+  },
+  "team-enablement": {
+    id: "people-leadership",
+    title: "People & Leadership",
+    outcome: "An SDR I coached was promoted to AE",
+    description: "At Truffle Security and Forcepoint, I coached SDRs through research, campaigns, call reviews and deal management while carrying my own quota.",
+  },
+  "competitive-evidence": {
+    id: "gtm-strategy",
+    title: "GTM Strategy",
+    outcome: "Sales playbooks adopted by teams",
+    description: "Rapid7’s portfolio team used my threat intelligence playbooks. At Truffle Security, the sales team adopted my discovery and evaluation resources.",
+  },
+} as const satisfies Record<WorkNarrativeId, { id: string; title: string; outcome: string; description: string }>;
+
 export type ShortStory = {
   bullets: readonly string[];
   example: { label: string; text: string };

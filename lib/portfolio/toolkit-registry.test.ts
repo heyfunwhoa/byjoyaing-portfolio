@@ -8,6 +8,7 @@ import { gtmSystemsToolkit, siteHowBuilt } from "./toolkit-registry.ts";
 
 import { toolkitSections } from "./toolkit-sections.ts";
 import { techCategories } from "../portfolio.ts";
+import { storyHighlights } from "../work/short-stories.ts";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const forbidden = [
@@ -133,7 +134,7 @@ test("workflow examples link to existing evidence with truthful practice labels"
       assert.ok(
         readFileSync(page, "utf8").includes(`id="${anchor}"`) ||
           (route === "/experience" && readFileSync(page, "utf8").includes("<SelectedWork") &&
-            readFileSync(path.join(root, "components/work-explorer.tsx"), "utf8").includes(`id: "${anchor}"`)),
+            Object.values(storyHighlights).some((story) => story.id === anchor)),
         section.evidence.href,
       );
   }

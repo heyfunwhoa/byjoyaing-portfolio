@@ -3,7 +3,7 @@ import { riseIndex } from "@/lib/motion";
 import { projects } from "@/lib/portfolio";
 import { portfolioEntries } from "@/lib/portfolio-registry";
 import { publicStories } from "@/lib/public-stories";
-import { shortStories } from "@/lib/work/short-stories";
+import { shortStories, storyHighlights } from "@/lib/work/short-stories";
 import Link from "next/link";
 
 /**
@@ -11,12 +11,6 @@ import Link from "next/link";
  * /experience, Dec 2026). Anchors #enterprise-sales, #people-leadership and
  * #gtm-strategy open the matching story.
  */
-const anchors = {
-  "enterprise-selling": "enterprise-sales",
-  "team-enablement": "people-leadership",
-  "competitive-evidence": "gtm-strategy",
-} as const;
-
 export function SelectedWork() {
   return (
       <section
@@ -50,7 +44,7 @@ export function SelectedWork() {
                 <p className="mt-5 text-sm font-semibold">Go deeper in Field Notes</p>
                 <ul className="mt-1 flex flex-wrap gap-x-6">
                   <li>
-                    <Link href={`/field-notes/work-stories#${anchors[story.id]}`} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">
+                    <Link href={`/field-notes/work-stories#${storyHighlights[story.id].id}`} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-4">
                       Read the full story →
                     </Link>
                   </li>

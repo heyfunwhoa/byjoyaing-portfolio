@@ -11,10 +11,10 @@ export function LeadershipLevels() {
     >
       <p className="editorial-eyebrow text-accent">Player-coach</p>
       <h2 id="player-coach-title" className="mt-2 font-display text-2xl sm:text-3xl">
-        How I lead today, and how I&apos;d scale it
+        How I would operate a sales team
       </h2>
       <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-        I coached sellers while carrying my own quota (see the roles below). The same habits are how I&apos;d build and develop a team.
+        My experience includes carrying my own quota, coaching sellers, contributing to hiring and building field practices. This is how I would apply those lessons to broader team ownership, not a claim of having owned the entire sales organization.
       </p>
       <ol className="mt-6 grid gap-4 lg:grid-cols-2">
         {leadershipLevels.map((level, index) => (

@@ -4,6 +4,7 @@ import test from "node:test";
 import { kindBySlug } from "../portfolio-kind.ts";
 import { roles } from "../portfolio.ts";
 import { evidencePanels, leadershipLevels, unpublishedAreas } from "./evidence.ts";
+import { storyHighlights } from "./short-stories.ts";
 import { workNarrativeIds } from "./narratives.ts";
 
 const companies = new Set(roles.map((role) => role.company));
@@ -63,6 +64,8 @@ test("leadership levels distinguish past contributions, exercises and future res
   const next = leadershipLevels.find((level) => level.id === "next");
   assert.match(next?.label ?? "", /Operating approach/);
   assert.ok(next?.items.every((item) => !item.href));
+  assert.match(next?.label ?? "", /Proposed/);
+  assert.deepEqual(next?.items.map((item) => item.text.split(":")[0]), ["Commercial strategy", "Revenue execution", "People", "Operating discipline", "Cross-functional alignment"]);
 });
 
 test("the sales-motion note adapts to three company stages and stays illustrative", () => {
@@ -111,6 +114,18 @@ test("domains and buyers cover the four security roles and match the career reco
     assert.ok(role, row.company);
     assert.equal(row.years, role.years);
   }
+  assert.equal(domainsAndBuyers[0].years, "2024-");
   assert.ok(industriesSold.length >= 1);
   assert.match(read("components/experience-timeline.tsx"), /market\.buyers/);
+});
+
+
+test("Home and Experience share one outcome and stable anchor per professional story", () => {
+  assert.deepEqual(Object.keys(storyHighlights), [...workNarrativeIds]);
+  assert.deepEqual(Object.values(storyHighlights).map((story) => story.id), ["enterprise-sales", "people-leadership", "gtm-strategy"]);
+  assert.match(storyHighlights["enterprise-selling"].outcome, /won and expanded/);
+  assert.match(storyHighlights["team-enablement"].outcome, /SDR I coached was promoted to AE/);
+  assert.match(storyHighlights["competitive-evidence"].outcome, /adopted by teams/);
+  for (const source of ["app/page.tsx", "components/work-explorer.tsx", "components/editorial/selected-work.tsx"]) assert.match(read(source), /storyHighlights/);
+  assert.doesNotMatch(JSON.stringify(storyHighlights), /\$|%|managed a team|direct reports/i);
 });
