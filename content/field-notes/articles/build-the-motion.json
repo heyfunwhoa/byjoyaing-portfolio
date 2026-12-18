@@ -1,0 +1,271 @@
+{
+  "title": "How I'd Build a Motion at Your Stage",
+  "metaDescription": "A sell-first plan for building a sales motion and the team behind it, adapted to founder-led sales, early repeatability or scaling established demand.",
+  "eyebrow": "Field practice · Illustrative model · Short read",
+  "headline": "Sell first. Build the team from what closes.",
+  "standfirst": "I keep carrying a number while I build the playbook from real deals. As demand grows, I look at what’s holding the team back to decide who to hire and what they’ll need on day one.",
+  "headerNotes": [],
+  "jumpLinks": [
+    {
+      "label": "Start from your stage",
+      "target": "your-stage"
+    },
+    {
+      "label": "See the worked 90-day plan",
+      "target": "first-90-days"
+    }
+  ],
+  "sections": [
+    {
+      "discriminant": "cards",
+      "value": {
+        "anchor": "your-stage",
+        "divider": "bottom",
+        "heading": "Where you are decides where I start.",
+        "intro": "The same three phases apply, but I join at the one your company is already in. In every case I carry a number, so the playbook comes from deals I am working.",
+        "columns": "3",
+        "style": "card",
+        "featureFirst": false,
+        "cards": [
+          {
+            "title": "Founder-led sales",
+            "bullets": [],
+            "details": [
+              {
+                "term": "You have",
+                "text": "A founder still closing most deals, a few customers and little written down."
+              },
+              {
+                "term": "Where I start",
+                "text": "Take over the full cycle on accounts the founder hands off, and write down why the early customers bought."
+              },
+              {
+                "term": "What I carry",
+                "text": "The first quota, with the founder still on strategic deals."
+              },
+              {
+                "term": "What I build first",
+                "text": "A discovery and evaluation guide drawn from the founder's wins and losses."
+              }
+            ],
+            "footer": [
+              {
+                "label": "Joins at",
+                "text": "Prove the deal"
+              }
+            ]
+          },
+          {
+            "title": "Early repeatability",
+            "bullets": [],
+            "details": [
+              {
+                "term": "You have",
+                "text": "A first segment that closes, one or two sellers and deal reviews that vary by person."
+              },
+              {
+                "term": "Where I start",
+                "text": "Run the same playbook as the team, agree one qualification standard and coach to it in deal reviews."
+              },
+              {
+                "term": "What I carry",
+                "text": "A full quota alongside the team."
+              },
+              {
+                "term": "What I build first",
+                "text": "A shared playbook, a weekly pipeline review and the first ramp plan."
+              }
+            ],
+            "footer": [
+              {
+                "label": "Joins at",
+                "text": "Make it repeatable"
+              }
+            ]
+          },
+          {
+            "title": "Scaling established demand",
+            "bullets": [],
+            "details": [
+              {
+                "term": "You have",
+                "text": "Proven or inbound demand, a growing team and pressure to add headcount."
+              },
+              {
+                "term": "Where I start",
+                "text": "Segment the demand, set territory and account coverage, and hire against the bottleneck the pipeline shows."
+              },
+              {
+                "term": "What I carry",
+                "text": "Strategic accounts, while the team carries the core segment."
+              },
+              {
+                "term": "What I build first",
+                "text": "Territory and account plans, a forecast rhythm and onboarding against the written playbook."
+              }
+            ],
+            "footer": [
+              {
+                "label": "Joins at",
+                "text": "Scale what is proven"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "cards",
+      "value": {
+        "anchor": "phases",
+        "divider": "none",
+        "heading": "Three phases, three gates.",
+        "columns": "3",
+        "style": "card",
+        "featureFirst": false,
+        "cards": [
+          {
+            "kicker": "Months 0–3",
+            "title": "Prove the deal",
+            "bullets": [
+              "Run the full cycle myself: outbound, discovery, POC and close.",
+              "Pressure-test the ICP against real conversations, not the pitch deck."
+            ],
+            "details": [],
+            "footer": [
+              {
+                "label": "Gate",
+                "text": "First closed deals, plus a repeatable first-meeting-to-opportunity rate."
+              },
+              {
+                "label": "Team",
+                "text": "Me, the founder on strategic deals, one SE shared with product."
+              }
+            ]
+          },
+          {
+            "kicker": "Months 3–9",
+            "title": "Make it repeatable",
+            "bullets": [
+              "Turn what is working into a written playbook: discovery questions, objection handling and POC criteria.",
+              "Tighten the loop with product and marketing on what buyers actually ask for."
+            ],
+            "details": [],
+            "footer": [
+              {
+                "label": "Gate",
+                "text": "A second person (rep, SE or founder) can run the playbook and get similar results."
+              },
+              {
+                "label": "Team",
+                "text": "Add the first hire where the motion is constrained: an AE if I have more qualified pipeline than I can work, an SE if evaluations are queuing."
+              }
+            ]
+          },
+          {
+            "kicker": "Months 9–12",
+            "title": "Scale what is proven",
+            "bullets": [
+              "Hire or onboard against the playbook, with a ramp plan built from my own first 90 days.",
+              "Run a weekly pipeline and forecast rhythm the whole team uses."
+            ],
+            "details": [],
+            "footer": [
+              {
+                "label": "Gate",
+                "text": "Predictable pipeline and a ramp time the team can plan around."
+              },
+              {
+                "label": "Team",
+                "text": "A small pod (AEs, an SE, outbound support) on one playbook, with me still carrying a number and owning the forecast."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "cards",
+      "value": {
+        "anchor": "first-90-days",
+        "divider": "top",
+        "kicker": "Fictional startup scenario",
+        "heading": "The first 90 days with a founding AE",
+        "intro": "A founder has a few customers for a developer-security product, helps run evaluations, and is hiring their first enterprise AE. I’d start with the buyer and problem the founder can already describe from experience.",
+        "columns": "3",
+        "style": "compact",
+        "featureFirst": false,
+        "cards": [
+          {
+            "title": "Days 1–30 · Test one segment",
+            "body": "Review founder-led wins and losses, choose one buyer and use case, and run discovery. Track which conversations produce buyer-confirmed pain and a next step.",
+            "bullets": [],
+            "details": [],
+            "footer": []
+          },
+          {
+            "title": "Days 31–60 · Test the evaluation",
+            "body": "Run bounded evaluations only where buyers agree on criteria. Review MEDDPICC evidence weekly: what buyers confirmed, what is still inferred, and who owns each next conversation.",
+            "bullets": [],
+            "details": [],
+            "footer": []
+          },
+          {
+            "title": "Days 61–90 · Decide what to repeat",
+            "body": "Compare deals and losses with the founder. Document the outreach, discovery, and evaluation that others can repeat. Defer hiring if the segment or conversion is still unproven.",
+            "bullets": [],
+            "details": [],
+            "footer": []
+          }
+        ],
+        "noteLabel": "Weekly review",
+        "noteText": "compare qualified next steps, lost or deferred deals, and evaluation wait time. Add an AE if qualified work exceeds selling capacity, an SE if agreed tests queue up, or outbound support when a proven segment needs more conversations."
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "anchor": "first-hire",
+        "divider": "top",
+        "heading": "When I'd make the first hire",
+        "intro": "One trigger matters most: I'm turning away qualified pipeline. In practice that means three to five outbound closes with the same buyer and use case, and more qualified opportunities than one seller can work. The bottleneck decides the role.",
+        "columns": "3",
+        "items": [
+          {
+            "label": "Pipeline outgrows me",
+            "text": "hire an AE onto the written playbook."
+          },
+          {
+            "label": "Evaluations queue up",
+            "text": "add SE capacity before another seller."
+          },
+          {
+            "label": "Meetings are the constraint",
+            "text": "add outbound support against the accounts that already convert."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "anchor": "conversation",
+        "divider": "top",
+        "heading": "Talk through your stage",
+        "body": "The timeline flexes with the team, the market and how much pipeline already exists. I'm happy to walk through how the gates would apply to a specific company.",
+        "linkLabel": "Get in touch →",
+        "href": "/contact"
+      }
+    }
+  ],
+  "evidenceStatus": "illustrative",
+  "limitations": "A proposed operating approach, not a record of past roles; timelines flex with stage, market and existing pipeline. Verified selling, coaching and GTM contributions are in Work.",
+  "nextStepLabel": "See how I built playbooks and channel programs",
+  "nextStepHref": "/experience#gtm-strategy",
+  "owner": "Kristen Aing",
+  "reviewer": "Pending human review of the template move",
+  "contentVersion": 1,
+  "reviewDue": "2027-03-31",
+  "classification": "public",
+  "publicationStatus": "published"
+}

@@ -33,6 +33,7 @@ Words on the site are data with a job. This document defines **content fields an
 | Work narrative prose | `content/work/stories/*.json`, joined by `lib/public-stories.ts` | Yes, at `/work`. Id, area, and related links stay in that module. |
 | Home cover | `content/home/page.json`, read by `lib/home/editorial.ts` | Yes, at `/`. The Open Graph image reads the same eyebrow and headline. Role facts stay in `roles`. |
 | About sentences | `content/about/page.json`, read by `lib/about/editorial.ts` | Yes, at `/about`. `lib/public-personal.ts` only projects the beyond-work fields. |
+| Field Notes articles (template) | `content/field-notes/articles/*.json`, read by `lib/field-notes/articles.ts`, rendered by `components/field-notes/article-template.tsx` | Yes, at `/field-notes/<slug>` unless draft or retired. See [field-notes-articles.md](content/field-notes-articles.md) (KRU-449). |
 | Verification lesson prose | `content/academy/lessons/verification.json` | Yes, inside Academy. Checks and progress stay in code. |
 | Project case studies | `lib/portfolio.ts` | Yes, at `/work/[slug]` |
 | Roles, when present | `lib/portfolio.ts` (`roles`) | Yes, once a page renders them. This remains the only title, date, and company record. |

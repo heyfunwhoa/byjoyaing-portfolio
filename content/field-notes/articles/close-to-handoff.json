@@ -1,0 +1,191 @@
+{
+  "title": "From Verbal Yes to Live Customer",
+  "metaDescription": "How I run security review, procurement and legal, negotiation and customer handoff as one plan, and what a team can standardize so it repeats.",
+  "eyebrow": "Field practice · Methodology · Short read",
+  "headline": "From verbal yes to a live customer.",
+  "standfirst": "After the technical win, a deal can still stall in security review, procurement, negotiation or a rough handoff. I run all four as one plan that starts during the evaluation, so none of them begins on the day the buyer says yes.",
+  "headerNotes": [
+    {
+      "label": "Use this when",
+      "text": "the technology fits, a champion wants to buy, and the path to a signed, live customer is still unclear."
+    },
+    {
+      "label": "Where I've done this",
+      "text": "security reviews, procurement and legal, negotiation and handoff at Truffle Security and Forcepoint. The close plan template and handoff brief are ones I built and use.",
+      "linkLabel": "See the record in Work",
+      "href": "/experience#enterprise-sales"
+    }
+  ],
+  "jumpLinks": [
+    {
+      "label": "Skip to what a team can standardize",
+      "target": "repeatable"
+    }
+  ],
+  "sections": [
+    {
+      "discriminant": "cards",
+      "value": {
+        "anchor": "steps",
+        "divider": "none",
+        "heading": "Five steps, one plan.",
+        "columns": "2",
+        "style": "card",
+        "numberLabel": "Step",
+        "featureFirst": true,
+        "cards": [
+          {
+            "anchor": "close-plan",
+            "title": "Mutual close plan",
+            "leadLabel": "Start",
+            "leadText": "When the evaluation criteria are agreed, not when the buyer says yes.",
+            "bullets": [
+              "Write the dated steps from technical win to a live customer with the champion, and name an owner on each side.",
+              "Ask early how their paper process works: vendor onboarding, security review, legal, purchase order and who signs.",
+              "Review it with the buyer every week and move dates in the open rather than letting them slide quietly."
+            ],
+            "details": [
+              {
+                "term": "What it leaves behind",
+                "text": "A shared close plan with dates, owners and the signer named."
+              },
+              {
+                "term": "Sign it is stuck",
+                "text": "A step has no owner on the buyer's side, or the signer is still unknown after the technical win."
+              }
+            ],
+            "footer": []
+          },
+          {
+            "anchor": "security-review",
+            "title": "Security review",
+            "leadLabel": "Start",
+            "leadText": "During the evaluation, in parallel with the technical work.",
+            "bullets": [
+              "Find out who reviews vendors and what they need: questionnaire, SOC 2 report, penetration test summary, data flow, sub-processors.",
+              "Send a prepared packet under NDA instead of answering from scratch, and keep answers consistent with what was already shared.",
+              "Route anything I cannot answer to our security or engineering team. I do not guess on a security question."
+            ],
+            "details": [
+              {
+                "term": "What it leaves behind",
+                "text": "A security review packet and a log of questions, answers and who approved each answer."
+              },
+              {
+                "term": "Sign it is stuck",
+                "text": "Questions sit unanswered for more than a few days, or a reviewer appears for the first time after the technical win."
+              }
+            ],
+            "footer": []
+          },
+          {
+            "anchor": "procurement-legal",
+            "title": "Procurement and legal",
+            "leadLabel": "Start",
+            "leadText": "As soon as the buyer confirms whose paper they want to use.",
+            "bullets": [
+              "Agree early whether we sign their paper or ours, and get the order form, MSA and DPA to the right reviewers in one pass.",
+              "Keep a redline tracker: each open point, who owns it on both sides and when it is due.",
+              "Route legal language to Legal. My job is the timeline and making sure nothing waits on an unanswered email."
+            ],
+            "details": [
+              {
+                "term": "What it leaves behind",
+                "text": "A redline and issue tracker with an owner and status for every open point."
+              },
+              {
+                "term": "Sign it is stuck",
+                "text": "The same clause comes back twice, or no one can say who is reviewing it this week."
+              }
+            ],
+            "footer": []
+          },
+          {
+            "anchor": "negotiation",
+            "title": "Negotiation",
+            "leadLabel": "Start",
+            "leadText": "Before the first price conversation: know the approval limits and what can be traded.",
+            "bullets": [
+              "Anchor on the value the buyer agreed during the evaluation, in their words.",
+              "Trade rather than give: term length, payment timing, scope and start date in exchange for any commercial concession.",
+              "Know who must approve an exception before offering it, and never discount to work around a security or legal blocker."
+            ],
+            "details": [
+              {
+                "term": "What it leaves behind",
+                "text": "A give-and-get list and an approval path agreed with my manager or deal desk."
+              },
+              {
+                "term": "Sign it is stuck",
+                "text": "The ask keeps changing, or a concession is requested without anything offered in return."
+              }
+            ],
+            "footer": []
+          },
+          {
+            "anchor": "handoff",
+            "title": "Customer handoff",
+            "leadLabel": "Start",
+            "leadText": "Before signature, so the customer meets the post-sale team while the deal is still warm.",
+            "bullets": [
+              "Introduce customer success and the solution architect before the contract is signed.",
+              "Write a handoff brief: why they bought, success criteria from the evaluation, stakeholders, open risks and anything promised.",
+              "Join the kickoff, and check in at the first value milestone so expansion starts from a customer who is succeeding."
+            ],
+            "details": [
+              {
+                "term": "What it leaves behind",
+                "text": "A handoff brief and a joint kickoff with a first value milestone and date."
+              },
+              {
+                "term": "Sign it is stuck",
+                "text": "Customer success learns about the deal at signature, or the success criteria are not written down."
+              }
+            ],
+            "footer": []
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "list",
+      "value": {
+        "anchor": "repeatable",
+        "divider": "top",
+        "heading": "What a team can standardize",
+        "intro": "A late-stage process repeats when it no longer depends on one seller remembering it. These are the standards I would set as a team lead, using the artifacts above.",
+        "columns": "2",
+        "items": [
+          {
+            "text": "Start the close plan at technical win, with the signer named, in every late-stage deal."
+          },
+          {
+            "text": "Keep one security review packet and answer library, owned with the security team and updated after each review."
+          },
+          {
+            "text": "Track redlines and security questions in the CRM or a shared tracker, with an owner and due date for each."
+          },
+          {
+            "text": "Agree discount and exception approval limits in advance, so negotiation never waits on an ad hoc escalation."
+          },
+          {
+            "text": "Require a handoff brief before the deal is marked closed-won."
+          },
+          {
+            "text": "Review stuck signals in the weekly pipeline meeting, not at the end of the quarter."
+          }
+        ]
+      }
+    }
+  ],
+  "evidenceStatus": "illustrative",
+  "limitations": "Methodology: how I approach these stages, not a record of specific deals, terms or outcomes. Customer details stay private. Where I have done this work is listed in Work.",
+  "nextStepLabel": "See the enterprise selling work behind this approach",
+  "nextStepHref": "/experience#enterprise-sales",
+  "owner": "Kristen Aing",
+  "reviewer": "Pending human review of the template move",
+  "contentVersion": 1,
+  "reviewDue": "2027-03-31",
+  "classification": "public",
+  "publicationStatus": "published"
+}
