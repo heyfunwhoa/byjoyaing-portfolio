@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         <header className="space-y-3">
           <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">Privacy</h1>
           <p>I’m Kristen Aing. Here’s what happens when you write to me or visit one of my sites.</p>
-          <p className="text-sm">Updated December 10, 2026</p>
+          <p className="text-sm">Updated December 18, 2026</p>
         </header>
 
         <section aria-labelledby="messages" className="space-y-3">
@@ -54,7 +54,7 @@ export default function PrivacyPage() {
             </div>
             <div>
               <dt id="secret-scanning-atlas" className="scroll-mt-24 font-semibold text-foreground">Secret Scanning Atlas</dt>
-              <dd>I count pageviews and 30 or 60 seconds of visible reading time. Opening the route planner from the connector catalog records the source page. On the Stripe detector page, clicking the marked link to Stripe’s rotation instructions also records only the source page.</dd>
+              <dd>I count pageviews, 30 or 60 seconds of visible reading time, searches and how many results they had, the kind of result chosen, and the page where a cited source was opened. The words you search for aren’t included. Opening the route planner from the connector catalog records the source page. On the Stripe detector page, clicking the marked link to Stripe’s rotation instructions also records only the source page.</dd>
             </div>
             <div>
               <dt id="daily-secrets" className="scroll-mt-24 font-semibold text-foreground">Daily Secrets</dt>
@@ -69,7 +69,8 @@ export default function PrivacyPage() {
             You can <Link href="/?dontcountme=1" prefetch={false} className={link}>exclude this browser from portfolio analytics</Link>
             {" "}or <Link href="/?dontcountme=0" prefetch={false} className={link}>turn counting back on</Link>.
             This controls Vercel Web Analytics in this browser on the portfolio. It applies to both portfolio addresses.
-            The atlases and Daily Secrets have separate analytics.
+            The atlases and Daily Secrets have separate analytics. To exclude this browser there too, add{" "}
+            <code>?dontcountme=1</code> to the end of any page address on each site.
           </p>
         </section>
       </article>
