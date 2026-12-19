@@ -5,7 +5,8 @@
 //    brand-colors.baseline.json and may only go down. After removing some, run with
 //    --update-baseline to lower the recorded counts.
 // 2. The dark-mode page, card and border shades must match the family's dark shade ladder
-//    (docs/brand/brand-guidelines.md in heyfunwhoa/byjoyaing-portfolio, "Dark mode shade ladder").
+//    (docs/brand/brand-guidelines.md in heyfunwhoa/byjoyaing-portfolio, "Dark mode shade ladder"),
+//    and the light page, card, border and ink must match the shared light base.
 // No dependencies. Run: node scripts/check-brand-colors.mjs [--update-baseline]
 import { readFileSync, readdirSync, statSync, writeFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -19,6 +20,8 @@ const baselinePath = join(root, "brand-colors.baseline.json");
 
 // The family dark shade ladder (December 18, 2026).
 const LADDER = { background: "#1b202b", card: "#292f3c", border: "#424855" };
+// The shared light base (brand guide, "Shared base").
+const LIGHT = { background: "#f3efe6", card: "#fbf8f2", border: "#cfc3b3", foreground: "#232936" };
 
 const PALETTE =
   "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose";
@@ -124,10 +127,27 @@ if (existsSync(cssPath)) {
   }
 }
 
+if (existsSync(cssPath)) {
+  const css = readFileSync(cssPath, "utf8");
+  // The first ":root {" block that sets --background holds the light values.
+  let block = null;
+  for (let i = css.indexOf(":root {"); i !== -1; i = css.indexOf(":root {", i + 1)) {
+    const b = css.slice(i, css.indexOf("}", i));
+    if (/--background:/.test(b)) { block = b; break; }
+  }
+  if (!block) problems.push(`${config.css}: no ":root {" block with --background found for the light base check.`);
+  else for (const [token, expected] of Object.entries(LIGHT)) {
+    const m = block.match(new RegExp(`--${token}:\\s*([^;]+);`));
+    const hex = m && toHex(m[1]);
+    if (!hex) problems.push(`${config.css}: light --${token} not found or not a hex/oklch color.`);
+    else if (!close(hex, expected)) problems.push(`${config.css}: light --${token} is ${hex}, the shared base says ${expected}.`);
+  }
+}
+
 if (problems.length) {
   console.error(`brand colors: ${problems.length} problem(s)\n- ${problems.join("\n- ")}`);
   process.exit(1);
 }
 if (!process.argv.includes("--update-baseline")) {
-  console.log(`brand colors: ok (${Object.values(counts).reduce((a, b) => a + b, 0)} existing stock uses, none new; dark ladder matches)`);
+  console.log(`brand colors: ok (${Object.values(counts).reduce((a, b) => a + b, 0)} existing stock uses, none new; light base and dark ladder match)`);
 }
