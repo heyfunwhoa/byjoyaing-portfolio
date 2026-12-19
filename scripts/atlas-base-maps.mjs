@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const themes = {
   light: { land: "#dce6ed", line: "#cfc3b3" },
-  dark: { land: "#283e50", line: "#505664" },
+  dark: { land: "#283e50", line: "#424855" },
 };
 
 function read(file, viewBoxName) {

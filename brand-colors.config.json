@@ -1,0 +1,5 @@
+{
+  "scan": ["app", "components", "lib"],
+  "css": "app/globals.css",
+  "darkSelector": "html.dark"
+}

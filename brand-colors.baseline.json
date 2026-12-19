@@ -1,0 +1,10 @@
+{
+  "app/globals.css": 1,
+  "components/lifeline/lifeline-desktop.tsx": 2,
+  "components/lifeline/lifeline-event.tsx": 4,
+  "components/lifeline/lifeline-labels.tsx": 4,
+  "components/lifeline/lifeline-legend.tsx": 3,
+  "components/lifeline/lifeline-marker.tsx": 14,
+  "components/lifeline/lifeline-people.tsx": 6,
+  "components/lifeline/lifeline-vertical.tsx": 20
+}

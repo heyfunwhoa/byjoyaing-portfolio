@@ -110,9 +110,9 @@ html.dark {
   --muted-foreground: #b9bfca;
   --accent: #d6b99d;
   --accent-foreground: #232936;
-  --card: #252b38;
+  --card: #292f3c; /* dark ladder: card, one step above the page */
   --card-foreground: #f3efe6;
-  --popover: #252b38;
+  --popover: #343a49; /* dark ladder: raised (menus, popovers) */
   --popover-foreground: #f3efe6;
   --primary: #d6b99d;
   --primary-hover: #e7cdb1;
@@ -120,7 +120,7 @@ html.dark {
   --secondary: #343a49;
   --secondary-foreground: #f3efe6;
   --destructive: #f2b8b5;
-  --border: #505664;
+  --border: #424855; /* decorative; controls keep --input */
   --input: #81899a;
   --ring: #d6b99d;
   --surface-sage: #343a49;
@@ -244,6 +244,9 @@ body {
   }
 }
 .avatar-frame .crop-corner { transition: transform 180ms ease; }
+/* Dark mode: the approved portraits carry their own light background. Soften the glare
+   without recoloring or inverting the artwork (brand guide: never invert artwork). */
+html.dark [data-avatar-variant] { filter: brightness(0.88); }
 .avatar-frame:hover .crop-corner-tl,
 .avatar-frame:focus-within .crop-corner-tl { transform: translate(-3px, -3px); }
 .avatar-frame:hover .crop-corner-tr,
