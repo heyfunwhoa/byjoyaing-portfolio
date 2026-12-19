@@ -28,6 +28,11 @@ const availableLesson = {
 } as const;
 
 export const lessonGuidance = {
+  "gke-terraform-sensor-rollout": {
+    ...availableLesson,
+    prerequisites: ["reading-code-and-yaml"],
+    guide: guide("gke-terraform-sensor-rollout", "Work through the GKE sensor rollout and answer key"),
+  },
   "background-job-recovery": {
     ...availableLesson,
     prerequisites: ["mcp-vs-rest-api", "database-branching-recovery"],

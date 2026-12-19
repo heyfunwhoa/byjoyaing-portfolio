@@ -44,9 +44,9 @@ test("commands match the documented sources and every source is https", () => {
   }
 });
 
-test("the chooser lives in the existing package-registries lesson; catalog size is unchanged", () => {
+test("the chooser lives in the existing package-registries lesson", () => {
   assert.ok(lessons.some((lesson) => lesson.slug === "package-registries"));
-  assert.equal(lessons.length, 39);
+  assert.ok(!lessons.some((lesson) => lesson.slug === "install-methods"));
 });
 
 test("beginner support: glossary covers the lab's jargon and failure steps are actionable", () => {

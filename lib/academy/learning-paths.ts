@@ -38,6 +38,7 @@ export const learningPaths = [
       "mcp-vs-rest-api",
       "database-branching-recovery",
       "background-job-recovery",
+      "gke-terraform-sensor-rollout",
       "integration-registry-finops"
     ]
   },

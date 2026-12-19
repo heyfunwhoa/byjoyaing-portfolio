@@ -47,6 +47,7 @@ export const lessonTopics = [
       "mcp-vs-rest-api",
       "database-branching-recovery",
       "background-job-recovery",
+      "gke-terraform-sensor-rollout",
       "integration-registry-finops",
       "measure-product-use-safely",
     ],
