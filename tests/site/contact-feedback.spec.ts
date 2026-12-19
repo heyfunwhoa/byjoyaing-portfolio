@@ -19,7 +19,7 @@ test("contact keeps pending focus, prevents duplicate requests, and recovers aft
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Message me on LinkedIn" })).toBeVisible();
   await page.getByRole("textbox", { name: "Name", exact: true }).fill("Synthetic QA");
-  await page.getByRole("textbox", { name: "Email", exact: true }).fill("qa@example.com");
+  await page.getByRole("textbox", { name: "Email address", exact: true }).fill("qa@example.com");
   const message = page.getByRole("textbox", { name: "Message", exact: true });
   await message.fill("Synthetic submission feedback check.");
   const send = page.getByRole("button", { name: "Send message", exact: true });
@@ -35,7 +35,7 @@ test("contact keeps pending focus, prevents duplicate requests, and recovers aft
   await expect(page.getByRole("status")).toContainText("Message not sent");
   await expect(page.getByRole("status")).toContainText("The form is temporarily unavailable.");
   await expect(message).toHaveValue("Synthetic submission feedback check.");
-  await expect(page.getByRole("link", { name: "Message me on LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/kristenaing");
+  await expect(page.getByRole("status").getByRole("link", { name: "Message me on LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/kristenaing");
   await send.click();
   await expect(page.getByRole("status")).toContainText("Message sent.");
   await expect(message).toHaveValue("");
@@ -49,13 +49,13 @@ test("contact network failure preserves the draft and exposes recovery", async (
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Message me on LinkedIn" })).toBeVisible();
   await page.getByRole("textbox", { name: "Name", exact: true }).fill("Synthetic QA");
-  await page.getByRole("textbox", { name: "Email", exact: true }).fill("qa@example.com");
+  await page.getByRole("textbox", { name: "Email address", exact: true }).fill("qa@example.com");
   const message = page.getByRole("textbox", { name: "Message", exact: true });
   await message.fill("Synthetic network failure check.");
   await page.getByRole("button", { name: "Send message", exact: true }).click();
   await expect(page.getByRole("status")).toContainText("Could not send");
   await expect(message).toHaveValue("Synthetic network failure check.");
-  await expect(page.getByRole("link", { name: "Message me on LinkedIn" })).toBeVisible();
+  await expect(page.getByRole("status").getByRole("link", { name: "Message me on LinkedIn" })).toBeVisible();
 });
 
 test("contact explains limits and focuses the first field needing correction", async ({ page }) => {
@@ -63,11 +63,11 @@ test("contact explains limits and focuses the first field needing correction", a
   await page.route("**/api/contact", (route) => { requests++; return route.abort(); });
   await page.goto("/contact");
   const name = page.getByRole("textbox", { name: "Name", exact: true });
-  const email = page.getByRole("textbox", { name: "Email", exact: true });
+  const email = page.getByRole("textbox", { name: "Email address", exact: true });
   const message = page.getByRole("textbox", { name: "Message", exact: true });
   const send = page.getByRole("button", { name: "Send message", exact: true });
-  await expect(page.getByText("All fields are required.")).toBeVisible();
-  await expect(message).toHaveAccessibleDescription("8 to 2,000 characters.");
+  await expect(page.getByText("Name, email and message are required.")).toBeVisible();
+  await expect(message).toHaveAccessibleDescription("8 to 2,000 characters");
   await message.fill(" short ");
   await send.click();
   await expect(name).toBeFocused();

@@ -113,7 +113,8 @@ test("contact offers one form with editable work-example context", () => {
   assert.doesNotMatch(contact, /product-marketing/);
   assert.equal((form.match(/<form\b/g) ?? []).length, 1);
   assert.doesNotMatch(form, /sampleFocus|chooseMode|Contact type/);
-  assert.match(form, /defaultValue=\{selectedPlaybook/);
+  assert.match(form, /const prefill = selectedPlaybook/);
+  assert.match(form, /defaultValue=\{prefill\}/);
   assert.match(form, /I review requests for work examples individually/);
   assert.match(form, /id="access"/);
   assert.match(form, /id="write"/);
