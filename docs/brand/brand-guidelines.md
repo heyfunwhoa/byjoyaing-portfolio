@@ -193,6 +193,18 @@ Rules:
 - Red error text on the raised shade measures 4.19:1, so errors inside menus or dialogs use bold or 18px+ text, or sit on the card.
 - Images keep their own colors and are never inverted or recolored. An image with a light background of its own may be softened slightly in dark mode (the portraits use 88% brightness); a dedicated dark version is preferred when one exists.
 
+#### Light mode
+
+The light base is the same on every site: page `#F3EFE6`, card `#FBF8F2`, quiet fill `#E5E4E9` for the selected tab and chips, decorative border `#CFC3B3`, input boundary `#8B8176` (3.3:1 on the page), ink `#232936` and muted text `#5F6472`. Status colors follow the table in the Atlas family section; errors use danger `#A33A2A` (6.2:1 on the card). Sites that still use Tailwind's stone grays map them to these values instead of the stock warm grays.
+
+#### Shared finishing details
+
+- Text selection: the site's accent mixed 28% into the page color, with ink text.
+- Scrollbars: `scrollbar-color` in the input boundary color on a transparent track, and `color-scheme` set for each theme so native controls and scrollbars match.
+- Type renders with the `antialiased` smoothing class on `<body>`.
+
+Each site's brand color check also confirms the light page, card, border and ink values.
+
 Do not recolor third-party logos, employer artwork, or semantic status indicators to match the personal palette. Color is never the only state cue. Validate actual foreground/background, focus and control boundaries against WCAG 2.2 AA; use light bronze on dark surfaces. Existing hardcoded artwork and component colors require a separate inventory and browser review before declaring a complete rollout.
 
 ### Section usage

@@ -25,8 +25,8 @@
   --primary-foreground: #fbf8f2;
   --secondary: #e5e4e9;
   --secondary-foreground: #232936;
-  /* No brand error red. Destructive actions use charcoal until the guide adds one. */
-  --destructive: #232936;
+  /* Family danger red (brand guide, status colors): errors only, never decoration. */
+  --destructive: #a33a2a;
   --border: #cfc3b3;
   --input: #8b8176;
   --ring: #8a6040;
@@ -119,7 +119,7 @@ html.dark {
   --primary-foreground: #232936;
   --secondary: #343a49;
   --secondary-foreground: #f3efe6;
-  --destructive: #f2b8b5;
+  --destructive: #e8806e;
   --border: #424855; /* decorative; controls keep --input */
   --input: #81899a;
   --ring: #d6b99d;
@@ -132,6 +132,8 @@ html.dark {
 }
 html {
   color-scheme: light;
+  /* Family polish: thin scrollbars in the control-edge color, same on every site. */
+  scrollbar-color: var(--input) transparent;
   background-color: var(--background);
   background-image: radial-gradient(
     ellipse 90% 55% at 50% -10%,
