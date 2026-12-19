@@ -72,7 +72,7 @@ Do not give every item the same card size.
 | Field Notes | How a method is used, and whether it is evidenced | Collection navigation, metadata, related links |
 | Side Quests | What is actually built, and how mature it is | Subject groups |
 | About | Career and values | Curated public interests |
-| Contact | How to write | Existing form modes: message and selected work |
+| Contact | How to write | One form. An optional inquiry choice adds editable starter text; links to a role, walkthrough or work example preselect it |
 
 ## Article pattern (proposed, not built)
 

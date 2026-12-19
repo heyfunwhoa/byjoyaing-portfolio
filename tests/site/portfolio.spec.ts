@@ -117,7 +117,7 @@ test("contact rejects empty and invalid-email submissions without calling the AP
   await expect(name).toBeFocused();
   await name.fill("Synthetic QA");
   const email = page.getByRole("textbox", {
-    name: "Email",
+    name: "Email address",
     exact: true,
   });
   await email.fill("invalid-email");
@@ -135,6 +135,46 @@ test("contact rejects empty and invalid-email submissions without calling the AP
   await expect(page.locator("form")).toHaveCount(1);
   await expect(page.getByRole("combobox")).toHaveCount(0);
   await expect(page.getByText(/I review requests for work examples individually/)).toBeVisible();
+});
+
+test("the optional inquiry choice adds starter text and never replaces typed text", async ({ page }) => {
+  await page.goto("/contact");
+  const message = page.getByRole("textbox", { name: "Message", exact: true });
+  const choice = (name: string) => page.getByRole("button", { name, exact: true });
+  await expect(page.locator("form [aria-pressed='true']")).toHaveCount(0);
+  await choice("Career opportunities").click();
+  await expect(choice("Career opportunities")).toHaveAttribute("aria-pressed", "true");
+  await expect(message).toHaveValue(/talk about a role/);
+  await choice("Work examples").click();
+  await expect(choice("Career opportunities")).toHaveAttribute("aria-pressed", "false");
+  await expect(message).toHaveValue(/request a work example/);
+  await expect(page.getByText(/nothing is shared automatically/)).toBeVisible();
+  await choice("Work examples").click();
+  await expect(message).toHaveValue("");
+  await message.fill("My own words.");
+  await choice("Let's connect").click();
+  await expect(message).toHaveValue("My own words.");
+  await expect(page.getByText("Your message is unchanged.")).toBeVisible();
+  await message.fill("a".repeat(1_900));
+  await expect(page.getByText("100 characters left")).toBeVisible();
+  await page.route("**/api/contact", (route) => route.fulfill({ json: { ok: true } }));
+  await page.getByRole("textbox", { name: "Name", exact: true }).fill("Synthetic QA");
+  await page.getByRole("textbox", { name: "Email address", exact: true }).fill("qa@example.com");
+  await page.getByRole("button", { name: "Send message", exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("Message sent");
+  await expect(message).toHaveValue("");
+  await expect(page.locator("form [aria-pressed='true']")).toHaveCount(0);
+});
+
+test("walkthrough and work-example links select the matching inquiry choice", async ({ page }) => {
+  await page.goto("/contact?reason=walkthrough-stack");
+  await expect(page.getByRole("button", { name: "Projects & walkthroughs" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("textbox", { name: "Message", exact: true })).toHaveValue(/walkthrough of stack atlas/);
+  await page.goto("/contact?example=enterprise-selling");
+  await expect(page.getByRole("button", { name: "Work examples" })).toHaveAttribute("aria-pressed", "true");
+  await page.goto("/contact?reason=place");
+  await expect(page.locator("form [aria-pressed='true']")).toHaveCount(0);
+  await expect(page.getByRole("textbox", { name: "Message", exact: true })).toHaveValue(/place you should visit/);
 });
 
 test("legacy About redirect and unknown-page status remain correct", async ({
@@ -308,7 +348,7 @@ test("professional requests retain context without granting private access", asy
     await route.fulfill({ json: { ok: true } });
   });
   await page.getByRole("textbox", { name: "Name", exact: true }).fill("Synthetic QA");
-  await page.getByRole("textbox", { name: "Email", exact: true }).fill("qa@example.com");
+  await page.getByRole("textbox", { name: "Email address", exact: true }).fill("qa@example.com");
   await page.getByRole("button", { name: "Send message", exact: true }).click();
   await expect(page.getByRole("status")).toContainText("Message sent");
   expect(submitted?.message).toContain("Coaching and team development");

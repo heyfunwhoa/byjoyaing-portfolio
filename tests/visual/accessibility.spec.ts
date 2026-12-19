@@ -40,7 +40,7 @@ test("the open mobile menu passes axe and returns keyboard focus", async ({ page
 
 test("the contact form has labeled required fields and passes axe", async ({ page }) => {
   await openStory(page, "contact-form");
-  for (const name of ["Name", "Email", "Message"]) {
+  for (const name of ["Name", "Email address", "Message"]) {
     await expect(page.getByRole("textbox", { name, exact: true })).toHaveAttribute("required", "");
   }
   await checkAccessibility(page);
@@ -54,7 +54,7 @@ test("a simulated contact error stays readable and accessible", async ({ page })
   }));
   await openStory(page, "contact-form");
   await page.getByRole("textbox", { name: "Name", exact: true }).fill("Storybook reviewer");
-  await page.getByRole("textbox", { name: "Email", exact: true }).fill("reviewer@example.test");
+  await page.getByRole("textbox", { name: "Email address", exact: true }).fill("reviewer@example.test");
   await page.getByRole("textbox", { name: "Message", exact: true }).fill("A local accessibility check.");
   await page.getByRole("button", { name: "Send message", exact: true }).click();
   await expect(page.getByRole("status")).toContainText("Simulated delivery error.");
