@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <title>early read</title>
+  <path d="M15 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V9.5" stroke="#C2CC78"/>
+  <path d="M7.5 15h9M9.2 15a2.8 2.8 0 0 1 5.6 0" stroke="#C2CC78"/>
+  <path d="M12 8.6v1.3M8 10.6l.9.9M16 10.6l-.9.9" stroke="#C2CC78"/>
+  <circle cx="19.4" cy="4.6" r="1.75" fill="#D6B99D"/>
+</svg>

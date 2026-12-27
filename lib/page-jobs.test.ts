@@ -17,7 +17,7 @@ test("primary navigation is four items and Academy is shown as coming soon, not 
   assert.doesNotMatch(sideQuests, /href="\/builder-academy"/);
   assert.doesNotMatch(sideQuests, /href="\/projects#directory"/);
   assert.match(sideQuests, /<ComingSoonTag \/>/);
-  assert.match(sideQuests, /Account Signals/);
+  assert.match(sideQuests, /early read/);
   assert.match(sideQuests, /<SampleDataNote/);
   assert.doesNotMatch(source("app/layout.tsx"), /"\/builder-academy"/);
   assert.doesNotMatch(sideQuests, /Other explorations/);

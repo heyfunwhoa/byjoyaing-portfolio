@@ -46,7 +46,7 @@ const sources: LabProjectSource[] = [
   },
   {
     slug: "account-intelligence",
-    title: "Account Signals",
+    title: "early read",
     summary: "The walkthrough uses fictional accounts and does not call a data source.",
     categories: ["Account & Market Intelligence"],
     technologies: "Next.js sample.",
