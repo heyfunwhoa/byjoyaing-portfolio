@@ -1,5 +1,9 @@
 # Builder Academy curriculum audit and priorities
 
+## Systems lesson update (2026-12-09)
+
+The catalog on this branch has 40 lessons across nine paths. The Systems path adds [How a Hush sensor runs on Google Kubernetes Engine](../builder-academy/gke-terraform-sensor-rollout.md) after file-reading preparation. The lesson uses the existing knowledge check, a fictional staging exercise and the earlier Terraform and Kubernetes companions.
+
 ## Curriculum inventory: October 30 snapshot, reconciled November 4
 
 **Source snapshot:** current main `60a799285f746cc38f9806d4cefb4532fabd8026`, which includes the breadcrumb work through PR #230. The 38-lesson count was taken at `62d0037`; `lib/ai-academy.ts` did not change on main after that. This integration also includes PR #236's Frontend lesson, PR #237's API/MCP companion, and PR #233's nine paths and recovery lesson. Overlap and merge order: [INTEGRATION-233-236-237.md](INTEGRATION-233-236-237.md).
