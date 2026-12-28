@@ -88,6 +88,27 @@ export const learningPaths = [
     ]
   },
   {
+    "id": "ai-systems-cloud-security",
+    "title": "AI Systems, Cloud & Security",
+    "prerequisite": "No coding prerequisite. Start with models, tools and permissions; AWS/GCP and vendor-specific companions are optional.",
+    "outcome": "Explain how models, cloud runtimes, agent tools, identity and security fit together. Compare AWS and Google Cloud through the linked draft roadmap.",
+    "slugs": [
+      "what-is-ai",
+      "privacy",
+      "llms-models-inference-gateways",
+      "prompting",
+      "verification",
+      "evaluate-ai-models",
+      "reading-code-and-yaml",
+      "mcp-vs-rest-api",
+      "skills",
+      "fde-ai-agent-engineering",
+      "better-auth-gtm-workspace",
+      "idea-to-verified-release",
+      "security-hardening-release-gates"
+    ]
+  },
+  {
     "id": "research",
     "title": "Build a research workflow",
     "prerequisite": "Includes AI and prompting basics",
