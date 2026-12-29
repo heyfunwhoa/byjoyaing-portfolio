@@ -3,15 +3,15 @@
 import Link from "next/link";
 import styles from "./capability-orbit.module.css";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { GeometricMotif } from "@/components/geometric-motif";
-import { OrbitArtwork } from "@/components/orbit-artwork";
+import { dealTableArt } from "@/lib/deal-table-art";
 import { nextPillarIndex, orbitCenter, orbitPillars, type EvidenceSource, type OrbitLink } from "@/lib/capability-orbit";
 
-const RADIUS = 37;
-const nodes = [-90, 150, 30].map((degrees) => {
-  const radians = (degrees * Math.PI) / 180;
-  return { x: 50 + RADIUS * Math.cos(radians), y: 50 + RADIUS * Math.sin(radians) };
-});
+/** Where each role sits on the table, as percentages of the square stage. */
+const seats = [
+  { left: 50, top: 21, line: { x: 50, y: 31 }, art: "w-[40%]" },
+  { left: 22, top: 70, line: { x: 30, y: 63 }, art: "w-[31%]" },
+  { left: 78, top: 70, line: { x: 70, y: 63 }, art: "w-[31%]" },
+];
 
 const sourceLabel: Record<EvidenceSource, string> = {
   employer: "Employer work",
@@ -38,7 +38,19 @@ function DiveLinks({ links }: { links: readonly OrbitLink[] }) {
   );
 }
 
-export function CapabilityOrbit({ artwork = true }: { artwork?: boolean }) {
+function SeatArt({ id }: { id: keyof typeof dealTableArt }) {
+  const art = dealTableArt[id];
+  return (
+    <svg aria-hidden="true" viewBox={art.vb} className="block h-auto w-full">
+      <path fillRule="evenodd" className={styles.ink} d={art.ink} />
+      <path fillRule="evenodd" className={styles.paper} d={art.paper} />
+      {art.clay ? <path fillRule="evenodd" className={styles.clay} d={art.clay} /> : null}
+      <path fillRule="evenodd" className={styles.bronze} d={art.bronze} />
+    </svg>
+  );
+}
+
+export function CapabilityOrbit() {
   const [selected, setSelected] = useState<OrbitSelection>("center");
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const baseId = useId();
@@ -55,31 +67,23 @@ export function CapabilityOrbit({ artwork = true }: { artwork?: boolean }) {
 
   return (
     <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start">
-      <div className="relative overflow-hidden rounded-2xl bg-surface-dark p-6 text-surface-dark-ink [--ring:var(--surface-dark-accent)] sm:p-8">
-        {artwork ? null : <GeometricMotif className="inset-0" />}
-        <div className="relative mx-auto aspect-square w-full max-w-[21rem]">
-          {artwork ? (
-            <OrbitArtwork treatment="charcoal" surface="charcoal" fill sizes="(min-width: 1024px) 21rem, 90vw" />
-          ) : null}
+      <div className="relative overflow-hidden rounded-2xl bg-surface-dark p-6 text-surface-dark-ink [--ring:var(--surface-dark-accent)]">
+        <div className="relative mx-auto aspect-square w-full max-w-[24rem]">
           <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
-            {artwork ? null : (
-              <>
-                <circle cx="50" cy="50" r={RADIUS} fill="none" stroke="var(--surface-dark-ink)" strokeWidth="0.35" opacity="0.55" />
-                <circle cx="50" cy="50" r="27" fill="none" stroke="var(--surface-dark-ink)" strokeWidth="0.25" strokeDasharray="0.8 1.8" opacity="0.4" />
-              </>
-            )}
-            {nodes.map((node, index) => (
+            <circle cx="50" cy="50" r="49" fill="none" stroke="var(--surface-dark-ink)" strokeWidth="0.5" />
+            <circle cx="50" cy="50" r="45.5" className={styles.table} />
+            <circle cx="84.6" cy="15.4" r="1.9" fill="var(--surface-dark-accent)" />
+            {seats.map((seat, index) => (
               <line
                 key={index}
                 x1="50"
                 y1="50"
-                x2={node.x}
-                y2={node.y}
-                strokeWidth={pillarIndex === index ? 0.6 : 0.3}
+                x2={seat.line.x}
+                y2={seat.line.y}
+                strokeWidth={pillarIndex === index ? 1.4 : 0.7}
                 pathLength={1}
                 className={pillarIndex === index ? styles.connection : undefined}
-                stroke={pillarIndex === index ? "var(--surface-dark-accent)" : "var(--surface-dark-ink)"}
-                opacity={pillarIndex === index ? 1 : 0.3}
+                stroke="var(--surface-dark-ink)"
               />
             ))}
           </svg>
@@ -89,10 +93,8 @@ export function CapabilityOrbit({ artwork = true }: { artwork?: boolean }) {
             aria-pressed={selected === "center"}
             aria-controls={`${baseId}-panel-center`}
             onClick={() => setSelected("center")}
-            className={`${styles.node} absolute top-1/2 left-1/2 z-10 flex aspect-square w-[30%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border p-2 text-center text-sm leading-tight font-semibold sm:w-[34%] ${
-              selected === "center"
-                ? "border-surface-dark-accent bg-surface-dark-ink text-surface-dark"
-                : "border-surface-dark-ink/50 bg-surface-dark-ink text-surface-dark hover:border-surface-dark-accent"
+            className={`${styles.node} absolute top-1/2 left-1/2 z-10 flex aspect-square w-[27%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-surface-dark p-1 text-center text-xs leading-tight font-semibold sm:text-sm ${
+              selected === "center" ? "bg-surface-dark-ink text-surface-dark" : "bg-surface-dark text-surface-dark-ink"
             }`}
           >
             {orbitCenter.label}
@@ -114,25 +116,26 @@ export function CapabilityOrbit({ artwork = true }: { artwork?: boolean }) {
                   aria-selected={active}
                   tabIndex={active || (pillarIndex === null && index === 0) ? 0 : -1}
                   onClick={() => setSelected(index)}
-                  style={{ left: `${nodes[index].x}%`, top: `${nodes[index].y}%` }}
-                  className={`${styles.node} absolute z-10 inline-flex min-h-11 -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border px-2 text-xs font-semibold whitespace-nowrap sm:px-4 sm:text-sm transition-colors duration-200 ${
-                    active
-                      ? "border-surface-dark-accent bg-surface-dark-ink text-surface-dark"
-                      : "border-surface-dark-ink/50 bg-surface-dark text-surface-dark-ink hover:border-surface-dark-accent"
-                  }`}
+                  style={{ left: `${seats[index].left}%`, top: `${seats[index].top}%` }}
+                  className={`${styles.seat} ${pillarIndex !== null && !active ? styles.quiet : ""} ${seats[index].art} absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-lg`}
                 >
+                  <SeatArt id={pillar.id} />
                   <span
-                    aria-hidden="true"
-                    className={`size-2 rounded-full transition-colors duration-200 ${active ? "bg-accent" : "bg-surface-dark-ink/70"}`}
-                  />
-                  {pillar.label}
+                    className={`${styles.label} relative -mt-1 inline-flex min-h-8 items-center rounded-full border px-3 text-xs font-semibold whitespace-nowrap sm:text-sm ${
+                      active
+                        ? "border-surface-dark bg-surface-dark-ink text-surface-dark"
+                        : "border-surface-dark-ink/60 bg-surface-dark text-surface-dark-ink"
+                    }`}
+                  >
+                    {pillar.label}
+                  </span>
                 </button>
               );
             })}
           </div>
         </div>
         <p className="relative mt-6 text-sm leading-6 text-surface-dark-ink">
-          Select the center or a pillar to see the evidence around it.
+          Select the center or a role to see the evidence around it.
         </p>
       </div>
 

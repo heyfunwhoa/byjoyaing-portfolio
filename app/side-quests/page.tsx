@@ -1,5 +1,6 @@
 import { completePageMetadata } from "@/lib/page-metadata";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
+import { SceneArt } from "@/components/scene-art";
 import { AtlasResources } from "@/components/atlas-resources";
 import { ComingSoonTag } from "@/components/coming-soon-tag";
 import { PageMain } from "@/components/page-main";
@@ -22,9 +23,9 @@ export const metadata: Metadata = completePageMetadata(
 export default function SideQuestsPage() {
   return (
     <PageMain>
-      <section className="grid items-center gap-10 border-b border-border py-12 sm:py-16 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
-        <div className="order-2 mx-auto hidden w-full max-w-[9rem] lg:order-1 lg:mx-0 lg:block lg:max-w-[14rem]">
-          <OrbitStudyIllustration variant="side-quests" />
+      <section className="grid items-center gap-10 border-b border-border py-12 sm:py-16 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+        <div className="order-2 mx-auto hidden w-full lg:order-1 lg:mx-0 lg:block">
+          <SceneArt name="research-desk" className="w-full" />
         </div>
         <div className="order-1 lg:order-2">
           <p className="editorial-eyebrow text-accent">Projects</p>

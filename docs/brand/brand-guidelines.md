@@ -256,10 +256,16 @@ Scene drawings support the words beside them: bold and technical, but still warm
 | `experience` | Two people planning a deal at a board | Home, Experience tile |
 | `experience-path` | One deal in three steps, first call to handshake | Experience header |
 | `field-notes` | Notebook with a system map, and a pencil | Home, Field Notes tile; Field Notes header |
-| `projects` | Workbench with building blocks and tools | Home, Projects tile |
+| `projects` | Workbench with building blocks and tools | Home, Projects tile; project directory header |
 | `connect` | Two chairs and coffee | Home, Let’s connect; Contact |
 | `travel`, `music`, `making`, `creative` | Map and suitcase; headphones and turntable; Forester with the hood up; maker’s table | About, Beyond work |
 | `workshop` | Wheel, wrench and checklist | Workshop header |
+| `research-desk` | Pin board, laptop and books | Projects header |
+| `repair-manual` | Open car repair manual with a wrench | Playbook Library header |
+| `tool-roll` | Six tools in a roll | Capabilities header |
+| `record-sleeve` | Record sliding out of its sleeve | Private case studies header |
+| `fork-in-the-road` | The Forester where a road splits | Page not found |
+| Deal table | Account map, coaching notes and a tool in progress | About, How I work |
 | Side-view car | The Forester from the side | Workshop card and car diagram |
 
 **Style**

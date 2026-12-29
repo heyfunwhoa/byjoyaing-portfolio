@@ -1,7 +1,7 @@
 import { robotsNoindex } from "@/lib/indexing";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
+import { SceneArt } from "@/components/scene-art";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -14,8 +14,8 @@ export default function NotFound() {
       id="main-content"
       className="mx-auto flex w-full max-w-5xl flex-col px-5 py-16 sm:px-8"
     >
-      <div aria-hidden="true" className="w-32 sm:w-40">
-        <OrbitStudyIllustration variant="not-found" />
+      <div aria-hidden="true" className="w-56 sm:w-80">
+        <SceneArt name="fork-in-the-road" className="w-full" />
       </div>
       <h1 className="mt-6 font-display text-4xl tracking-tight">
         Page not found

@@ -4,7 +4,7 @@ import { PageMain } from "@/components/page-main";
 import { robotsNoindex } from "@/lib/indexing";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
+import { SceneArt } from "@/components/scene-art";
 
 export const metadata: Metadata = completePageMetadata(
   {
@@ -19,7 +19,7 @@ export const metadata: Metadata = completePageMetadata(
 export default function PrivateWorkInfoPage() {
   return (
     <PageMain>
-      <header className="grid items-center gap-8 border-b border-border py-12 sm:py-16 md:grid-cols-[minmax(0,1fr)_12rem]">
+      <header className="grid items-center gap-8 border-b border-border py-12 sm:py-16 md:grid-cols-[minmax(0,1fr)_16rem]">
         <div className="min-w-0">
           <CollectionBreadcrumb
             items={[
@@ -45,7 +45,7 @@ export default function PrivateWorkInfoPage() {
           </Link>
         </div>
         <div aria-hidden="true" className="hidden md:block">
-          <OrbitStudyIllustration variant="private-work" />
+          <SceneArt name="record-sleeve" className="w-full" />
         </div>
       </header>
       <section className="grid gap-6 border-b border-border py-12 md:grid-cols-2">

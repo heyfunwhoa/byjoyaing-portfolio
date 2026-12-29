@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { dealTableArt } from "./deal-table-art.ts";
 import { nextPillarIndex, orbitCenter, orbitPillars } from "./capability-orbit.ts";
 import { kindBySlug } from "./portfolio-kind.ts";
 
@@ -81,7 +82,8 @@ test("source guard: the orbit is static, uses no motion library, and is placed o
   assert.match(source, /role="tablist"/);
   assert.match(source, /role="tabpanel"/);
   assert.match(source, /aria-hidden="true"/);
-  assert.match(source, /treatment="charcoal"/);
+  assert.match(source, /<SeatArt id=\{pillar\.id\} \/>/);
+  assert.deepEqual(Object.keys(dealTableArt), orbitPillars.map((pillar) => pillar.id));
   assert.match(source, /orbitCenter\.label/);
   assert.match(source, /useState<OrbitSelection>\("center"\)/);
   assert.match(source, /aria-pressed=\{selected === "center"\}/);

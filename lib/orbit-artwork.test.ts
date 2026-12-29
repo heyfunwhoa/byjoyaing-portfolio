@@ -70,7 +70,15 @@ test("collection index pages use distinct decorative illustrations instead of po
     assert.match(scene, /<svg[^>]*viewBox=/);
     assert.doesNotMatch(scene, /<script|on[a-z]+\s*=|foreignObject|href=["']https?:/i);
   }
-  assert.match(sideQuests, /<OrbitStudyIllustration variant="side-quests" \/>/);
+  // The remaining headers each use their own scene, in a light and a dark version.
+  for (const [file, name] of [["app/side-quests/page.tsx", "research-desk"], ["app/projects/page.tsx", "projects"], ["app/capabilities/page.tsx", "tool-roll"], ["app/field-notes/playbooks/page.tsx", "repair-manual"], ["app/private-work/page.tsx", "record-sleeve"], ["app/not-found.tsx", "fork-in-the-road"]]) {
+    assert.ok(read(file).includes(`<SceneArt name="${name}"`), file);
+    for (const suffix of ["", "-dark"]) {
+      const scene = read(`public/brand/scene-art/${name}${suffix}.svg`);
+      assert.match(scene, /<svg[^>]*viewBox=/);
+      assert.doesNotMatch(scene, /<script|on[a-z]+\s*=|foreignObject|href=["']https?:/i);
+    }
+  }
   assert.doesNotMatch(fieldNotes, /BrandAvatar/);
   assert.doesNotMatch(sideQuests, /BrandAvatar/);
   for (const svg of [read("public/brand/page-art/stacked-shapes.svg"), sideQuestsArt, read("public/brand/page-art/connected-nodes.svg"), read("public/brand/page-art/milestone-path.svg"), read("public/brand/page-art/open-book.svg")]) {
@@ -93,7 +101,7 @@ test("the charcoal plate cannot be requested for an ivory surface", () => {
   assert.throws(() => orbitArtFor("charcoal", "ivory"), /charcoal/);
 });
 
-test("public placement keeps only the orbit on About and the plate on the charcoal control", () => {
+test("public placement keeps only the orbit on About and the deal table on the dark control", () => {
   const about = read("app/about/page.tsx");
   const home = read("app/page.tsx");
   const orbit = read("components/capability-orbit.tsx");
@@ -103,15 +111,15 @@ test("public placement keeps only the orbit on About and the plate on the charco
   assert.match(about, /<OrbitArtwork[\s\S]*?treatment="transparent"[\s\S]*?surface="ivory"/);
   assert.doesNotMatch(about, /OrbitPortrait|BrandAvatar/);
   assert.doesNotMatch(about, /treatment="charcoal"/);
-  assert.match(orbit, /treatment="charcoal"[\s\S]*?surface="charcoal"/);
-  // The plate is transparent now, so the card must stay dark in both themes.
+  assert.doesNotMatch(orbit, /OrbitArtwork/);
+  // The deal table has one set of colors, so the card must stay dark in both themes.
   assert.match(orbit, /bg-surface-dark /);
   assert.doesNotMatch(orbit, /rounded-2xl bg-foreground/);
   assert.doesNotMatch(orbit, /orbit-filled-nodes|treatment="transparent"/);
   assert.doesNotMatch(home, /OrbitPortrait|OrbitArtwork|brand\/orbits/);
   assert.match(lab, /OrbitPortrait surface="ivory"/);
   assert.match(lab, /OrbitPortrait surface="charcoal"/);
-  assert.match(lab, /<CapabilityOrbit artwork=\{false\}/);
+  assert.match(lab, /<CapabilityOrbit \/>/);
   assert.match(lab, /treatment="charcoal"[\s\S]*?surface="charcoal"/);
   assert.match(artwork, /alt=""/);
   assert.doesNotMatch(artwork, /animate-|motion/);

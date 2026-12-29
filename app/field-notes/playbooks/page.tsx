@@ -11,7 +11,7 @@ import { PageMain } from "@/components/page-main";
 import { marketingPlaybooks } from "@/lib/field-notes/marketing-playbooks";
 import { salesPlaybooks } from "@/lib/field-notes/sales-playbooks";
 import { completePageMetadata } from "@/lib/page-metadata";
-import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
+import { SceneArt } from "@/components/scene-art";
 
 export const metadata: Metadata = completePageMetadata(
   {
@@ -27,7 +27,7 @@ export const metadata: Metadata = completePageMetadata(
 export default function PlaybookLibraryPage() {
   return (
     <PageMain>
-      <header className="grid items-center gap-8 py-8 sm:py-12 md:grid-cols-[minmax(0,1fr)_12rem]">
+      <header className="grid items-center gap-8 py-8 sm:py-12 md:grid-cols-[minmax(0,1fr)_16rem]">
         <div className="min-w-0">
           <FieldNoteBreadcrumb title="Playbook Library" />
           <h1 className="editorial-title mt-5">Playbook Library</h1>
@@ -38,7 +38,7 @@ export default function PlaybookLibraryPage() {
           </p>
         </div>
         <div aria-hidden="true" className="hidden md:block">
-          <OrbitStudyIllustration variant="playbooks" />
+          <SceneArt name="repair-manual" className="w-full" />
         </div>
       </header>
       <OnThisPage
