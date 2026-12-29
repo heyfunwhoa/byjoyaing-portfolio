@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Collapsible } from "radix-ui";
 import {
   ChevronDown,
-  Crosshair,
+  Handshake,
 } from "lucide-react";
 import { editorialThemeIcons } from "@/components/icons/editorial-theme";
 import { BentoGrid } from "@/components/ui/bento-grid";
@@ -12,7 +12,7 @@ import styles from "./work-explorer.module.css";
 import { storyHighlights } from "@/lib/work/short-stories";
 
 const icons = {
-  "enterprise-selling": Crosshair,
+  "enterprise-selling": Handshake,
   "team-enablement": editorialThemeIcons.People,
   "competitive-evidence": editorialThemeIcons.Strategy,
 } as const;

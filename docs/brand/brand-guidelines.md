@@ -281,6 +281,7 @@ Each meaning gets one icon, and each icon gets one meaning:
 | People | `UsersRound` | Home, Work, Field Notes | In use |
 | Strategy | `Route` | Home, Work, Field Notes | In use |
 | Systems | `Blocks` | Field Notes | In use |
+| Enterprise selling | `Handshake` | Experience, selected work | In use |
 | Sample data / illustrative | `FlaskConical` | Synthetic figures, "Illustrative model" evidence | In use since #448 and #449 |
 | Used in practice | `Briefcase` | Evidence status | In use since #449 |
 | Exploring | `Compass` | Evidence status | In use since #449 |

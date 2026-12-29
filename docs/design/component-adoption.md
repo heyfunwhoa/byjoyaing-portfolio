@@ -662,7 +662,7 @@ Reuse `PageMain`, `CollectionBreadcrumb` and the existing editorial card treatme
 
 ### Workshop car artwork provenance
 
-The shared car body uses [Innerscene’s original SUV side elevation](https://www.innerscene.com/tools/library/drawings/suv-side-cad-block-571d5198) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The source DXF was checked on December 2, 2026. SHA-256: `1047605d05d036d8d5a23184e3a69079acea2597faf1d7c0556915e88e946d88`. Its five polylines and four circles were converted to SVG geometry, scaled into the existing view box and colored with theme tokens. The source depicts a generic exterior. The four educational overlays are original approximations and do not establish a vehicle layout or service procedure.
+The shared car body in `components/workshop-car.tsx` is a Forester-style side view generated with Recraft (`recraftv4_1_vector`) on December 29, 2026, then redrawn at the wheels, scaled into the existing view box and colored with theme tokens. It carries no badge or logo. It replaces the generic CC0 side elevation used before. The four educational overlays are original approximations and do not establish a vehicle layout or service procedure.
 
 ## Capabilities, Field Notes and Connect icons (shipped in #449)
 

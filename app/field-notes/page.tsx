@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { AtlasMark } from "@/components/atlas-marks";
 import { atlases } from "@/components/atlas-resources";
 import { MovedPlaybookLinks } from "@/components/field-notes/moved-playbook-links";
-import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
+import { SceneArt } from "@/components/scene-art";
 import { PageMain } from "@/components/page-main";
 import { completePageMetadata } from "@/lib/page-metadata";
 
@@ -43,12 +43,12 @@ const exerciseLink = "inline-flex min-h-11 items-center justify-center rounded-l
 export default function FieldNotesPage() {
   return (
     <PageMain>
-      <header className="grid items-center gap-5 border-b border-border py-6 sm:py-8 md:grid-cols-[minmax(0,1fr)_7rem]">
+      <header className="grid items-center gap-5 border-b border-border py-6 sm:py-8 md:grid-cols-[minmax(0,1fr)_13rem]">
         <div>
           <h1 className="editorial-title">Field Notes</h1>
           <p className="mt-3 max-w-2xl leading-7 text-muted">A working notebook on how I sell, coach, and make sense of security markets.</p>
         </div>
-        <div className="hidden md:block"><OrbitStudyIllustration variant="field-notes" /></div>
+        <div className="hidden md:block"><SceneArt name="field-notes" className="w-full" /></div>
       </header>
 
       <section id="discovery-practice" aria-labelledby="discovery-practice-heading" className="my-6 scroll-mt-24 rounded-xl border border-border bg-surface-clay/40 p-5 sm:my-8 sm:p-6">

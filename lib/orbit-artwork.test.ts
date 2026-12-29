@@ -58,17 +58,22 @@ test("collection index pages use distinct decorative illustrations instead of po
   const illustration = read("components/orbit-study-illustration.tsx");
   const fieldNotes = read("app/field-notes/page.tsx");
   const sideQuests = read("app/side-quests/page.tsx");
-  const fieldNotesArt = read("public/brand/page-art/stacked-shapes.svg");
   const sideQuestsArt = read("public/brand/page-art/branching-path.svg");
 
   assert.match(illustration, /field-notes.*stacked-shapes\.svg/);
   assert.match(illustration, /side-quests.*branching-path\.svg/);
   assert.match(illustration, /alt=""/);
-  assert.match(fieldNotes, /<OrbitStudyIllustration variant="field-notes" \/>/);
+  // Field Notes uses the same notebook drawing as its Home tile.
+  assert.match(fieldNotes, /<SceneArt name="field-notes"/);
+  for (const file of ["field-notes.svg", "field-notes-dark.svg"]) {
+    const scene = read(`public/brand/scene-art/${file}`);
+    assert.match(scene, /<svg[^>]*viewBox=/);
+    assert.doesNotMatch(scene, /<script|on[a-z]+\s*=|foreignObject|href=["']https?:/i);
+  }
   assert.match(sideQuests, /<OrbitStudyIllustration variant="side-quests" \/>/);
   assert.doesNotMatch(fieldNotes, /BrandAvatar/);
   assert.doesNotMatch(sideQuests, /BrandAvatar/);
-  for (const svg of [fieldNotesArt, sideQuestsArt, read("public/brand/page-art/connected-nodes.svg"), read("public/brand/page-art/milestone-path.svg"), read("public/brand/page-art/open-book.svg")]) {
+  for (const svg of [read("public/brand/page-art/stacked-shapes.svg"), sideQuestsArt, read("public/brand/page-art/connected-nodes.svg"), read("public/brand/page-art/milestone-path.svg"), read("public/brand/page-art/open-book.svg")]) {
     assert.match(svg, /<svg[^>]*viewBox="0 0 1024 1024"/);
     assert.doesNotMatch(svg, /<script|on[a-z]+\s*=|foreignObject|href=["']https?:/i);
   }

@@ -1,5 +1,5 @@
 import { completePageMetadata } from "@/lib/page-metadata";
-import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
+import { SceneArt } from "@/components/scene-art";
 import { LeadershipLevels } from "@/components/editorial/leadership-levels";
 import { SelectedWork } from "@/components/editorial/selected-work";
 import { ExperienceTimeline } from "@/components/experience-timeline";
@@ -34,7 +34,7 @@ const related: Record<string, { href: string; label: string }[]> = {
 export default function ExperiencePage() {
   return (
     <PageMain>
-      <section className="grid items-center gap-6 border-b border-border py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_12rem] lg:gap-8 lg:py-16">
+      <section className="grid items-center gap-6 border-b border-border py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-8 lg:py-16">
         <div className="min-w-0">
           <p className="editorial-eyebrow text-accent">Experience</p>
           <h1 className="editorial-title mt-3 max-w-[24ch]">
@@ -45,10 +45,7 @@ export default function ExperiencePage() {
             My experience spans enterprise cybersecurity sales, coaching sellers, and building repeatable GTM practices. I’ve sold to teams in {industriesSold.join(", ")}. The work below shows my own contributions and how I would build on them to lead a sales team.
           </p>
         </div>
-        <div className="mx-auto hidden w-full max-w-[12rem] lg:block">
-          <OrbitStudyIllustration variant="experience" />
-          <p className="editorial-eyebrow mt-3 text-center text-muted">Leader / Experience</p>
-        </div>
+        <SceneArt name="experience-path" className="mx-auto w-full max-w-72 sm:max-w-sm lg:max-w-none" />
       </section>
       <SelectedWork />
       <LeadershipLevels />
