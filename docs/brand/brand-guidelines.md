@@ -213,7 +213,7 @@ Do not recolor third-party logos, employer artwork, or semantic status indicator
 | --- | --- |
 | Home | Ivory canvas, midnight headlines, restrained bronze orbit cues |
 | Work | Evidence-first; midnight and ivory, minimal decoration |
-| About | Warm editorial panels and selected orbit illustrations |
+| About | Warm editorial panels, selected orbit illustrations and the Beyond work scene drawings |
 | Field Notes | Readable editorial typography, restrained bronze links |
 | Projects and Side Quests | Clear functional states, neutral cards and accurate diagrams |
 | Builder Academy | Quiet surfaces and purposeful state feedback |
@@ -234,7 +234,7 @@ Atlas prototype composition: warm ivory map, fine stardust geographic boundaries
 
 ### Character and avatar system
 
-Home retains its approved portrait at `/brand/avatar/home-portrait.webp`. About uses transparent orbit artwork without a portrait, and Work is text first. Other collection and learning headers use the existing geometric illustrations documented in the [component inventory](../design/component-inventory.md). Retain portraits in approved personal or connection contexts. Leader, Explorer, and Builder remain contextual labels until distinct character exports are approved. Follow [avatar-system.md](./avatar-system.md) for likeness, accessibility, sizing, motion and asset review. Imagery must not imply unheld roles or unsupported work.
+Home retains its approved portrait at `/brand/avatar/home-portrait.webp`. About uses transparent orbit artwork without a portrait, and Work is text first. Experience, Field Notes, Contact and Workshop use the scene drawings described under [Supporting illustrations](#supporting-illustrations); the remaining collection and learning headers use the older geometric illustrations documented in the [component inventory](../design/component-inventory.md). Retain portraits in approved personal or connection contexts. Leader, Explorer, and Builder remain contextual labels until distinct character exports are approved. Follow [avatar-system.md](./avatar-system.md) for likeness, accessibility, sizing, motion and asset review. Imagery must not imply unheld roles or unsupported work.
 
 ### Logo, shapes and imagery
 
@@ -246,6 +246,39 @@ Home retains its approved portrait at `/brand/avatar/home-portrait.webp`. About 
 - Keep shape language simple: measured rounded panels, fine borders, aligned grids and generous whitespace. Avoid decorative clutter, gratuitous shadows and over-animated transitions.
 - Motion must aid understanding and honor `prefers-reduced-motion`.
 - Institution marks identify education providers. Preserve their supplied proportions and colors, pair them with readable institution and credential text, and retain qualifications such as “in progress.” Their colors belong to the marks, not new joy. palette tokens. See the [education asset provenance](../../public/logos/education/README.md).
+
+### Supporting illustrations
+
+Scene drawings support the words beside them: bold and technical, but still warm. The site copies live in `public/brand/scene-art/` and render through `components/scene-art.tsx`; the side-view car is drawn in `components/workshop-car.tsx`. The live joy. Brand Kit holds the finished set with PNG copies and the prompt for making more.
+
+| Drawing | Shows | Used on |
+| --- | --- | --- |
+| `experience` | Two people planning a deal at a board | Home, Experience tile |
+| `experience-path` | One deal in three steps, first call to handshake | Experience header |
+| `field-notes` | Notebook with a system map, and a pencil | Home, Field Notes tile; Field Notes header |
+| `projects` | Workbench with building blocks and tools | Home, Projects tile |
+| `connect` | Two chairs and coffee | Home, Let’s connect; Contact |
+| `travel`, `music`, `making`, `creative` | Map and suitcase; headphones and turntable; Forester with the hood up; maker’s table | About, Beyond work |
+| `workshop` | Wheel, wrench and checklist | Workshop header |
+| Side-view car | The Forester from the side | Workshop card and car diagram |
+
+**Style**
+
+- Confident, even midnight outlines, large solid areas of bronze, and clay for the quiet fills. Flat, with no gradients, shadows or words in the picture.
+- One thin ring with a single dot behind the scene, where there is room for it. Never two.
+- Use real details from Kristen’s life and work, not generic scenes. No badges or logos.
+- Every drawing has a light file and a `-dark` file. Show the one that matches the surface, and don’t recolor or mix them.
+- They are decorative: empty `alt`, `aria-hidden`, and the words beside them say the same thing.
+
+**When not to use one**
+
+- A real screenshot, diagram or source would prove the point better.
+- The section already has a drawing. One per section is the limit.
+- It would suggest a result, a customer or a role that isn’t real.
+- The space is under about 80px wide. Use an icon from the [icon vocabulary](#icon-vocabulary).
+- The page belongs to another brand. The atlas family and lessons keep their own art.
+
+The older geometric header illustrations in `public/brand/page-art/` stay where they are still used, and are replaced as new scenes are approved. Don’t start new work with them.
 
 ### Atlas family
 
@@ -305,7 +338,7 @@ Celestial geometry is a supporting line language. It is not a space theme, a gam
 - Use a few static orbital lines, nodes, and simple connectors. They may frame the homepage portrait, sit on the Work tile, or connect projects on `/experience`. They do not replace headlines, evidence, or the bento.
 - Draw them in ivory `#F3EFE6`, midnight ink `#232936`, antique bronze `#8A6040`, or the border `#CFC3B3`. On a midnight surface, a line may use the light bronze highlight as the “Curious Builder.” italic. Do not introduce a green, star field, or planet palette for these marks.
 - Rings do not spin. The one exception is the signature mark’s rays, which turn as described under Logo; its ring and dot stay still. Nodes do not encode data. If a drawing shows a relationship, a visible sentence and a keyboard link say the same thing.
-- `/brand/avatar/home-portrait.webp` is the approved homepage portrait. The shared `/brand/avatar/illustrated-portrait.png` remains available for approved personal and connection-card placements. About uses transparent orbit artwork without a portrait. Work is text first; other collection headers use the geometric illustrations in the [component inventory](../design/component-inventory.md). Geometry around a portrait does not change the face. Portrait rules stay in [avatar-system.md](./avatar-system.md).
+- `/brand/avatar/home-portrait.webp` is the approved homepage portrait. The shared `/brand/avatar/illustrated-portrait.png` remains available for approved personal and connection-card placements. About uses transparent orbit artwork without a portrait. Work is text first; other collection headers use [supporting illustrations](#supporting-illustrations) or the older geometric illustrations in the [component inventory](../design/component-inventory.md). Geometry around a portrait does not change the face. Portrait rules stay in [avatar-system.md](./avatar-system.md).
 
 
 ### Orbital editorial rollout (October 14, 2026; review pending)
