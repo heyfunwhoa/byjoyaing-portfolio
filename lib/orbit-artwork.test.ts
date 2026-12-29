@@ -71,7 +71,7 @@ test("collection index pages use distinct decorative illustrations instead of po
     assert.doesNotMatch(scene, /<script|on[a-z]+\s*=|foreignObject|href=["']https?:/i);
   }
   // The remaining headers each use their own scene, in a light and a dark version.
-  for (const [file, name] of [["app/side-quests/page.tsx", "research-desk"], ["app/projects/page.tsx", "projects"], ["app/capabilities/page.tsx", "tool-roll"], ["app/field-notes/playbooks/page.tsx", "playbooks"], ["app/private-work/page.tsx", "private-folder"], ["app/not-found.tsx", "fork-in-the-road"]]) {
+  for (const [file, name] of [["app/side-quests/page.tsx", "research-desk"], ["app/projects/page.tsx", "projects"], ["app/capabilities/page.tsx", "tool-roll"], ["app/field-notes/playbooks/page.tsx", "repair-manual"], ["app/private-work/page.tsx", "record-sleeve"], ["app/not-found.tsx", "fork-in-the-road"]]) {
     assert.ok(read(file).includes(`<SceneArt name="${name}"`), file);
     for (const suffix of ["", "-dark"]) {
       const scene = read(`public/brand/scene-art/${name}${suffix}.svg`);

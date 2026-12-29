@@ -261,9 +261,9 @@ Scene drawings support the words beside them: bold and technical, but still warm
 | `travel`, `music`, `making`, `creative` | Map and suitcase; headphones and turntable; Forester with the hood up; maker’s table | About, Beyond work |
 | `workshop` | Wheel, wrench and checklist | Workshop header |
 | `research-desk` | Pin board, laptop and books | Projects header |
-| `playbooks` | Binder with a marked-up call plan | Playbook Library header |
+| `repair-manual` | Open car repair manual with a wrench | Playbook Library header |
 | `tool-roll` | Six tools in a roll | Capabilities header |
-| `private-folder` | Folder with a clasp and a key | Private case studies header |
+| `record-sleeve` | Record sliding out of its sleeve | Private case studies header |
 | `fork-in-the-road` | The Forester where a road splits | Page not found |
 | Deal table | Account map, coaching notes and a tool in progress | About, How I work |
 | Side-view car | The Forester from the side | Workshop card and car diagram |

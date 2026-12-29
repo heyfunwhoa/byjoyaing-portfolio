@@ -38,7 +38,7 @@ export default function PlaybookLibraryPage() {
           </p>
         </div>
         <div aria-hidden="true" className="hidden md:block">
-          <SceneArt name="playbooks" className="w-full" />
+          <SceneArt name="repair-manual" className="w-full" />
         </div>
       </header>
       <OnThisPage

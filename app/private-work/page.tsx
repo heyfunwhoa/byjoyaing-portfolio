@@ -45,7 +45,7 @@ export default function PrivateWorkInfoPage() {
           </Link>
         </div>
         <div aria-hidden="true" className="hidden md:block">
-          <SceneArt name="private-folder" className="w-full" />
+          <SceneArt name="record-sleeve" className="w-full" />
         </div>
       </header>
       <section className="grid gap-6 border-b border-border py-12 md:grid-cols-2">
