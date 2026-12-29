@@ -33,7 +33,7 @@ export function EditorialBento({
             How I sell and coach
           </h3>
           <ArrowRight aria-hidden="true" size={20} className="nudge-link mt-4" />
-          <SceneArt name="experience" onDark className="mt-6 h-40 w-full self-end object-right-bottom sm:absolute sm:bottom-6 sm:right-6 sm:mt-0 sm:h-[68%] sm:w-[52%]" />
+          <SceneArt name="experience" onDark className="-mb-6 mt-6 h-40 w-full self-end object-right-bottom sm:absolute sm:bottom-0 sm:right-6 sm:mb-0 sm:mt-0 sm:h-[82%] sm:w-[54%]" />
         </Link>
 
         <Link
