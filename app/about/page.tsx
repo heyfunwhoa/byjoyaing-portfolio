@@ -10,18 +10,11 @@ import { aboutPage } from "@/lib/about/editorial";
 import { EducationCredentials } from "@/components/education-credentials";
 import { riseIndex } from "@/lib/motion";
 import { careerRailNodes } from "@/lib/career-rail";
-import { Headphones, Palette, Plane, Wrench } from "lucide-react";
 import type { Metadata } from "next";
+import { SceneArt } from "@/components/scene-art";
 import Link from "next/link";
 import { OnThisPage } from "@/components/on-this-page";
 import { contactHref } from "@/lib/contact-reasons";
-
-const interestIcons = new Map([
-  ["travel", Plane],
-  ["music", Headphones],
-  ["making", Wrench],
-  ["creative", Palette],
-]);
 
 export const metadata: Metadata = completePageMetadata(
   {
@@ -180,12 +173,13 @@ export default function AboutPage() {
         </h2>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {aboutPage.interests.map((interest) => {
-            const InterestIcon = interestIcons.get(interest.id);
             return (
-              <article key={interest.id} className="rounded-xl border border-border bg-card p-5">
-                {InterestIcon ? <InterestIcon aria-hidden="true" className="size-6 text-accent" /> : null}
-                <h3 className="mt-3 text-lg font-semibold">{interest.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{interest.detail}</p>
+              <article key={interest.id} className="flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5">
+                <div className="min-w-0">
+                  <h3 className="mt-3 text-lg font-semibold">{interest.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted">{interest.detail}</p>
+                </div>
+                <SceneArt name={interest.id} className="h-20 w-24 shrink-0 sm:h-28 sm:w-36" />
               </article>
             );
           })}

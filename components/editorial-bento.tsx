@@ -1,5 +1,5 @@
 import { ArrowRight } from "@/components/icons/arrow-right";
-import { GeometricMotif } from "@/components/geometric-motif";
+import { SceneArt } from "@/components/scene-art";
 import Link from "next/link";
 
 /**
@@ -33,25 +33,27 @@ export function EditorialBento({
             How I sell and coach
           </h3>
           <ArrowRight aria-hidden="true" size={20} className="nudge-link mt-4" />
-          <GeometricMotif />
+          <SceneArt name="experience" onDark className="mt-6 h-40 w-full self-end object-right-bottom sm:absolute sm:bottom-6 sm:right-6 sm:mt-0 sm:h-[68%] sm:w-[52%]" />
         </Link>
 
         <Link
           href="/field-notes"
-          className="card-lift group editorial-panel flex min-w-0 flex-col bg-surface-clay p-6 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-7 lg:col-span-5"
+          className="card-lift group editorial-panel relative flex min-h-44 min-w-0 pb-10 flex-col bg-surface-clay p-6 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-7 lg:col-span-5"
         >
           <p className="editorial-eyebrow">Field Notes</p>
-          <h3 className="mt-4 font-display text-3xl leading-tight">What I’m learning in the field</h3>
+          <h3 className="mt-4 max-w-[15.5rem] text-pretty font-display text-3xl leading-tight">What I’m learning in the field</h3>
           <ArrowRight aria-hidden="true" size={20} className="nudge-link mt-4" />
+          <SceneArt name="field-notes" className="absolute bottom-5 right-6 h-20 w-24 sm:h-16 sm:w-20 md:h-20 md:w-24 object-right-bottom" />
         </Link>
 
         <Link
           href="/side-quests"
-          className="card-lift group editorial-panel flex min-w-0 flex-col bg-surface-sage p-6 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-7 lg:col-span-5"
+          className="card-lift group editorial-panel relative flex min-h-44 min-w-0 pb-10 flex-col bg-surface-sage p-6 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-7 lg:col-span-5"
         >
           <p className="editorial-eyebrow">Projects</p>
-          <h3 className="mt-4 font-display text-3xl leading-tight">What I build on my own</h3>
+          <h3 className="mt-4 max-w-[12rem] text-pretty font-display text-3xl leading-tight">What I build on my own</h3>
           <ArrowRight aria-hidden="true" size={20} className="nudge-link mt-4" />
+          <SceneArt name="projects" className="absolute bottom-5 right-6 h-24 w-28 sm:h-16 sm:w-20 md:h-24 md:w-28 object-right-bottom" />
         </Link>
       </div>
     </section>

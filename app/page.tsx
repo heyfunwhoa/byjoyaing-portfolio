@@ -9,6 +9,7 @@ import { PageMain } from "@/components/page-main";
 import { homePage } from "@/lib/home/editorial";
 import { storyHighlights } from "@/lib/work/short-stories";
 import type { Metadata } from "next";
+import { SceneArt } from "@/components/scene-art";
 import Link from "next/link";
 
 export const metadata: Metadata = completePageMetadata(
@@ -95,7 +96,8 @@ export default function Home() {
         <AtlasResources />
       </section>
 
-      <section aria-labelledby="close-title" className="section-enter py-14 sm:py-20">
+      <section aria-labelledby="close-title" className="section-enter relative py-14 sm:py-20">
+        <SceneArt name="connect" className="absolute bottom-20 right-0 hidden h-60 w-[22rem] lg:block" />
         <h2 id="close-title" className="editorial-quotation max-w-[24ch]">
           Let’s connect.
         </h2>
