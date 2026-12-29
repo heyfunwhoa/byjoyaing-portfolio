@@ -328,19 +328,12 @@ export default function DesignLabPage() {
             </figure>
           </div>
 
-          <h3 className="mt-8 text-lg font-semibold">Same controls, two drawings</h3>
+          <h3 className="mt-8 text-lg font-semibold">Deal table · About</h3>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
-            Both columns keep the center link, the three tabs, arrow keys, and the evidence panel. The first is the previous ring drawing. The second is what About publishes: the charcoal plate behind those controls, without a second set of rings.
+            Enterprise selling sits at the center. Each role is a tab drawn as something on the table, with arrow keys and an evidence panel.
           </p>
-          <div className="mt-4 grid gap-8">
-            <div>
-              <p className="editorial-eyebrow text-accent">Current rings · lab only</p>
-              <CapabilityOrbit />
-            </div>
-            <div>
-              <p className="editorial-eyebrow text-accent">Charcoal artwork · About</p>
-              <CapabilityOrbit />
-            </div>
+          <div className="mt-4">
+            <CapabilityOrbit />
           </div>
 
           <h3 className="mt-8 text-lg font-semibold">Homepage portrait</h3>

@@ -69,7 +69,7 @@ test("source guard: Side Quests mounts a snap strip, not Embla", () => {
   const quests = readFileSync(new URL("../app/side-quests/page.tsx", import.meta.url), "utf8");
   assert.match(quests, /<AtlasResources/);
   assert.doesNotMatch(quests, /featuredSideQuestSlides\(\)/);
-  assert.match(quests, /<OrbitStudyIllustration variant="side-quests" \/>/);
+  assert.match(quests, /<SceneArt name="research-desk"/);
   assert.doesNotMatch(quests, /FeaturedWorkCarousel|@\/components\/ui\/carousel|embla-carousel-react/);
   const strip = readFileSync(new URL("../components/featured-side-quest-strip.tsx", import.meta.url), "utf8");
   assert.match(strip, /snap-x snap-mandatory/);
