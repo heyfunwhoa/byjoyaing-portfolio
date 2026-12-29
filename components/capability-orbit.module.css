@@ -7,6 +7,34 @@
 .node:focus-visible {
   box-shadow: 0 0 0 3px rgb(230 181 154 / 24%);
 }
+/* The deal table keeps one set of colors in both themes: it sits on the midnight panel. */
+.table {
+  fill: #8a6040;
+}
+.ink {
+  fill: #1b202b;
+}
+.paper {
+  fill: #f3efe6;
+}
+.clay {
+  fill: #eadcd0;
+}
+.bronze {
+  fill: #d6b99d;
+}
+.seat > svg {
+  transition: opacity 180ms ease;
+}
+.quiet > svg {
+  opacity: 0.45;
+}
+.seat:hover > svg {
+  opacity: 1;
+}
+.seat:hover .label {
+  border-color: #f3efe6;
+}
 .connection {
   stroke-dasharray: 1;
   animation: trace 240ms ease-out;
@@ -31,7 +59,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .node {
+  .node,
+  .seat > svg {
     transition: none;
   }
   .connection,

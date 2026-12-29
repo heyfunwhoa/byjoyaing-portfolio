@@ -1,6 +1,6 @@
 import { CollectionBreadcrumb } from "@/components/collection-breadcrumb";
 import { completePageMetadata } from "@/lib/page-metadata";
-import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
+import { SceneArt } from "@/components/scene-art";
 import { PageMain } from "@/components/page-main";
 import { ProjectsDirectory } from "@/components/projects-directory";
 import { categoryFromSlug,
@@ -29,7 +29,7 @@ export default async function ProjectsPage({
 
   return (
     <PageMain>
-      <section className="grid items-center gap-7 border-b border-border py-12 sm:py-16 md:grid-cols-[minmax(0,1fr)_12rem]">
+      <section className="grid items-center gap-7 border-b border-border py-12 sm:py-16 md:grid-cols-[minmax(0,1fr)_16rem]">
         <div className="min-w-0">
         <CollectionBreadcrumb items={[{"href":"/","label":"Home"},{"href":"/side-quests","label":"Projects"},{"label":"Selected projects"}]} />
           <p className="editorial-eyebrow text-accent">Projects · Directory</p>
@@ -40,7 +40,7 @@ export default async function ProjectsPage({
           Explore published independent projects alongside Competitive Field Briefs, a public sample of my <Link href="/work/competitive-intelligence-engine" className="font-semibold text-accent underline underline-offset-4">professional field work</Link>.
         </p>
         </div>
-        <div className="mx-auto w-full max-w-[8rem] md:max-w-[12rem]"><OrbitStudyIllustration variant="projects" /><p className="editorial-eyebrow mt-3 text-center text-muted">Independent work</p>
+        <div className="mx-auto w-full max-w-[11rem] md:max-w-[15rem]"><SceneArt name="projects" className="w-full" /><p className="editorial-eyebrow mt-3 text-center text-muted">Independent work</p>
         </div>
       </section>
 

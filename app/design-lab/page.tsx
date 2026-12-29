@@ -335,7 +335,7 @@ export default function DesignLabPage() {
           <div className="mt-4 grid gap-8">
             <div>
               <p className="editorial-eyebrow text-accent">Current rings · lab only</p>
-              <CapabilityOrbit artwork={false} />
+              <CapabilityOrbit />
             </div>
             <div>
               <p className="editorial-eyebrow text-accent">Charcoal artwork · About</p>

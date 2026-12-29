@@ -5,7 +5,7 @@ import { PageMain } from "@/components/page-main";
 import { capabilityViews } from "@/lib/capabilities";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
+import { SceneArt } from "@/components/scene-art";
 import { CapabilityIcon } from "@/components/capability-icon";
 
 export const metadata: Metadata = completePageMetadata(
@@ -20,7 +20,7 @@ export const metadata: Metadata = completePageMetadata(
 export default function CapabilitiesPage() {
   return (
     <PageMain>
-      <section className="grid items-center gap-8 border-b border-border py-12 md:grid-cols-[minmax(0,1fr)_12rem]">
+      <section className="grid items-center gap-8 border-b border-border py-12 md:grid-cols-[minmax(0,1fr)_16rem]">
         <div className="min-w-0">
           <CollectionBreadcrumb
             items={[
@@ -38,7 +38,7 @@ export default function CapabilitiesPage() {
           </p>
         </div>
         <div aria-hidden="true" className="hidden md:block">
-          <OrbitStudyIllustration variant="capabilities" />
+          <SceneArt name="tool-roll" className="w-full" />
         </div>
       </section>
       <ul className="grid gap-4 py-12 md:grid-cols-2">
