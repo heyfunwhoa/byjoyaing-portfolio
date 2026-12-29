@@ -4,7 +4,7 @@ import { resolveContactReason, resolveInquiryType } from "@/lib/contact-reasons"
 import { InquiryForm } from "@/app/inquiry-form";
 import { PageMain } from "@/components/page-main";
 import type { Metadata } from "next";
-import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
+import { SceneArt } from "@/components/scene-art";
 import { linkedinProfile } from "@/lib/portfolio/external-links";
 
 export const metadata: Metadata = completePageMetadata(
@@ -42,12 +42,7 @@ export default async function ContactPage({
             <p className="max-w-xl text-base leading-7 text-muted">
               Whether you&apos;re exploring an opportunity, interested in my projects, or simply want to compare notes, I&apos;d love to hear from you.
             </p>
-            {/* The artwork sits in the middle of a square canvas, so this frame shows only the drawing. */}
-            <div aria-hidden="true" className="pointer-events-none relative my-4 hidden aspect-[600/464] w-58 lg:block">
-              <div className="absolute top-[-62%] left-[-38.7%] w-[170.7%]">
-                <OrbitStudyIllustration variant="contact" />
-              </div>
-            </div>
+            <div className="my-2 hidden max-w-72 lg:block"><SceneArt name="connect" className="w-full" /></div>
             <div className="flex flex-wrap items-center justify-between gap-x-5 border-t border-border pt-3 text-sm font-medium">
               <a
                 href={linkedinProfile.href}

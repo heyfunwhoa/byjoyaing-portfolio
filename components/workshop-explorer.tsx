@@ -61,6 +61,9 @@ export function WorkshopExplorer() {
             strokeLinecap="round"
             strokeLinejoin="round"
           >
+            {/* The card-colored halo keeps the outline readable over the dark tires. */}
+            <path d={selected.outline} stroke="var(--card)" strokeWidth="7" />
+            <path d={selected.leader} stroke="var(--card)" strokeWidth="4" />
             <path d={selected.leader} strokeWidth="1.5" strokeDasharray="3 4" />
             <path d={selected.outline} strokeWidth="3" />
           </g>

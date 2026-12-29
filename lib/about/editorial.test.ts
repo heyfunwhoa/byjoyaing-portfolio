@@ -136,7 +136,7 @@ test("atlas base maps are generated from the committed geometry and match the th
     for (const [theme, block] of [["light", light], ["dark", dark]] as const) {
       const svg = readFileSync(new URL(`../../public/atlas/${map}-${theme}.svg`, import.meta.url), "utf8");
       assert.equal(svg.match(/<path /g)?.length, count, `${map}-${theme} path count`);
-      assert.match(svg, new RegExp(`fill="${token(block, "surface-mist")}" stroke="${token(block, "border")}"`), `${map}-${theme} colours`);
+      assert.match(svg, new RegExp(`fill="${token(block, "surface-clay")}" stroke="${token(block, "border")}"`), `${map}-${theme} colours`);
     }
   }
 });

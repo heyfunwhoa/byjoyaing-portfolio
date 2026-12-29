@@ -4,7 +4,7 @@ import { WorkshopCar } from "@/components/workshop-car";
 import { completePageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
+import { SceneArt } from "@/components/scene-art";
 
 export const metadata: Metadata = completePageMetadata(
   {
@@ -18,7 +18,7 @@ export const metadata: Metadata = completePageMetadata(
 export default function WorkshopPage() {
   return (
     <PageMain>
-      <section className="grid items-center gap-8 border-b border-border py-12 md:grid-cols-[minmax(0,1fr)_12rem]">
+      <section className="grid items-center gap-8 border-b border-border py-12 md:grid-cols-[minmax(0,1fr)_16rem]">
         <div className="min-w-0">
           <CollectionBreadcrumb
             items={[
@@ -41,13 +41,11 @@ export default function WorkshopPage() {
             have helped me.
           </p>
         </div>
-        <div aria-hidden="true" className="hidden md:block">
-          <OrbitStudyIllustration variant="workshop" />
-        </div>
+        <SceneArt name="workshop" className="mx-auto w-full max-w-60 md:max-w-none" />
       </section>
 
       <section aria-labelledby="automotive-heading" className="py-8 sm:py-10">
-        <div className="grid items-center gap-4 rounded-xl border border-border bg-surface-mist p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,15rem)] sm:gap-6 sm:p-6">
+        <div className="grid items-center gap-4 rounded-xl border border-border bg-surface-clay/40 p-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,15rem)] sm:gap-6 sm:p-6">
           <div>
             <h2
               id="automotive-heading"
@@ -67,7 +65,7 @@ export default function WorkshopPage() {
               Explore Automotive Maintenance &amp; DIY →
             </Link>
           </div>
-          <WorkshopCar className="w-full max-w-48 justify-self-center rounded-lg border border-border bg-card text-foreground sm:max-w-none" />
+          <WorkshopCar tone="bronze" className="w-full max-w-48 justify-self-center rounded-lg border border-border bg-card text-foreground sm:max-w-none" />
         </div>
       </section>
 
