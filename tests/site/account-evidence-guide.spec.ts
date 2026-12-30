@@ -26,7 +26,7 @@ test("the full GTM story keeps the Rapid7 and Truffle field examples with their 
   await expect(workflow.getByRole("button", { name: "Acme Security" })).toHaveCount(0);
 });
 
-test("Account Signals is a personal design and points to the field work in Work", async ({ page }) => {
+test("early read is a personal design and points to the field work in Work", async ({ page }) => {
   await page.goto("/work/account-intelligence");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("A signal feed for the accounts a seller owns");
   await expect(page.locator("#workflow")).toHaveCount(0);

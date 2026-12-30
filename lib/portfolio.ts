@@ -1053,7 +1053,7 @@ export const projects: Project[] = [
     goals: [
       "Ownership classes: internal_only, single_partner, multi_partner_conflict, unclaimed.",
       "Score unclaimed/internal-only accounts (100 pts: tech 30, employees 25, ICP 25, funding 20).",
-      "Sync assignments and scores to Account Signals via API/webhook.",
+      "Sync assignments and scores to early read via API/webhook.",
     ],
     nonGoals: [
       "Salesforce IDs, map viz, live Nooks/Outreach, multi-rep admin, Clay (Sumble + Exa only).",
@@ -1071,7 +1071,7 @@ export const projects: Project[] = [
       "Classify ownership",
       "Enrich and score whitespace",
       "Export partner-safe lists",
-      "Sync assignments to Account Signals",
+      "Sync assignments to early read",
     ],
     systemPlain: [
       "Partner sheets",
@@ -1119,7 +1119,7 @@ export const projects: Project[] = [
       "Search-backed domain deduction vs. model recall.",
     ],
     prototype:
-      "Working build of Channel Territory Mapping: upload a partner workbook, review matches row by row, nothing written to the CRM. Includes a reseller guide for secrets conversations. Companion: Account Signals, no shared database. Neither has a public repository.",
+      "Working build of Channel Territory Mapping: upload a partner workbook, review matches row by row, nothing written to the CRM. Includes a reseller guide for secrets conversations. Companion: early read, no shared database. Neither has a public repository.",
     next: [
       "Partner-auth’d enablement packs (battlecards + per-account messaging) in v2.",
       "Keep Clay out of this build.",
@@ -1133,7 +1133,7 @@ export const projects: Project[] = [
   },
   {
     slug: "account-intelligence",
-    title: "Account Signals",
+    title: "early read",
     phase: "Distribute",
     careerSignal: "GTM Systems, Product GTM, Growth",
     status: "designed",
@@ -1465,7 +1465,7 @@ export const projects: Project[] = [
     ],
     prototype: "Built in gtm-revenue-os. Accepting a synthetic review adds an unassigned account with estimated potential and no opportunity.",
     next: [
-      "Live signal polling stays with Account Signals.",
+      "Live signal polling stays with early read.",
     ],
     businessValue: [
       "Unassigned potential stays visible and unlabeled as pipeline",

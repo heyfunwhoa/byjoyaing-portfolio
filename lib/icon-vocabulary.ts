@@ -46,7 +46,7 @@ export const brandMarks = [
   { id: "stack-atlas", name: "stack atlas", symbol: "Three stacked lanes", file: "stack-atlas-mark" },
   { id: "secret-scanning-atlas", name: "secret scanning atlas", symbol: "A keyhole", file: "secret-scanning-atlas-mark", note: "Ink dot, no bronze: kept visually independent of Truffle" },
   { id: "partner-atlas", name: "partner atlas", symbol: "Two overlapping circles", file: "partner-atlas-mark" },
-  { id: "account-signals", name: "account signals", symbol: "Signal arcs", file: "account-signals-mark", note: "Proposed December 2026; review before wider use" },
+  { id: "early-read", name: "early read", symbol: "A sun rising in the tile", file: "early-read-mark", note: "Renamed from account signals on 19 Dec 2026; sunrise mark from the early read kit" },
 ] as const;
 
 /** Keyline icons in components/icons (MIT, from the @keyline registry). */

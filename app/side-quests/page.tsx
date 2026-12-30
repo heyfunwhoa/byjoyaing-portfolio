@@ -81,7 +81,7 @@ export default function SideQuestsPage() {
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">Published examples and personal experiments. New work is added as it is reviewed.</p>
         <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <article className="min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-6">
-            <h3 className="font-display text-xl">Account Signals</h3>
+            <h3 className="font-display text-xl">early read</h3>
             <p className="mt-3 text-base leading-7 text-muted">
               A seller desk that sits under the atlases. It follows a book of accounts, scores what changed, and gives each one a short brief: why now, my angle, and the sources. It shows how I&rsquo;d work a territory from day one.
             </p>

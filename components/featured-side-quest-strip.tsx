@@ -19,7 +19,7 @@ import { useEffect, useRef, useState } from "react";
 /** Project marks from the stack atlas brand guide (public/brand/logos). */
 const projectMarks: Record<string, string | undefined> = {
   "detector-coverage-atlas": "/brand/logos/secret-scanning-atlas-mark.svg",
-  "account-intelligence": "/brand/logos/account-signals-mark.svg",
+  "account-intelligence": "/brand/logos/early-read-mark.svg",
 };
 
 type QuestCard = {
