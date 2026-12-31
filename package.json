@@ -66,6 +66,9 @@
     "@logoforge": "https://logoforge.terravidhal.me/r/{name}.json"
   },
   "overrides": {
+    "react-quiz-component": {
+      "sanitize-html": "~2.18.2"
+    },
     "@keystatic/next": {
       "chokidar": "4.0.3"
     },
