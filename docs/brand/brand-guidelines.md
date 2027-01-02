@@ -258,7 +258,8 @@ Scene drawings support the words beside them: bold and technical, but still warm
 | `field-notes` | Notebook with a system map, and a pencil | Home, Field Notes tile; Field Notes header |
 | `projects` | Workbench with building blocks and tools | Home, Projects tile; project directory header |
 | `connect` | Two chairs and coffee | Home, Let’s connect; Contact |
-| `travel`, `music`, `making`, `creative` | Map and suitcase; headphones and turntable; Forester with the hood up; maker’s table | About, Beyond work |
+| `travel`, `music`, `making`, `creative` | Map and suitcase; headphones and turntable; Forester with the hood up; maker’s table | Kept in the set; replaced on About by the house |
+| `house/` | The porch house at night: four rooms with lights that turn on, an open front door, two chairs, and two dogs on the driveway. Rendered by `components/about-house.tsx` | About, Beyond work |
 | `workshop` | Wheel, wrench and checklist | Workshop header |
 | `research-desk` | Pin board, laptop and books | Projects header |
 | `repair-manual` | Open car repair manual with a wrench | Playbook Library header |
@@ -274,6 +275,7 @@ Scene drawings support the words beside them: bold and technical, but still warm
 - One thin ring with a single dot behind the scene, where there is room for it. Never two.
 - Use real details from Kristen’s life and work, not generic scenes. No badges or logos.
 - Every drawing has a light file and a `-dark` file. Show the one that matches the surface, and don’t recolor or mix them.
+- The house is the one exception to the flat, single-file rules: it is always night, carries a light print speckle and soft light on the ground, and uses a warm light yellow. That yellow is only ever light from a real thing (a lamp, a lit window, an open door), never a button, text or background.
 - They are decorative: empty `alt`, `aria-hidden`, and the words beside them say the same thing.
 
 **When not to use one**

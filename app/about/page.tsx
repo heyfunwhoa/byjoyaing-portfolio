@@ -1,6 +1,7 @@
 import { completePageMetadata } from "@/lib/page-metadata";
 import { KeepPhrases } from "@/components/keep-phrases";
 import { ArrowUpRight } from "@/components/icons/arrow-up-right";
+import { AboutHouse } from "@/components/about-house";
 import { CapabilityOrbit } from "@/components/capability-orbit";
 import { OrbitArtwork } from "@/components/orbit-artwork";
 import { CareerRail } from "@/components/career-rail";
@@ -11,7 +12,6 @@ import { EducationCredentials } from "@/components/education-credentials";
 import { riseIndex } from "@/lib/motion";
 import { careerRailNodes } from "@/lib/career-rail";
 import type { Metadata } from "next";
-import { SceneArt } from "@/components/scene-art";
 import Link from "next/link";
 import { OnThisPage } from "@/components/on-this-page";
 import { contactHref } from "@/lib/contact-reasons";
@@ -171,70 +171,7 @@ export default function AboutPage() {
         <h2 id="beyond-work-heading" className="mt-3 font-display text-3xl sm:text-4xl">
           A life in progress.
         </h2>
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {aboutPage.interests.map((interest) => {
-            return (
-              <article key={interest.id} className="flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5">
-                <div className="min-w-0">
-                  <h3 className="mt-3 text-lg font-semibold">{interest.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">{interest.detail}</p>
-                </div>
-                <SceneArt name={interest.id} className="h-20 w-24 shrink-0 sm:h-28 sm:w-36" />
-              </article>
-            );
-          })}
-        </div>
-        <div className="mt-8 grid gap-6 border-t border-border pt-8 lg:grid-cols-2">
-          <section aria-labelledby="workshop-heading" className="rounded-xl border border-border bg-card p-6">
-            <p className="editorial-eyebrow text-accent">The workshop</p>
-            <h3 id="workshop-heading" className="mt-2 font-display text-2xl">Learning by doing</h3>
-            <p className="mt-3 text-sm leading-6 text-muted">I started with my car’s maintenance schedule and YouTube. Now I share how I decide which repairs to try myself and when to call a mechanic.</p>
-            <Link
-              href="/about/workshop"
-              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
-            >
-              See what I&apos;m learning in the workshop →
-            </Link>
-          </section>
-          <section aria-labelledby="curiosity-heading" className="rounded-xl border border-border bg-card p-6">
-            <p className="editorial-eyebrow text-accent">Curiosity cabinet</p>
-            <h3 id="curiosity-heading" className="mt-2 font-display text-2xl">Still exploring</h3>
-            <p className="mt-3 text-sm leading-6 text-muted">Not every interest needs to become a project or an accomplishment.</p>
-            <div className="mt-4 space-y-2">
-              <details className="rounded-lg border border-border bg-background px-4">
-                <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">Things I want to learn</summary>
-                <p className="pb-4 text-sm leading-6 text-muted">New practical skills and how everyday systems work.</p>
-              </details>
-              <details className="rounded-lg border border-border bg-background px-4">
-                <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">Things I enjoy</summary>
-                <p className="text-sm leading-6 text-muted">{aboutPage.beyondIntro}</p>
-                <dl className="space-y-2 py-4 text-sm leading-6">
-                  {aboutPage.interests.map((interest) => (
-                    <div key={interest.id}>
-                      <dt className="font-medium">{interest.title}</dt>
-                      <dd className="text-muted">{interest.connection}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </details>
-            </div>
-          </section>
-          <section aria-labelledby="atlas-heading" className="rounded-xl border border-border bg-card p-6 lg:col-span-2">
-            <p className="editorial-eyebrow text-accent">Atlas</p>
-            <h3 id="atlas-heading" className="mt-2 font-display text-2xl">Places I&apos;ve been</h3>
-            <p className="mt-3 text-sm leading-6 text-muted">Fourteen countries across Asia, North America and Europe.</p>
-            <Link
-              href="/about/atlas"
-              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
-            >
-              See the atlas →
-            </Link>
-          </section>
-        </div>
-        <p className="mt-8 text-sm leading-6 text-muted">
-          <span className="font-medium text-foreground">{aboutPage.valuesLabel}:</span>{" "}
-          {aboutPage.values.join(" · ")}
-        </p>
+        <AboutHouse interests={aboutPage.interests} />
       </section>
 
       <section className="py-12">
