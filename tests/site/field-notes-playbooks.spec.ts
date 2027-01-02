@@ -176,10 +176,10 @@ test("outlines remain useful with JavaScript disabled", async ({ browser, baseUR
   }
 });
 
-test("the index leads from the paired exercise to original writing, guides and the library", async ({ page }) => {
+test("the index leads with original writing, then the paired exercise, guides and the library", async ({ page }) => {
   await page.goto("/field-notes");
   await expect(page.locator("main section > h2")).toHaveText([
-    "How I know discovery is working", "Notes from the field", "Sales guides",
+    "Notes from the field", "How I know discovery is working", "Sales guides",
     "Playbooks and calculators", "The atlases", "See the work behind the ideas",
   ]);
   const practice = page.locator("#discovery-practice");

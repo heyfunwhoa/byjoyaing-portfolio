@@ -1,4 +1,5 @@
 import { collection, config, fields, singleton } from "@keystatic/core";
+import { noteStatuses, noteTopics } from "./lib/field-notes/notes";
 import { automotiveTopics } from "./lib/workshop/topics";
 
 const storage =
@@ -225,6 +226,58 @@ export default config({
           },
         ),
         ...governanceFields(),
+      },
+    }),
+    fieldNoteNotes: collection({
+      label: "Field Notes: short notes",
+      slugField: "title",
+      path: "content/field-notes/notes/*",
+      format: { data: "json" },
+      columns: ["title", "date", "status"],
+      schema: {
+        title: fields.slug({
+          name: { label: "Title", validation: { isRequired: true } },
+          slug: {
+            label: "Page address (/field-notes/…)",
+            description: "Filled in from the title. Set once: changing it later breaks links people have shared.",
+            validation: {
+              pattern: {
+                regex: /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+                message: "Use lowercase words joined by dashes",
+              },
+            },
+          },
+        }),
+        date: fields.date({
+          label: "Date",
+          description: "The site shows the month and year. The newest date gets the big spot.",
+          defaultValue: { kind: "today" },
+          validation: { isRequired: true },
+        }),
+        topic: fields.select({
+          label: "Topic",
+          options: noteTopics.map((value) => ({ label: value, value })),
+          defaultValue: "Selling",
+        }),
+        summary: fields.text({
+          label: "One line",
+          description: "Shown on the Field Notes page and in search results.",
+          multiline: true,
+          validation: { isRequired: true },
+        }),
+        body: fields.text({
+          label: "Your note",
+          description:
+            "What happened, what you think it means, and what you’d do about it. Leave an empty line between paragraphs. No customer names.",
+          multiline: true,
+          validation: { isRequired: true },
+        }),
+        status: fields.select({
+          label: "Status",
+          description: "A draft is saved but gets no page. Published goes live after the pull request is merged.",
+          options: noteStatuses.map((value) => ({ label: value, value })),
+          defaultValue: "draft",
+        }),
       },
     }),
     fieldNoteArticles: collection({

@@ -3,8 +3,11 @@ import type { Metadata } from "next";
 import { AtlasMark } from "@/components/atlas-marks";
 import { atlases } from "@/components/atlas-resources";
 import { MovedPlaybookLinks } from "@/components/field-notes/moved-playbook-links";
+import { NoteIndex } from "@/components/field-notes/note-index";
 import { OrbitStudyIllustration } from "@/components/orbit-study-illustration";
 import { PageMain } from "@/components/page-main";
+import { loadPublishedNotes } from "@/lib/field-notes/note-files";
+import { listNotes } from "@/lib/field-notes/notes";
 import { completePageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = completePageMetadata({
@@ -13,19 +16,6 @@ export const metadata: Metadata = completePageMetadata({
   alternates: { canonical: "/field-notes" },
   openGraph: { url: "/field-notes" },
 }, "/field-notes");
-
-const notes = [
-  {
-    title: "What a rotation-guide audit taught me about evidence",
-    href: "/field-notes/rotation-audit",
-    summary: "An Azure guide looked like a match until I checked which credential it covered. Here’s what I look for now.",
-  },
-  {
-    title: "The Developer Workstation Is the New Soft Target",
-    href: "/field-notes/developer-workstations",
-    summary: "Who owns the risk on a developer’s laptop? That question shapes which buyer I’d talk to first.",
-  },
-];
 
 const guides = [
   { title: "Ramp a new AppSec seller", href: "/field-notes/sales-coaching#ramp", summary: "Try the hiring scorecard, coach a rep through a release decision and track the cohort’s first two wins." },
@@ -51,6 +41,8 @@ export default function FieldNotesPage() {
         <div className="hidden md:block"><OrbitStudyIllustration variant="field-notes" /></div>
       </header>
 
+      <NoteIndex notes={listNotes(loadPublishedNotes())} />
+
       <section id="discovery-practice" aria-labelledby="discovery-practice-heading" className="my-6 scroll-mt-24 rounded-xl border border-border bg-surface-clay/40 p-5 sm:my-8 sm:p-6">
         <h2 id="discovery-practice-heading" className="editorial-section-title">How I know discovery is working</h2>
         <p className="mt-2 max-w-2xl leading-7 text-muted">
@@ -63,20 +55,6 @@ export default function FieldNotesPage() {
           <a href="/field-notes/discovery-notebook" className={exerciseLink}>Open the notebook</a>
           <Link href="/field-notes/sales-coaching" className={exerciseLink}>Coach this call</Link>
         </div>
-      </section>
-
-      <section id="notes-from-the-field" aria-labelledby="more-reading" className="scroll-mt-24 border-b border-border pb-8">
-        <h2 id="more-reading" className="sr-only">Notes from the field</h2>
-        <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-          {notes.map(({ title, href, summary }) => (
-            <li key={href} className="border-t border-border pt-3">
-              <h3 className="font-display text-2xl leading-tight tracking-tight">
-                <Link href={href} className="inline-flex min-h-11 items-center rounded-sm underline decoration-accent/50 underline-offset-4 hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-2">{title}</Link>
-              </h3>
-              <p className="mt-2 max-w-lg leading-7 text-muted">{summary}</p>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section id="featured" aria-labelledby="featured-heading" className="scroll-mt-24 border-b border-border py-6">
