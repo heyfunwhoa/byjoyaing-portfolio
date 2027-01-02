@@ -172,10 +172,6 @@ export default function AboutPage() {
           A life in progress.
         </h2>
         <AboutHouse interests={aboutPage.interests} />
-        <p className="mt-8 text-sm leading-6 text-muted">
-          <span className="font-medium text-foreground">{aboutPage.valuesLabel}:</span>{" "}
-          {aboutPage.values.join(" · ")}
-        </p>
       </section>
 
       <section className="py-12">

@@ -96,7 +96,6 @@ for (const width of [375, 640, 768, 1280]) {
       // The house carries the workshop and atlas links, so nothing below it repeats them.
       await expect(section.getByRole("heading", { level: 3 })).toHaveCount(4);
       await expect(section.locator("details")).toHaveCount(0);
-      await expect(section).toContainText("What matters to me:");
       const workshopLink = section.getByRole("link", { name: "Visit the workshop →", exact: true });
       await workshopLink.focus();
       await expect(workshopLink).toBeFocused();
