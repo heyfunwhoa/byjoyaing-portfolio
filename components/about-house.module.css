@@ -1,0 +1,65 @@
+.scene {
+  position: relative;
+  aspect-ratio: 1000 / 640;
+  background: var(--surface-dark);
+}
+.tall {
+  display: none;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.room,
+.door,
+.dogs {
+  position: absolute;
+}
+.room {
+  cursor: pointer;
+}
+.room:focus-visible,
+.door:focus-visible {
+  outline: 3px solid var(--surface-dark-ink);
+  outline-offset: 3px;
+}
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+  transition: opacity var(--motion-expressive) var(--motion-ease);
+}
+.dogs .art {
+  object-fit: contain;
+}
+.hidden {
+  opacity: 0;
+}
+/* Percentages of the 1000 by 640 drawing. */
+.travel { left: 26.9%; top: 18.9%; width: 22.2%; height: 21.25%; }
+.creative { left: 51.9%; top: 18.9%; width: 19.2%; height: 21.25%; }
+.music { left: 9.9%; top: 55.15%; width: 15.6%; height: 15.3%; }
+.making { left: 56.5%; top: 56.4%; width: 28%; height: 24.85%; }
+.door { left: 30.4%; top: 52.5%; width: 8%; height: 29.06%; }
+.dogs { left: 56.6%; top: 81.5%; width: 14%; height: 15.16%; }
+
+@media (max-width: 639px) {
+  /* Percentages of the 400 by 750 drawing. */
+  .scene { aspect-ratio: 400 / 750; }
+  .wide { display: none; }
+  .tall { display: block; }
+  .travel { left: 12%; top: 17.9%; width: 35.5%; height: 13.07%; }
+  .creative { left: 52.5%; top: 17.9%; width: 35.5%; height: 13.07%; }
+  .music { left: 9.5%; top: 41.6%; width: 32%; height: 11.2%; }
+  .making { left: 13%; top: 64%; width: 74%; height: 21.3%; }
+  .door { left: 51%; top: 40.3%; width: 13.5%; height: 18.67%; }
+  .dogs { left: 14%; top: 85.6%; width: 31%; height: 11.73%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art { transition: none; }
+}

@@ -1,6 +1,7 @@
 import { completePageMetadata } from "@/lib/page-metadata";
 import { KeepPhrases } from "@/components/keep-phrases";
 import { ArrowUpRight } from "@/components/icons/arrow-up-right";
+import { AboutHouse } from "@/components/about-house";
 import { CapabilityOrbit } from "@/components/capability-orbit";
 import { OrbitArtwork } from "@/components/orbit-artwork";
 import { CareerRail } from "@/components/career-rail";
@@ -11,7 +12,6 @@ import { EducationCredentials } from "@/components/education-credentials";
 import { riseIndex } from "@/lib/motion";
 import { careerRailNodes } from "@/lib/career-rail";
 import type { Metadata } from "next";
-import { SceneArt } from "@/components/scene-art";
 import Link from "next/link";
 import { OnThisPage } from "@/components/on-this-page";
 import { contactHref } from "@/lib/contact-reasons";
@@ -171,19 +171,7 @@ export default function AboutPage() {
         <h2 id="beyond-work-heading" className="mt-3 font-display text-3xl sm:text-4xl">
           A life in progress.
         </h2>
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {aboutPage.interests.map((interest) => {
-            return (
-              <article key={interest.id} className="flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5">
-                <div className="min-w-0">
-                  <h3 className="mt-3 text-lg font-semibold">{interest.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">{interest.detail}</p>
-                </div>
-                <SceneArt name={interest.id} className="h-20 w-24 shrink-0 sm:h-28 sm:w-36" />
-              </article>
-            );
-          })}
-        </div>
+        <AboutHouse interests={aboutPage.interests} />
         <div className="mt-8 grid gap-6 border-t border-border pt-8 lg:grid-cols-2">
           <section aria-labelledby="workshop-heading" className="rounded-xl border border-border bg-card p-6">
             <p className="editorial-eyebrow text-accent">The workshop</p>
