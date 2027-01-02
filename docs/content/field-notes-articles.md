@@ -1,5 +1,7 @@
 # Field Notes articles (template)
 
+Writing a short monthly note? Use [Field Notes: short notes](field-notes-notes.md). This page covers longer guides with cards, steps and jump links.
+
 **Issue:** KRU-449. **Related:** KRU-115 (the two Field Notes guide bodies, which keep their own pages).
 
 A Field Notes article is one JSON file in `content/field-notes/articles/<slug>.json`. You edit it in the local Keystatic editor under **Field Notes articles**. One shared renderer, `components/field-notes/article-template.tsx`, turns it into the page at `/field-notes/<slug>`. The route is `app/field-notes/[slug]/page.tsx`.
