@@ -14,6 +14,7 @@
 }
 .room,
 .door,
+.chairs,
 .dogs {
   position: absolute;
 }
@@ -46,6 +47,7 @@
 .music { left: 9.9%; top: 55.15%; width: 15.6%; height: 15.3%; }
 .making { left: 56.5%; top: 56.4%; width: 28%; height: 24.85%; }
 .door { left: 30.4%; top: 52.5%; width: 8%; height: 29.06%; }
+.chairs { left: 39.6%; top: 71%; width: 14.4%; height: 10.4%; }
 .dogs { left: 56.6%; top: 81.5%; width: 14%; height: 15.16%; }
 
 @media (max-width: 639px) {
@@ -58,6 +60,7 @@
   .music { left: 9.5%; top: 41.6%; width: 32%; height: 11.2%; }
   .making { left: 13%; top: 64%; width: 74%; height: 21.3%; }
   .door { left: 51%; top: 40.3%; width: 13.5%; height: 18.67%; }
+  .chairs { left: 69.5%; top: 50.6%; width: 24.5%; height: 8%; }
   .dogs { left: 14%; top: 85.6%; width: 31%; height: 11.73%; }
 }
 @media (prefers-reduced-motion: reduce) {

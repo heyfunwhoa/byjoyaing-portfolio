@@ -32,7 +32,7 @@ function Art({ name, shown = true, className = styles.art }: { name: string; sho
 
 /**
  * The Beyond work house. Each interest is a window whose light turns on, the front door
- * leads to Contact, and every interest's words stay visible under the picture.
+ * and the chairs lead to Contact, and every interest's words stay visible under the picture.
  */
 export function AboutHouse({ interests }: { interests: AboutInterest[] }) {
   const [lit, setLit] = useState<Record<string, boolean>>({ music: true });
@@ -58,13 +58,15 @@ export function AboutHouse({ interests }: { interests: AboutInterest[] }) {
           </button>
         ))}
         <Link href={contactHref("connect")} aria-label="Front door: start a conversation" className={styles.door} />
+        {/* Same destination as the door, so it stays a pointer shortcut and is announced once. */}
+        <Link href={contactHref("connect")} aria-hidden="true" tabIndex={-1} className={styles.chairs} data-testid="house-chairs" />
         <div aria-hidden="true" className={`pointer-events-none ${styles.dogs}`}>
           <Art name="dogs-asleep" shown={!lit.making} />
           <Art name="dogs-awake" shown={Boolean(lit.making)} />
         </div>
         <Art name="speckle" className={`${styles.fill} object-cover`} />
       </div>
-      <p className="px-5 pt-5 text-sm leading-6 sm:px-8">Turn on a light, or come in through the front door.</p>
+      <p className="px-5 pt-5 text-sm leading-6 sm:px-8">Turn on a light, pull up a chair, or come in through the front door.</p>
       <ul className="grid gap-x-8 gap-y-6 px-5 pb-7 pt-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
         {[...shown, ...rest].map((interest) => (
           <li key={interest.id} className={`border-t-2 pt-4 ${lit[interest.id] ? "border-surface-dark-accent" : "border-surface-dark-hover"}`}>

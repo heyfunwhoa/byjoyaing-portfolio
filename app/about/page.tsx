@@ -172,53 +172,6 @@ export default function AboutPage() {
           A life in progress.
         </h2>
         <AboutHouse interests={aboutPage.interests} />
-        <div className="mt-8 grid gap-6 border-t border-border pt-8 lg:grid-cols-2">
-          <section aria-labelledby="workshop-heading" className="rounded-xl border border-border bg-card p-6">
-            <p className="editorial-eyebrow text-accent">The workshop</p>
-            <h3 id="workshop-heading" className="mt-2 font-display text-2xl">Learning by doing</h3>
-            <p className="mt-3 text-sm leading-6 text-muted">I started with my car’s maintenance schedule and YouTube. Now I share how I decide which repairs to try myself and when to call a mechanic.</p>
-            <Link
-              href="/about/workshop"
-              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
-            >
-              See what I&apos;m learning in the workshop →
-            </Link>
-          </section>
-          <section aria-labelledby="curiosity-heading" className="rounded-xl border border-border bg-card p-6">
-            <p className="editorial-eyebrow text-accent">Curiosity cabinet</p>
-            <h3 id="curiosity-heading" className="mt-2 font-display text-2xl">Still exploring</h3>
-            <p className="mt-3 text-sm leading-6 text-muted">Not every interest needs to become a project or an accomplishment.</p>
-            <div className="mt-4 space-y-2">
-              <details className="rounded-lg border border-border bg-background px-4">
-                <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">Things I want to learn</summary>
-                <p className="pb-4 text-sm leading-6 text-muted">New practical skills and how everyday systems work.</p>
-              </details>
-              <details className="rounded-lg border border-border bg-background px-4">
-                <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium">Things I enjoy</summary>
-                <p className="text-sm leading-6 text-muted">{aboutPage.beyondIntro}</p>
-                <dl className="space-y-2 py-4 text-sm leading-6">
-                  {aboutPage.interests.map((interest) => (
-                    <div key={interest.id}>
-                      <dt className="font-medium">{interest.title}</dt>
-                      <dd className="text-muted">{interest.connection}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </details>
-            </div>
-          </section>
-          <section aria-labelledby="atlas-heading" className="rounded-xl border border-border bg-card p-6 lg:col-span-2">
-            <p className="editorial-eyebrow text-accent">Atlas</p>
-            <h3 id="atlas-heading" className="mt-2 font-display text-2xl">Places I&apos;ve been</h3>
-            <p className="mt-3 text-sm leading-6 text-muted">Fourteen countries across Asia, North America and Europe.</p>
-            <Link
-              href="/about/atlas"
-              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4"
-            >
-              See the atlas →
-            </Link>
-          </section>
-        </div>
         <p className="mt-8 text-sm leading-6 text-muted">
           <span className="font-medium text-foreground">{aboutPage.valuesLabel}:</span>{" "}
           {aboutPage.values.join(" · ")}

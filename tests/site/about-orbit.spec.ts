@@ -90,57 +90,27 @@ for (const width of [375, 640, 768, 1280]) {
       }
 
       const section = page.getByRole("region", { name: "A life in progress.", exact: true });
-      const cabinet = section.getByRole("region", { name: "Still exploring", exact: true });
-      const details = cabinet.locator("details");
-      const firstSummary = cabinet.locator("summary").first();
-      const secondSummary = cabinet.locator("summary").nth(1);
-      await expect(section).toContainText("traveling");
-      for (const title of ["Travel", "Electronic music", "Making and fixing things", "Creative exploration", "Learning by doing"]) {
+      for (const title of ["Travel", "Electronic music", "Making and fixing things", "Creative exploration"]) {
         await expect(section.getByRole("heading", { name: title, exact: true })).toBeVisible();
       }
-      await expect(details).toHaveCount(2);
-      for (const item of await details.all()) await expect(item).not.toHaveAttribute("open");
-      const workshop = section.getByRole("region", { name: "Learning by doing", exact: true });
-      const workshopLink = workshop.getByRole("link", { name: "See what I'm learning in the workshop →", exact: true });
-      await expect(workshopLink).toHaveAttribute("href", "/about/workshop");
+      // The house carries the workshop and atlas links, so nothing below it repeats them.
+      await expect(section.getByRole("heading", { level: 3 })).toHaveCount(4);
+      await expect(section.locator("details")).toHaveCount(0);
+      await expect(section).toContainText("What matters to me:");
+      const workshopLink = section.getByRole("link", { name: "Visit the workshop →", exact: true });
       await workshopLink.focus();
       await expect(workshopLink).toBeFocused();
-      await expect(workshop.getByRole("button")).toHaveCount(0);
+      expect((await workshopLink.boundingBox())!.height).toBeGreaterThanOrEqual(44);
       await page.keyboard.press("Tab");
-      await expect(firstSummary).toBeFocused();
-      expect(await firstSummary.evaluate((element) => {
-        const style = getComputedStyle(element);
-        return style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
-      })).toBe(true);
-      expect((await firstSummary.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-      await page.keyboard.press("Enter");
-      await expect(details.first()).toHaveAttribute("open", "");
-      await expect(cabinet.getByText("New practical skills and how everyday systems work.")).toBeVisible();
+      await expect(page.getByRole("link", { name: "Start a conversation", exact: true })).toBeFocused();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      for (const element of [hero, ...(width >= 768 ? [image] : []), firstSummary, section]) {
+      for (const element of [hero, ...(width >= 768 ? [image] : []), section]) {
         const bounds = (await element.boundingBox())!;
         expect(bounds.x).toBeGreaterThanOrEqual(0);
         expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
       }
       expect(await hero.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
       expect(await section.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
-      await page.keyboard.press("Space");
-      await expect(details.first()).not.toHaveAttribute("open");
-      await page.keyboard.press("Tab");
-      await expect(secondSummary).toBeFocused();
-      await page.keyboard.press("Enter");
-      await expect(details.nth(1)).toHaveAttribute("open", "");
-      await expect(cabinet.getByText(/Outside of work, I enjoy traveling/)).toBeVisible();
-      await expect(details.nth(1).getByText("Creativity, energy and connection.")).toBeVisible();
-      await page.keyboard.press("Space");
-      await expect(details.nth(1)).not.toHaveAttribute("open");
-      await page.keyboard.press("Tab");
-      await expect(page.getByRole("link", { name: "See the atlas →", exact: true })).toBeFocused();
-      await page.keyboard.press("Tab");
-      await expect(page.getByRole("link", { name: "Start a conversation", exact: true })).toBeFocused();
-      await page.keyboard.press("Shift+Tab");
-      await page.keyboard.press("Shift+Tab");
-      await expect(secondSummary).toBeFocused();
     });
   }
 }

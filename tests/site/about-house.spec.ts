@@ -25,4 +25,6 @@ test("the Beyond work house turns lights on and keeps its words and links in rea
   await expect(section.getByRole("link", { name: "Visit the atlas →" })).toHaveAttribute("href", "/about/atlas");
   await expect(section.getByRole("link", { name: "Visit the workshop →" })).toHaveAttribute("href", "/about/workshop");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await section.getByTestId("house-chairs").click();
+  await expect(page).toHaveURL(/\/contact/);
 });
